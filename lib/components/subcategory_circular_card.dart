@@ -1,22 +1,23 @@
+import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
 
-class CircularCategoryCard extends StatelessWidget {
+class SubcategoryCircularCard extends StatelessWidget {
   final String image;
   final String title;
-  const CircularCategoryCard({super.key, required this.image, required this.title});
+  const SubcategoryCircularCard({super.key, required this.image, required this.title});
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
-      padding: const EdgeInsets.all(5),
+      margin:  const EdgeInsets.symmetric(vertical: 5, horizontal:10),
+      padding:  const EdgeInsets.all( 5),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Container(
-            width: 50.0, // Set a fixed width for the circular container
-            height: 50.0, // Set a fixed height for the circular container
+            width: ScreenUtils.isTablet(context) ? 75 : 50.0, // Set a fixed width for the circular container
+            height: ScreenUtils.isTablet(context) ? 75 : 50.0, // Set a fixed height for the circular container
             decoration: BoxDecoration(
               shape: BoxShape.circle, // Make the container circular
               color: Colors.grey[100], // Set the background color to grey
@@ -26,8 +27,8 @@ class CircularCategoryCard extends StatelessWidget {
           const SizedBox(height: 5),
           Text(
             title,
-            style: const TextStyle(
-              fontSize: 11,
+            style:  TextStyle(
+              fontSize: ScreenUtils.isTablet(context) ? 17 : 11,
               color: Colors.grey,
             ),
           )

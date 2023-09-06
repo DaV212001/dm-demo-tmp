@@ -1,4 +1,4 @@
-import 'package:e_commerce/screens/home/categories_carousel.dart';
+import 'package:e_commerce/screens/home/subcategories_carousel.dart';
 import 'package:flutter/material.dart';
 
 class Home extends StatelessWidget {
@@ -10,7 +10,7 @@ class Home extends StatelessWidget {
     return const SingleChildScrollView(
       child: Column(
         children: [
-          CategoryCarousel()
+          SubcategoryCarousel()
         ],
       ),
     );

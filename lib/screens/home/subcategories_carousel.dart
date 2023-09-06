@@ -1,47 +1,49 @@
-import 'package:e_commerce/components/circular_category_card.dart';
-import 'package:e_commerce/models/category.dart';
+import 'package:e_commerce/components/subcategory_circular_card.dart';
+import 'package:e_commerce/models/subcategory.dart';
+import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
 
-class CategoryCarousel extends StatelessWidget {
-
-  const CategoryCarousel({
+class SubcategoryCarousel extends StatefulWidget {
+  const SubcategoryCarousel({
     super.key,
   });
 
   @override
+  State<SubcategoryCarousel> createState() => _SubcategoryCarouselState();
+}
+
+class _SubcategoryCarouselState extends State<SubcategoryCarousel> {
+  final List<Subcategory> categories = List.generate(
+    16,
+        (index) => Subcategory(name: "Category ${index + 1}", imageUrl: "assets/images/laptop.png"),
+  );
+
+  @override
   Widget build(BuildContext context) {
-    //Later: This will be replaced by fetched data
-    List<Category> categories = [
-      Category('Electronics', 'assets/images/laptop.png'),
-      Category('Fashion', 'assets/images/laptop.png'),
-      Category('Books', 'assets/images/laptop.png'),
-      Category('Electronics', 'assets/images/laptop.png'),
-      Category('Fashion', 'assets/images/laptop.png'),
-      Category('Books', 'assets/images/laptop.png'),
-      Category('Electronics', 'assets/images/laptop.png'),
-      Category('Fashion', 'assets/images/laptop.png')
-    ];
+
     return Container(
-      margin: const EdgeInsets.symmetric(vertical: 20, horizontal: 5),
+      margin:  EdgeInsets.symmetric(vertical: 20, horizontal:  ScreenUtils.isTablet(context) ? 20 : 10),
       child: Column(children: [
         Row(
           crossAxisAlignment: CrossAxisAlignment.center,
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            const Text(
+            Text(
               "Categories",
-              style: TextStyle(fontWeight: FontWeight.w500, fontSize: 20),
+              style: TextStyle(
+                  fontWeight: FontWeight.w500,
+                  fontSize: ScreenUtils.isTablet(context) ? 23 : 15),
             ),
             GestureDetector(
               onTap: () {
                 //Later : add a router link
                 // print("tap");
               },
-              child: const Text(
+              child: Text(
                 "Show more",
                 style: TextStyle(
                     fontWeight: FontWeight.w300,
-                    fontSize: 15,
+                    fontSize: ScreenUtils.isTablet(context) ? 20 : 12,
                     color: Colors.red
                 ),
               ),
@@ -51,7 +53,7 @@ class CategoryCarousel extends StatelessWidget {
         Container(
           alignment: Alignment.center,
           width: double.infinity,
-          height: 200,
+          height: ScreenUtils.isTablet(context) ? 250 : 175,
           child: GridView.builder(
             scrollDirection: Axis.horizontal,
             gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
@@ -61,7 +63,7 @@ class CategoryCarousel extends StatelessWidget {
             ),
             itemCount: categories.length,
             itemBuilder: (context, index) {
-              return  CircularCategoryCard(
+              return  SubcategoryCircularCard(
                 title: categories[index].name,
                 image: categories[index].imageUrl,
               );
