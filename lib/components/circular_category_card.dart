@@ -7,18 +7,19 @@ class CircularCategoryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.all(10),
+    return Container(
+      margin: const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
+      padding: const EdgeInsets.all(5),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Container(
-            width: 60.0, // Set a fixed width for the circular container
-            height: 60.0, // Set a fixed height for the circular container
+            width: 50.0, // Set a fixed width for the circular container
+            height: 50.0, // Set a fixed height for the circular container
             decoration: BoxDecoration(
               shape: BoxShape.circle, // Make the container circular
-              color: Colors.grey[200], // Set the background color to grey
+              color: Colors.grey[100], // Set the background color to grey
             ),
             child: Image.asset(image),
           ),
@@ -26,7 +27,8 @@ class CircularCategoryCard extends StatelessWidget {
           Text(
             title,
             style: const TextStyle(
-              color: Colors.grey
+              fontSize: 11,
+              color: Colors.grey,
             ),
           )
         ],
