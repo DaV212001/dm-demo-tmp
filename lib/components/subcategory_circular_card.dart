@@ -14,6 +14,7 @@ class SubcategoryCircularCard extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.center,
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Container(
             width: ScreenUtils.isTablet(context) ? 75 : 50.0, // Set a fixed width for the circular container
@@ -27,8 +28,9 @@ class SubcategoryCircularCard extends StatelessWidget {
           const SizedBox(height: 5),
           Text(
             title,
+            textAlign: TextAlign.center,
             style:  TextStyle(
-              fontSize: ScreenUtils.isTablet(context) ? 17 : 11,
+              fontSize: ScreenUtils.isTablet(context) ? 15 : 11,
               color: Colors.grey,
             ),
           )
