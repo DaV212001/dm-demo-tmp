@@ -14,21 +14,23 @@ class SubcategoryCircularCard extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.center,
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Container(
-            width: ScreenUtils.isTablet(context) ? 75 : 50.0, // Set a fixed width for the circular container
-            height: ScreenUtils.isTablet(context) ? 75 : 50.0, // Set a fixed height for the circular container
+            width: ScreenUtils.isTablet(context) ? 75 : 50.0,
+            height: ScreenUtils.isTablet(context) ? 75 : 50.0,
             decoration: BoxDecoration(
-              shape: BoxShape.circle, // Make the container circular
-              color: Colors.grey[100], // Set the background color to grey
+              shape: BoxShape.circle,
+              color: Colors.grey[100],
             ),
-            child: Image.asset(image),
+            child: Image.asset(image),//LATER: THIS WILL BE CHANGED TO A NETWORK Image
           ),
           const SizedBox(height: 5),
           Text(
             title,
+            textAlign: TextAlign.center,
             style:  TextStyle(
-              fontSize: ScreenUtils.isTablet(context) ? 17 : 11,
+              fontSize: ScreenUtils.isTablet(context) ? 15 : 11,
               color: Colors.grey,
             ),
           )

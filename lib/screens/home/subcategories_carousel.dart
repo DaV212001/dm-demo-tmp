@@ -1,5 +1,6 @@
 import 'package:e_commerce/components/subcategory_circular_card.dart';
 import 'package:e_commerce/models/subcategory.dart';
+import 'package:e_commerce/services/subcategory_service.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
 
@@ -13,16 +14,31 @@ class SubcategoryCarousel extends StatefulWidget {
 }
 
 class _SubcategoryCarouselState extends State<SubcategoryCarousel> {
-  final List<Subcategory> categories = List.generate(
-    16,
-        (index) => Subcategory(name: "Category ${index + 1}", imageUrl: "assets/images/laptop.png"),
-  );
+  late List<Subcategory> categories = [];
+
+  @override
+  void initState() {
+    super.initState();
+    _fetchDataAndMapToSubcategory();
+  }
+
+  Future<void> _fetchDataAndMapToSubcategory() async {
+    try {
+      final service = SubcategoryService();
+      final data = await service.fetchSubcategories();
+      setState(() {
+        categories = data;
+      });
+    } catch (error) {
+      print('Error: $error');
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-
     return Container(
-      margin:  EdgeInsets.symmetric(vertical: 20, horizontal:  ScreenUtils.isTablet(context) ? 20 : 10),
+      margin: EdgeInsets.symmetric(
+          vertical: 20, horizontal: ScreenUtils.isTablet(context) ? 20 : 10),
       child: Column(children: [
         Row(
           crossAxisAlignment: CrossAxisAlignment.center,
@@ -36,16 +52,14 @@ class _SubcategoryCarouselState extends State<SubcategoryCarousel> {
             ),
             GestureDetector(
               onTap: () {
-                //Later : add a router link
-                // print("tap");
+                //Later : add a router link to go to category screen
               },
               child: Text(
                 "Show more",
                 style: TextStyle(
                     fontWeight: FontWeight.w300,
                     fontSize: ScreenUtils.isTablet(context) ? 20 : 12,
-                    color: Colors.red
-                ),
+                    color: Colors.red),
               ),
             )
           ],
@@ -53,19 +67,23 @@ class _SubcategoryCarouselState extends State<SubcategoryCarousel> {
         Container(
           alignment: Alignment.center,
           width: double.infinity,
-          height: ScreenUtils.isTablet(context) ? 250 : 175,
+          height: ScreenUtils.isTablet(context) ? 275 : 210,
           child: GridView.builder(
             scrollDirection: Axis.horizontal,
             gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2, // Number of rows
-              crossAxisSpacing: 0,
-              mainAxisSpacing: 0
-            ),
+                crossAxisCount: 2, // Number of rows
+                crossAxisSpacing: 0,
+                mainAxisSpacing: 0),
             itemCount: categories.length,
             itemBuilder: (context, index) {
-              return  SubcategoryCircularCard(
-                title: categories[index].name,
-                image: categories[index].imageUrl,
+              return GestureDetector(
+                onTap: () {
+
+                },
+                child: SubcategoryCircularCard(
+                  title: categories[index].name.replaceAll("-", " "),
+                  image: categories[index].imageUrl,
+                ),
               );
             },
           ),
