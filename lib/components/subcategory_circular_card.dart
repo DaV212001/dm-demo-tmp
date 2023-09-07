@@ -1,3 +1,4 @@
+import 'package:e_commerce/utils/app_colors.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
 
@@ -19,9 +20,9 @@ class SubcategoryCircularCard extends StatelessWidget {
           Container(
             width: ScreenUtils.isTablet(context) ? 75 : 50.0,
             height: ScreenUtils.isTablet(context) ? 75 : 50.0,
-            decoration: BoxDecoration(
+            decoration: const BoxDecoration(
               shape: BoxShape.circle,
-              color: Colors.grey[100],
+              color: AppColors.card,
             ),
             child: Image.asset(image),//LATER: THIS WILL BE CHANGED TO A NETWORK Image
           ),
@@ -31,7 +32,7 @@ class SubcategoryCircularCard extends StatelessWidget {
             textAlign: TextAlign.center,
             style:  TextStyle(
               fontSize: ScreenUtils.isTablet(context) ? 15 : 11,
-              color: Colors.grey,
+              color: AppColors.grey,
             ),
           )
         ],

@@ -1,6 +1,8 @@
 import 'package:e_commerce/components/subcategory_circular_card.dart';
 import 'package:e_commerce/models/subcategory.dart';
+import 'package:e_commerce/screens/subcategory_screen.dart';
 import 'package:e_commerce/services/subcategory_service.dart';
+import 'package:e_commerce/utils/app_colors.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
 
@@ -59,7 +61,7 @@ class _SubcategoryCarouselState extends State<SubcategoryCarousel> {
                 style: TextStyle(
                     fontWeight: FontWeight.w300,
                     fontSize: ScreenUtils.isTablet(context) ? 20 : 12,
-                    color: Colors.red),
+                    color: AppColors.primary),
               ),
             )
           ],
@@ -78,7 +80,12 @@ class _SubcategoryCarouselState extends State<SubcategoryCarousel> {
             itemBuilder: (context, index) {
               return GestureDetector(
                 onTap: () {
-
+                  Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) =>
+                            SubcategoryScreen(subcategory: categories[index]),
+                      ));
                 },
                 child: SubcategoryCircularCard(
                   title: categories[index].name.replaceAll("-", " "),
