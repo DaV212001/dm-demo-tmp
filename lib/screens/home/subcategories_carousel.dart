@@ -39,40 +39,43 @@ class _SubcategoryCarouselState extends State<SubcategoryCarousel> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: EdgeInsets.symmetric(
-          vertical: 20, horizontal: ScreenUtils.isTablet(context) ? 20 : 10),
+      margin: const EdgeInsets.symmetric(vertical: 20),
       child: Column(children: [
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(
-              "Categories",
-              style: TextStyle(
-                  fontWeight: FontWeight.w500,
-                  fontSize: ScreenUtils.isTablet(context) ? 23 : 15),
-            ),
-            GestureDetector(
-              onTap: () {
-                //Later : add a router link to go to category screen
-              },
-              child: Text(
-                "Show more",
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: ScreenUtils.isTablet(context) ? 20 : 10),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                "Categories",
                 style: TextStyle(
-                    fontWeight: FontWeight.w300,
-                    fontSize: ScreenUtils.isTablet(context) ? 20 : 12,
-                    color: AppColors.primary),
+                    fontWeight: FontWeight.w500,
+                    fontSize: ScreenUtils.isTablet(context) ? 23 : 15),
               ),
-            )
-          ],
+              GestureDetector(
+                onTap: () {
+                  //Later : add a router link to go to category screen
+                },
+                child: Text(
+                  "Show more",
+                  style: TextStyle(
+                      fontWeight: FontWeight.w300,
+                      fontSize: ScreenUtils.isTablet(context) ? 20 : 12,
+                      color: AppColors.primary),
+                ),
+              )
+            ],
+          ),
         ),
         Container(
           alignment: Alignment.center,
           width: double.infinity,
-          height: ScreenUtils.isTablet(context) ? 275 : 210,
+          height: ScreenUtils.isTablet(context) ? 275 : 185,
           child: GridView.builder(
             scrollDirection: Axis.horizontal,
             gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                childAspectRatio: 0.85,
                 crossAxisCount: 2, // Number of rows
                 crossAxisSpacing: 0,
                 mainAxisSpacing: 0),

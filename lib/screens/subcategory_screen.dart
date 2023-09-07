@@ -55,7 +55,7 @@ class _SubcategoryScreenState extends State<SubcategoryScreen> {
       ),
       body: GridView.builder(
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          childAspectRatio: ScreenUtils.isTablet(context) ? 5/6 :5/7,
+          childAspectRatio: ScreenUtils.isTablet(context) ? 0.84 : 0.71,
           crossAxisCount: ScreenUtils.isTablet(context) ? 3 : 2,
           mainAxisSpacing: ScreenUtils.isTablet(context) ? 5 : 0,
         ),

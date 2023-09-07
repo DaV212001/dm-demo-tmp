@@ -38,7 +38,7 @@ class ItemCard extends StatelessWidget {
               ),
               Text(
                 item.name,
-                textAlign: TextAlign.center,
+                textAlign: TextAlign.start,
                 style:  TextStyle(
                   fontSize: ScreenUtils.isTablet(context) ? 20 : 13,
                   color: Colors.black,
