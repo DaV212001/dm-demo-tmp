@@ -1,3 +1,4 @@
+import 'package:e_commerce/screens/home/best_deals.dart';
 import 'package:e_commerce/screens/home/subcategories_carousel.dart';
 import 'package:flutter/material.dart';
 
@@ -7,10 +8,11 @@ class Home extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
 
-    return const SingleChildScrollView(
+    return  const SingleChildScrollView(
       child: Column(
         children: [
-          SubcategoryCarousel()
+          SubcategoryCarousel(),
+          BestDeals(),
         ],
       ),
     );
