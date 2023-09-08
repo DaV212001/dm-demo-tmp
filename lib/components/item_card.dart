@@ -5,8 +5,9 @@ import 'package:flutter/material.dart';
 
 class ItemCard extends StatelessWidget {
   final Item item;
+  final bool hasButton;
 
-  const ItemCard({super.key, required this.item});
+  const ItemCard({super.key, required this.item, this.hasButton = true});
 
   @override
   Widget build(BuildContext context) {
@@ -17,8 +18,8 @@ class ItemCard extends StatelessWidget {
         },
         child: Container(
           height: 300,
-          padding:  const EdgeInsets.symmetric(vertical: 5, horizontal: 7),
-          margin: const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
+          padding:  EdgeInsets.symmetric(vertical: 5, horizontal: ScreenUtils.isTablet(context) ? 15 : 7),
+          margin: EdgeInsets.symmetric(vertical: 5, horizontal: ScreenUtils.isTablet(context) ? 10 : 7),
           decoration: const BoxDecoration(
               color: AppColors.card,
               borderRadius: BorderRadius.all(Radius.circular(10))
@@ -30,7 +31,7 @@ class ItemCard extends StatelessWidget {
             children: [
               SizedBox(
                 width: double.infinity,
-                height: ScreenUtils.isTablet(context) ? 150 :100,
+                height: ScreenUtils.isTablet(context) ? 150 : 100,
                 child: Image.network(
                   item.imageUrl,
                   fit: BoxFit.fill,
@@ -44,7 +45,7 @@ class ItemCard extends StatelessWidget {
                   color: Colors.black,
                 ),
               ),
-              buildStarRating(item.rating),
+              buildStarRating(item.rating, context),
               Text(
                 "ETB ${item.price.toStringAsFixed(2)}",
                 style: TextStyle(
@@ -53,22 +54,25 @@ class ItemCard extends StatelessWidget {
                   fontSize: ScreenUtils.isTablet(context) ? 20 : 13
                 ),
               ),
-              SizedBox(
-                width: double.infinity, // Make the Container fill the parent's width
-                height: ScreenUtils.isTablet(context) ? 40 : 30,
-                child: ElevatedButton(
-                  onPressed: () {
-                    // Add your button's onPressed behavior here
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.primary,
-                  ),
-                  child: Text(
-                    'Add to cart',
-                    style: TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.w400,
-                      fontSize:ScreenUtils.isTablet(context) ? 20 : 15
+              Visibility(
+                visible: hasButton,
+                child: SizedBox( // LATER: Modularize into own stateless widget
+                  width: double.infinity,
+                  height: ScreenUtils.isTablet(context) ? 40 : 30,
+                  child: ElevatedButton(
+                    onPressed: () {
+
+                    },
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppColors.primary,
+                    ),
+                    child: Text(
+                      'Add to cart',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w400,
+                        fontSize:ScreenUtils.isTablet(context) ? 20 : 15
+                      ),
                     ),
                   ),
                 ),
@@ -80,7 +84,7 @@ class ItemCard extends StatelessWidget {
     );
   }
 
-  Widget buildStarRating(double rating) {
+  Widget buildStarRating(double rating, BuildContext context) {
     final roundedRating = rating.round();
     return Row(
       children: List.generate(5, (index) {
@@ -89,7 +93,7 @@ class ItemCard extends StatelessWidget {
           child: Icon(
             Icons.star,
             color: index < roundedRating ? AppColors.star : Colors.grey[600],
-            size: 15.0,
+            size: ScreenUtils.isTablet(context) ? 20 : 15.0,
           ),
         );
       }),

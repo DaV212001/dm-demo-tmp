@@ -1,8 +1,8 @@
 import 'package:e_commerce/components/subcategory_circular_card.dart';
 import 'package:e_commerce/models/subcategory.dart';
+import 'package:e_commerce/screens/home/header.dart';
 import 'package:e_commerce/screens/subcategory_screen.dart';
 import 'package:e_commerce/services/subcategory_service.dart';
-import 'package:e_commerce/utils/app_colors.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
 
@@ -38,36 +38,9 @@ class _SubcategoryCarouselState extends State<SubcategoryCarousel> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.symmetric(vertical: 20),
-      child: Column(children: [
-        Padding(
-          padding: EdgeInsets.symmetric(horizontal: ScreenUtils.isTablet(context) ? 20 : 10),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                "Categories",
-                style: TextStyle(
-                    fontWeight: FontWeight.w500,
-                    fontSize: ScreenUtils.isTablet(context) ? 23 : 15),
-              ),
-              GestureDetector(
-                onTap: () {
-                  //Later : add a router link to go to category screen
-                },
-                child: Text(
-                  "Show more",
-                  style: TextStyle(
-                      fontWeight: FontWeight.w300,
-                      fontSize: ScreenUtils.isTablet(context) ? 20 : 12,
-                      color: AppColors.primary),
-                ),
-              )
-            ],
-          ),
-        ),
+    return Column(
+      children: [
+        const Header(title: "Categories",showMore: true,),
         Container(
           alignment: Alignment.center,
           width: double.infinity,
@@ -97,8 +70,8 @@ class _SubcategoryCarouselState extends State<SubcategoryCarousel> {
               );
             },
           ),
-        )
-      ]),
+        ),
+      ],
     );
   }
 }

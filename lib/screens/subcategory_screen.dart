@@ -1,7 +1,7 @@
 import 'package:e_commerce/components/item_card.dart';
 import 'package:e_commerce/models/item.dart';
 import 'package:e_commerce/models/subcategory.dart';
-import 'package:e_commerce/services/item_service.dart'; // Import the service
+import 'package:e_commerce/services/item_service.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
 
@@ -55,7 +55,7 @@ class _SubcategoryScreenState extends State<SubcategoryScreen> {
       ),
       body: GridView.builder(
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          childAspectRatio: ScreenUtils.isTablet(context) ? 0.84 : 0.71,
+          childAspectRatio: ScreenUtils.isTablet(context) ? 0.84 : 0.75,
           crossAxisCount: ScreenUtils.isTablet(context) ? 3 : 2,
           mainAxisSpacing: ScreenUtils.isTablet(context) ? 5 : 0,
         ),
