@@ -16,7 +16,7 @@ class SubcategoryCarousel extends StatefulWidget {
 }
 
 class _SubcategoryCarouselState extends State<SubcategoryCarousel> {
-  late List<Subcategory> categories = [];
+  late List<Subcategory> subcategories = [];
 
   @override
   void initState() {
@@ -29,7 +29,7 @@ class _SubcategoryCarouselState extends State<SubcategoryCarousel> {
       final service = SubcategoryService();
       final data = await service.fetchSubcategories();
       setState(() {
-        categories = data;
+        subcategories = data;
       });
     } catch (error) {
       print('Error: $error');
@@ -52,21 +52,10 @@ class _SubcategoryCarouselState extends State<SubcategoryCarousel> {
                 crossAxisCount: 2, // Number of rows
                 crossAxisSpacing: 0,
                 mainAxisSpacing: 0),
-            itemCount: categories.length,
+            itemCount: subcategories.length,
             itemBuilder: (context, index) {
-              return GestureDetector(
-                onTap: () {
-                  Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) =>
-                            SubcategoryScreen(subcategory: categories[index]),
-                      ));
-                },
-                child: SubcategoryCircularCard(
-                  title: categories[index].name.replaceAll("-", " "),
-                  image: categories[index].imageUrl,
-                ),
+              return SubcategoryCircularCard(
+                subcategory: subcategories[index]
               );
             },
           ),
