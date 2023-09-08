@@ -1,0 +1,51 @@
+import 'package:e_commerce/models/category.dart';
+
+class CategoryService {
+  Future<List<Category>> fetchCategories() async{
+    List<dynamic> jsonData = [
+      {
+        "name": "Electronics",
+        "subcategories": ["laptops", "smartphones"]
+      },
+      {
+        "name": "Fashion",
+        "subcategories": [
+          "fragrances",
+          "tops",
+          "womens-dresses",
+          "womens-shoes",
+          "mens-shirts",
+          "mens-shoes",
+          "mens-watches",
+          "womens-watches",
+          "womens-bags",
+          "womens-jewellery",
+          "sunglasses"
+        ]
+      },
+      {
+        "name": "Baby Kids and Toys (Others)",
+        "subcategories": [
+          "fragrances",
+          "skincare",
+          "groceries",
+          "home-decoration",
+          "furniture",
+          "sunglasses",
+          "automotive",
+          "motorcycle",
+          "lighting"
+        ]
+      }
+    ];
+    await Future.delayed(const Duration(seconds: 2)); // just to simulate fetching time
+
+    final List<Category> listOfItems = jsonData.map((item) {
+      return Category(
+        name: item["name"],
+        subcategories: item["subcategories"],
+      );
+    }).toList();
+    return listOfItems;
+  }
+}

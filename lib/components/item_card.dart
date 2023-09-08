@@ -17,7 +17,6 @@ class ItemCard extends StatelessWidget {
           //LATER: GO TO ITEM PAGE
         },
         child: Container(
-          height: 300,
           padding:  EdgeInsets.symmetric(vertical: 5, horizontal: ScreenUtils.isTablet(context) ? 15 : 7),
           margin: EdgeInsets.symmetric(vertical: 5, horizontal: ScreenUtils.isTablet(context) ? 10 : 7),
           decoration: const BoxDecoration(
