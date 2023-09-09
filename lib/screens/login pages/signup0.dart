@@ -23,13 +23,10 @@ Future<Person?> submitData(String first_name, String last_name,
     var data =response.body;
     print(data);
 
-    print("success 201 0");
+   
     if(response.statusCode == 201){
-      print(201);
       String responseString = response.body;
-      print("success 201 1");
      personFromJson(responseString);
-      print("success 201 2");
     }else return null;
 
 }
