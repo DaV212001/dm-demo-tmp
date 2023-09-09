@@ -20,7 +20,7 @@ class Header extends StatelessWidget {
           Text(
             title,
             style: TextStyle(
-                fontWeight: FontWeight.w500,
+                fontWeight: FontWeight.w600,
                 fontSize: ScreenUtils.isTablet(context) ? 23 : 15),
           ),
           Visibility(
