@@ -1,4 +1,6 @@
+import 'package:e_commerce/components/starRating.dart';
 import 'package:e_commerce/models/item.dart';
+import 'package:e_commerce/screens/item/item_screen.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
@@ -14,7 +16,12 @@ class ItemCard extends StatelessWidget {
     return Ink(
       child: InkWell(
         onTap: (){
-          //LATER: GO TO ITEM PAGE
+          Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) =>
+                    ItemScreen(item: item),
+              ));
         },
         child: Container(
           padding:  EdgeInsets.symmetric(vertical: 5, horizontal: ScreenUtils.isTablet(context) ? 15 : 7),
