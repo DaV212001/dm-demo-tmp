@@ -217,16 +217,11 @@ class _SignupPage0State extends State<SignupPage0> {
                         String password = "pass";
                         String country = selectedCountry;
                         String city = selectedCity;
-                        print('success0');
+                   
                         Person? person =
                         await submitData(firstName, lastName, email, password, phoneNumber,country,city);
-                        print('success1');
-                        setState(() {
-                          print('success2');
-                          personModel = person!;
-                          print('success3');
-                        });
-                        print('success4');
+                      
+                       
                           Navigator.push(
                               context,
                               MaterialPageRoute(builder: (context) => SignupPage1()));
