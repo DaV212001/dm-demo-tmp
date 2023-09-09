@@ -1,5 +1,5 @@
 import 'package:e_commerce/models/subcategory.dart';
-import 'package:e_commerce/screens/subcategory_screen.dart';
+import 'package:e_commerce/screens/category/subcategory_screen.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';

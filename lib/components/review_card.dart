@@ -36,14 +36,14 @@ class ReviewCard extends StatelessWidget {
               CircleAvatar(
                 backgroundColor: AppColors.greyDarker,
                 radius: ScreenUtils.isTablet(context) ? 25 : 15,
-                backgroundImage: AssetImage(review
-                    .user.profilePictureUrl), //Later: change to network image
+                backgroundImage: NetworkImage(review
+                    .user.profilePictureUrl),
               ),
               const SizedBox(
                 width: 5,
               ),
               Text(
-                review.user.name,
+                "${review.user.firstName} ${review.user.lastName}",
                 style: TextStyle(
                     color: AppColors.grey,
                     fontSize: ScreenUtils.isTablet(context) ? 18 : 15),

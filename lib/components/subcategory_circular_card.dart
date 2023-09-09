@@ -1,5 +1,5 @@
 import 'package:e_commerce/models/subcategory.dart';
-import 'package:e_commerce/screens/subcategory_screen.dart';
+import 'package:e_commerce/screens/category/subcategory_screen.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
@@ -24,14 +24,10 @@ class SubcategoryCircularCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Container(
-            width: ScreenUtils.isTablet(context) ? 75 : 55,
-            height: ScreenUtils.isTablet(context) ? 75 : 55,
-            decoration: const BoxDecoration(
-              shape: BoxShape.circle,
-              color: AppColors.card,
-            ),
-            child: Image.asset(subcategory.imageUrl),//LATER: THIS WILL BE CHANGED TO A NETWORK Image
+          CircleAvatar(
+            radius: ScreenUtils.isTablet(context) ? 45 : 30,
+            backgroundColor:  AppColors.card,
+            backgroundImage: AssetImage(subcategory.imageUrl),//LATER: THIS WILL BE CHANGED TO A NETWORK Image,
           ),
           const SizedBox(height: 5),
           Text(

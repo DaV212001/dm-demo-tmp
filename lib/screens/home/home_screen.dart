@@ -3,9 +3,9 @@ import 'package:e_commerce/screens/home/subcategories_carousel.dart';
 import 'package:e_commerce/screens/home/three_categories.dart';
 import 'package:flutter/material.dart';
 
-class Home extends StatelessWidget {
+class HomeScreen extends StatelessWidget {
 
-  const Home({super.key});
+  const HomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {

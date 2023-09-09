@@ -94,3 +94,10 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/custom-fonts/#from-packages
+  assets:
+    - assets/images/laptop.png
+    - assets/
+    - assets/fonts/
+    - assets/icons/
+    - assets/images/
+

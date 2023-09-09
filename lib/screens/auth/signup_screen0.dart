@@ -1,0 +1,134 @@
+import 'package:e_commerce/components/button.dart';
+import 'package:e_commerce/components/custom_dropdown_form_field.dart';
+import 'package:e_commerce/components/email_form_field.dart';
+import 'package:e_commerce/components/name_form_field.dart';
+import 'package:e_commerce/models/user.dart';
+import 'package:e_commerce/screens/auth/signup_screen1.dart';
+import 'package:e_commerce/services/user_service.dart';
+import 'package:flutter/material.dart';
+
+class SignupScreen0 extends StatefulWidget {
+  const SignupScreen0({super.key});
+
+  @override
+  State<SignupScreen0> createState() => _SignupScreen0State();
+}
+
+class _SignupScreen0State extends State<SignupScreen0> {
+  _SignupScreen0State() {
+    selectedCountry = country[0];
+    selectedCity = city[0];
+  }
+
+  late User personModel;
+  final UserService service = UserService();
+  final emailController = TextEditingController();
+  final phoneNumberController = TextEditingController();
+  final firstNameController = TextEditingController();
+  final lastNameController = TextEditingController();
+  final formKey = GlobalKey<FormState>();
+
+  final country = ["Ethiopia", "Kenya", "Somaliland", "Eritrea"];
+  String selectedCountry = "";
+  final city = ["Addis Ababa", "Nairobi", "Hargeisa", "Asmara"];
+  String selectedCity = "";
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+        appBar: AppBar(
+          backgroundColor: Colors.transparent,
+          elevation: 0,
+          title: const Text("Create Account"),
+        ),
+        body: SingleChildScrollView(
+      child: SafeArea(
+        child: Container(
+          padding: const EdgeInsets.only(left: 40, right: 40, top: 30),
+          child: Form(
+            key: formKey,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Row(
+                  children: [
+                    NameFormField(
+                      controller: lastNameController,
+                      nameType: "First ",
+                    ),
+                    const SizedBox(width: 10),
+                    NameFormField(
+                      controller: lastNameController,
+                      nameType: "Last ",
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 20),
+                EmailFormField(
+                  controller: emailController,
+                ),
+                const SizedBox(height: 20),
+                TextFormField(
+                  keyboardType: TextInputType.number,
+                  controller: phoneNumberController,
+                  decoration: const InputDecoration(
+                    labelText: "Phone number",
+                    border: OutlineInputBorder(),
+                    prefixIcon: Icon(Icons.phone),
+                  ),
+                  validator: (value) {
+                    if (value!.isEmpty) {
+                      return "Phone number is required";
+                    }
+                    return null;
+                  },
+                ),
+                const SizedBox(height: 20),
+                CustomDropdownFormField(
+                  labelText: "Country",
+                  value: selectedCountry,
+                  items: country,
+                  onChanged: (val) {
+                    setState(() {
+                      selectedCountry = val as String;
+                    });
+                  },
+                ),
+                CustomDropdownFormField(
+                  labelText: "City",
+                  value: selectedCity,
+                  items: city,
+                  onChanged: (val) {
+                    setState(() {
+                      selectedCity = val as String;
+                    });
+                  },
+                ),
+                Button(
+                  press: () async {
+                    if (formKey.currentState!.validate()) {
+                      await service.submitData(
+                          firstNameController.text,
+                          lastNameController.text,
+                          emailController.text,
+                          phoneNumberController.text,
+                          "pass",
+                          selectedCountry,
+                          selectedCity);
+                      Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => SignupScreen1()));
+                    }
+                  },
+                  text: 'Signup',
+                )
+              ],
+            ),
+          ),
+        ),
+      ),
+    ));
+  }
+}
