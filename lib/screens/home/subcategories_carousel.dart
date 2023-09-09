@@ -1,7 +1,6 @@
 import 'package:e_commerce/components/subcategory_circular_card.dart';
 import 'package:e_commerce/models/subcategory.dart';
-import 'package:e_commerce/screens/home/header.dart';
-import 'package:e_commerce/screens/subcategory_screen.dart';
+import 'package:e_commerce/components/header.dart';
 import 'package:e_commerce/services/subcategory_service.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';

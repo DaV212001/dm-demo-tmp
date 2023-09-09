@@ -44,7 +44,7 @@ class ItemCard extends StatelessWidget {
                   color: Colors.black,
                 ),
               ),
-              buildStarRating(item.rating, context),
+              StarRating(rating: item.rating),
               Text(
                 "ETB ${item.price.toStringAsFixed(2)}",
                 style: TextStyle(
@@ -83,19 +83,4 @@ class ItemCard extends StatelessWidget {
     );
   }
 
-  Widget buildStarRating(double rating, BuildContext context) {
-    final roundedRating = rating.round();
-    return Row(
-      children: List.generate(5, (index) {
-        return Container(
-          margin: const EdgeInsets.only(right: 2),
-          child: Icon(
-            Icons.star,
-            color: index < roundedRating ? AppColors.star : Colors.grey[600],
-            size: ScreenUtils.isTablet(context) ? 20 : 15.0,
-          ),
-        );
-      }),
-    );
-  }
 }
