@@ -1,13 +1,8 @@
-
-import 'dart:convert';
-
+import 'package:carousel_slider/carousel_slider.dart';
 import 'package:e_commerce/components/ads_carousel_item.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
-import 'package:carousel_slider/carousel_slider.dart';
-import 'package:http/http.dart' as http;
 
-import '../../services/ads_service.dart';
 import '../cart/cart_screen.dart';
 
 class AdsCarousel extends StatefulWidget {
@@ -19,149 +14,172 @@ class AdsCarousel extends StatefulWidget {
 
 class _AdsCarouselState extends State<AdsCarousel> {
   @override
-  void initState(){
+  void initState() {
     super.initState;
   }
 
-
   List imageList = [
-    {"id":1,"image_path":'assets/images/one.png'},
-    {"id":2,"image_path":'assets/images/two.png'},
-    {"id":3,"image_path":'assets/images/three.png'},
-    {"id":4,"image_path":'assets/images/four.png'},
-    {"id":5,"image_path":'assets/images/five.png'},
-    {"id":6,"image_path":'assets/images/six.png'},
+    {"id": 1, "image_path": 'assets/images/one.png'},
+    {"id": 2, "image_path": 'assets/images/two.png'},
+    {"id": 3, "image_path": 'assets/images/three.png'},
+    {"id": 4, "image_path": 'assets/images/four.png'},
+    {"id": 5, "image_path": 'assets/images/five.png'},
+    {"id": 6, "image_path": 'assets/images/six.png'},
   ];
 
   final CarouselController carouselController = CarouselController();
   int currentIndex = 0;
+
   @override
   Widget build(BuildContext context) {
-    return  Column(
+    return Column(children: [
+      Stack(
         children: [
-          Stack(
-            children: [
-              InkWell(
-                onTap: () {
-                  print(currentIndex);
+          InkWell(
+            onTap: () {
+              print(currentIndex);
+            },
+            child: CarouselSlider(
+              items: [
+                AdsCarouselItem(i: 0),
+                AdsCarouselItem(i: 1),
+                AdsCarouselItem(i: 2),
+                AdsCarouselItem(i: 3),
+                AdsCarouselItem(i: 4),
+                AdsCarouselItem(i: 5),
+              ],
+              carouselController: carouselController,
+              options: CarouselOptions(
+                scrollPhysics: const BouncingScrollPhysics(),
+                autoPlay: true,
+                aspectRatio: 2,
+                viewportFraction: 1,
+                onPageChanged: (index, reason) {
+                  setState(() {
+                    currentIndex = index;
+                  });
                 },
-                child: CarouselSlider(
-                  items: [
-                    AdsCarouselItem(i: 0),
-                    AdsCarouselItem(i: 1),
-                    AdsCarouselItem(i: 2),
-                    AdsCarouselItem(i: 3),
-                    AdsCarouselItem(i: 4),
-                    AdsCarouselItem(i: 5),
-                  ],
-                  carouselController: carouselController,
-                  options: CarouselOptions(
-                    scrollPhysics: const BouncingScrollPhysics(),
-                    autoPlay: true,
-                    aspectRatio: 2,
-                    viewportFraction: 1,
-                    onPageChanged: (index, reason) {
-                      setState(() {
-                        currentIndex = index;
-                      });
-                    },
-                  ),
-                ),
               ),
-              Positioned(
-                  top:10,
-                  left: 0,
-                  right: 0,
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 17),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        IconButton(onPressed: (){}, icon: Icon(Icons.menu,color: AppColors.primary)),
-                        Row(
-                          children: [
-                            IconButton(onPressed: (){}, icon: Icon(Icons.notifications_outlined,color: AppColors.primary,)),
-                            IconButton(onPressed: (){}, icon: Icon(Icons.search,color: AppColors.primary,)),
-                          ],
-                        )
-                      ],
-                    ),
-                  )),
-              Positioned(bottom:100,
-                  left: 0,
-                  right: 0,child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 17),
-                    child: Text('Get 40% Off', style: TextStyle(
-                        fontSize: 25,color: AppColors.primary, fontWeight: FontWeight.bold
-                    ),),
-                  )),
-              Positioned(bottom:80,
-                  left: 0,
-                  right: 0,child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 17),
-                    child: Text('Stay up-to-date and get 40% off your next order today by signing up for our email list.',style: TextStyle(
-                        fontSize: 10,color: AppColors.primary, fontWeight: FontWeight.bold
-                    ),),
-                  )),
-
-
-              Positioned(
-                  bottom: 10,
-                  left: 0,
-                  right: 0,
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 17),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        Container(
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(2),
-                              border: Border(right: BorderSide(color:AppColors.primary,width:
-                              2),left: BorderSide(color:AppColors.primary,width:
-                              2),bottom: BorderSide(color: AppColors.primary,width:
-                              2),top: BorderSide(color: AppColors.primary,width:
-                              2)),
-
-                            ),
-                            child: IconButton(onPressed: (){
-                              Navigator.push(
-                                  context,
-                                  MaterialPageRoute(builder: (context) => CartScreen()));
-
-                            }, icon: Icon(Icons.shopping_cart),color: AppColors.primary,)
-                        ),
-
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: imageList.asMap().entries.map((entry) {
-                            return GestureDetector(
-                              onTap: () => carouselController.animateToPage(entry.key),
-                              child: Container(
-                                width: currentIndex == entry.key ? 17 : 7,
-                                height: 7.0,
-                                margin: const EdgeInsets.symmetric(
-                                  horizontal: 3.0,
-                                ),
-                                decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(10),
-                                    color: currentIndex == entry.key
-                                        ? AppColors.primary
-                                        : AppColors.card),
-                              ),
-                            );
-                          }).toList(),
-                        )
-                      ],
-                    ),
-                  ))
-
-
-            ],
+            ),
           ),
-
-        ]
-    );
+          Positioned(
+              top: 10,
+              left: 0,
+              right: 0,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 17),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    IconButton(
+                        onPressed: () {},
+                        icon: const Icon(Icons.menu, color: AppColors.primary)),
+                    Row(
+                      children: [
+                        IconButton(
+                            onPressed: () {},
+                            icon: const Icon(
+                              Icons.notifications_outlined,
+                              color: AppColors.primary,
+                            )),
+                        IconButton(
+                            onPressed: () {},
+                            icon: const Icon(
+                              Icons.search,
+                              color: AppColors.primary,
+                            )),
+                      ],
+                    )
+                  ],
+                ),
+              )),
+          const Positioned(
+              bottom: 100,
+              left: 0,
+              right: 0,
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 17),
+                child: Text(
+                  'Get 40% Off',
+                  style: TextStyle(
+                      fontSize: 25,
+                      color: AppColors.primary,
+                      fontWeight: FontWeight.bold),
+                ),
+              )),
+          const Positioned(
+              bottom: 80,
+              left: 0,
+              right: 0,
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: 17),
+                child: Text(
+                  'Stay up-to-date and get 40% off your next order today by signing up for our email list.',
+                  style: TextStyle(
+                      fontSize: 10,
+                      color: AppColors.primary,
+                      fontWeight: FontWeight.bold),
+                ),
+              )),
+          Positioned(
+              bottom: 10,
+              left: 0,
+              right: 0,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 17),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Container(
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(2),
+                          border: const Border(
+                              right: BorderSide(
+                                  color: AppColors.primary, width: 2),
+                              left: BorderSide(
+                                  color: AppColors.primary, width: 2),
+                              bottom: BorderSide(
+                                  color: AppColors.primary, width: 2),
+                              top: BorderSide(
+                                  color: AppColors.primary, width: 2)),
+                        ),
+                        child: IconButton(
+                          onPressed: () {
+                            Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) => const CartScreen()));
+                          },
+                          icon: const Icon(Icons.shopping_cart),
+                          color: AppColors.primary,
+                        )),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: imageList.asMap().entries.map((entry) {
+                        return GestureDetector(
+                          onTap: () =>
+                              carouselController.animateToPage(entry.key),
+                          child: Container(
+                            width: currentIndex == entry.key ? 17 : 7,
+                            height: 7.0,
+                            margin: const EdgeInsets.symmetric(
+                              horizontal: 3.0,
+                            ),
+                            decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(10),
+                                color: currentIndex == entry.key
+                                    ? AppColors.primary
+                                    : AppColors.card),
+                          ),
+                        );
+                      }).toList(),
+                    )
+                  ],
+                ),
+              ))
+        ],
+      ),
+    ]);
   }
 }

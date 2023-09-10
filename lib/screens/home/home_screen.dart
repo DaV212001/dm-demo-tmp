@@ -12,15 +12,16 @@ class HomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Later fetch everything here and pass it down
 
     return SingleChildScrollView(
       child: Column(
         children: [
-          AdsCarousel(),
+          const AdsCarousel(),
           CustomSearchBar(),
-          SubcategoryCarousel(),
-          ThreeCategories(),
-          BestDeals(),
+          const SubcategoryCarousel(),
+          const ThreeCategories(),
+          const BestDeals(),
         ],
       ),
     );
