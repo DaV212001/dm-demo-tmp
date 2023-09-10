@@ -108,18 +108,18 @@ class _SignupScreen0State extends State<SignupScreen0> {
                 Button(
                   press: () async {
                     if (formKey.currentState!.validate()) {
-                      await service.submitData(
-                          firstNameController.text,
-                          lastNameController.text,
-                          emailController.text,
-                          phoneNumberController.text,
-                          "pass",
-                          selectedCountry,
-                          selectedCity);
+                      //Send the form to the second sign up page for authentication and password generation.
                       Navigator.push(
                           context,
                           MaterialPageRoute(
-                              builder: (context) => SignupScreen1()));
+                              builder: (context) => SignupScreen1(
+                                first_name: firstNameController.text,
+                                last_name: lastNameController.text,
+                                email: emailController,
+                                phone_number: phoneNumberController,
+                                country: selectedCountry,
+                                city: selectedCity,
+                              )));
                     }
                   },
                   text: 'Signup',

@@ -2,11 +2,16 @@ import 'dart:async';
 import 'dart:convert';
 import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/components/password_form_field.dart';
+import 'package:e_commerce/models/user.dart';
+import 'package:e_commerce/screens/auth/login_screen.dart';
+import 'package:e_commerce/services/user_service.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 
 class SignupScreen1 extends StatefulWidget {
-  const SignupScreen1({super.key});
+  var first_name,last_name,email,phone_number,country,city;
+  SignupScreen1({Key? mykey, this.first_name,this.last_name,
+    this.email,this.phone_number,this.country,this.city}):super(key:mykey);
 
   @override
   State<SignupScreen1> createState() => _SignupScreen1State();
@@ -71,7 +76,8 @@ class _SignupScreen1State extends State<SignupScreen1> {
   final codeController = TextEditingController();
   final passwordController = TextEditingController();
   final formKey = GlobalKey<FormState>();
-
+  late User personModel;
+  final UserService service = UserService();
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -156,6 +162,7 @@ class _SignupScreen1State extends State<SignupScreen1> {
                                           correct = true;
                                         });
                                       }
+                                      var first_name =widget.first_name;
                                       //Logging in code
                                     }
                                   },
@@ -176,10 +183,20 @@ class _SignupScreen1State extends State<SignupScreen1> {
                                   ),
                                   const SizedBox(height: 20),
                                   Button(
-                                    press: () {
+                                    press: () async {
                                       if (formKey.currentState!.validate()) {
-                                        print('success');
-                                        //Logging in code
+                                        await service.submitData(
+                                           widget.first_name,
+                                            widget.last_name,
+                                            widget.email,
+                                            widget.phone_number,
+                                            passwordController.text,
+                                            widget.country,
+                                            widget.city);
+                                        Navigator.push(
+                                            context,
+                                            MaterialPageRoute(
+                                                builder: (context) => LoginScreen()));
                                       }
                                     },
                                     text: 'Login',
