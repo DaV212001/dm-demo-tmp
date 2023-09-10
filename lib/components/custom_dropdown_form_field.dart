@@ -1,3 +1,4 @@
+import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class CustomDropdownFormField extends StatelessWidget {
@@ -28,9 +29,9 @@ class CustomDropdownFormField extends StatelessWidget {
               );
             }).toList(),
             onChanged: onChanged,
-            dropdownColor: Colors.lightBlue,
+            dropdownColor: AppColors.grey,
             iconSize: 34,
-            iconEnabledColor: Colors.red,
+            iconEnabledColor: AppColors.primary,
             isExpanded: true,
           ),
         )

@@ -15,7 +15,8 @@ class ItemService {
           price: item["price"].toDouble(),
           discountPrice: item["price"] * item["discountPercentage"] / 100,
           rating: item["rating"].toDouble(),
-          imageUrl: item["thumbnail"],
+          thumbnailUrl: item["thumbnail"],
+          imagesUrl: List<String>.from(item["images"]),
         );
       }).toList();
       return listOfItems;
@@ -36,7 +37,8 @@ class ItemService {
           price: item["price"].toDouble(),
           discountPrice: item["price"] * item["discountPercentage"] / 100,
           rating: item["rating"].toDouble(),
-          imageUrl: item["thumbnail"],
+          thumbnailUrl: item["thumbnail"],
+          imagesUrl: List<String>.from(item["images"]),
         );
       }).toList();
       return listOfItems;
@@ -57,7 +59,8 @@ class ItemService {
           price: item["price"].toDouble(),
           discountPrice: item["price"] * item["discountPercentage"] / 100,
           rating: item["rating"].toDouble(),
-          imageUrl: item["thumbnail"],
+          thumbnailUrl: item["thumbnail"],
+          imagesUrl: List<String>.from(item["images"]),
         );
       }).toList();
       return listOfItems;

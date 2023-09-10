@@ -43,7 +43,7 @@ class ReviewService {
           password: "",
           phone_number: "",
           email: "",
-            profile_picture_url: ""
+          profile_picture_url: reviewData["user"]["avatar"]
         ),
         rating: reviewData["rating"],
         time: DateFormat("yyyy-MM-dd HH:mm").parse(reviewData["time"]),

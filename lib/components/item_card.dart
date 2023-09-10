@@ -43,7 +43,7 @@ class ItemCard extends StatelessWidget {
                 width: double.infinity,
                 height: ScreenUtils.isTablet(context) ? 150 : 100,
                 child: Image.network(
-                  item.imageUrl,
+                  item.thumbnailUrl,
                   fit: BoxFit.fill,
                 ),
               ),
