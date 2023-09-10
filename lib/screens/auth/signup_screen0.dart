@@ -5,6 +5,7 @@ import 'package:e_commerce/components/name_form_field.dart';
 import 'package:e_commerce/models/user.dart';
 import 'package:e_commerce/screens/auth/signup_screen1.dart';
 import 'package:e_commerce/services/user_service.dart';
+import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class SignupScreen0 extends StatefulWidget {
@@ -39,7 +40,13 @@ class _SignupScreen0State extends State<SignupScreen0> {
         appBar: AppBar(
           backgroundColor: Colors.transparent,
           elevation: 0,
-          title: const Text("Create Account"),
+          title: const Text("Create Account",style: TextStyle(color: AppColors.primary),),
+            leading: BackButton(
+              onPressed: (){
+                Navigator.of(context).pop();
+              },
+              color: AppColors.primary,
+            )
         ),
         body: SingleChildScrollView(
       child: SafeArea(
@@ -54,7 +61,7 @@ class _SignupScreen0State extends State<SignupScreen0> {
                 Row(
                   children: [
                     NameFormField(
-                      controller: lastNameController,
+                      controller: firstNameController,
                       nameType: "First ",
                     ),
                     const SizedBox(width: 10),
@@ -77,12 +84,16 @@ class _SignupScreen0State extends State<SignupScreen0> {
                     border: OutlineInputBorder(),
                     prefixIcon: Icon(Icons.phone),
                   ),
-                  validator: (value) {
-                    if (value!.isEmpty) {
-                      return "Phone number is required";
-                    }
-                    return null;
-                  },
+                      validator:  (value) {
+                bool phone_number_valid =
+                RegExp(r'^(?:[+0]9)?[0-9]{10}$').hasMatch(value!);
+                if (value.isEmpty) {
+                return "Phone number is required";
+                } else if (!phone_number_valid) {
+                return "Enter a valid phone number";
+                }
+                return null;
+                },
                 ),
                 const SizedBox(height: 20),
                 CustomDropdownFormField(
@@ -115,14 +126,14 @@ class _SignupScreen0State extends State<SignupScreen0> {
                               builder: (context) => SignupScreen1(
                                 first_name: firstNameController.text,
                                 last_name: lastNameController.text,
-                                email: emailController,
-                                phone_number: phoneNumberController,
+                                email: emailController.text,
+                                phone_number: phoneNumberController.text,
                                 country: selectedCountry,
                                 city: selectedCity,
                               )));
                     }
                   },
-                  text: 'Signup',
+                  text: 'Submit',
                 )
               ],
             ),

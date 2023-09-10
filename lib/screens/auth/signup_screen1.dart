@@ -5,6 +5,7 @@ import 'package:e_commerce/components/password_form_field.dart';
 import 'package:e_commerce/models/user.dart';
 import 'package:e_commerce/screens/auth/login_screen.dart';
 import 'package:e_commerce/services/user_service.dart';
+import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 
@@ -38,11 +39,11 @@ class _SignupScreen1State extends State<SignupScreen1> {
 
   bool correct = false;
   late Timer _timer;
-  int _start = 10;
+  int _start = 60;
   bool resend = false;
 
   void startTimer() {
-    _start = 10;
+    _start = 60;
     const oneSec = Duration(seconds: 1);
     _timer = Timer.periodic( oneSec,
       (Timer timer) {
@@ -84,12 +85,20 @@ class _SignupScreen1State extends State<SignupScreen1> {
         appBar: AppBar(
           backgroundColor: Colors.transparent,
           elevation: 0,
-          title: const Text("Create an account"),
+          title: const Text("Set password",style: TextStyle(color: AppColors.primary),),
+          leading: BackButton(
+            onPressed: (){
+              Navigator.of(context).pop();
+            },
+            color: AppColors.primary,
+          ),
         ),
         backgroundColor: const Color(0xFFffffff),
         body: ListView(
           scrollDirection: Axis.vertical,
           children: [
+            Text(' ${widget.first_name} ${widget.last_name} ${widget.email} ${widget.phone_number}'
+                ' ${widget.country} ${widget.city} '),
             Container(
                 padding: const EdgeInsets.only(left: 40, right: 40),
                 child: Form(
@@ -128,6 +137,7 @@ class _SignupScreen1State extends State<SignupScreen1> {
                                   child: resend == true ? Column(children: [
                                           Button(
                                             press: () {
+                                              apicall();
                                               setState(() {
                                                 startTimer();
                                                 resend = false;
@@ -148,13 +158,10 @@ class _SignupScreen1State extends State<SignupScreen1> {
                       Container(
                         child: correct == false
                             ? Column(children: [
-                                Text('${_start}'),
+                                Text('${_start} second(s)'),
                                 Button(
                                   press: () {
                                     if (formKey.currentState!.validate()) {
-                                      print(codeController.text);
-                                      print(
-                                          dateResponse['first_name'].toString());
                                       String sentCode =
                                           dateResponse['first_name'].toString();
                                       if (codeController.text == sentCode) {
@@ -162,7 +169,7 @@ class _SignupScreen1State extends State<SignupScreen1> {
                                           correct = true;
                                         });
                                       }
-                                      var first_name =widget.first_name;
+
                                       //Logging in code
                                     }
                                   },
@@ -179,7 +186,7 @@ class _SignupScreen1State extends State<SignupScreen1> {
                             ? Column(
                                 children: [
                                   PasswordFormField(
-                                    controller: passwordController,
+                                    controller: passwordController
                                   ),
                                   const SizedBox(height: 20),
                                   Button(
@@ -192,14 +199,16 @@ class _SignupScreen1State extends State<SignupScreen1> {
                                             widget.phone_number,
                                             passwordController.text,
                                             widget.country,
-                                            widget.city);
+                                            widget.city,
+                                            "profile_picture_url"
+                                        );
                                         Navigator.push(
                                             context,
                                             MaterialPageRoute(
                                                 builder: (context) => LoginScreen()));
                                       }
                                     },
-                                    text: 'Login',
+                                    text: 'Submit',
                                   )
                                 ],
                               )

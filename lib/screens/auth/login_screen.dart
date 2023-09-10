@@ -5,6 +5,8 @@ import 'package:e_commerce/screens/auth/reset_password_screen0.dart';
 import 'package:e_commerce/screens/auth/signup_screen0.dart';
 import 'package:flutter/material.dart';
 
+import '../../utils/app_colors.dart';
+
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
@@ -23,6 +25,12 @@ class _LoginScreenState extends State<LoginScreen> {
         appBar: AppBar(
           backgroundColor: Colors.transparent,
           elevation: 0,
+            leading: BackButton(
+              onPressed: (){
+                Navigator.of(context).pop();
+              },
+              color: AppColors.primary,
+            )
         ),
         body: SingleChildScrollView(
         child: Container(
@@ -61,7 +69,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                 builder: (context) => const ResetPasswordScreen0()),
                           );
                         },
-                        child: const Text('Forgot Password?'),
+                        child: const Text('Forgot Password?', style: TextStyle(color: AppColors.grey),),
                       ),
                     ],
                   ),
@@ -81,7 +89,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           MaterialPageRoute(
                               builder: (context) => const SignupScreen0()));
                     },
-                    child: const Text('Create Account'),
+                    child: const Text('Create Account', style: TextStyle(color:AppColors.primary),),
                   )
                 ],
               ),

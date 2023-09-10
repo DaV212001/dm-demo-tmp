@@ -21,7 +21,7 @@ class _ProfilePreLoginScreenState extends State<ProfilePreLoginScreen> {
              Icons.perm_identity_outlined,
              size: 24.0,
            ),
-           const Text('Login to access your account details and orders'),
+           const Text('Login to access your account details and orders',),
            Button(press: (){
              Navigator.push(
                context,

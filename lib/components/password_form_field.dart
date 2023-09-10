@@ -28,14 +28,22 @@ class PasswordFormField extends StatelessWidget {
                 passwordToggle ? Icons.visibility : Icons.visibility_off),
           )
       ),
-      validator: (value) {
-        if (value!.isEmpty) {
-          return "Enter Password";
-        } else if (controller.text.length < 8) {
-          return "Password length should not be less than 8";
+        validator:  (value) {
+          bool phone_number_valid =
+          RegExp(r'^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[!@#\$&*~]).{8,}$').hasMatch(value!);
+          if (value.isEmpty) {
+            return "Password is required";
+          }
+          else if (controller.text.length < 8) {
+            return "Password length should not be less than 8";
+          }
+          else if (!phone_number_valid) {
+            return "Enter a valid password composed of small letter(a-z) capital letter(A-Z) numbers(0-9) "
+                "and symbols like(!@#\$&*~)";
+          }
+          return null;
         }
-        return null;
-      },
+
     );
   }
 }

@@ -37,13 +37,13 @@ class ReviewCard extends StatelessWidget {
                 backgroundColor: AppColors.greyDarker,
                 radius: ScreenUtils.isTablet(context) ? 25 : 15,
                 backgroundImage: NetworkImage(review
-                    .user.profilePictureUrl),
+                    .user.profile_picture_url),
               ),
               const SizedBox(
                 width: 5,
               ),
               Text(
-                "${review.user.firstName} ${review.user.lastName}",
+                "${review.user.first_name} ${review.user.last_name}",
                 style: TextStyle(
                     color: AppColors.grey,
                     fontSize: ScreenUtils.isTablet(context) ? 18 : 15),

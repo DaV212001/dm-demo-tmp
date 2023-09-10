@@ -1,3 +1,4 @@
+import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class Button extends StatelessWidget {
@@ -12,8 +13,8 @@ class Button extends StatelessWidget {
       padding: const EdgeInsets.only(top: 30),
       child: Material(
         elevation: 5,
-        borderRadius: BorderRadius.circular(30),
-        color: Colors.lightBlue,
+        borderRadius: BorderRadius.circular(5),
+        color:AppColors.primary,
         child: MaterialButton(
           minWidth: 250,
           padding: const EdgeInsets.fromLTRB(20.0, 15.0, 20.0, 15.0),

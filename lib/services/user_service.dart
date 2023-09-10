@@ -4,25 +4,26 @@ import 'package:http/http.dart' as http;
 class UserService{
 
   Future<User?> submitData(
-      String firstName,
-      String lastName,
+      String first_name,
+      String last_name,
       String email,
       String password,
-      String phoneNumber,
+      String phone_number,
       String country,
       String city,
+      String profile_picture_url
       ) async {
     var response = await http.post(
       Uri.https("reqres.in", "api/users"),
       body: {
-        "firstName": firstName,
-        "lastName": lastName, // Corrected field name
+        "first_name": first_name,
+        "last_name": last_name, // Corrected field name
         "email": email,
         "password": password,
-        "phoneNumber": phoneNumber,
+        "phone_number": phone_number,
         "country": country,
         "city": city,
-        "profilePictureUrl": ""
+        "profile_picture_url":profile_picture_url
       },
     );
 
