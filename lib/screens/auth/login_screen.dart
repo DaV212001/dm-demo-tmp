@@ -23,6 +23,9 @@ class _LoginScreenState extends State<LoginScreen> {
         appBar: AppBar(
           backgroundColor: Colors.transparent,
           elevation: 0,
+          iconTheme: const IconThemeData(
+            color: Colors.black,
+          )
         ),
         body: SingleChildScrollView(
         child: Container(

@@ -1,30 +1,37 @@
 import 'dart:async';
 import 'dart:convert';
+
 import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/components/password_form_field.dart';
 import 'package:e_commerce/models/user.dart';
 import 'package:e_commerce/screens/auth/login_screen.dart';
 import 'package:e_commerce/services/user_service.dart';
+import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 
 class SignupScreen1 extends StatefulWidget {
-  var first_name,last_name,email,phone_number,country,city;
-  SignupScreen1({Key? mykey, this.first_name,this.last_name,
-    this.email,this.phone_number,this.country,this.city}):super(key:mykey);
+  final String firstName, lastName, email, phoneNumber, country, city;
+
+  const SignupScreen1(
+      {super.key,
+      required this.firstName,
+      required this.lastName,
+      required this.email,
+      required this.phoneNumber,
+      required this.country,
+      required this.city});
 
   @override
   State<SignupScreen1> createState() => _SignupScreen1State();
 }
 
-
 class _SignupScreen1State extends State<SignupScreen1> {
-
   String stringResponse = '';
-  Map mapResponse = new Map();
-  Map dateResponse = new Map();
+  Map mapResponse = {};
+  Map dateResponse = {};
 
-  Future apicall() async {
+  Future apiCall() async {
     http.Response response;
     response = await http.get(Uri.parse("https://reqres.in/api/users/2"));
     if (response.statusCode == 200) {
@@ -44,7 +51,8 @@ class _SignupScreen1State extends State<SignupScreen1> {
   void startTimer() {
     _start = 10;
     const oneSec = Duration(seconds: 1);
-    _timer = Timer.periodic( oneSec,
+    _timer = Timer.periodic(
+      oneSec,
       (Timer timer) {
         if (_start == 0) {
           setState(() {
@@ -62,7 +70,7 @@ class _SignupScreen1State extends State<SignupScreen1> {
 
   @override
   void initState() {
-    apicall();
+    apiCall();
     startTimer();
     super.initState();
   }
@@ -78,6 +86,7 @@ class _SignupScreen1State extends State<SignupScreen1> {
   final formKey = GlobalKey<FormState>();
   late User personModel;
   final UserService service = UserService();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -85,6 +94,10 @@ class _SignupScreen1State extends State<SignupScreen1> {
           backgroundColor: Colors.transparent,
           elevation: 0,
           title: const Text("Create an account"),
+          iconTheme: const IconThemeData(
+            color: Colors.black,
+          ),
+          titleTextStyle: const TextStyle(color: AppColors.primary),
         ),
         backgroundColor: const Color(0xFFffffff),
         body: ListView(
@@ -122,26 +135,28 @@ class _SignupScreen1State extends State<SignupScreen1> {
                             return null;
                           }),
                       Container(
-                        child: correct == false ? Column(
-                              children: [
-                                Container(
-                                  child: resend == true ? Column(children: [
-                                          Button(
-                                            press: () {
-                                              setState(() {
-                                                startTimer();
-                                                resend = false;
-                                              });
-                                              print("Resend");
+                        child: correct == false
+                            ? Column(
+                                children: [
+                                  Container(
+                                    child: resend == true
+                                        ? Column(children: [
+                                            Button(
+                                              press: () {
+                                                setState(() {
+                                                  startTimer();
+                                                  resend = false;
+                                                });
+                                                print("Resend");
 
-                                              //Resend in code
-                                            },
-                                            text: 'Resend',
-                                          )
-                                        ])
-                                      : null,
-                                )
-                              ],
+                                                //Resend in code
+                                              },
+                                              text: 'Resend',
+                                            )
+                                          ])
+                                        : null,
+                                  )
+                                ],
                               )
                             : null,
                       ),
@@ -153,8 +168,8 @@ class _SignupScreen1State extends State<SignupScreen1> {
                                   press: () {
                                     if (formKey.currentState!.validate()) {
                                       print(codeController.text);
-                                      print(
-                                          dateResponse['first_name'].toString());
+                                      print(dateResponse['first_name']
+                                          .toString());
                                       String sentCode =
                                           dateResponse['first_name'].toString();
                                       if (codeController.text == sentCode) {
@@ -162,7 +177,6 @@ class _SignupScreen1State extends State<SignupScreen1> {
                                           correct = true;
                                         });
                                       }
-                                      var first_name =widget.first_name;
                                       //Logging in code
                                     }
                                   },
@@ -186,17 +200,18 @@ class _SignupScreen1State extends State<SignupScreen1> {
                                     press: () async {
                                       if (formKey.currentState!.validate()) {
                                         await service.submitData(
-                                           widget.first_name,
-                                            widget.last_name,
+                                            widget.firstName,
+                                            widget.lastName,
                                             widget.email,
-                                            widget.phone_number,
+                                            widget.phoneNumber,
                                             passwordController.text,
                                             widget.country,
                                             widget.city);
                                         Navigator.push(
                                             context,
                                             MaterialPageRoute(
-                                                builder: (context) => LoginScreen()));
+                                                builder: (context) =>
+                                                    LoginScreen()));
                                       }
                                     },
                                     text: 'Login',

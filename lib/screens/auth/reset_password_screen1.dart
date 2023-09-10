@@ -1,5 +1,6 @@
 import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/components/password_form_field.dart';
+import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class ResetPasswordScreen1 extends StatefulWidget {
@@ -22,6 +23,12 @@ class _ResetPasswordScreen1State extends State<ResetPasswordScreen1> {
           backgroundColor: Colors.transparent,
           elevation: 0,
           title: const Text("Reset Password"),
+          iconTheme: const IconThemeData(
+            color: Colors.black,
+          ),
+          titleTextStyle: const TextStyle(
+              color: AppColors.primary
+          ),
         ),
         backgroundColor: const Color(0xFFffffff),
         body: ListView(

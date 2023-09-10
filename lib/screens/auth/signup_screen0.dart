@@ -5,6 +5,7 @@ import 'package:e_commerce/components/name_form_field.dart';
 import 'package:e_commerce/models/user.dart';
 import 'package:e_commerce/screens/auth/signup_screen1.dart';
 import 'package:e_commerce/services/user_service.dart';
+import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class SignupScreen0 extends StatefulWidget {
@@ -40,6 +41,12 @@ class _SignupScreen0State extends State<SignupScreen0> {
           backgroundColor: Colors.transparent,
           elevation: 0,
           title: const Text("Create Account"),
+          iconTheme: const IconThemeData(
+            color: Colors.black,
+          ),
+          titleTextStyle: const TextStyle(
+            color: AppColors.primary
+          ),
         ),
         body: SingleChildScrollView(
       child: SafeArea(
@@ -54,7 +61,7 @@ class _SignupScreen0State extends State<SignupScreen0> {
                 Row(
                   children: [
                     NameFormField(
-                      controller: lastNameController,
+                      controller: firstNameController,
                       nameType: "First ",
                     ),
                     const SizedBox(width: 10),
@@ -113,10 +120,10 @@ class _SignupScreen0State extends State<SignupScreen0> {
                           context,
                           MaterialPageRoute(
                               builder: (context) => SignupScreen1(
-                                first_name: firstNameController.text,
-                                last_name: lastNameController.text,
-                                email: emailController,
-                                phone_number: phoneNumberController,
+                                firstName: firstNameController.text,
+                                lastName: lastNameController.text,
+                                email: emailController.text,
+                                phoneNumber: phoneNumberController.text,
                                 country: selectedCountry,
                                 city: selectedCity,
                               )));
