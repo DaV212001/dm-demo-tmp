@@ -1,4 +1,4 @@
-import 'package:e_commerce/components/starRating.dart';
+import 'package:e_commerce/components/star_rating.dart';
 import 'package:e_commerce/models/item.dart';
 import 'package:e_commerce/screens/item/item_screen.dart';
 import 'package:e_commerce/utils/app_colors.dart';
@@ -8,14 +8,16 @@ import 'package:flutter/material.dart';
 class ItemCard extends StatelessWidget {
   final Item item;
   final bool hasButton;
+  final bool hasDetails;
 
-  const ItemCard({super.key, required this.item, this.hasButton = true});
+  const ItemCard(
+      {super.key, required this.item, this.hasButton = true, this.hasDetails = true});
 
   @override
   Widget build(BuildContext context) {
     return Ink(
       child: InkWell(
-        onTap: (){
+        onTap: () {
           Navigator.push(
               context,
               MaterialPageRoute(
@@ -24,8 +26,10 @@ class ItemCard extends StatelessWidget {
               ));
         },
         child: Container(
-          padding:  EdgeInsets.symmetric(vertical: 5, horizontal: ScreenUtils.isTablet(context) ? 15 : 7),
-          margin: EdgeInsets.symmetric(vertical: 5, horizontal: ScreenUtils.isTablet(context) ? 10 : 7),
+          padding: EdgeInsets.symmetric(
+              vertical: 5, horizontal: ScreenUtils.isTablet(context) ? 15 : 7),
+          margin: EdgeInsets.symmetric(
+              vertical: 5, horizontal: ScreenUtils.isTablet(context) ? 10 : 7),
           decoration: const BoxDecoration(
               color: AppColors.card,
               borderRadius: BorderRadius.all(Radius.circular(10))
@@ -46,18 +50,24 @@ class ItemCard extends StatelessWidget {
               Text(
                 item.name,
                 textAlign: TextAlign.start,
-                style:  TextStyle(
+                style: TextStyle(
                   fontSize: ScreenUtils.isTablet(context) ? 20 : 13,
                   color: Colors.black,
                 ),
               ),
-              StarRating(rating: item.rating),
-              Text(
-                "ETB ${item.price.toStringAsFixed(2)}",
-                style: TextStyle(
-                  color: AppColors.primary,
-                  fontWeight: FontWeight.normal,
-                  fontSize: ScreenUtils.isTablet(context) ? 20 : 13
+              Visibility(
+                  visible: hasDetails,
+                  child: StarRating(rating: item.rating)
+              ),
+              Visibility(
+                visible: hasDetails,
+                child: Text(
+                  "ETB ${item.price.toStringAsFixed(2)}",
+                  style: TextStyle(
+                      color: AppColors.primary,
+                      fontWeight: FontWeight.normal,
+                      fontSize: ScreenUtils.isTablet(context) ? 20 : 13
+                  ),
                 ),
               ),
               Visibility(
@@ -75,9 +85,9 @@ class ItemCard extends StatelessWidget {
                     child: Text(
                       'Add to cart',
                       style: TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.w400,
-                        fontSize:ScreenUtils.isTablet(context) ? 20 : 15
+                          color: Colors.white,
+                          fontWeight: FontWeight.w400,
+                          fontSize: ScreenUtils.isTablet(context) ? 20 : 15
                       ),
                     ),
                   ),

@@ -124,16 +124,16 @@ class _SignupScreen0State extends State<SignupScreen0> {
                           context,
                           MaterialPageRoute(
                               builder: (context) => SignupScreen1(
-                                first_name: firstNameController.text,
-                                last_name: lastNameController.text,
+                                firstName: firstNameController.text,
+                                lastName: lastNameController.text,
                                 email: emailController.text,
-                                phone_number: phoneNumberController.text,
+                                phoneNumber: phoneNumberController.text,
                                 country: selectedCountry,
                                 city: selectedCity,
                               )));
                     }
                   },
-                  text: 'Submit',
+                  text: 'Signup',
                 )
               ],
             ),

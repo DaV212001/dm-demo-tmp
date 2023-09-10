@@ -10,9 +10,16 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 
 class SignupScreen1 extends StatefulWidget {
-  var first_name,last_name,email,phone_number,country,city;
-  SignupScreen1({Key? mykey, this.first_name,this.last_name,
-    this.email,this.phone_number,this.country,this.city}):super(key:mykey);
+  final String firstName, lastName, email, phoneNumber, country, city;
+
+  const SignupScreen1(
+      {super.key,
+      required this.firstName,
+      required this.lastName,
+      required this.email,
+      required this.phoneNumber,
+      required this.country,
+      required this.city});
 
   @override
   State<SignupScreen1> createState() => _SignupScreen1State();
@@ -25,7 +32,7 @@ class _SignupScreen1State extends State<SignupScreen1> {
   Map mapResponse = new Map();
   Map dateResponse = new Map();
 
-  Future apicall() async {
+  Future apiCall() async {
     http.Response response;
     response = await http.get(Uri.parse("https://reqres.in/api/users/2"));
     if (response.statusCode == 200) {
@@ -45,7 +52,8 @@ class _SignupScreen1State extends State<SignupScreen1> {
   void startTimer() {
     _start = 60;
     const oneSec = Duration(seconds: 1);
-    _timer = Timer.periodic( oneSec,
+    _timer = Timer.periodic(
+      oneSec,
       (Timer timer) {
         if (_start == 0) {
           setState(() {
@@ -63,7 +71,7 @@ class _SignupScreen1State extends State<SignupScreen1> {
 
   @override
   void initState() {
-    apicall();
+    apiCall();
     startTimer();
     super.initState();
   }
@@ -79,6 +87,7 @@ class _SignupScreen1State extends State<SignupScreen1> {
   final formKey = GlobalKey<FormState>();
   late User personModel;
   final UserService service = UserService();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -97,8 +106,6 @@ class _SignupScreen1State extends State<SignupScreen1> {
         body: ListView(
           scrollDirection: Axis.vertical,
           children: [
-            Text(' ${widget.first_name} ${widget.last_name} ${widget.email} ${widget.phone_number}'
-                ' ${widget.country} ${widget.city} '),
             Container(
                 padding: const EdgeInsets.only(left: 40, right: 40),
                 child: Form(
@@ -137,13 +144,12 @@ class _SignupScreen1State extends State<SignupScreen1> {
                                   child: resend == true ? Column(children: [
                                           Button(
                                             press: () {
-                                              apicall();
+                                              apiCall();
                                               setState(() {
                                                 startTimer();
                                                 resend = false;
                                               });
                                               print("Resend");
-
                                               //Resend in code
                                             },
                                             text: 'Resend',
@@ -193,10 +199,10 @@ class _SignupScreen1State extends State<SignupScreen1> {
                                     press: () async {
                                       if (formKey.currentState!.validate()) {
                                         await service.submitData(
-                                           widget.first_name,
-                                            widget.last_name,
+                                            widget.firstName,
+                                            widget.lastName,
                                             widget.email,
-                                            widget.phone_number,
+                                            widget.phoneNumber,
                                             passwordController.text,
                                             widget.country,
                                             widget.city,
@@ -205,7 +211,8 @@ class _SignupScreen1State extends State<SignupScreen1> {
                                         Navigator.push(
                                             context,
                                             MaterialPageRoute(
-                                                builder: (context) => LoginScreen()));
+                                                builder: (context) =>
+                                                    LoginScreen()));
                                       }
                                     },
                                     text: 'Submit',

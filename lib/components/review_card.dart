@@ -1,4 +1,4 @@
-import 'package:e_commerce/components/starRating.dart';
+import 'package:e_commerce/components/star_rating.dart';
 import 'package:e_commerce/models/review.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
