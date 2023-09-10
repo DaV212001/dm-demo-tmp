@@ -12,6 +12,7 @@ class ItemService {
       final List<Item> listOfItems = products.map((item) {
         return Item(
           name: item["title"],
+          description: item["description"],
           price: item["price"].toDouble(),
           discountPrice: item["price"] * item["discountPercentage"] / 100,
           rating: item["rating"].toDouble(),
@@ -34,6 +35,7 @@ class ItemService {
       final List<Item> listOfItems = products.map((item) {
         return Item(
           name: item["title"],
+          description: item["description"],
           price: item["price"].toDouble(),
           discountPrice: item["price"] * item["discountPercentage"] / 100,
           rating: item["rating"].toDouble(),
@@ -56,6 +58,7 @@ class ItemService {
       final List<Item> listOfItems = products.map((item) {
         return Item(
           name: item["title"],
+          description: item["description"],
           price: item["price"].toDouble(),
           discountPrice: item["price"] * item["discountPercentage"] / 100,
           rating: item["rating"].toDouble(),

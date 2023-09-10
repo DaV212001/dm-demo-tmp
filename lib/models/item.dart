@@ -1,6 +1,7 @@
 
 class Item {
   String name;
+  String description;
   double price;
   double discountPrice;
   double rating;
@@ -9,6 +10,7 @@ class Item {
 
   Item(
       {required this.name,
+      required this.description,
       required this.price,
       required this.discountPrice,
       required this.rating,

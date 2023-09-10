@@ -1,4 +1,5 @@
 import 'package:e_commerce/utils/app_colors.dart';
+import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 
@@ -54,7 +55,7 @@ class _ItemImageCarouselState extends State<ItemImageCarousel> {
                   int index = widget.imageList.indexOf(imagePath);
                   return Container(
                     width: 20.0,
-                    height: 5.0,
+                    height:  ScreenUtils.isTablet(context) ? 8 : 3.0,
                     margin: const EdgeInsets.symmetric(horizontal: 4.0),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(10),
