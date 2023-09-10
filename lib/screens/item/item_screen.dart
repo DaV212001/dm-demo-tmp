@@ -1,5 +1,6 @@
 import 'package:e_commerce/models/item.dart';
 import 'package:e_commerce/screens/item/reviews.dart';
+import 'package:e_commerce/screens/item/similar_items_carousel.dart';
 import 'package:flutter/material.dart';
 
 class ItemScreen extends StatefulWidget {
@@ -24,6 +25,7 @@ class _ItemScreenState extends State<ItemScreen> {
       body: const SingleChildScrollView(
         child: Column(
           children: [
+            SimilarItemsCarousel(),
             Reviews()
           ],
         ),
