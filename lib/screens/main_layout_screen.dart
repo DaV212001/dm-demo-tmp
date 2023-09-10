@@ -39,7 +39,6 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
             label: 'Home',
           ),
           BottomNavigationBarItem(
-            backgroundColor: Colors.white,
             icon: Icon(Icons.category_outlined),
             label: 'Category',
           ),
