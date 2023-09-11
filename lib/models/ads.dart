@@ -1,4 +1,4 @@
 class Ads{
-  List<String> imageUrl;
-  Ads({required this.imageUrl});
+  String full;
+  Ads({required this.full});
 }

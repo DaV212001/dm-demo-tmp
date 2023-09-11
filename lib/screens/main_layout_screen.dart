@@ -16,7 +16,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
   int _currentIndex = 0;
   final tabs = [
     const HomeScreen(), //Home Page
-    const CategoryScreen(), //Category Page
+    CategoryScreen(), //Category Page
     const CartScreen(), //Cart Page
     const ProfilePreLoginScreen() //Login Page
   ];
