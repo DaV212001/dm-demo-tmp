@@ -8,7 +8,6 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/user.dart';
-import 'auth/login_screen.dart';
 import 'auth/profile_pre_login_screen.dart';
 import 'auth/user_detail.dart';
 
@@ -19,8 +18,9 @@ class MainLayoutScreen extends StatefulWidget {
   State<MainLayoutScreen> createState() => _MainLayoutScreenState();
 }
 var isLoggedIn = false;
-var finalEmail = null;
+var finalEmail;
 class _MainLayoutScreenState extends State<MainLayoutScreen> {
+
  var y = false;
   int _currentIndex = 0;
  User user = User();
@@ -36,11 +36,11 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
    // getData();
    getValidationData().whenComplete(() async{
      if(finalEmail==null){
-       Timer(Duration(seconds: 2), () {
+       Timer(const Duration(seconds: 2), () {
          isLoggedIn = false;
        });
      }else{
-       Timer(Duration(seconds: 2),(){
+       Timer(const Duration(seconds: 2),(){
          isLoggedIn = true;
        });
      }
@@ -52,7 +52,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
     CategoryScreen(), //Category Page
     const CartScreen(), //Cart Page
     Container(
-      child: isLoggedIn == false || isLoggedIn == null? ProfilePreLoginScreen():UserDetails()
+      child: isLoggedIn == false || isLoggedIn == null? const ProfilePreLoginScreen():UserDetails()
     )//Login Page
   ];
 

@@ -1,7 +1,6 @@
 import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/components/email_phone_number_form_field.dart';
 import 'package:e_commerce/components/password_form_field.dart';
-import 'package:e_commerce/models/user.dart';
 import 'package:e_commerce/screens/auth/reset_password_screen0.dart';
 import 'package:e_commerce/screens/auth/signup_screen0.dart';
 import 'package:e_commerce/screens/main_layout_screen.dart';
@@ -21,6 +20,7 @@ class _LoginScreenState extends State<LoginScreen> {
   final passwordController = TextEditingController();
   final formKey = GlobalKey<FormState>(); //key for form
   bool passwordToggle = true;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -79,11 +79,10 @@ class _LoginScreenState extends State<LoginScreen> {
                   Button(
                     press: () async {
                       if (formKey.currentState!.validate()) {
-                        final SharedPreferences shared = await SharedPreferences.getInstance();
-                        shared.setString('email', emailController.text);
+                         final SharedPreferences shared = await SharedPreferences.getInstance();
+                         shared.setString('email', emailController.text);
                         print('Success');
-                        User user = User();
-                        Navigator.push(
+                        Navigator.pushReplacement(
                             context,
                             MaterialPageRoute(
                                 builder: (context) => MainLayoutScreen()));
@@ -105,4 +104,5 @@ class _LoginScreenState extends State<LoginScreen> {
             )),
     ));
   }
+
 }

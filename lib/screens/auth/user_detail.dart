@@ -19,7 +19,7 @@ class UserDetails extends StatefulWidget {
 }
 class _UserDetailsState extends State<UserDetails> {
 
-  // // *****************  This code will be executed when the real api is done do not delete it*****************  This code will be executed when the real api is done do not delete it*****************
+  // // *****************  This code will be executed when the real api is done do not delete it*****************
 //   void getData() async{
 //     var res = await http.get(Uri.parse("https://reqres.in/api/users/2/") );
 //     var r = json.decode(res.body);
@@ -41,8 +41,8 @@ class _UserDetailsState extends State<UserDetails> {
           TextButton(
             onPressed: () async {
               final SharedPreferences shared = await SharedPreferences.getInstance();
-              shared.remove('email');
-              Navigator.push(
+              shared.remove("email");
+              Navigator.pushReplacement(
                   context,
                   MaterialPageRoute(
                       builder: (context) => const MainLayoutScreen()));
@@ -127,8 +127,6 @@ class _UserDetailsState extends State<UserDetails> {
                 Text("Country",style: TextStyle(color: AppColors.greyDarker, fontSize: 14)),
               ],
             )
-
-
           ]
       )
     )

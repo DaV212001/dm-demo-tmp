@@ -231,7 +231,7 @@ Future<http.Response?> _registeration() async{
 
                                         _registeration();
                                         UserDetails(user:user);
-                                        Navigator.push(
+                                        Navigator.pushReplacement(
                                             context,
                                             MaterialPageRoute(
                                                 builder: (context) => const MainLayoutScreen()));
