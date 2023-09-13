@@ -60,11 +60,11 @@ class _UserDetailsState extends State<UserDetails> {
 
             CircleAvatar(
               radius: 80,
-              child: Text("${widget.user!.first_name?[0]!}${widget.user!.last_name?[0]!}"),
+              child: Text("FL"),
             ),
             SizedBox(height:10),
             Center(
-                child: Text("${widget.user?.first_name!} ${widget.user?.last_name!}", style: const TextStyle(color: AppColors.primary, fontSize: 20))
+                child: Text("First name Last name", style: const TextStyle(color: AppColors.primary, fontSize: 20))
             ),
             SizedBox(height:10),
             VerifyAccount(
@@ -118,13 +118,13 @@ class _UserDetailsState extends State<UserDetails> {
               children: [
                 Text("Personal Details", style: TextStyle(color: AppColors.greyDarker, fontSize: 16)),
                 SizedBox(height:10),
-                Text("${widget.user?.first_name!} ${widget.user?.last_name!}",style: TextStyle(color: AppColors.greyDarker, fontSize: 14)),
+                Text("First name Lastname",style: TextStyle(color: AppColors.greyDarker, fontSize: 14)),
                 SizedBox(height:10),
-                Text("${widget.user?.email!}",style: TextStyle(color: AppColors.greyDarker, fontSize: 14)),
+                Text("Email",style: TextStyle(color: AppColors.greyDarker, fontSize: 14)),
                 SizedBox(height:10),
-                Text("${widget.user?.phone_number!}",style: TextStyle(color: AppColors.greyDarker, fontSize: 14)),
+                Text("Phone number",style: TextStyle(color: AppColors.greyDarker, fontSize: 14)),
                 SizedBox(height:10),
-                Text("${widget.user?.country!}",style: TextStyle(color: AppColors.greyDarker, fontSize: 14)),
+                Text("Country",style: TextStyle(color: AppColors.greyDarker, fontSize: 14)),
               ],
             )
 
