@@ -1,10 +1,13 @@
 import 'package:e_commerce/components/button.dart';
-import 'package:e_commerce/components/email_form_field.dart';
+import 'package:e_commerce/components/email_phone_number_form_field.dart';
 import 'package:e_commerce/components/password_form_field.dart';
+import 'package:e_commerce/models/user.dart';
 import 'package:e_commerce/screens/auth/reset_password_screen0.dart';
 import 'package:e_commerce/screens/auth/signup_screen0.dart';
+import 'package:e_commerce/screens/main_layout_screen.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -17,13 +20,14 @@ class _LoginScreenState extends State<LoginScreen> {
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
   final formKey = GlobalKey<FormState>(); //key for form
-
+  bool passwordToggle = true;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: AppBar(
-          backgroundColor: Colors.transparent,
-          elevation: 0,
+            backgroundColor: Colors.transparent,
+            elevation: 0,
+            title: const Text("Create Account",style: TextStyle(color: AppColors.primary),),
             leading: BackButton(
               onPressed: (){
                 Navigator.of(context).pop();
@@ -50,13 +54,12 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   const Text('Login to continue'),
                   const SizedBox(height: 10),
-                  EmailFormField(
+                  EmailOrPhoneNumberFormField(
                     controller: emailController,
                   ),
                   const SizedBox(height: 10),
-                  PasswordFormField(
-                    controller: passwordController,
-                  ),
+                  PasswordFormField(controller: passwordController,
+                    label: "Password",),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.end,
                     children: [
@@ -74,9 +77,16 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   const SizedBox(height: 10),
                   Button(
-                    press: () {
+                    press: () async {
                       if (formKey.currentState!.validate()) {
+                        final SharedPreferences shared = await SharedPreferences.getInstance();
+                        shared.setString('email', emailController.text);
                         print('Success');
+                        User user = User();
+                        Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) => MainLayoutScreen()));
                       }
                     },
                     text: 'Login',

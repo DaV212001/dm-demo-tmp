@@ -1,40 +1,50 @@
 import 'package:flutter/material.dart';
-
-class PasswordFormField extends StatelessWidget {
-  final TextEditingController controller;
-
-  const PasswordFormField({
-    required this.controller,
-    Key? key,
-  }) : super(key: key);
+class PasswordFormField extends StatefulWidget {
+  var controller;
+  var label;
+  PasswordFormField({super.key, this.controller, this.label});
 
   @override
+  State<PasswordFormField> createState() => _PasswordFormFieldState();
+}
+
+class _PasswordFormFieldState extends State<PasswordFormField> {
+  @override
   Widget build(BuildContext context) {
-    bool passwordToggle = true;
+    bool passwordToggle = false;
 
     return TextFormField(
-      keyboardType: TextInputType.text,
-      obscureText: passwordToggle,
-      controller: controller,
-      decoration: InputDecoration(
-          labelText: "Password",
-          border: const OutlineInputBorder(),
-          prefixIcon: const Icon(Icons.lock),
-          suffixIcon: InkWell(
-            onTap: () {
-              passwordToggle = !passwordToggle;
-            },
-            child: Icon(
-                passwordToggle ? Icons.visibility : Icons.visibility_off),
-          )
-      ),
+        keyboardType: TextInputType.text,
+        obscureText: passwordToggle,
+        controller: widget.controller,
+        decoration: InputDecoration(
+            labelText: widget.label,
+            border: const OutlineInputBorder(),
+            prefixIcon: const Icon(Icons.lock),
+            suffixIcon: InkWell(
+              child:IconButton(
+                icon: Icon( passwordToggle==true? Icons.visibility:Icons.visibility_off),
+                onPressed: () {
+                  setState(() {
+                    passwordToggle = !passwordToggle;
+                  });
+                },
+              )
+              // Icon( passwordToggle==true? Icons.visibility:Icons.visibility_off),
+              // onTap: () {
+              //  setState(() {
+              //    passwordToggle = !passwordToggle;
+              //  });
+              // },
+            )
+        ),
         validator:  (value) {
           bool phone_number_valid =
           RegExp(r'^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[!@#\$&*~]).{8,}$').hasMatch(value!);
           if (value.isEmpty) {
             return "Password is required";
           }
-          else if (controller.text.length < 8) {
+          else if (widget.controller.text.length < 8) {
             return "Password length should not be less than 8";
           }
           else if (!phone_number_valid) {

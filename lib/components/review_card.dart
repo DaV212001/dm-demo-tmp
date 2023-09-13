@@ -36,8 +36,8 @@ class ReviewCard extends StatelessWidget {
               CircleAvatar(
                 backgroundColor: AppColors.greyDarker,
                 radius: ScreenUtils.isTablet(context) ? 25 : 15,
-                backgroundImage: NetworkImage(review
-                    .user.profile_picture_url),
+                // backgroundImage: NetworkImage(review
+                //     .user.profile_picture_url),
               ),
               const SizedBox(
                 width: 5,

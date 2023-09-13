@@ -5,6 +5,6 @@ void main() =>
     runApp(MaterialApp(
         initialRoute: '/',
         routes: {
-          '/': (context) => const MainLayoutScreen(),
+          '/': (context) =>const MainLayoutScreen(),
         }
     ));

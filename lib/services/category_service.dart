@@ -5,10 +5,12 @@ class CategoryService {
     List<dynamic> jsonData = [
       {
         "name": "Electronics",
+        "image": "assets/images/laptop.png",
         "subcategories": ["laptops", "smartphones"]
       },
       {
         "name": "Fashion",
+        "image": "assets/images/laptop.png",
         "subcategories": [
           "fragrances",
           "tops",
@@ -25,6 +27,7 @@ class CategoryService {
       },
       {
         "name": "Baby Kids and Toys (Others)",
+        "image": "assets/images/laptop.png",
         "subcategories": [
           "fragrances",
           "skincare",
@@ -44,6 +47,7 @@ class CategoryService {
       return Category(
         name: category["name"],
         subcategories: category["subcategories"],
+        image: category["image"]
       );
     }).toList();
     return listOfCategories;

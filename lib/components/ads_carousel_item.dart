@@ -32,8 +32,6 @@ class _AdsCarouselItemState extends State<AdsCarouselItem> {
 
   @override
   Widget build(BuildContext context) {
-    // print(
-    //     '==========================================================================${urlImages}===================================================================================================================');
 
     return Center(
       child: urlImages == null

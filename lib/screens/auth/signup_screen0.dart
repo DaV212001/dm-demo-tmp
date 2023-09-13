@@ -1,12 +1,14 @@
 import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/components/custom_dropdown_form_field.dart';
-import 'package:e_commerce/components/email_form_field.dart';
+import 'package:e_commerce/components/email_phone_number_form_field.dart';
 import 'package:e_commerce/components/name_form_field.dart';
 import 'package:e_commerce/models/user.dart';
 import 'package:e_commerce/screens/auth/signup_screen1.dart';
 import 'package:e_commerce/services/user_service.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
+
+import '../../components/email_from_field2.dart';
 
 class SignupScreen0 extends StatefulWidget {
   const SignupScreen0({super.key});
@@ -72,7 +74,7 @@ class _SignupScreen0State extends State<SignupScreen0> {
                   ],
                 ),
                 const SizedBox(height: 20),
-                EmailFormField(
+                EmailFormField2(
                   controller: emailController,
                 ),
                 const SizedBox(height: 20),
