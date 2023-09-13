@@ -10,6 +10,4 @@ var i;
     final res = await http.get(url);
     return jsonDecode(res.body);
   }
-
-
 }
