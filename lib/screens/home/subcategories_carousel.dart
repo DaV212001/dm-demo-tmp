@@ -41,7 +41,6 @@ class _SubcategoryCarouselState extends State<SubcategoryCarousel> {
       children: [
         const Header(title: "Categories",showMore: true,),
         Container(
-          alignment: Alignment.center,
           width: double.infinity,
           height: ScreenUtils.isTablet(context) ? 275 : 185,
           child: GridView.builder(

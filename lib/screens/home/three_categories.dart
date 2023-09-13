@@ -33,16 +33,14 @@ class _ThreeCategoriesState extends State<ThreeCategories> {
   }
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: ScreenUtils.isTablet(context) ? 650 : 600,
-      child: ListView.builder(
-          physics: const NeverScrollableScrollPhysics(),
-          itemCount: categories.length,
-          itemExtent: ScreenUtils.isTablet(context) ? 210 :200,
-          itemBuilder: (BuildContext context, int index) {
-            return CategoryCarousel(category: categories[index]);
-          }
-      ),
+    return ListView.builder(
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        itemCount: categories.length,
+        itemExtent: ScreenUtils.isTablet(context) ? 210 :200,
+        itemBuilder: (BuildContext context, int index) {
+          return CategoryCarousel(category: categories[index]);
+        }
     );
   }
 }

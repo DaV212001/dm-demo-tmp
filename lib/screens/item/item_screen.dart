@@ -56,9 +56,7 @@ class _ItemScreenState extends State<ItemScreen> {
                 noOfRating: 30 //Later change to real data
                 ),
             ItemImageCarousel(imageList: widget.item.imagesUrl),
-            VariationList(
-              variations: variations,
-            ),
+            VariationList(variations: variations,),
             const SimilarItemsCarousel(),
             const Reviews()
           ],

@@ -1,5 +1,6 @@
 import 'package:e_commerce/models/variation.dart';
 import 'package:e_commerce/utils/app_colors.dart';
+import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
 
 class VariationRadioGroup extends StatefulWidget {
@@ -19,13 +20,19 @@ class _VariationRadioGroupState extends State<VariationRadioGroup> {
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.all(10),
+          padding: EdgeInsets.only(
+            bottom: 10,
+            left: ScreenUtils.isTablet(context) ? 20 : 10,
+            right: ScreenUtils.isTablet(context) ? 20 : 10,
+          ),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
               Text(
                 widget.variation.name,
-                style: const TextStyle(color: AppColors.grey, fontSize: 14),
+                style: TextStyle(
+                    color: AppColors.grey,
+                    fontSize: ScreenUtils.isTablet(context) ? 20 : 14),
               ),
             ],
           ),
@@ -43,7 +50,7 @@ class _VariationRadioGroupState extends State<VariationRadioGroup> {
                 },
                 child: Container(
                   margin: const EdgeInsets.symmetric(horizontal: 8.0),
-                  padding: EdgeInsets.all(8.0),
+                  padding: const EdgeInsets.all(10.0),
                   decoration: BoxDecoration(
                     shape: BoxShape.rectangle,
                     borderRadius: const BorderRadius.all(Radius.circular(10.0)),
@@ -62,6 +69,7 @@ class _VariationRadioGroupState extends State<VariationRadioGroup> {
                         color: value == selectedButton
                             ? Colors.white
                             : AppColors.primary,
+                        fontSize: ScreenUtils.isTablet(context) ? 17 : 15
                       ),
                     ),
                   ),
