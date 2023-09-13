@@ -81,7 +81,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       if (formKey.currentState!.validate()) {
                          final SharedPreferences shared = await SharedPreferences.getInstance();
                          shared.setString('email', emailController.text);
-                        print('Success');
+                        print('Login Success');
                         Navigator.pushReplacement(
                             context,
                             MaterialPageRoute(
