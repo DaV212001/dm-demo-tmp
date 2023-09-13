@@ -91,14 +91,3 @@ class _CategoryScreenState extends State<CategoryScreen> {
     );
   }
 }
-/*
-* GestureDetector(
-                    onTap: (){
-                      setState(() {
-                        _selectedIndex = i;
-                      });
-                    },
-                    child: Text("${categories[i].name}"),
-
-                  );
-* */

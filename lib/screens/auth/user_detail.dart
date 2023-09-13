@@ -41,8 +41,8 @@ class _UserDetailsState extends State<UserDetails> {
           TextButton(
             onPressed: () async {
               final SharedPreferences shared = await SharedPreferences.getInstance();
-              shared.remove("email");
-              Navigator.pushReplacement(
+              shared.remove('email');
+              Navigator.push(
                   context,
                   MaterialPageRoute(
                       builder: (context) => const MainLayoutScreen()));
@@ -127,6 +127,8 @@ class _UserDetailsState extends State<UserDetails> {
                 Text("Country",style: TextStyle(color: AppColors.greyDarker, fontSize: 14)),
               ],
             )
+
+
           ]
       )
     )
