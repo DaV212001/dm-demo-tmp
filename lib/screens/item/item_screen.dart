@@ -1,5 +1,7 @@
+import 'package:e_commerce/models/extra.dart';
 import 'package:e_commerce/models/item.dart';
 import 'package:e_commerce/models/variation.dart';
+import 'package:e_commerce/screens/item/extra_info.dart';
 import 'package:e_commerce/screens/item/image_carousel.dart';
 import 'package:e_commerce/screens/item/info.dart';
 import 'package:e_commerce/screens/item/reviews.dart';
@@ -35,6 +37,31 @@ class _ItemScreenState extends State<ItemScreen> {
       "assets/images/laptop.png"
     ])
   ];
+  final List<Extra> extras = [
+    Extra(
+        icon: Icons.insert_drive_file_outlined,
+        title: "Specifications",
+        description: "Brand, Express Delivery, Model",
+        body: """
+          - Size : 
+          - Brand : 
+          - Colors:"""),
+    Extra(
+      icon: Icons.local_shipping_outlined,
+        title: "Delivery Option",
+        description: "Paid Delivery for BR25",
+        body: ""),
+    Extra(
+      icon: Icons.shield_outlined,
+        title: "Services",
+        description: "Warranty Available and 7-day returns",
+        body: ""),
+    Extra(
+        icon: Icons.payment,
+        title: "Payment Option",
+        description: "Credit Card, Mobile Money, Loans, Cash",
+        body: ""),
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -56,7 +83,10 @@ class _ItemScreenState extends State<ItemScreen> {
                 noOfRating: 30 //Later change to real data
                 ),
             ItemImageCarousel(imageList: widget.item.imagesUrl),
-            VariationList(variations: variations,),
+            VariationList(
+              variations: variations,
+            ),
+            OtherInfo(extras: extras),
             const SimilarItemsCarousel(),
             const Reviews()
           ],
