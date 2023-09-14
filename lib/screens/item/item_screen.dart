@@ -1,3 +1,5 @@
+import 'package:e_commerce/components/app_bar_cart_icon.dart';
+import 'package:e_commerce/components/app_bar_search_bar.dart';
 import 'package:e_commerce/models/extra.dart';
 import 'package:e_commerce/models/item.dart';
 import 'package:e_commerce/models/variation.dart';
@@ -74,68 +76,12 @@ class _ItemScreenState extends State<ItemScreen> {
         elevation: 0.0,
         title: GestureDetector(
           onTap: () {
-            //Later go to search page
-            print("tappppp");
+            // Later go to search page
+            print("Tap detected++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++");
           },
-          child: Container(
-            height: 40,
-            child: TextFormField(
-              keyboardType: TextInputType.text,
-              decoration: const InputDecoration(
-                hintText: "Search",
-                border: OutlineInputBorder(
-                    borderRadius: BorderRadius.all(Radius.circular(10))),
-                prefixIcon: Icon(
-                  Icons.search,
-                  color: AppColors.grey,
-                ),
-                enabledBorder: OutlineInputBorder(
-                    borderSide: BorderSide(color: AppColors.grey),
-                    borderRadius: BorderRadius.all(Radius.circular(10))),
-                focusedBorder: OutlineInputBorder(
-                  borderSide: BorderSide(color: AppColors.grey),
-                  borderRadius: BorderRadius.all(Radius.circular(10)),
-                ),
-              ),
-              textAlignVertical: TextAlignVertical.bottom,
-            ),
-          ),
+          child: const AppBarSearchBar(),
         ),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: 10),
-            child: Stack(
-              children: [
-                IconButton(
-                    onPressed: () {},
-                    icon: const Icon(
-                      Icons.shopping_cart_outlined,
-                      color: Colors.black,
-                      size: 40,
-                    )),
-                Positioned(
-                  top: 0,
-                  right: 0,
-                  child: Container(
-                    padding: const EdgeInsets.all(5),
-                    decoration: const BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: AppColors.primary,
-                    ),
-                    child: const Text(
-                      '5',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 13
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
+        actions: const [AppBarCartIcon()],
       ),
       body: SingleChildScrollView(
         child: Column(
@@ -145,7 +91,7 @@ class _ItemScreenState extends State<ItemScreen> {
                 description: widget.item.description,
                 rating: widget.item.rating,
                 noOfRating: 30 //Later change to real data
-                ),
+            ),
             ItemImageCarousel(imageList: widget.item.imagesUrl),
             VariationList(
               variations: variations,
