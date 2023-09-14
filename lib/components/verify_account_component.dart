@@ -13,20 +13,33 @@ class VerifyAccount extends StatefulWidget {
 class _VerifyAccountState extends State<VerifyAccount> {
   @override
   Widget build(BuildContext context) {
-    return  Row(
-      children: [
-        Expanded(child: Visibility(
-          visible: true,
-          replacement: const Text("Verify"),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Expanded(child: Text("Validate your ${widget.label}", style: TextStyle(color: AppColors.primary, fontSize: 12))),
-              MaterialButton(onPressed: widget.onpress,color:AppColors.primary,
-                  child: const Text('Validate',style: TextStyle(color: AppColors.card, fontSize: 12)))
-            ],),
-        ))
-      ],
+    return  Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(5),
+        color: AppColors.validation,
+      ),
+      height: 40,
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 10),
+        child: Row(
+          children: [
+            Expanded(
+                child: Visibility(
+                  visible: true,
+                  replacement: const Text("Verify"),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Expanded(child: Text("Validate your ${widget.label}", style: TextStyle(color: AppColors.primary, fontSize: 12))),
+                      MaterialButton(onPressed: widget.onpress,color:AppColors.primary,
+                          height: 20,
+
+                          child: const Text('Validate',style: TextStyle(color: AppColors.card, fontSize: 12)))
+                    ],),
+                ))
+          ],
+        ),
+      )
     );
   }
 }

@@ -28,31 +28,33 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
    final SharedPreferences shared = await SharedPreferences.getInstance();
    var obtainedEmail = shared.getString('email');
    setState(() {
-     finalEmail = obtainedEmail!;
+     if(obtainedEmail==null){
+
+         isLoggedIn = false;
+         print("isLoggedIn ${isLoggedIn}");
+     }else{
+
+         isLoggedIn = true;
+         print("isLoggedIn ${isLoggedIn}");
+
+     }
    });
  }
  @override
  void initState() {
    // getData();
-   getValidationData().whenComplete(() async{
-     if(finalEmail==null){
-       Timer(const Duration(seconds: 2), () {
-         isLoggedIn = false;
-       });
-     }else{
-       Timer(const Duration(seconds: 2),(){
-         isLoggedIn = true;
-       });
-     }
-   });
+   getValidationData();
+
    super.initState();
  }
   final tabs = [
     const HomeScreen(), //Home Page
     CategoryScreen(), //Category Page
     const CartScreen(), //Cart Page
-    Container(
-      child: isLoggedIn == false || isLoggedIn == null? const ProfilePreLoginScreen():UserDetails()
+    Visibility(
+      visible: isLoggedIn,
+      replacement:UserDetails(),
+      child:  const ProfilePreLoginScreen(),
     )//Login Page
   ];
 

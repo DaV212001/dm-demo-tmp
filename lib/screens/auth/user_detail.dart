@@ -60,14 +60,15 @@ class _UserDetailsState extends State<UserDetails> {
           children: [
 
             CircleAvatar(
-              radius: 80,
-              child: Text("FL"),
+              backgroundColor: AppColors.primary,
+              radius: 50,
+              child: Text("FL", style: const TextStyle(color: AppColors.card, fontSize: 20)),
             ),
             SizedBox(height:10),
             Center(
-                child: Text("First name Last name", style: const TextStyle(color: AppColors.primary, fontSize: 20))
+                child: Text("Firstname Lastname", style: const TextStyle(color: AppColors.primary, fontSize: 20))
             ),
-            SizedBox(height:10),
+            SizedBox(height:30),
             VerifyAccount(
               label: "Email",
               onpress: (){
@@ -119,7 +120,7 @@ class _UserDetailsState extends State<UserDetails> {
               children: [
                 Text("Personal Details", style: TextStyle(color: AppColors.greyDarker, fontSize: 16)),
                 SizedBox(height:10),
-                Text("First name Lastname",style: TextStyle(color: AppColors.greyDarker, fontSize: 14)),
+                Text("Firstname Lastname",style: TextStyle(color: AppColors.greyDarker, fontSize: 14)),
                 SizedBox(height:10),
                 Text("Email",style: TextStyle(color: AppColors.greyDarker, fontSize: 14)),
                 SizedBox(height:10),
