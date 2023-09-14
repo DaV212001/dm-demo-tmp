@@ -122,7 +122,7 @@ class _SignupScreen0State extends State<SignupScreen0> {
                   press: () async {
                     if (formKey.currentState!.validate()) {
                       //Send the form to the second sign up page for authentication and password generation.
-                      Navigator.push(
+                      Navigator.pushReplacement(
                           context,
                           MaterialPageRoute(
                               builder: (context) => SignupScreen1(

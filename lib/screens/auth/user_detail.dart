@@ -42,7 +42,8 @@ class _UserDetailsState extends State<UserDetails> {
             onPressed: () async {
               final SharedPreferences shared = await SharedPreferences.getInstance();
               shared.remove('email');
-              Navigator.push(
+              await shared.clear();
+              Navigator.pushReplacement(
                   context,
                   MaterialPageRoute(
                       builder: (context) => const MainLayoutScreen()));

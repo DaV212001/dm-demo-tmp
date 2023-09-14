@@ -9,34 +9,34 @@ class PasswordFormField extends StatefulWidget {
 }
 
 class _PasswordFormFieldState extends State<PasswordFormField> {
+  Icon icon = Icon(Icons.visibility);
+  bool obscure = true;
   @override
   Widget build(BuildContext context) {
     bool passwordToggle = false;
 
     return TextFormField(
         keyboardType: TextInputType.text,
-        obscureText: passwordToggle,
+        obscureText: obscure,
         controller: widget.controller,
         decoration: InputDecoration(
             labelText: widget.label,
             border: const OutlineInputBorder(),
             prefixIcon: const Icon(Icons.lock),
-            suffixIcon: InkWell(
-              child:IconButton(
-                icon: Icon( passwordToggle==true? Icons.visibility:Icons.visibility_off),
-                onPressed: () {
-                  setState(() {
-                    passwordToggle = !passwordToggle;
-                  });
-                },
-              )
-              // Icon( passwordToggle==true? Icons.visibility:Icons.visibility_off),
-              // onTap: () {
-              //  setState(() {
-              //    passwordToggle = !passwordToggle;
-              //  });
-              // },
-            )
+          suffixIcon: IconButton(
+              onPressed: () {
+                setState(() {
+                  if (obscure == true) {
+                    obscure = false;
+                    icon = Icon(Icons.visibility_off);
+                  } else {
+                    obscure = true;
+                    icon = Icon(Icons.visibility);
+                  }
+                });
+              },
+              icon: icon
+          ),
         ),
         validator:  (value) {
           bool phone_number_valid =
