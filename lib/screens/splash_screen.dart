@@ -49,7 +49,7 @@ class _SplashScreenState extends State<SplashScreen> {
                 speed: const Duration(milliseconds: 200),
               ),
               TypewriterAnimatedText(
-                'CommercePal',
+                'Digital Merkato',
                 textStyle: const TextStyle(
                     fontSize: 20.0,
                     color: AppColors.primary,
