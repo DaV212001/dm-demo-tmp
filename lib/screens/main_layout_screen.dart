@@ -47,21 +47,23 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
 
    super.initState();
  }
-  final tabs = [
+  final loggedInScreens = [
     const HomeScreen(), //Home Page
     CategoryScreen(), //Category Page
-    const CartScreen(), //Cart Page
-    Visibility(
-      visible: isLoggedIn,
-      replacement:UserDetails(),
-      child:  const ProfilePreLoginScreen(),
-    )//Login Page
-  ];
+    const CartScreen(),//Cart Page
+    UserDetails()
 
+  ];
+ final loggedOutScreens = [
+   const HomeScreen(), //Home Page
+   CategoryScreen(), //Category Page
+   const CartScreen(),//Cart Page
+   ProfilePreLoginScreen()
+ ];
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(child: tabs[_currentIndex]),
+      body: SafeArea(child: isLoggedIn==true?loggedInScreens[_currentIndex] : loggedOutScreens[_currentIndex]),
       bottomNavigationBar: BottomNavigationBar(
         elevation: 10,
         currentIndex: _currentIndex,
