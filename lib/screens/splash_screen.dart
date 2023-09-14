@@ -5,9 +5,7 @@ import 'package:animated_text_kit/animated_text_kit.dart';
 
 import '../utils/app_colors.dart';
 import 'main_layout_screen.dart';
-//
-// simple_animations: ^5.0.2
-// supercharged: ^2.1.1
+
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
