@@ -1,3 +1,5 @@
+import 'package:e_commerce/components/app_bar_cart_icon.dart';
+import 'package:e_commerce/components/app_bar_search_bar.dart';
 import 'package:e_commerce/models/extra.dart';
 import 'package:e_commerce/models/item.dart';
 import 'package:e_commerce/models/variation.dart';
@@ -47,12 +49,12 @@ class _ItemScreenState extends State<ItemScreen> {
           - Brand : 
           - Colors:"""),
     Extra(
-      icon: Icons.local_shipping_outlined,
+        icon: Icons.local_shipping_outlined,
         title: "Delivery Option",
         description: "Paid Delivery for BR25",
         body: ""),
     Extra(
-      icon: Icons.shield_outlined,
+        icon: Icons.shield_outlined,
         title: "Services",
         description: "Warranty Available and 7-day returns",
         body: ""),
@@ -72,6 +74,14 @@ class _ItemScreenState extends State<ItemScreen> {
         ),
         backgroundColor: Colors.transparent,
         elevation: 0.0,
+        title: GestureDetector(
+          onTap: () {
+            // Later go to search page
+            print("Tap detected++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++");
+          },
+          child: const AppBarSearchBar(),
+        ),
+        actions: const [AppBarCartIcon()],
       ),
       body: SingleChildScrollView(
         child: Column(
@@ -81,7 +91,7 @@ class _ItemScreenState extends State<ItemScreen> {
                 description: widget.item.description,
                 rating: widget.item.rating,
                 noOfRating: 30 //Later change to real data
-                ),
+            ),
             ItemImageCarousel(imageList: widget.item.imagesUrl),
             VariationList(
               variations: variations,
