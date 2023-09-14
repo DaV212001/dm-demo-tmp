@@ -47,12 +47,12 @@ class _ItemScreenState extends State<ItemScreen> {
           - Brand : 
           - Colors:"""),
     Extra(
-      icon: Icons.local_shipping_outlined,
+        icon: Icons.local_shipping_outlined,
         title: "Delivery Option",
         description: "Paid Delivery for BR25",
         body: ""),
     Extra(
-      icon: Icons.shield_outlined,
+        icon: Icons.shield_outlined,
         title: "Services",
         description: "Warranty Available and 7-day returns",
         body: ""),
@@ -72,6 +72,70 @@ class _ItemScreenState extends State<ItemScreen> {
         ),
         backgroundColor: Colors.transparent,
         elevation: 0.0,
+        title: GestureDetector(
+          onTap: () {
+            //Later go to search page
+            print("tappppp");
+          },
+          child: Container(
+            height: 40,
+            child: TextFormField(
+              keyboardType: TextInputType.text,
+              decoration: const InputDecoration(
+                hintText: "Search",
+                border: OutlineInputBorder(
+                    borderRadius: BorderRadius.all(Radius.circular(10))),
+                prefixIcon: Icon(
+                  Icons.search,
+                  color: AppColors.grey,
+                ),
+                enabledBorder: OutlineInputBorder(
+                    borderSide: BorderSide(color: AppColors.grey),
+                    borderRadius: BorderRadius.all(Radius.circular(10))),
+                focusedBorder: OutlineInputBorder(
+                  borderSide: BorderSide(color: AppColors.grey),
+                  borderRadius: BorderRadius.all(Radius.circular(10)),
+                ),
+              ),
+              textAlignVertical: TextAlignVertical.bottom,
+            ),
+          ),
+        ),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: 10),
+            child: Stack(
+              children: [
+                IconButton(
+                    onPressed: () {},
+                    icon: const Icon(
+                      Icons.shopping_cart_outlined,
+                      color: Colors.black,
+                      size: 40,
+                    )),
+                Positioned(
+                  top: 0,
+                  right: 0,
+                  child: Container(
+                    padding: const EdgeInsets.all(5),
+                    decoration: const BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: AppColors.primary,
+                    ),
+                    child: const Text(
+                      '5',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 13
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
       body: SingleChildScrollView(
         child: Column(
