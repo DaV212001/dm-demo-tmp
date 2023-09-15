@@ -26,7 +26,7 @@ class SubcategoryCircularCard extends StatelessWidget {
         children: [
           CircleAvatar(
             radius: ScreenUtils.isTablet(context) ? 45 : 30,
-            backgroundColor:  AppColors.card,
+            backgroundColor:  AppColors.primary,
             backgroundImage: AssetImage(subcategory.imageUrl),//LATER: THIS WILL BE CHANGED TO A NETWORK Image,
           ),
           const SizedBox(height: 5),

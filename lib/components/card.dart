@@ -1,4 +1,5 @@
 
+import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class CardCity extends StatelessWidget {
@@ -16,7 +17,7 @@ class CardCity extends StatelessWidget {
         color: Colors.transparent,
         child: InkWell(
           onTap: onTap,
-          splashColor: Colors.red,
+          splashColor: AppColors.grey,
           child: Column(
             children:[
               Expanded(child: Image.asset(imageTitle)),

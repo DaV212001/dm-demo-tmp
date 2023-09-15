@@ -1,5 +1,5 @@
 import 'dart:async';
-
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter/material.dart';
 import 'package:animated_text_kit/animated_text_kit.dart';
 
@@ -26,23 +26,29 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-
+      backgroundColor: AppColors.primary,
       body: Center(
         child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Icon(
-                Icons.wallet,
-                size: 100,
-              ),
+              // SvgPicture.asset(
+              //   "assets/logo/MERKATO_LOGO_DESIGN_svg_01.svg",
+              //   height: 200,
+              //   width: 300,
+              //   colorFilter: ColorFilter.mode(AppColors.card, BlendMode.srcIn),
+              // ),
+                Image.asset("assets/images/MERKATO_LOGO_DESIGN_1_01.png",
+              width: 100,
+                height: 100,
+                ),
           AnimatedTextKit(
             animatedTexts: [
               TypewriterAnimatedText(
                 'Reinventing the wheel',
                 textStyle: const TextStyle(
                   fontSize: 20.0,
-                  color: AppColors.primary
+                  color: Colors.white
                 ),
                 speed: const Duration(milliseconds: 200),
               ),
@@ -50,7 +56,7 @@ class _SplashScreenState extends State<SplashScreen> {
                 'Digital Merkato',
                 textStyle: const TextStyle(
                     fontSize: 20.0,
-                    color: AppColors.primary,
+                    color: Colors.white,
                   fontWeight: FontWeight.bold
                 ),
                 speed: const Duration(milliseconds: 200),

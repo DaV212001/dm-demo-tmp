@@ -1,6 +1,7 @@
 
 import 'package:e_commerce/models/user.dart';
 import 'package:e_commerce/screens/auth/change_password_screen.dart';
+import 'package:e_commerce/screens/auth/validate.dart';
 import 'package:e_commerce/screens/main_layout_screen.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
@@ -36,7 +37,6 @@ class _UserDetailsState extends State<UserDetails> {
       appBar: AppBar(
           backgroundColor: Colors.transparent,
           elevation: 0,
-          title: const Text("User Details",style: TextStyle(color: AppColors.primary),),
         actions:[
           TextButton(
             onPressed: () async {
@@ -48,7 +48,7 @@ class _UserDetailsState extends State<UserDetails> {
                   MaterialPageRoute(
                       builder: (context) => const MainLayoutScreen()));
             },
-            child: Text("Log out", style: const TextStyle(color: AppColors.primary, fontSize: 17)),
+            child: Text("Log out", style: const TextStyle(color: AppColors.primary, fontSize: 12)),
           )
         ]
       ),
@@ -72,17 +72,29 @@ class _UserDetailsState extends State<UserDetails> {
             VerifyAccount(
               label: "Email",
               onpress: (){
-
+                Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => Validate(label: "Email")));
               },
             ),
             SizedBox(height:10),
             VerifyAccount(
               label: "Phone number",
               onpress: (){
-
+                Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => Validate(label: "Phone number")));
               },
             ),
             SizedBox(height:10),
+            ListTile(
+              onTap: (){},
+              leading: Icon(Icons.location_city),
+              title: Text("My orders"),
+              trailing: Icon(Icons.chevron_right_outlined),
+            ),
             ListTile(
               onTap: (){},
               leading: Icon(Icons.location_city),
@@ -114,20 +126,17 @@ class _UserDetailsState extends State<UserDetails> {
             ),
 
             SizedBox(height:10),
-            Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text("Personal Details", style: TextStyle(color: AppColors.greyDarker, fontSize: 16)),
-                SizedBox(height:10),
-                Text("Firstname Lastname",style: TextStyle(color: AppColors.greyDarker, fontSize: 14)),
-                SizedBox(height:10),
-                Text("Email",style: TextStyle(color: AppColors.greyDarker, fontSize: 14)),
-                SizedBox(height:10),
-                Text("Phone number",style: TextStyle(color: AppColors.greyDarker, fontSize: 14)),
-                SizedBox(height:10),
-                Text("Country",style: TextStyle(color: AppColors.greyDarker, fontSize: 14)),
-              ],
+            Padding(
+              padding: EdgeInsets.symmetric(horizontal: 17),
+              child: Column(
+                children:[
+                  Text("Personal Details", style: TextStyle(color: AppColors.greyDarker, fontSize: 16)),
+                  Text("Firstname Lastname",style: TextStyle(color: AppColors.greyDarker, fontSize: 14)),
+                  Text("Email",style: TextStyle(color: AppColors.greyDarker, fontSize: 14)),
+                  Text("Phone number",style: TextStyle(color: AppColors.greyDarker, fontSize: 14)),
+                  Text("Country",style: TextStyle(color: AppColors.greyDarker, fontSize: 14)),
+                ]
+              ),
             )
 
 

@@ -23,7 +23,7 @@ class _AdsCarouselItemState extends State<AdsCarouselItem> {
 
   void getApiData() async {
     var url = Uri.parse(
-        "https://api.unsplash.com/photos/?per_page=30&client_id=VcUQBBxNVlkYUw-WPc1p2NWFPdKzyL3dylu4kZjw-Ck");
+        "https://api.unsplash.com/photos/?per_page=6&client_id=VcUQBBxNVlkYUw-WPc1p2NWFPdKzyL3dylu4kZjw-Ck");
     final res = await http.get(url);
     setState(() {
       urlImages = jsonDecode(res.body);

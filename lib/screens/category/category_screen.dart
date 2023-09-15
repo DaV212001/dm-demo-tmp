@@ -8,6 +8,7 @@ import '../../models/category.dart';
 import '../../models/subcategory.dart';
 import '../../services/category_service.dart';
 import '../../utils/screen_utils.dart';
+import '../home/category_carousel.dart';
 class CategoryScreen extends StatefulWidget {
 
   final Category? category;

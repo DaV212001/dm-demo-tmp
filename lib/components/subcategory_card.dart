@@ -23,7 +23,7 @@ class SubcategoryCard extends StatelessWidget {
         padding:  EdgeInsets.symmetric(vertical: 5, horizontal: ScreenUtils.isTablet(context) ? 15 : 7),
         decoration: const BoxDecoration(
           borderRadius: BorderRadius.all(Radius.circular(10)),
-          color: AppColors.card,
+          color: AppColors.primary,
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -34,7 +34,7 @@ class SubcategoryCard extends StatelessWidget {
               padding: const EdgeInsets.all(5),
               decoration: const BoxDecoration(
                 borderRadius: BorderRadius.all(Radius.circular(10)),
-                color: AppColors.primary,
+                color: AppColors.card,
               ),
               child: Icon(
                 subcategory.icon,
@@ -47,7 +47,7 @@ class SubcategoryCard extends StatelessWidget {
               textAlign: TextAlign.start,
               style:  TextStyle(
                 fontSize: ScreenUtils.isTablet(context) ? 20 : 12,
-                color: Colors.black,
+                color: Colors.white,
                 fontWeight: FontWeight.w500
               ),
             ),

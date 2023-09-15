@@ -18,7 +18,7 @@ class _VerifyAccountState extends State<VerifyAccount> {
         borderRadius: BorderRadius.circular(5),
         color: AppColors.validation,
       ),
-      height: 40,
+      height: 45,
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: 10),
         child: Row(
@@ -32,7 +32,7 @@ class _VerifyAccountState extends State<VerifyAccount> {
                     children: [
                       Expanded(child: Text("Validate your ${widget.label}", style: TextStyle(color: AppColors.primary, fontSize: 12))),
                       MaterialButton(onPressed: widget.onpress,color:AppColors.primary,
-                          height: 20,
+                          height: 30,
 
                           child: const Text('Validate',style: TextStyle(color: AppColors.card, fontSize: 12)))
                     ],),
