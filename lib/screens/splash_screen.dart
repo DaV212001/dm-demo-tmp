@@ -32,16 +32,16 @@ class _SplashScreenState extends State<SplashScreen> {
             crossAxisAlignment: CrossAxisAlignment.center,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              // SvgPicture.asset(
-              //   "assets/logo/MERKATO_LOGO_DESIGN_svg_01.svg",
-              //   height: 200,
-              //   width: 300,
-              //   colorFilter: ColorFilter.mode(AppColors.card, BlendMode.srcIn),
-              // ),
-                Image.asset("assets/images/MERKATO_LOGO_DESIGN_1_01.png",
-              width: 200,
+              SvgPicture.asset(
+                "assets/logo/MERKATO_LOGO_DESIGN_svg_01.svg",
                 height: 200,
-                ),
+                width: 300,
+                colorFilter: ColorFilter.mode(AppColors.card, BlendMode.srcIn),
+              ),
+              //   Image.asset("assets/images/MERKATO_LOGO_DESIGN_1_01.png",
+              // width: 200,
+              //   height: 200,
+              //   ),
           AnimatedTextKit(
             animatedTexts: [
               TypewriterAnimatedText(
