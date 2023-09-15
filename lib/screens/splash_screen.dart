@@ -39,8 +39,8 @@ class _SplashScreenState extends State<SplashScreen> {
               //   colorFilter: ColorFilter.mode(AppColors.card, BlendMode.srcIn),
               // ),
                 Image.asset("assets/images/MERKATO_LOGO_DESIGN_1_01.png",
-              width: 100,
-                height: 100,
+              width: 200,
+                height: 200,
                 ),
           AnimatedTextKit(
             animatedTexts: [
