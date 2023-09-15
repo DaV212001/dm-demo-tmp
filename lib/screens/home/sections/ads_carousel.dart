@@ -1,9 +1,9 @@
 import 'package:carousel_slider/carousel_slider.dart';
-import 'package:e_commerce/components/ads_carousel_item.dart';
+import 'package:e_commerce/screens/home/components/ads_carousel_item.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 
-import '../cart/cart_screen.dart';
+import '../../cart/cart_screen.dart';
 
 class AdsCarousel extends StatefulWidget {
   const AdsCarousel({super.key});

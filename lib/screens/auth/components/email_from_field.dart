@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 
-class EmailFormField2 extends StatelessWidget {
+class EmailFormField extends StatelessWidget {
   final TextEditingController controller;
 
-  const EmailFormField2({
+  const EmailFormField({
     required this.controller,
     Key? key,
   }) : super(key: key);

@@ -3,12 +3,12 @@ import 'package:e_commerce/components/app_bar_search_bar.dart';
 import 'package:e_commerce/models/extra.dart';
 import 'package:e_commerce/models/item.dart';
 import 'package:e_commerce/models/variation.dart';
-import 'package:e_commerce/screens/item/extra_info.dart';
-import 'package:e_commerce/screens/item/image_carousel.dart';
-import 'package:e_commerce/screens/item/info.dart';
-import 'package:e_commerce/screens/item/reviews.dart';
-import 'package:e_commerce/screens/item/similar_items_carousel.dart';
-import 'package:e_commerce/screens/item/variation_list.dart';
+import 'package:e_commerce/screens/item/sections/extra_info.dart';
+import 'package:e_commerce/screens/item/sections/image_carousel.dart';
+import 'package:e_commerce/screens/item/sections/item_info.dart';
+import 'package:e_commerce/screens/item/sections/reviews.dart';
+import 'package:e_commerce/screens/item/sections/similar_items_carousel.dart';
+import 'package:e_commerce/screens/item/sections/variation_list.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 
@@ -77,7 +77,7 @@ class _ItemScreenState extends State<ItemScreen> {
         title: GestureDetector(
           onTap: () {
             // Later go to search page
-            print("Tap detected++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++");
+            print("Tap detected++++++++++++++++++++++++++++++++");
           },
           child: const AppBarSearchBar(),
         ),

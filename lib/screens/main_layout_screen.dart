@@ -8,8 +8,8 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/user.dart';
-import 'auth/profile_pre_login_screen.dart';
-import 'auth/user_detail.dart';
+import 'user/pre_login_user_screen.dart';
+import 'user/post_login_user_screen.dart';
 
 class MainLayoutScreen extends StatefulWidget {
 
@@ -51,14 +51,14 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
     const HomeScreen(), //Home Page
     CategoryScreen(), //Category Page
     const CartScreen(),//Cart Page
-    UserDetails()
+    PostLoginUserScreen()
 
   ];
  final loggedOutScreens = [
    const HomeScreen(), //Home Page
    CategoryScreen(), //Category Page
    const CartScreen(),//Cart Page
-   ProfilePreLoginScreen()
+   const PreLoginUserScreen()
  ];
   @override
   Widget build(BuildContext context) {
@@ -93,7 +93,6 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
         onTap: (index) {
           setState(() {
             _currentIndex = index;
-
           });
         },
       ),

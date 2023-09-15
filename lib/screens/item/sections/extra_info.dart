@@ -1,4 +1,4 @@
-import 'package:e_commerce/screens/item/dropdown_card.dart';
+import 'package:e_commerce/screens/item/components/dropdown_card.dart';
 import 'package:e_commerce/models/extra.dart';
 import 'package:flutter/material.dart';
 

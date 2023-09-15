@@ -1,6 +1,6 @@
 import 'package:e_commerce/components/header.dart';
 import 'package:e_commerce/models/variation.dart';
-import 'package:e_commerce/screens/item/variation_radio_group.dart';
+import 'package:e_commerce/screens/item/components/variation_radio_group.dart';
 import 'package:flutter/material.dart';
 
 class VariationList extends StatelessWidget {

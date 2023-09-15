@@ -1,10 +1,9 @@
 import 'dart:async';
 import 'dart:convert';
 import 'package:e_commerce/components/button.dart';
-import 'package:e_commerce/components/password_form_field.dart';
+import 'package:e_commerce/screens/auth/components/password_form_field.dart';
 import 'package:e_commerce/models/user.dart';
-import 'package:e_commerce/screens/auth/profile_pre_login_screen.dart';
-import 'package:e_commerce/screens/auth/user_detail.dart';
+import 'package:e_commerce/screens/user/post_login_user_screen.dart';
 import 'package:e_commerce/services/user_service.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
@@ -153,7 +152,7 @@ Future<http.Response?> _registeration() async{
                         height: 10,
                       ),
                       TextFormField(
-                          keyboardType: TextInputType.emailAddress,
+                          keyboardType: TextInputType.emailAddress,//Later change this to number only
                           controller: codeController,
                           decoration: const InputDecoration(
                             labelText: "Code",
@@ -230,7 +229,7 @@ Future<http.Response?> _registeration() async{
                                       if (formKey.currentState!.validate()) {
 
                                         _registeration();
-                                        UserDetails(user:user);
+                                        PostLoginUserScreen(user:user);
                                         Navigator.pushReplacement(
                                             context,
                                             MaterialPageRoute(

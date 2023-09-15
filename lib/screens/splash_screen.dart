@@ -36,7 +36,7 @@ class _SplashScreenState extends State<SplashScreen> {
                 "assets/logo/MERKATO_LOGO_DESIGN_svg_01.svg",
                 height: 200,
                 width: 300,
-                colorFilter: ColorFilter.mode(AppColors.card, BlendMode.srcIn),
+                colorFilter: const ColorFilter.mode(AppColors.card, BlendMode.srcIn),
               ),
               //   Image.asset("assets/images/MERKATO_LOGO_DESIGN_1_01.png",
               // width: 200,

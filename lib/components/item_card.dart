@@ -64,7 +64,7 @@ class ItemCard extends StatelessWidget {
                 child: Text(
                   "ETB ${item.price.toStringAsFixed(2)}",
                   style: TextStyle(
-                      color: AppColors.primary,
+                      color: AppColors.antiFlashWhite,
                       fontWeight: FontWeight.normal,
                       fontSize: ScreenUtils.isTablet(context) ? 20 : 13
                   ),

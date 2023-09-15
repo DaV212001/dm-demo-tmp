@@ -2,14 +2,14 @@ import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/screens/auth/login_screen.dart';
 import 'package:flutter/material.dart';
 
-class ProfilePreLoginScreen extends StatefulWidget {
-  const ProfilePreLoginScreen({super.key});
+class PreLoginUserScreen extends StatefulWidget {
+  const PreLoginUserScreen({super.key});
 
   @override
-  State<ProfilePreLoginScreen> createState() => _ProfilePreLoginScreenState();
+  State<PreLoginUserScreen> createState() => _PreLoginUserScreenState();
 }
 
-class _ProfilePreLoginScreenState extends State<ProfilePreLoginScreen> {
+class _PreLoginUserScreenState extends State<PreLoginUserScreen> {
   @override
   Widget build(BuildContext context) {
     return Center(

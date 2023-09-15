@@ -1,14 +1,16 @@
 import 'dart:async';
 
+import 'package:e_commerce/components/app_bar_cart_icon.dart';
+import 'package:e_commerce/components/app_bar_search_bar.dart';
+import 'package:e_commerce/screens/category/components/category_side_bar_card.dart';
+import 'package:e_commerce/components/subcategory_circular_card.dart';
+import 'package:e_commerce/models/category.dart';
+import 'package:e_commerce/models/subcategory.dart';
+import 'package:e_commerce/services/category_service.dart';
+import 'package:e_commerce/utils/app_colors.dart';
+import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
 
-import '../../components/card.dart';
-import '../../components/subcategory_circular_card.dart';
-import '../../models/category.dart';
-import '../../models/subcategory.dart';
-import '../../services/category_service.dart';
-import '../../utils/screen_utils.dart';
-import '../home/category_carousel.dart';
 class CategoryScreen extends StatefulWidget {
 
   final Category? category;
@@ -40,31 +42,53 @@ class _CategoryScreenState extends State<CategoryScreen> {
     }
   }
 
-  int _selectedIndex=0;
-  var tapped = false;
+  int selectedIndex=0;
+  var tapped = false; // Later make it so that a default is checked
+
   @override
   Widget build(BuildContext context) {
+
     return Scaffold(
+      appBar: AppBar(
+        automaticallyImplyLeading: false,
+        backgroundColor: Colors.transparent,
+        elevation: 0.0,
+        title: GestureDetector(
+          onTap: () {
+            // Later go to search page
+            print("Tap detected+++++++++++++");
+          },
+          child: const AppBarSearchBar(),
+        ),
+        actions: const [AppBarCartIcon()],
+      ),
       body: Row(
         children: [
-
-          SizedBox(
-            width: 150,
+          Container(
+            width: 120,
             height: double.infinity,
+            decoration: const BoxDecoration(
+              color: AppColors.antiFlashWhite
+            ),
             child: ListView.builder(
                 scrollDirection: Axis.vertical,
                 itemCount: categories.length,
-                itemExtent: ScreenUtils.isTablet(context) ? 210 :200,
+                itemExtent: ScreenUtils.isTablet(context) ? 210 : 160,
                 itemBuilder: (BuildContext context, i) {
-                  return CardCity(
-                      title: categories[i].name,
-                      imageTitle: "assets/images/laptop.png",
-                      onTap: (){
-                        setState(() {
-                          _selectedIndex = i;
-                          tapped = true;
-                        });
-                      },
+                  return Column(
+                    children: [
+                      CategorySideBarCard(
+                          title: categories[i].name,
+                          imageTitle: "assets/images/laptop.png",
+                          onTap: (){
+                            setState(() {
+                              selectedIndex = i;
+                              tapped = true;
+                            });
+                          },
+                      ),
+                      const Divider(thickness: 2,)
+                    ],
                   );
                 }
             ),
@@ -73,18 +97,18 @@ class _CategoryScreenState extends State<CategoryScreen> {
         Container(
           child: tapped == true? Expanded(
             child: GridView.builder(
-                itemCount: categories[_selectedIndex]!.subcategories!.length,
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 2),
+                itemCount: categories[selectedIndex]!.subcategories!.length!,
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 2),
                 itemBuilder: (context, j){
                   return SubcategoryCircularCard(
                     subcategory:Subcategory(
-                        name:  categories[_selectedIndex]!.subcategories![j],
-                        imageUrl: "",
+                        name:  categories[selectedIndex]!.subcategories[j]!,
+                        imageUrl: "assets/images/laptop.png",
                         icon: Icons.image
                     ),
                   );
                 }),
-          ): SizedBox()
+          ): const SizedBox()
         )
 
         ],

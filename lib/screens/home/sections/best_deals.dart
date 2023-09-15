@@ -2,8 +2,8 @@ import 'package:e_commerce/models/item.dart';
 import 'package:e_commerce/services/item_service.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
-import '../../components/item_card.dart';
-import '../../components/header.dart';
+import '../../../components/item_card.dart';
+import '../../../components/header.dart';
 
 class BestDeals extends StatefulWidget {
   const BestDeals({super.key});

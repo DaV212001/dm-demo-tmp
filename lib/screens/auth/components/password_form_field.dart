@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 class PasswordFormField extends StatefulWidget {
-  var controller;
-  var label;
-  PasswordFormField({super.key, this.controller, this.label});
+  final TextEditingController controller;
+  final String label;
+  const PasswordFormField({super.key, required this.controller, required this.label});
 
   @override
   State<PasswordFormField> createState() => _PasswordFormFieldState();

@@ -1,0 +1,65 @@
+import 'package:e_commerce/models/user.dart';
+import 'package:e_commerce/screens/main_layout_screen.dart';
+import 'package:e_commerce/screens/user/sections/personal_details.dart';
+import 'package:e_commerce/screens/user/sections/route_list.dart';
+import 'package:e_commerce/screens/user/sections/user_screen_header.dart';
+import 'package:e_commerce/screens/user/sections/validation_alert_list.dart';
+import 'package:e_commerce/utils/app_colors.dart';
+import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+class PostLoginUserScreen extends StatefulWidget {
+  User? user;
+
+  PostLoginUserScreen({super.key, this.user});
+
+  @override
+  State<PostLoginUserScreen> createState() => _PostLoginUserScreenState();
+}
+
+class _PostLoginUserScreenState extends State<PostLoginUserScreen> {
+  // // *****************  This code will be executed when the real api is done do not delete it*****************
+//   void getData() async{
+//     var res = await http.get(Uri.parse("https://reqres.in/api/users/2/") );
+//     var r = json.decode(res.body);
+//     setState(() {
+//       user = User.fromJson(r);
+//       circular = false;
+//     });
+//     print(r);
+// }   // *****************  This code will be executed when the real api is done do not delete it*****************
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+        appBar:
+            AppBar(backgroundColor: Colors.transparent, elevation: 0, actions: [
+          TextButton(
+            onPressed: () async {
+              final SharedPreferences shared =
+                  await SharedPreferences.getInstance();
+              shared.remove('email');
+              await shared.clear();
+              Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => const MainLayoutScreen()));
+            },
+            child: const Text("Log out",
+                style: TextStyle(color: AppColors.primary, fontSize: 12)),
+          )
+        ]),
+        backgroundColor: const Color(0xFFffffff),
+        body: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 17),
+            child: ListView(scrollDirection: Axis.vertical, children: const [
+              UserScreenHeader(),
+              SizedBox(height: 30),
+              ValidationAlertList(),
+              SizedBox(height: 10),
+              RouteList(),
+              SizedBox(height: 10),
+              PersonalDetails()
+            ])));
+  }
+}

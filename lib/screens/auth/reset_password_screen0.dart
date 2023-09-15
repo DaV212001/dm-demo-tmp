@@ -1,5 +1,5 @@
 import 'package:e_commerce/components/button.dart';
-import 'package:e_commerce/components/email_phone_number_form_field.dart';
+import 'package:e_commerce/screens/auth/components/email_phone_number_form_field.dart';
 import 'package:e_commerce/screens/auth/reset_password_screen1.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';

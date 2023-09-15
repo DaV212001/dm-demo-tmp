@@ -1,14 +1,14 @@
 import 'package:e_commerce/components/button.dart';
-import 'package:e_commerce/components/custom_dropdown_form_field.dart';
-import 'package:e_commerce/components/email_phone_number_form_field.dart';
-import 'package:e_commerce/components/name_form_field.dart';
+import 'package:e_commerce/screens/auth/components/custom_dropdown_form_field.dart';
+import 'package:e_commerce/screens/auth/components/name_form_field.dart';
+import 'package:e_commerce/screens/auth/components/phone_form_field.dart';
 import 'package:e_commerce/models/user.dart';
 import 'package:e_commerce/screens/auth/signup_screen1.dart';
 import 'package:e_commerce/services/user_service.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 
-import '../../components/email_from_field2.dart';
+import 'components/email_from_field.dart';
 
 class SignupScreen0 extends StatefulWidget {
   const SignupScreen0({super.key});
@@ -74,29 +74,11 @@ class _SignupScreen0State extends State<SignupScreen0> {
                   ],
                 ),
                 const SizedBox(height: 20),
-                EmailFormField2(
+                EmailFormField(
                   controller: emailController,
                 ),
                 const SizedBox(height: 20),
-                TextFormField(
-                  keyboardType: TextInputType.number,
-                  controller: phoneNumberController,
-                  decoration: const InputDecoration(
-                    labelText: "Phone number",
-                    border: OutlineInputBorder(),
-                    prefixIcon: Icon(Icons.phone),
-                  ),
-                      validator:  (value) {
-                bool phone_number_valid =
-                RegExp(r'^(?:[+0]9)?[0-9]{10}$').hasMatch(value!);
-                if (value.isEmpty) {
-                return "Phone number is required";
-                } else if (!phone_number_valid) {
-                return "Enter a valid phone number";
-                }
-                return null;
-                },
-                ),
+                PhoneFormField(controller: phoneNumberController),
                 const SizedBox(height: 20),
                 CustomDropdownFormField(
                   labelText: "Country",

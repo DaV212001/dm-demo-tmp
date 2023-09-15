@@ -8,5 +8,6 @@ class AppColors {
   static const Color primary = Color(0xFF285EAC);
   static const Color validation = Color(0x1B59002E);
   static const Color star = Color(0xFFFFD520);
+  static const Color antiFlashWhite = Color(0xFFEEEEEE);
 
 }
