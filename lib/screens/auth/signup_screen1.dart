@@ -3,11 +3,14 @@ import 'dart:convert';
 import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/components/password_form_field.dart';
 import 'package:e_commerce/models/user.dart';
-import 'package:e_commerce/screens/auth/login_screen.dart';
+import 'package:e_commerce/screens/auth/profile_pre_login_screen.dart';
+import 'package:e_commerce/screens/auth/user_detail.dart';
 import 'package:e_commerce/services/user_service.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+
+import '../main_layout_screen.dart';
 
 class SignupScreen1 extends StatefulWidget {
   final String firstName, lastName, email, phoneNumber, country, city;
@@ -32,9 +35,11 @@ class _SignupScreen1State extends State<SignupScreen1> {
   Map mapResponse = new Map();
   Map dateResponse = new Map();
 
+  late User user;
   Future apiCall() async {
     http.Response response;
-    response = await http.get(Uri.parse("https://reqres.in/api/users/2"));
+    response = await http.get(
+        Uri.parse("https://reqres.in/api/users/2"));
     if (response.statusCode == 200) {
       setState(() {
         //stringResponse = response.body;
@@ -69,6 +74,31 @@ class _SignupScreen1State extends State<SignupScreen1> {
     );
   }
 
+Future<http.Response?> _registeration() async{
+  String first_name = widget.firstName;
+  String last_name = widget.lastName;
+  String email = widget.email;
+  String phone_number = widget.phoneNumber;
+  String country = widget.country;
+  String city = widget.city;
+  String password = passwordController.text;
+  user = User(
+      first_name: first_name,
+      last_name: last_name,
+      email: email,
+      phone_number: phone_number,
+      country: country,
+      city: city,
+      password: password,
+      profile_picture_url: 'profile_picture_url'
+  );
+
+  UserService service = UserService();
+  service.registeration(user);
+
+
+}
+
   @override
   void initState() {
     apiCall();
@@ -85,7 +115,6 @@ class _SignupScreen1State extends State<SignupScreen1> {
   final codeController = TextEditingController();
   final passwordController = TextEditingController();
   final formKey = GlobalKey<FormState>();
-  late User personModel;
   final UserService service = UserService();
 
   @override
@@ -192,30 +221,23 @@ class _SignupScreen1State extends State<SignupScreen1> {
                             ? Column(
                                 children: [
                                   PasswordFormField(
-                                    controller: passwordController
+                                    controller: passwordController,
+                                    label: "Password"
                                   ),
                                   const SizedBox(height: 20),
                                   Button(
                                     press: () async {
                                       if (formKey.currentState!.validate()) {
-                                        await service.submitData(
-                                            widget.firstName,
-                                            widget.lastName,
-                                            widget.email,
-                                            widget.phoneNumber,
-                                            passwordController.text,
-                                            widget.country,
-                                            widget.city,
-                                            "profile_picture_url"
-                                        );
-                                        Navigator.push(
+
+                                        _registeration();
+                                        UserDetails(user:user);
+                                        Navigator.pushReplacement(
                                             context,
                                             MaterialPageRoute(
-                                                builder: (context) =>
-                                                    LoginScreen()));
+                                                builder: (context) => const MainLayoutScreen()));
                                       }
                                     },
-                                    text: 'Submit',
+                                    text: 'Done',
                                   )
                                 ],
                               )

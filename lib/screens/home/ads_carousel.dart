@@ -46,7 +46,7 @@ class _AdsCarouselState extends State<AdsCarousel> {
                 AdsCarouselItem(i: 2),
                 AdsCarouselItem(i: 3),
                 AdsCarouselItem(i: 4),
-                AdsCarouselItem(i: 5),
+                AdsCarouselItem(i: 5)
               ],
               carouselController: carouselController,
               options: CarouselOptions(
@@ -69,11 +69,9 @@ class _AdsCarouselState extends State<AdsCarousel> {
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 17),
                 child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  mainAxisAlignment: MainAxisAlignment.end,
                   children: [
-                    IconButton(
-                        onPressed: () {},
-                        icon: const Icon(Icons.menu, color: AppColors.primary)),
+
                     Row(
                       children: [
                         IconButton(
