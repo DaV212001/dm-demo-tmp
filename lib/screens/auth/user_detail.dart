@@ -129,6 +129,8 @@ class _UserDetailsState extends State<UserDetails> {
             Padding(
               padding: EdgeInsets.symmetric(horizontal: 17),
               child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.start,
                 children:[
                   Text("Personal Details", style: TextStyle(color: AppColors.greyDarker, fontSize: 16)),
                   Text("Firstname Lastname",style: TextStyle(color: AppColors.greyDarker, fontSize: 14)),
