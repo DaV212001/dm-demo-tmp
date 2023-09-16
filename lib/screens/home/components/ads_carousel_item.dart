@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:e_commerce/services/ads_service.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
@@ -14,9 +15,12 @@ class AdsCarouselItem extends StatefulWidget {
 
 class _AdsCarouselItemState extends State<AdsCarouselItem> {
   var urlImages;
+  AdsService service = AdsService();
 
   @override
   void initState() {
+    service.getApiData();
+    // fetchData();
     getApiData();
     super.initState();
   }
@@ -29,8 +33,22 @@ class _AdsCarouselItemState extends State<AdsCarouselItem> {
       urlImages = jsonDecode(res.body);
     });
   }
-
-  @override
+  late Map mapResponse;
+  late List lisofImage;
+  Future fetchData()async
+  {
+    var url = Uri.parse('https://www.thegrowingdeveloper.org/apiview?id=2');
+    http.Response response;
+    response = await http.get(Uri.parse('https://www.thegrowingdeveloper.org/apiview?id=2'));
+    if(response.statusCode ==2){
+      setState(() {
+        mapResponse = json.decode(response.body);
+        lisofImage = mapResponse['facts'];
+        print("FAACTS====================   ${lisofImage}    S====================");
+        print("FAACTS====================    ${lisofImage[0]['image_url']}  S====================");
+      });
+    }
+  }  @override
   Widget build(BuildContext context) {
 
     return Center(

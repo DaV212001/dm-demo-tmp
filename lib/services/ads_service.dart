@@ -5,18 +5,34 @@ import 'package:http/http.dart' as http;
 import 'dart:convert';
 class AdsService{
   var i;
-  // Future<Ads> getApiData()async{
-  //   var uri = Uri.parse("https://api.unsplash.com/photos/?per_page=6&client_id=VcUQBBxNVlkYUw-WPc1p2NWFPdKzyL3dylu4kZjw-Ck");
-  //   final res = await http.get(uri);
-  //   final body = res.body;
-  //   final json = jsonDecode(body);
-  //   final result = json;
-  //   final transformation = result.map((e){
-  //     return Ads(
-  //         full: e["full"]
-  //     );
-  //   }).toList();
-  //   return transformation;
-  // }
+  Future<List<Ads>> getApiData()async{
+    var uri = Uri.parse("https://api.unsplash.com/photos/?per_page=6&client_id=VcUQBBxNVlkYUw-WPc1p2NWFPdKzyL3dylu4kZjw-Ck");
+    final response = await http.get(uri);
+    if (response.statusCode == 200) {
+      List jsonDataa = json.decode(response.body);
+
+      print("jsonDataq1234================ ${jsonDataa}===============================");
+
+      Map mappedJson = jsonDataa[0];
+      Map urls = mappedJson['urls'];
+      String full = urls['full'];
+      print("mappedJson================ ${full}      done===============================");
+      final Map<String, dynamic> jsonData = json.decode(response.body);
+      final List<String> products = jsonData['urls']['full'];
+      print("jsonData================ ${jsonData['urls']['full']}===============================");
+      final List<Ads> listOfItems = products.map((item) {
+        return Ads(
+            full: item
+        );
+      }).toList();
+      print("================listOfItems============${listOfItems}==============================");
+      return listOfItems;
+    } else {
+      throw Exception('Failed to load data');
+    }
+  }
+
+
 
 }
+

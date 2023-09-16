@@ -2,11 +2,13 @@
 class Assets {
   Assets._();
 
-  static const String assetsImagesLaptop = 'assets/images/laptop.png';
   static const String fontsFontPlaceholder = 'assets/fonts/font_placeholder';
   static const String iconsIconPlaceholder = 'assets/icons/icon_placeholder';
   static const String imagesLaptop = 'assets/images/laptop.png';
   static const String imagesMERKATOLOGODESIGN101 = 'assets/images/MERKATO_LOGO_DESIGN_1_01.png';
   static const String logoMERKATOLOGODESIGNSvg01 = 'assets/logo/MERKATO_LOGO_DESIGN_svg_01.svg';
+  static const String splashScreensSplashScreen0 = 'assets/splash_screens/splash_screen0.png';
+  static const String splashScreensSplashScreen1 = 'assets/splash_screens/splash_screen1.png';
+  static const String splashScreensSplashScreen2 = 'assets/splash_screens/splash_screen2.png';
 
 }
