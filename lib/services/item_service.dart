@@ -71,13 +71,18 @@ class ItemService {
     }
   }
 
-  Future<Item> fetchItemById(int id) async {
-    //Later replace fake data
+  Future<Item> fetchItemById(int id) async {//Later replace fake data
     final response =
     await http.get(Uri.parse('https://dummyjson.com/products/$id'));
 
     if (response.statusCode == 200) {
       final dynamic jsonData = json.decode(response.body);
+
+      final List<dynamic> dynamicImages = jsonData["images"];
+      final List<String> images = dynamicImages.map((dynamic image) {
+        return image.toString();
+      }).toList();
+
       final Item itemData = Item(
         id: jsonData["id"],
         name: jsonData["title"],
@@ -88,48 +93,43 @@ class ItemService {
             jsonData["discountPercentage"].toDouble() / 100,
         description: jsonData["description"],
         noOfRating: 30,
-        imagesUrl: jsonData.imagesUrl?.cast<String>() ?? [],
+        imagesUrl: images,
         quantity: 20,
         itemType: ItemType(
             name: jsonData["category"],
-            variationFields: ["Ram","Screen Size","Color"]
+            variationFields: ["Ram","Screen Size","Color","Cpu"]
         ),
         itemVariations: [
           ItemVariation(
               measurements: [
                 Measurement(value: "2", unit: "GB"),
                 Measurement(value: "15", unit: "inch"),
-                Measurement(value: "Black"),
+                Measurement(value: "Gray"),
+                Measurement(value: "Gray"),
               ],
               quantity: 10,
-              price: jsonData["price"].toDouble() + 20
+              price: jsonData["price"].toDouble() + 20,
+              images: images
           ),
           ItemVariation(
               measurements: [
-                Measurement(value: "2", unit: "GB"),
-                Measurement(value: "15", unit: "inch"),
-                Measurement(value: "Black"),
+                Measurement(value: "512", unit: "MB"),
+                Measurement(value: "10", unit: "inch"),
+                Measurement(value: "Yellow")
               ],
               quantity: 2,
-              price: jsonData["price"].toDouble() + 20
+              price: jsonData["price"].toDouble() + 20,
+              images: images
           ),
           ItemVariation(
               measurements: [
-                Measurement(value: "2", unit: "GB"),
-                Measurement(value: "15", unit: "inch"),
-                Measurement(value: "Black"),
+                Measurement(value: "6", unit: "GB"),
+                Measurement(value: "10", unit: "inch"),
+                Measurement(value: "Yellow")
               ],
-              quantity: 3,
-              price: jsonData["price"].toDouble() + 20
-          ),
-          ItemVariation(
-              measurements: [
-                Measurement(value: "2", unit: "GB"),
-                Measurement(value: "15", unit: "inch"),
-                Measurement(value: "Black"),
-              ],
-              quantity: 5,
-              price: jsonData["price"].toDouble() + 20
+              quantity: 2,
+              price: jsonData["price"].toDouble() + 20,
+              images: images
           )
         ],
       );
@@ -137,86 +137,5 @@ class ItemService {
     } else {
       throw Exception('Failed to load data');
     }
-  }
-
-  Future<Item> fetchItemByIdStatic(int id) async {
-    //Later replace fake data
-
-    final dynamic jsonData = {
-      "id": 1,
-      "title": "iPhone 9",
-      "description": "An apple mobile which is nothing like apple",
-      "price": 549,
-      "discountPercentage": 12.96,
-      "rating": 4.69,
-      "stock": 94,
-      "brand": "Apple",
-      "category": "smartphones",
-      "thumbnail":
-      "https://i.dummyjson.com/data/products/1/thumbnail.jpg",
-      "images": [
-        "https://i.dummyjson.com/data/products/1/1.jpg",
-        "https://i.dummyjson.com/data/products/1/2.jpg",
-        "https://i.dummyjson.com/data/products/1/3.jpg",
-        "https://i.dummyjson.com/data/products/1/4.jpg",
-        "https://i.dummyjson.com/data/products/1/thumbnail.jpg"
-      ],
-    };
-    final Item itemData = Item(
-      id: jsonData["id"],
-      name: jsonData["title"],
-      thumbnailUrl: jsonData["thumbnail"],
-      price: jsonData["price"].toDouble(),
-      rating: jsonData["rating"].toDouble(),
-      discountPrice: jsonData["price"].toDouble() *
-          jsonData["discountPercentage"].toDouble() / 100,
-      description: jsonData["description"],
-      noOfRating: 30,
-      imagesUrl: jsonData["images"],
-      quantity: 20,
-      itemType: ItemType(
-          name: jsonData["category"],
-          variationFields: ["Ram","Screen Size","Color"]
-      ),
-      itemVariations: [
-        ItemVariation(
-            measurements: [
-              Measurement(value: "2", unit: "GB"),
-              Measurement(value: "15", unit: "inch"),
-              Measurement(value: "Gray"),
-            ],
-            quantity: 10,
-            price: jsonData["price"].toDouble() + 20
-        ),
-        ItemVariation(
-            measurements: [
-              Measurement(value: "2", unit: "GB"),
-              Measurement(value: "10", unit: "inch"),
-              Measurement(value: "Yellow"),
-            ],
-            quantity: 2,
-            price: jsonData["price"].toDouble() + 20
-        ),
-        ItemVariation(
-            measurements: [
-              Measurement(value: "2", unit: "GB"),
-              Measurement(value: "12", unit: "inch"),
-              Measurement(value: "Black"),
-            ],
-            quantity: 3,
-            price: jsonData["price"].toDouble() + 20
-        ),
-        ItemVariation(
-            measurements: [
-              Measurement(value: "3", unit: "GB"),
-              Measurement(value: "15", unit: "inch"),
-              Measurement(value: "Blue"),
-            ],
-            quantity: 5,
-            price: jsonData["price"].toDouble() + 20
-        )
-      ],
-    );
-    return itemData;
   }
 }

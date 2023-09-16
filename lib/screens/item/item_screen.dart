@@ -34,7 +34,7 @@ class _ItemScreenState extends State<ItemScreen> {
 
   Future<Item> fetchData() async {
     final itemService = ItemService();
-    final itemData = await itemService.fetchItemByIdStatic(widget.item.id);
+    final itemData = await itemService.fetchItemById(widget.item.id);
     return itemData;
   }
   Future<void> fetchOtherData() async {
@@ -85,9 +85,9 @@ class _ItemScreenState extends State<ItemScreen> {
             if (snapshot.hasData) {
               return buildItemScreenBody(snapshot.data!);
             } else if (snapshot.hasError) {
-              return Text("${snapshot.error}");
+              return Center(child: Text("${snapshot.error}"));
             }
-            return const CircularProgressIndicator();
+            return const Center(child: CircularProgressIndicator());
           },
         ));
   }

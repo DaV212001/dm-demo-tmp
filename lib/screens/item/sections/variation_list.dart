@@ -1,6 +1,7 @@
 import 'package:e_commerce/components/header.dart';
 import 'package:e_commerce/models/item_type.dart';
 import 'package:e_commerce/models/item_variation.dart';
+import 'package:e_commerce/models/measurement.dart';
 import 'package:e_commerce/screens/item/components/variation_radio_group.dart';
 import 'package:flutter/material.dart';
 
@@ -13,20 +14,19 @@ class VariationList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final int maxLength = itemVariations[0].measurements.length;
-
-    // Create a list to store unique values for each index
-    List<List<dynamic>> uniqueValuesLists = List.generate(maxLength, (_) => []);
-
-    // Iterate through itemVariations to collect unique values
+    final int maxLength = itemVariations.isEmpty ? 0 : itemVariations[0].measurements.length;
+    // Create a list to store unique measurements for each index
+    List<List<Measurement>> uniqueMeasurementsLists = List.generate(maxLength, (_) => []);
+    // Iterate through itemVariations to collect unique measurements
     for (var itemVariation in itemVariations) {
       for (int i = 0; i < itemVariation.measurements.length; i++) {
-        dynamic value = itemVariation.measurements[i].value;
-        if (!uniqueValuesLists[i].contains(value)) {
-          uniqueValuesLists[i].add(value);
+        Measurement measurement = itemVariation.measurements[i];
+        if (!uniqueMeasurementsLists[i].contains(measurement)) {
+          uniqueMeasurementsLists[i].add(measurement);
         }
       }
     }
+    List<Measurement> selected = itemVariations[0].measurements;
 
     return Column(
       children: [
@@ -40,7 +40,10 @@ class VariationList extends StatelessWidget {
                 padding: const EdgeInsets.only(bottom: 10),
                 child: VariationRadioGroup(
                   variationField: itemType.variationFields[index],
-                  values: uniqueValuesLists[index],
+                  values: uniqueMeasurementsLists[index],
+                  onValueChanged: (selectedValue) {
+                     selected[index] = selectedValue!;
+                  }
                 ),
               );
             }),

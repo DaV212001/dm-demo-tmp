@@ -1,24 +1,25 @@
 
+import 'package:e_commerce/models/measurement.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
 
 class VariationRadioGroup extends StatefulWidget {
   final String variationField;
-  final List<dynamic> values;
+  final List<Measurement> values;
+  final Function(Measurement?) onValueChanged;
 
   const VariationRadioGroup(
-      {super.key, required this.variationField, required this.values});
+      {super.key, required this.variationField, required this.values, required this.onValueChanged});
 
   @override
   State<VariationRadioGroup> createState() => _VariationRadioGroupState();
 }
 
 class _VariationRadioGroupState extends State<VariationRadioGroup> {
-  String? selectedButton;
-
   @override
   Widget build(BuildContext context) {
+    Measurement selectedButton = widget.values[0];
     return Column(children: [
       Padding(
         padding: EdgeInsets.only(
@@ -46,8 +47,9 @@ class _VariationRadioGroupState extends State<VariationRadioGroup> {
             return GestureDetector(
               onTap: () {
                 setState(() {
-                  selectedButton = value.toString();
+                  selectedButton = value;
                 });
+                widget.onValueChanged(selectedButton);
               },
               child: Container(
                 margin: const EdgeInsets.symmetric(horizontal: 8.0),
@@ -59,7 +61,7 @@ class _VariationRadioGroupState extends State<VariationRadioGroup> {
                     width: 1.0,
                     color: AppColors.primary,
                   ),
-                  color: value.toString() == selectedButton
+                  color: value == selectedButton
                       ? AppColors.primary
                       : AppColors.card,
                 ),
@@ -67,7 +69,7 @@ class _VariationRadioGroupState extends State<VariationRadioGroup> {
                   child: Text(
                     value.toString(),
                     style: TextStyle(
-                        color: value.toString() == selectedButton
+                        color: value == selectedButton
                             ? Colors.white
                             : AppColors.primary,
                         fontSize: ScreenUtils.isTablet(context) ? 17 : 15),
