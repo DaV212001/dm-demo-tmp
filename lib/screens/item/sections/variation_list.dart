@@ -18,27 +18,26 @@ class VariationList extends StatefulWidget {
 
 class _VariationListState extends State<VariationList> {
   late List<List<Measurement>> uniqueMeasurementsLists;
-  late int sharedSelectedIndex; // Shared index among radio groups
+  late List<Measurement?> selectedMeasurements;
 
   @override
   void initState() {
     super.initState();
     // Initialize unique measurements lists
-    final int maxLength =
-    widget.itemVariations.isEmpty ? 0 : widget.itemVariations[0].measurements.length;
+    final int maxLength = widget.itemType.variationFields.length;
     uniqueMeasurementsLists = List.generate(maxLength, (_) => []);
 
     for (var itemVariation in widget.itemVariations) {
       for (int i = 0; i < itemVariation.measurements.length; i++) {
         Measurement measurement = itemVariation.measurements[i];
-        // if (!uniqueMeasurementsLists[i].contains(measurement)) {
+        if (!uniqueMeasurementsLists[i].contains(measurement)) {
           uniqueMeasurementsLists[i].add(measurement);
-        // }
+        }
       }
     }
-
-    sharedSelectedIndex = 0; // Initialize shared index
+    selectedMeasurements = List<Measurement?>.generate(maxLength, (_) => null);
   }
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -54,10 +53,10 @@ class _VariationListState extends State<VariationList> {
                 child: VariationRadioGroup(
                   variationField: widget.itemType.variationFields[index],
                   values: uniqueMeasurementsLists[index],
-                  sharedSelectedIndex: sharedSelectedIndex, // Pass shared index
-                  onIndexChanged: (int newIndex) {
+                  onChanged: (Measurement measurement) {
                     setState(() {
-                      sharedSelectedIndex = newIndex; // Update shared index
+                      selectedMeasurements[index] = measurement;
+                      print(selectedMeasurements);
                     });
                   },
                 ),

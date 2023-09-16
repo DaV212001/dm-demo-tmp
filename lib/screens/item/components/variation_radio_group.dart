@@ -1,3 +1,4 @@
+
 import 'package:e_commerce/models/measurement.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
@@ -6,23 +7,18 @@ import 'package:flutter/material.dart';
 class VariationRadioGroup extends StatefulWidget {
   final String variationField;
   final List<Measurement> values;
-  final int sharedSelectedIndex; // Shared selected index
-  final ValueChanged<int> onIndexChanged; // Callback when index changes
+  final ValueChanged<Measurement> onChanged;
 
   const VariationRadioGroup(
-      {super.key,
-      required this.variationField,
-      required this.values,
-      required this.sharedSelectedIndex,
-      required this.onIndexChanged});
+      {super.key, required this.variationField, required this.values, required this.onChanged});
 
   @override
   State<VariationRadioGroup> createState() => _VariationRadioGroupState();
 }
 
 class _VariationRadioGroupState extends State<VariationRadioGroup> {
-  Measurement? selectedButton;
 
+  Measurement? selectedButton;
   @override
   Widget build(BuildContext context) {
     return Column(children: [
@@ -48,12 +44,13 @@ class _VariationRadioGroupState extends State<VariationRadioGroup> {
         height: 40, // Adjust the height as needed
         child: ListView(
           scrollDirection: Axis.horizontal,
-          children: List.generate(widget.values.length, (index) {
-            final Measurement value = widget.values[index];
-            final bool isSelected = index == widget.sharedSelectedIndex;
+          children: widget.values.map((value) {
             return GestureDetector(
               onTap: () {
-                widget.onIndexChanged(index); // Notify parent about the index change
+                widget.onChanged(value);
+                setState(() {
+                  selectedButton = value;
+                });
               },
               child: Container(
                 margin: const EdgeInsets.symmetric(horizontal: 8.0),
@@ -65,20 +62,19 @@ class _VariationRadioGroupState extends State<VariationRadioGroup> {
                     width: 1.0,
                     color: AppColors.primary,
                   ),
-                  color: isSelected ? AppColors.primary : AppColors.card,
+                  color: value == selectedButton ? AppColors.primary : AppColors.card,
                 ),
                 child: Center(
                   child: Text(
                     value.toString(),
                     style: TextStyle(
-                      color: isSelected ? Colors.white : AppColors.primary,
-                      fontSize: ScreenUtils.isTablet(context) ? 17 : 15,
-                    ),
+                        color: value == selectedButton ? Colors.white : AppColors.primary,
+                        fontSize: ScreenUtils.isTablet(context) ? 17 : 15),
                   ),
                 ),
               ),
             );
-          }),
+          }).toList(),
         ),
       ),
     ]);
