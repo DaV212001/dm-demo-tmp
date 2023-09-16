@@ -1,36 +1,12 @@
 import 'package:e_commerce/models/category.dart';
 import 'package:e_commerce/screens/home/components/category_carousel.dart';
-import 'package:e_commerce/services/category_service.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
 
-class ThreeCategories extends StatefulWidget {
-  const ThreeCategories({super.key});
+class ThreeCategories extends StatelessWidget {
+  final List<Category> categories;
+  const ThreeCategories({super.key, required this.categories});
 
-  @override
-  State<ThreeCategories> createState() => _ThreeCategoriesState();
-}
-
-class _ThreeCategoriesState extends State<ThreeCategories> {
-  List<Category> categories =  [];
-
-  @override
-  void initState() {
-    super.initState();
-    _fetchDataAndMapToCategory();
-  }
-
-  Future<void> _fetchDataAndMapToCategory() async {
-    try {
-      final CategoryService service = CategoryService();
-      final data = await service.fetchCategories();
-      setState(() {
-        categories = data;
-      });
-    } catch (error) {
-      print('Error: $error');
-    }
-  }
   @override
   Widget build(BuildContext context) {
     return ListView.builder(

@@ -1,37 +1,12 @@
+import 'package:e_commerce/components/header.dart';
+import 'package:e_commerce/components/item_card.dart';
 import 'package:e_commerce/models/item.dart';
-import 'package:e_commerce/services/item_service.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
-import '../../../components/item_card.dart';
-import '../../../components/header.dart';
 
-class BestDeals extends StatefulWidget {
-  const BestDeals({super.key});
-
-  @override
-  State<BestDeals> createState() => _BestDealsState();
-}
-
-class _BestDealsState extends State<BestDeals> {
-  late List<Item> items = [];
-
-  @override
-  void initState() {
-    super.initState();
-    _fetchDataAndMapToItem();
-  }
-
-  Future<void> _fetchDataAndMapToItem() async {
-    try {
-      final service = ItemService();
-      final data = await service.fetchItemsWithBestDeals();
-      setState(() {
-        items = data;
-      });
-    } catch (error) {
-      print('Error: $error');
-    }
-  }
+class BestDeals extends StatelessWidget {
+  final List<Item> items;
+  const BestDeals({super.key, required this.items});
 
   @override
   Widget build(BuildContext context) {

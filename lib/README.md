@@ -47,7 +47,8 @@ The provided README file offers a clear and concise overview of the project's di
 ##### Organizes different screens of the app.
 
         user:Contains screens related to user profiles and settings.
-            components: Contains components specifically related to the screens within the user directory. These components are meant to be used within user-related screens.
+            components: Contains components specifically related to the screens within the user directory. 
+                        These components are meant to be used within user-related screens.
                 validate_account_card.dart
             sections: Organizes sections of the post_login_user_screen.
                 validation_alert_list.dart
@@ -58,7 +59,8 @@ The provided README file offers a clear and concise overview of the project's di
             post_login_user_screen.dart
 
         home: Contains the home screen and it's parts.
-            components: Contains components specifically related to the screens within the home directory. These components are meant to be used within the home-related screens.
+            components: Contains components specifically related to the screens within the home directory. 
+                        These components are meant to be used within the home-related screens.
                 ads_carousel_item.dart
                 subcategory_card.dart
                 category_carousel.dart
@@ -71,7 +73,8 @@ The provided README file offers a clear and concise overview of the project's di
             home_screen.dart
 
         item: Contains screens related to item details.
-            components: Contains components specifically related to the screens within the item directory. These components are meant to be used within item-related screens.
+            components: Contains components specifically related to the screens within the item directory. 
+                        These components are meant to be used within item-related screens.
                 variation_radio_group.dart
                 review_card.dart
                 dropdown_card.dart
@@ -87,7 +90,8 @@ The provided README file offers a clear and concise overview of the project's di
         ###category: Contains screens related to category and subcategory displays.
             subcategory_screen.dart
             category_screen.dart
-            components: Components related to category and subcategory displays. These components are meant to be used within category-related screens.
+            components: Components related to category and subcategory displays. 
+                        These components are meant to be used within category-related screens.
                 category_side_bar_card.dart
 
         cart: Contains screens related to the shopping cart.
@@ -100,7 +104,8 @@ The provided README file offers a clear and concise overview of the project's di
             validation_screen.dart
             signup_screen0.dart
             reset_password_screen0.dart
-            components: Components related to user authentication. These components are meant to be used within auth-related screens.
+            components: Components related to user authentication. 
+                        These components are meant to be used within auth-related screens.
                 email_from_field.dart
                 custom_dropdown_form_field.dart
                 email_phone_number_form_field.dart

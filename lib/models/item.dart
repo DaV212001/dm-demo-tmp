@@ -1,19 +1,32 @@
+import 'package:e_commerce/models/item_type.dart';
+import 'package:e_commerce/models/item_variation.dart';
 
 class Item {
+  int id;
   String name;
-  String description;
-  double price;
-  double discountPrice;
-  double rating;
   String thumbnailUrl;
-  List<String> imagesUrl;
+  double? price;
+  double? rating;
+  double? discountPrice;
+  String? description;
+  int? noOfRating;
+  List<String>? imagesUrl;
+  ItemType? itemType;
+  List<ItemVariation>? itemVariations;
+  int? quantity;
 
   Item(
-      {required this.name,
-      required this.description,
-      required this.price,
-      required this.discountPrice,
-      required this.rating,
+      {
+      required this.id,
+      required this.name,
       required this.thumbnailUrl,
-      required this.imagesUrl});
+      this.price,
+      this.rating,
+      this.discountPrice,
+      this.description,
+      this.noOfRating,
+      this.imagesUrl,
+      this.itemType,
+      this.itemVariations,
+      this.quantity});
 }

@@ -1,37 +1,12 @@
 import 'package:e_commerce/components/header.dart';
 import 'package:e_commerce/components/item_card.dart';
 import 'package:e_commerce/models/item.dart';
-import 'package:e_commerce/services/item_service.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
 
-class SimilarItemsCarousel extends StatefulWidget {
-  const SimilarItemsCarousel({super.key});
-
-  @override
-  State<SimilarItemsCarousel> createState() => _SimilarItemsCarouselState();
-}
-
-class _SimilarItemsCarouselState extends State<SimilarItemsCarousel> {
-  late List<Item> items = [];
-
-  @override
-  void initState() {
-    super.initState();
-    _fetchDataAndMapToItem();
-  }
-
-  Future<void> _fetchDataAndMapToItem() async {
-    try {
-      final service = ItemService();
-      final data = await service.fetchItemsWithBestDeals();
-      setState(() {
-        items = data;
-      });
-    } catch (error) {
-      print('Error: $error');
-    }
-  }
+class SimilarItemsCarousel extends StatelessWidget {
+  final List<Item> items;
+  const SimilarItemsCarousel({super.key, required this.items});
 
   @override
   Widget build(BuildContext context) {

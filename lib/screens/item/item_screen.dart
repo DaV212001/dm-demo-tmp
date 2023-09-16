@@ -2,6 +2,7 @@ import 'package:e_commerce/components/app_bar_cart_icon.dart';
 import 'package:e_commerce/components/app_bar_search_bar.dart';
 import 'package:e_commerce/models/extra.dart';
 import 'package:e_commerce/models/item.dart';
+import 'package:e_commerce/models/review.dart';
 import 'package:e_commerce/models/variation.dart';
 import 'package:e_commerce/screens/item/sections/extra_info.dart';
 import 'package:e_commerce/screens/item/sections/image_carousel.dart';
@@ -9,6 +10,9 @@ import 'package:e_commerce/screens/item/sections/item_info.dart';
 import 'package:e_commerce/screens/item/sections/reviews.dart';
 import 'package:e_commerce/screens/item/sections/similar_items_carousel.dart';
 import 'package:e_commerce/screens/item/sections/variation_list.dart';
+import 'package:e_commerce/services/extra_service.dart';
+import 'package:e_commerce/services/item_service.dart';
+import 'package:e_commerce/services/review_service.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 
@@ -22,85 +26,93 @@ class ItemScreen extends StatefulWidget {
 }
 
 class _ItemScreenState extends State<ItemScreen> {
-  /* Later: everything for this page should be fetched here and passed down to the components
-    this includes reviews and similar items as well
-  */
-  final List<Variation> variations = [
-    Variation(
-        name: "Size",
-        values: ["35", "36", "37", "38", "39", "40", "41", "42", "43", "44"]),
-    Variation(name: "Color", values: [
-      "Green",
-      "Red",
-      "Black"
-    ], images: [
-      "assets/images/laptop.png",
-      "assets/images/laptop.png",
-      "assets/images/laptop.png"
-    ])
-  ];
-  final List<Extra> extras = [
-    Extra(
-        icon: Icons.insert_drive_file_outlined,
-        title: "Specifications",
-        description: "Brand, Express Delivery, Model",
-        body: """
-          - Size : 
-          - Brand : 
-          - Colors:"""),
-    Extra(
-        icon: Icons.local_shipping_outlined,
-        title: "Delivery Option",
-        description: "Paid Delivery for BR25",
-        body: ""),
-    Extra(
-        icon: Icons.shield_outlined,
-        title: "Services",
-        description: "Warranty Available and 7-day returns",
-        body: ""),
-    Extra(
-        icon: Icons.payment,
-        title: "Payment Option",
-        description: "Credit Card, Mobile Money, Loans, Cash",
-        body: ""),
-  ];
+  late Future<Item> item;
+  late List<Item> similarItems = [];
+  late List<Review> reviews = [];
+  late List<Extra> extras = [];
+  late List<Variation> variations = [];
+
+  Future<Item> fetchData() async {
+    final itemService = ItemService();
+    final itemData = await itemService.fetchItemById(widget.item.id);
+    return itemData;
+  }
+  Future<void> fetchOtherData() async {
+    try {
+      final itemService = ItemService();
+      final reviewService = ReviewService();
+      final extraService = ExtraService();
+      
+      final similarItemsData = await itemService.fetchItemsWithBestDeals();
+      final reviewData = await reviewService.fetchReviews();
+      final extraData = await extraService.fetchExtras();
+      setState(() {
+        similarItems = similarItemsData;
+        reviews = reviewData;
+        extras = extraData;
+      });
+    } catch (error) {
+      print('Error: $error');
+    }
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    fetchOtherData();
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        iconTheme: const IconThemeData(
-          color: AppColors.primary,
+        appBar: AppBar(
+          iconTheme: const IconThemeData(
+            color: AppColors.primary,
+          ),
+          backgroundColor: Colors.transparent,
+          elevation: 0.0,
+          title: GestureDetector(
+            onTap: () {
+              // Later go to search page
+            },
+            child: const AppBarSearchBar(),
+          ),
+          actions: const [AppBarCartIcon()],
         ),
-        backgroundColor: Colors.transparent,
-        elevation: 0.0,
-        title: GestureDetector(
-          onTap: () {
-            // Later go to search page
-            print("Tap detected++++++++++++++++++++++++++++++++");
+        body: FutureBuilder<Item>(
+          future: fetchData(),
+          builder: (context, snapshot) {
+            if (snapshot.hasData) {
+              return buildItemScreenBody(snapshot.data!);
+            } else if (snapshot.hasError) {
+              return Center(child: Text("${snapshot.error}"));
+            }
+            return const Center(child: CircularProgressIndicator());
           },
-          child: const AppBarSearchBar(),
-        ),
-        actions: const [AppBarCartIcon()],
-      ),
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            ItemInfo(
-                title: widget.item.name,
-                description: widget.item.description,
-                rating: widget.item.rating,
-                noOfRating: 30 //Later change to real data
-            ),
-            ItemImageCarousel(imageList: widget.item.imagesUrl),
-            VariationList(
-              variations: variations,
-            ),
-            OtherInfo(extras: extras),
-            const SimilarItemsCarousel(),
-            const Reviews()
-          ],
-        ),
+        ));
+  }
+
+  Widget buildItemScreenBody(Item item) {
+    return SingleChildScrollView(
+      child: Column(
+        children: [
+          ItemInfo(
+            title: item.name,
+            description: item.description!,
+            rating: item.rating!,
+            noOfRating: item.noOfRating!,
+          ),
+          ItemImageCarousel(imageList: item.imagesUrl!),
+          VariationList(
+            itemType: item.itemType!,
+            itemVariations: item.itemVariations!,
+          ),
+          OtherInfo(extras: extras),
+          SimilarItemsCarousel(items: similarItems),
+          Reviews(
+            reviews: reviews,
+          ),
+        ],
       ),
     );
   }

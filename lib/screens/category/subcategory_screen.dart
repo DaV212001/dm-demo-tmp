@@ -26,7 +26,7 @@ class _SubcategoryScreenState extends State<SubcategoryScreen> {
   Future<void> _fetchDataAndMapToItem() async {
     try {
       final service = ItemService();
-      final data = await service.fetchItemsByCategory(widget.subcategory.name);
+      final data = await service.fetchItemsForSubcategory(widget.subcategory.name);
       setState(() {
         items = data;
       });

@@ -57,12 +57,12 @@ class ItemCard extends StatelessWidget {
               ),
               Visibility(
                   visible: hasDetails,
-                  child: StarRating(rating: item.rating)
+                  child: StarRating(rating: item.rating!)
               ),
               Visibility(
                 visible: hasDetails,
                 child: Text(
-                  "ETB ${item.price.toStringAsFixed(2)}",
+                  "ETB ${item.price!.toStringAsFixed(2)}",
                   style: TextStyle(
                       color: AppColors.antiFlashWhite,
                       fontWeight: FontWeight.normal,
