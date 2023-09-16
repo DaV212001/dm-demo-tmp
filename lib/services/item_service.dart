@@ -97,14 +97,13 @@ class ItemService {
         quantity: 20,
         itemType: ItemType(
             name: jsonData["category"],
-            variationFields: ["Ram","Screen Size","Color","Cpu"]
+            variationFields: ["Ram","Screen Size","Color"]
         ),
         itemVariations: [
           ItemVariation(
               measurements: [
                 Measurement(value: "2", unit: "GB"),
                 Measurement(value: "15", unit: "inch"),
-                Measurement(value: "Gray"),
                 Measurement(value: "Gray"),
               ],
               quantity: 10,
@@ -126,6 +125,36 @@ class ItemService {
                 Measurement(value: "6", unit: "GB"),
                 Measurement(value: "10", unit: "inch"),
                 Measurement(value: "Yellow")
+              ],
+              quantity: 2,
+              price: jsonData["price"].toDouble() + 20,
+              images: images
+          ),
+          ItemVariation(
+              measurements: [
+                Measurement(value: "6", unit: "GB"),
+                Measurement(value: "10", unit: "inch"),
+                Measurement(value: "Blue")
+              ],
+              quantity: 2,
+              price: jsonData["price"].toDouble() + 20,
+              images: images
+          ),
+          ItemVariation(
+              measurements: [
+                Measurement(value: "12", unit: "GB"),
+                Measurement(value: "10", unit: "inch"),
+                Measurement(value: "Green")
+              ],
+              quantity: 2,
+              price: jsonData["price"].toDouble() + 20,
+              images: images
+          ),
+          ItemVariation(
+              measurements: [
+                Measurement(value: "1", unit: "TB"),
+                Measurement(value: "13", unit: "inch"),
+                Measurement(value: "Green")
               ],
               quantity: 2,
               price: jsonData["price"].toDouble() + 20,
