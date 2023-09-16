@@ -13,11 +13,6 @@ class AdsCarousel extends StatefulWidget {
 }
 
 class _AdsCarouselState extends State<AdsCarousel> {
-  @override
-  void initState() {
-    super.initState;
-  }
-
   List imageList = [
     {"id": 1, "image_path": 'assets/images/one.png'},
     {"id": 2, "image_path": 'assets/images/two.png'},

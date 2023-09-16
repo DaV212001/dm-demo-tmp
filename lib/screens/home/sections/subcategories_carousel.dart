@@ -1,46 +1,21 @@
 import 'package:e_commerce/components/subcategory_circular_card.dart';
 import 'package:e_commerce/models/subcategory.dart';
 import 'package:e_commerce/components/header.dart';
-import 'package:e_commerce/services/subcategory_service.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
 
-class SubcategoryCarousel extends StatefulWidget {
+class SubcategoryCarousel extends StatelessWidget {
+  final List<Subcategory> subcategories;
   const SubcategoryCarousel({
-    super.key,
+    super.key, required this.subcategories,
   });
-
-  @override
-  State<SubcategoryCarousel> createState() => _SubcategoryCarouselState();
-}
-
-class _SubcategoryCarouselState extends State<SubcategoryCarousel> {
-  late List<Subcategory> subcategories = [];
-
-  @override
-  void initState() {
-    super.initState();
-    _fetchDataAndMapToSubcategory();
-  }
-
-  Future<void> _fetchDataAndMapToSubcategory() async {
-    try {
-      final service = SubcategoryService();
-      final data = await service.fetchSubcategories();
-      setState(() {
-        subcategories = data;
-      });
-    } catch (error) {
-      print('Error: $error');
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
         const Header(title: "Categories",showMore: true,),
-        Container(
+        SizedBox(
           width: double.infinity,
           height: ScreenUtils.isTablet(context) ? 275 : 185,
           child: GridView.builder(
