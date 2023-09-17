@@ -15,6 +15,7 @@ import 'package:e_commerce/services/item_service.dart';
 import 'package:e_commerce/services/review_service.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 
 class ItemScreen extends StatefulWidget {
   final Item item;
@@ -33,9 +34,14 @@ class _ItemScreenState extends State<ItemScreen> {
   late List<Variation> variations = [];
 
   Future<Item> fetchData() async {
-    final itemService = ItemService();
-    final itemData = await itemService.fetchItemById(widget.item.id);
-    return itemData;
+    try{
+      final itemService = ItemService();
+      final itemData = await itemService.fetchItemById(widget.item.id);
+      return itemData;
+    } catch (error) {
+      print('Error: $error');
+      rethrow;
+    }
   }
   Future<void> fetchOtherData() async {
     try {
@@ -85,9 +91,14 @@ class _ItemScreenState extends State<ItemScreen> {
             if (snapshot.hasData) {
               return buildItemScreenBody(snapshot.data!);
             } else if (snapshot.hasError) {
-              return Center(child: Text("${snapshot.error}"));
+              return Center(child: Text("${snapshot.error}")); //Later make an error widget
             }
-            return const Center(child: CircularProgressIndicator());
+            return const Center(child:
+              SpinKitCubeGrid(
+                color: AppColors.primary,
+                size: 100,
+              )
+            );
           },
         ));
   }

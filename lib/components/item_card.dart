@@ -31,7 +31,7 @@ class ItemCard extends StatelessWidget {
           margin: EdgeInsets.symmetric(
               vertical: 5, horizontal: ScreenUtils.isTablet(context) ? 10 : 7),
           decoration: const BoxDecoration(
-              color: AppColors.primary,
+              color: AppColors.card,
               borderRadius: BorderRadius.all(Radius.circular(10))
           ),
           child: Column(
@@ -52,7 +52,7 @@ class ItemCard extends StatelessWidget {
                 textAlign: TextAlign.start,
                 style: TextStyle(
                   fontSize: ScreenUtils.isTablet(context) ? 20 : 13,
-                  color: Colors.white,
+                  color: AppColors.text,
                 ),
               ),
               Visibility(
@@ -64,7 +64,7 @@ class ItemCard extends StatelessWidget {
                 child: Text(
                   "ETB ${item.price!.toStringAsFixed(2)}",
                   style: TextStyle(
-                      color: AppColors.antiFlashWhite,
+                      color: AppColors.primary,
                       fontWeight: FontWeight.normal,
                       fontSize: ScreenUtils.isTablet(context) ? 20 : 13
                   ),
@@ -80,12 +80,12 @@ class ItemCard extends StatelessWidget {
 
                     },
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.card,
+                      backgroundColor: AppColors.primary,
                     ),
                     child: Text(
                       'Add to cart',
                       style: TextStyle(
-                          color: Colors.white,
+                          color: AppColors.antiFlashWhite,
                           fontWeight: FontWeight.w400,
                           fontSize: ScreenUtils.isTablet(context) ? 20 : 15
                       ),

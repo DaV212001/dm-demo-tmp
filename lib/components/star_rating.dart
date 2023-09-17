@@ -15,7 +15,7 @@ class StarRating extends StatelessWidget {
           margin: const EdgeInsets.only(right: 2),
           child: Icon(
             Icons.star,
-            color: index < roundedRating ? AppColors.star : Colors.grey[600],
+            color: index < roundedRating ? AppColors.secondary : Colors.grey[600],
             size: ScreenUtils.isTablet(context) ? 20 : 15.0,
           ),
         );

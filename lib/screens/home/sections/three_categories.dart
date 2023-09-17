@@ -13,7 +13,7 @@ class ThreeCategories extends StatelessWidget {
         shrinkWrap: true,
         physics: const NeverScrollableScrollPhysics(),
         itemCount: categories.length,
-        itemExtent: ScreenUtils.isTablet(context) ? 210 :200,
+        itemExtent: ScreenUtils.isTablet(context) ? 280 : 200,
         itemBuilder: (BuildContext context, int index) {
           return CategoryCarousel(category: categories[index]);
         }

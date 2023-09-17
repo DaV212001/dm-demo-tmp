@@ -1,6 +1,5 @@
-import 'package:e_commerce/screens/home/components/subcategory_card.dart';
+import 'package:e_commerce/screens/category/components/subcategory_card.dart';
 import 'package:e_commerce/models/category.dart';
-import 'package:e_commerce/models/subcategory.dart';
 import 'package:e_commerce/components/header.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
@@ -21,20 +20,17 @@ class _CategoryCarouselState extends State<CategoryCarousel> {
       children: [
         Header(title: widget.category.name, showMore: true),
         SizedBox(
-          height: 150,
+          height: ScreenUtils.isTablet(context) ? 200 : 150,
           width: double.infinity,
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
             itemCount: widget.category.subcategories.length,
-            itemExtent: ScreenUtils.isTablet(context) ? 175 : 160,
+            itemExtent: ScreenUtils.isTablet(context) ? 210 : 165,
             itemBuilder: (BuildContext context, int index) {
               return Container(
                   margin: const EdgeInsets.symmetric(horizontal: 5),
                   child: SubcategoryCard(
-                    subcategory: Subcategory(
-                      name: widget.category.subcategories[index],
-                      imageUrl: "",
-                    ),
+                    subcategory: widget.category.subcategories[index]
                   ));
             },
           ),

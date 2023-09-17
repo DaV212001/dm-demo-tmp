@@ -1,55 +1,67 @@
 import 'package:e_commerce/models/category.dart';
 
+import '../models/subcategory.dart';
+
 class CategoryService {
-  Future<List<Category>> fetchCategories() async{
+  Future<List<Category>> fetchCategories() async {
     List<dynamic> jsonData = [
       {
         "name": "Electronics",
         "image": "assets/images/laptop.png",
-        "subcategories": ["laptops", "smartphones"]
+        "subcategories": [
+          {"name": "laptops", "image": ""},
+          {"name": "smartphones", "image": ""}
+        ]
       },
       {
         "name": "Fashion",
         "image": "assets/images/laptop.png",
         "subcategories": [
-          "fragrances",
-          "tops",
-          "womens-dresses",
-          "womens-shoes",
-          "mens-shirts",
-          "mens-shoes",
-          "mens-watches",
-          "womens-watches",
-          "womens-bags",
-          "womens-jewellery",
-          "sunglasses"
+          {"name": "fragrances", "image": ""},
+          {"name": "tops", "image": ""},
+          {"name": "fragrances", "image": ""},
+          {"name": "womens-dresses", "image": ""},
+          {"name": "womens-shoes", "image": ""},
+          {"name": "mens-shirts", "image": ""},
+          {"name": "mens-shoes", "image": ""},
+          {"name": "mens-watches", "image": ""},
+          {"name": "womens-watches", "image": ""},
+          {"name": "womens-bags", "image": ""},
+          {"name": "womens-jewellery", "image": ""},
+          {"name": "sunglasses", "image": ""},
         ]
       },
       {
         "name": "Baby Kids and Toys (Others)",
         "image": "assets/images/laptop.png",
         "subcategories": [
-          "fragrances",
-          "skincare",
-          "groceries",
-          "home-decoration",
-          "furniture",
-          "sunglasses",
-          "automotive",
-          "motorcycle",
-          "lighting"
+          {"name": "groceries", "image": ""},
+          {"name": "home-decoration", "image": ""},
+          {"name": "furniture", "image": ""},
+          {"name": "sunglasses", "image": ""},
+          {"name": "automotive", "image": ""},
+          {"name": "motorcycle", "image": ""},
+          {"name": "lighting", "image": ""},
         ]
       }
     ];
-    await Future.delayed(const Duration(seconds: 2)); // just to simulate fetching time
+    await Future.delayed(
+        const Duration(seconds: 1)); // just to simulate fetching time
 
     final List<Category> listOfCategories = jsonData.map((category) {
       return Category(
         name: category["name"],
-        subcategories: category["subcategories"],
-        image: category["image"]
+        image: category["image"],
+        subcategories: (category["subcategories"] as List<dynamic>)
+            .map((subcategoryData) => Subcategory(
+                  name: subcategoryData["name"],
+                  imageUrl:
+                      "assets/images/laptop.png", //Later  Replace with the actual image URL
+                ))
+            .toList(),
       );
     }).toList();
+
     return listOfCategories;
   }
 }

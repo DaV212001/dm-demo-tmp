@@ -61,7 +61,7 @@ class _ItemImageCarouselState extends State<ItemImageCarousel> {
                       borderRadius: BorderRadius.circular(10),
                       color: _currentIndex == index
                           ? AppColors.primary
-                          : AppColors.greyDarker,
+                          : AppColors.secondary,
                     ),
                   );
                 }).toList(),
