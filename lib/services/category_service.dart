@@ -41,7 +41,7 @@ class CategoryService {
         ]
       }
     ];
-    await Future.delayed(const Duration(seconds: 2)); // just to simulate fetching time
+    await Future.delayed(const Duration(seconds: 1)); // just to simulate fetching time
 
     final List<Category> listOfCategories = jsonData.map((category) {
       return Category(
