@@ -30,16 +30,15 @@ class SubcategoryCard extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
-            Container(
-              padding: const EdgeInsets.all(5),
-              decoration: const BoxDecoration(
-                borderRadius: BorderRadius.all(Radius.circular(10)),
-                color: AppColors.card,
-              ),
-              child: Icon(
-                subcategory.icon,
-                color: Colors.white,
-                size: 35,
+            SizedBox(
+              height: ScreenUtils.isTablet(context) ? 120 : 100,
+              // decoration: const BoxDecoration(
+              //   borderRadius: BorderRadius.all(Radius.circular(10)),
+              //   color: AppColors.card,
+              // ),
+              child: Image.asset( //Later use network url
+                subcategory.imageUrl,
+                fit: BoxFit.contain,
               ),
             ),
             Text(

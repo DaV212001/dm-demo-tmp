@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:e_commerce/components/app_bar_cart_icon.dart';
 import 'package:e_commerce/components/app_bar_search_bar.dart';
 import 'package:e_commerce/screens/category/components/category_side_bar_card.dart';
-import 'package:e_commerce/components/subcategory_circular_card.dart';
+import 'package:e_commerce/screens/category/components/subcategory_circular_card.dart';
 import 'package:e_commerce/models/category.dart';
 import 'package:e_commerce/models/subcategory.dart';
 import 'package:e_commerce/services/category_service.dart';
@@ -102,9 +102,8 @@ class _CategoryScreenState extends State<CategoryScreen> {
                 itemBuilder: (context, j){
                   return SubcategoryCircularCard(
                     subcategory:Subcategory(
-                        name:  categories[selectedIndex]!.subcategories[j]!,
+                        name:  categories[selectedIndex]!.subcategories[j].name!,
                         imageUrl: "assets/images/laptop.png",
-                        icon: Icons.image
                     ),
                   );
                 }),
