@@ -37,6 +37,12 @@ class _SubcategoryScreenState extends State<SubcategoryScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final double desiredItemWidth = ScreenUtils.isTablet(context) ? 250 : 150;
+    final double desiredItemHeight = ScreenUtils.isTablet(context) ? 300: 200;
+    final double screenWidth = ScreenUtils.width(context);
+
+    final int crossAxisCount = (screenWidth / desiredItemWidth).floor();
+    final double childAspectRatio = desiredItemWidth / desiredItemHeight;
     return Scaffold(
       appBar: AppBar(
         iconTheme: const IconThemeData(
@@ -55,8 +61,8 @@ class _SubcategoryScreenState extends State<SubcategoryScreen> {
       ),
       body: GridView.builder(
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          childAspectRatio: ScreenUtils.isTablet(context) ? 0.84 : 0.75,
-          crossAxisCount: ScreenUtils.isTablet(context) ? 3 : 2,
+          crossAxisCount: crossAxisCount,
+          childAspectRatio: childAspectRatio,
           mainAxisSpacing: ScreenUtils.isTablet(context) ? 5 : 0,
         ),
         itemCount: items.length,

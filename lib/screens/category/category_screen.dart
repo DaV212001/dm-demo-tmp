@@ -47,6 +47,12 @@ class _CategoryScreenState extends State<CategoryScreen> {
 
   @override
   Widget build(BuildContext context) {
+    const double desiredItemWidth = 150;
+    const double desiredItemHeight = 150;
+    final double screenWidth = ScreenUtils.width(context);
+
+    final int crossAxisCount = (screenWidth / desiredItemWidth).floor();
+    final double childAspectRatio = desiredItemWidth / desiredItemHeight;
 
     return Scaffold(
       appBar: AppBar(
@@ -98,7 +104,11 @@ class _CategoryScreenState extends State<CategoryScreen> {
           child: tapped == true? Expanded(
             child: GridView.builder(
                 itemCount: categories[selectedIndex]!.subcategories!.length!,
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 2),
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: crossAxisCount,
+                  childAspectRatio: childAspectRatio,
+                  mainAxisSpacing: ScreenUtils.isTablet(context) ? 3 : 0,
+                ),
                 itemBuilder: (context, j){
                   return SubcategoryCircularCard(
                     subcategory:Subcategory(
