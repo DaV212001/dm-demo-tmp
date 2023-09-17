@@ -5,57 +5,61 @@ import 'package:e_commerce/screens/home/sections/custom_search_bar.dart';
 import 'package:e_commerce/screens/home/sections/three_categories.dart';
 import 'package:e_commerce/services/category_service.dart';
 import 'package:e_commerce/services/item_service.dart';
+import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
-  @override
-  State<HomeScreen> createState() => _HomeScreenState();
+  @override State<HomeScreen> createState() => _HomeScreenState();
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  late List<Item> bestDealItems = [];
-  late List<Category> categories = [];
+  Future? _future;
 
-  @override
-  void initState() {
+  @override void initState() {
     super.initState();
-    fetchData();
+    _future = fetchData();
   }
 
-  Future<void> fetchData() async {
+  Future<dynamic> fetchData() async {
     try {
       final itemService = ItemService();
       final categoryService = CategoryService();
-
       final itemData = await itemService.fetchItemsWithBestDeals();
       final categoryData = await categoryService.fetchCategories();
-
-      setState(() {
-        bestDealItems = itemData;
-        categories = categoryData;
-      });
+      print("data fetched");
+      return [itemData, categoryData];
     } catch (error) {
       print('Error: $error');
+      rethrow;
     }
   }
 
-  @override
-  Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      child: Column(
-        children: [
-          // const AdsCarousel(),
-          CustomSearchBar(),
-          BestDeals(
-            items: bestDealItems,
-          ),
-          ThreeCategories(
-            categories: categories,
-          ),
-        ],
-      ),
-    );
+  @override Widget build(BuildContext context) {
+    return FutureBuilder(
+        future: _future, builder: (context, AsyncSnapshot<dynamic> snapshot) {
+      if (snapshot.connectionState == ConnectionState.waiting) {
+        return const Center(
+            child: SpinKitCubeGrid(
+              color: AppColors.primary,
+              size: 100,
+            ));
+      }
+      if (snapshot.hasError) {
+        return Center(child: Text("${snapshot.error}")); //Later make an error widget
+      }
+       return buildHomePage(snapshot.data[0] as List<Item>, snapshot.data[1] as List<Category>);
+    });
+  }
+
+  Widget buildHomePage(List<Item> bestDealItems, List<Category> categories) {
+    return SingleChildScrollView(child: Column(children: [
+      // const AdsCarousel(),
+      CustomSearchBar(),
+      BestDeals(items: bestDealItems,),
+      ThreeCategories(categories: categories,),
+    ],),);
   }
 }
