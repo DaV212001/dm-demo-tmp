@@ -52,7 +52,6 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
     CategoryScreen(), //Category Page
     const CartScreen(),//Cart Page
     PostLoginUserScreen()
-
   ];
  final loggedOutScreens = [
    const HomeScreen(), //Home Page

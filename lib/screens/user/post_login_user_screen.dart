@@ -4,6 +4,7 @@ import 'package:e_commerce/screens/user/sections/personal_details.dart';
 import 'package:e_commerce/screens/user/sections/route_list.dart';
 import 'package:e_commerce/screens/user/sections/user_screen_header.dart';
 import 'package:e_commerce/screens/user/sections/validation_alert_list.dart';
+import 'package:e_commerce/services/user_service.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -28,6 +29,7 @@ class _PostLoginUserScreenState extends State<PostLoginUserScreen> {
 //     });
 //     print(r);
 // }   // *****************  This code will be executed when the real api is done do not delete it*****************
+
 
   @override
   Widget build(BuildContext context) {
