@@ -23,7 +23,7 @@ class SubcategoryCard extends StatelessWidget {
         padding:  EdgeInsets.symmetric(vertical: 5, horizontal: ScreenUtils.isTablet(context) ? 15 : 7),
         decoration: const BoxDecoration(
           borderRadius: BorderRadius.all(Radius.circular(10)),
-          color: AppColors.primary,
+          color: AppColors.card,
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -46,7 +46,7 @@ class SubcategoryCard extends StatelessWidget {
               textAlign: TextAlign.start,
               style:  TextStyle(
                 fontSize: ScreenUtils.isTablet(context) ? 20 : 12,
-                color: Colors.white,
+                color: AppColors.text,
                 fontWeight: FontWeight.w500
               ),
             ),

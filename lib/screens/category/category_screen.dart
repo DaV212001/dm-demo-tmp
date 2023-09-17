@@ -68,7 +68,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
             width: 120,
             height: double.infinity,
             decoration: const BoxDecoration(
-              color: AppColors.antiFlashWhite
+              color: AppColors.card
             ),
             child: ListView.builder(
                 scrollDirection: Axis.vertical,

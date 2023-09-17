@@ -68,7 +68,7 @@ class _VariationRadioGroupState extends State<VariationRadioGroup> {
                   child: Text(
                     value.toString(),
                     style: TextStyle(
-                        color: value == selectedButton ? Colors.white : AppColors.primary,
+                        color: value == selectedButton ? AppColors.secondary : AppColors.primary,
                         fontSize: ScreenUtils.isTablet(context) ? 17 : 15),
                   ),
                 ),
