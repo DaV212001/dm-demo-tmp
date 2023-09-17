@@ -4,19 +4,28 @@ import 'package:e_commerce/models/ads.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 class AdsService{
-  var i;
-  // Future<Ads> getApiData()async{
-  //   var uri = Uri.parse("https://api.unsplash.com/photos/?per_page=6&client_id=VcUQBBxNVlkYUw-WPc1p2NWFPdKzyL3dylu4kZjw-Ck");
-  //   final res = await http.get(uri);
-  //   final body = res.body;
-  //   final json = jsonDecode(body);
-  //   final result = json;
-  //   final transformation = result.map((e){
-  //     return Ads(
-  //         full: e["full"]
-  //     );
-  //   }).toList();
-  //   return transformation;
-  // }
+  late Map listOfHits;
+  late List listOfImage;
+  late PhotosModel model;
+  Future<List<PhotosModel>> getApiImage() async {
+    var url = Uri.parse("https://pixabay.com/api/?key=39484012-a743ede62ecceaaa82c68aed9&q=yellow+flowers&image_type=photo");
+    final res = await http.get(url);
+    listOfHits = json.decode(res.body);
+    listOfImage = listOfHits['hits'];
+
+    final List<PhotosModel> listOfImages = listOfImage.map((image) {
+      return PhotosModel(
+          largeImageURL: image['largeImageURL']
+      );
+    }).toList();
+    // print("====RESPONSE@@@@@@@@@@22==========================${listOfImages}==============================================");
+
+    return listOfImages;
+
+    print("====RESPONSE222222222==========================${listOfImages[0]}==============================================");
+  }
+
+
 
 }
+

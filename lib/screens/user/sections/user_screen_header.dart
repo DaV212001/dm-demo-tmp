@@ -1,8 +1,15 @@
+import 'package:e_commerce/services/user_service.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 
-class UserScreenHeader extends StatelessWidget {
-  const UserScreenHeader({super.key});
+class UserScreenHeader extends StatefulWidget {
+  UserScreenHeader({super.key});
+
+  @override
+  State<UserScreenHeader> createState() => _UserScreenHeaderState();
+}
+
+class _UserScreenHeaderState extends State<UserScreenHeader> {
 
   @override
   Widget build(BuildContext context) {
@@ -22,3 +29,4 @@ class UserScreenHeader extends StatelessWidget {
     ;
   }
 }
+

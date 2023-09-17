@@ -52,7 +52,7 @@ class _PostLoginUserScreenState extends State<PostLoginUserScreen> {
         backgroundColor: const Color(0xFFffffff),
         body: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 17),
-            child: ListView(scrollDirection: Axis.vertical, children: const [
+            child: ListView(scrollDirection: Axis.vertical, children: [
               UserScreenHeader(),
               SizedBox(height: 30),
               ValidationAlertList(),

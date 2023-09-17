@@ -1,4 +1,6 @@
-class Ads{
-  String full;
-  Ads({required this.full});
+class PhotosModel{
+  String largeImageURL;
+
+  PhotosModel({required this.largeImageURL});
+
 }
