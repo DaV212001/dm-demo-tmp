@@ -4,6 +4,8 @@ import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 
+import '../../../models/ads.dart';
+
 class AdsCarouselItem extends StatefulWidget {
   var i;
 
@@ -14,52 +16,37 @@ class AdsCarouselItem extends StatefulWidget {
 }
 
 class _AdsCarouselItemState extends State<AdsCarouselItem> {
-  var urlImages;
-  AdsService service = AdsService();
+  List<PhotosModel> images =  [];
 
+  Future<void> fetchImages() async {
+    try {
+      final AdsService service = AdsService();
+      final data = await service.getApiImage();
+      setState(() {
+        images = data;
+      });
+    } catch (error) {
+      print('Error: $error');
+    }
+  }
   @override
   void initState() {
-    service.getApiData();
-    // fetchData();
-    getApiData();
+    fetchImages();
     super.initState();
   }
 
-  void getApiData() async {
-    var url = Uri.parse(
-        "https://api.unsplash.com/photos/?per_page=6&client_id=VcUQBBxNVlkYUw-WPc1p2NWFPdKzyL3dylu4kZjw-Ck");
-    final res = await http.get(url);
-    setState(() {
-      urlImages = jsonDecode(res.body);
-    });
-  }
-  late Map mapResponse;
-  late List lisofImage;
-  Future fetchData()async
-  {
-    var url = Uri.parse('https://www.thegrowingdeveloper.org/apiview?id=2');
-    http.Response response;
-    response = await http.get(Uri.parse('https://www.thegrowingdeveloper.org/apiview?id=2'));
-    if(response.statusCode ==2){
-      setState(() {
-        mapResponse = json.decode(response.body);
-        lisofImage = mapResponse['facts'];
-        print("FAACTS====================   ${lisofImage}    S====================");
-        print("FAACTS====================    ${lisofImage[0]['image_url']}  S====================");
-      });
-    }
-  }  @override
+  @override
   Widget build(BuildContext context) {
 
     return Center(
-      child: urlImages == null
+      child: images == null
           ? const CircularProgressIndicator(
               color: AppColors.primary,
             )
           : Container(
               decoration: BoxDecoration(
                   image: DecorationImage(
-                      image: NetworkImage(urlImages[widget.i]['urls']['full']),
+                      image: NetworkImage(images[widget.i].largeImageURL),
                       fit: BoxFit.cover))),
     );
   }

@@ -5,7 +5,8 @@ import 'package:http/http.dart' as http;
 
 class UserService{
   User sendUser = User();
-  Future<http.Response?> registeration(User user) async{
+  late Map<String, dynamic> userMap;
+  Future<Map<String, dynamic>> registeration(User user) async{
 
     var res = await http.post(
         Uri.https("reqres.in", "api/users"),
@@ -17,13 +18,18 @@ class UserService{
     User newUser = User();
     print("new====res.body====${res.body}====res.body====new");
     var r = json.decode(res.body);
-    // user = r;
+    userMap = Map<String, dynamic>.of(r);
+    print("new====userMap====${userMap}====userMap====new");
     newUser = User.fromJson(r);
     sendUser = newUser;
-    return res;
+    print("new====newUser====${newUser}====res.body====new");
+    return userMap;
   }
   User getUser(){
     return sendUser;
+  }
+  Map<String, dynamic> getMappedUser(){
+    return userMap;
   }
 }
 

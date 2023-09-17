@@ -1,19 +1,6 @@
-class Ads{
-  String full;
-  Ads({required this.full});
-}
 class PhotosModel{
-  String? id;
-  String? createdAt;
-  String? color;
-  Map<String, dynamic>? urls;
+  String largeImageURL;
 
-  PhotosModel({this.id, this.createdAt, this.color, this.urls});
-  PhotosModel.fromJson(Map<String, dynamic> json){
-    id = json['id'];
-    createdAt = json['created_at'];
-    color = json['color'];
-    urls = json['urls'];
-  }
+  PhotosModel({required this.largeImageURL});
 
 }
