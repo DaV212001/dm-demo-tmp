@@ -1,5 +1,6 @@
 import 'package:e_commerce/models/category.dart';
 import 'package:e_commerce/models/item.dart';
+import 'package:e_commerce/screens/home/sections/ads_carousel.dart';
 import 'package:e_commerce/screens/home/sections/best_deals.dart';
 import 'package:e_commerce/screens/home/sections/custom_search_bar.dart';
 import 'package:e_commerce/screens/home/sections/three_categories.dart';
@@ -56,7 +57,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget buildHomePage(List<Item> bestDealItems, List<Category> categories) {
     return SingleChildScrollView(child: Column(children: [
-      // const AdsCarousel(),
+      const AdsCarousel(),
       CustomSearchBar(),
       BestDeals(items: bestDealItems,),
       ThreeCategories(categories: categories,),
