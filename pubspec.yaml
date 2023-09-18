@@ -108,4 +108,7 @@ flutter:
     - assets/images/
     - assets/logo/
     - assets/splash_screens/
+    - assets/splash_screens/splash_screen0.png
+    - assets/splash_screens/splash_screen1.png
+    - assets/splash_screens/splash_screen2.png
 

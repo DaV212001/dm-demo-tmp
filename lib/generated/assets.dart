@@ -2,6 +2,9 @@
 class Assets {
   Assets._();
 
+  static const String assetsSplashScreensSplashScreen0 = 'assets/splash_screens/splash_screen0.png';
+  static const String assetsSplashScreensSplashScreen1 = 'assets/splash_screens/splash_screen1.png';
+  static const String assetsSplashScreensSplashScreen2 = 'assets/splash_screens/splash_screen2.png';
   static const String fontsFontPlaceholder = 'assets/fonts/font_placeholder';
   static const String iconsIconPlaceholder = 'assets/icons/icon_placeholder';
   static const String imagesLaptop = 'assets/images/laptop.png';
