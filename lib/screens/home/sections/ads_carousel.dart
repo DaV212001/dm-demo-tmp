@@ -17,30 +17,27 @@ class _AdsCarouselState extends State<AdsCarousel> {
   bool? fetched;
   @override
   void initState() {
-    fetchImages();;
+    //fetchImages();;
     super.initState;
   }
   List<PhotosModel> images =  [];
 
-  Future<void> fetchImages() async {
-    try {
-      final AdsService service = AdsService();
-      final data = await service.getApiImage();
-      setState(() {
-        fetched = true;
-        images = data;
-      });
-    } catch (error) {
-      print('Error: $error');
-    }
-  }
+  // Future<void> fetchImages() async {
+  //   try {
+  //     final AdsService service = AdsService();
+  //     final data = await service.getApiImage();
+  //     setState(() {
+  //       fetched = true;
+  //       images = data;
+  //     });
+  //   } catch (error) {
+  //     print('Error: $error');
+  //   }
+  // }
   List imageList = [
-    {"id": 1, "image_path": 'assets/images/one.png'},
-    {"id": 2, "image_path": 'assets/images/two.png'},
-    {"id": 3, "image_path": 'assets/images/three.png'},
-    {"id": 4, "image_path": 'assets/images/four.png'},
-    {"id": 5, "image_path": 'assets/images/five.png'},
-    {"id": 6, "image_path": 'assets/images/six.png'},
+    {"id": 1, "image_path": 'assets/images/MERKATO_WEB_09.png'},
+    {"id": 2, "image_path": 'assets/images/MERKATO_WEB_10.png'},
+    {"id": 3, "image_path": 'assets/images/MERKATO_WEB_11.png'}
   ];
 
   final CarouselController carouselController = CarouselController();
@@ -56,22 +53,15 @@ class _AdsCarouselState extends State<AdsCarousel> {
               print(currentIndex);
             },
             child: CarouselSlider(
-              items:  images.map(
-
-                (e) {
-                  return Center(
-                    child: fetched == false
-                        ? const CircularProgressIndicator(
-                      color: AppColors.primary,
-                    )
-                        : Container(
-                        decoration: BoxDecoration(
-                            image: DecorationImage(
-                                image: NetworkImage(e.largeImageURL),
-                                fit: BoxFit.cover))),
-                  );
-                },
-              ).toList(),
+              items:  imageList
+                  .map(
+                    (item) => Image.asset(
+                  item['image_path'],
+                  fit: BoxFit.contain,
+                  width: double.infinity,
+                ),
+              )
+                  .toList(),
               carouselController: carouselController,
               options: CarouselOptions(
                 scrollPhysics: const BouncingScrollPhysics(),
