@@ -1,8 +1,9 @@
 import 'package:carousel_slider/carousel_slider.dart';
-import 'package:e_commerce/screens/home/components/ads_carousel_item.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 
+import '../../../models/ads.dart';
+import '../../../services/ads_service.dart';
 import '../../cart/cart_screen.dart';
 
 class AdsCarousel extends StatefulWidget {
@@ -13,6 +14,26 @@ class AdsCarousel extends StatefulWidget {
 }
 
 class _AdsCarouselState extends State<AdsCarousel> {
+  bool? fetched;
+  @override
+  void initState() {
+    fetchImages();;
+    super.initState;
+  }
+  List<PhotosModel> images =  [];
+
+  Future<void> fetchImages() async {
+    try {
+      final AdsService service = AdsService();
+      final data = await service.getApiImage();
+      setState(() {
+        fetched = true;
+        images = data;
+      });
+    } catch (error) {
+      print('Error: $error');
+    }
+  }
   List imageList = [
     {"id": 1, "image_path": 'assets/images/one.png'},
     {"id": 2, "image_path": 'assets/images/two.png'},
@@ -35,14 +56,22 @@ class _AdsCarouselState extends State<AdsCarousel> {
               print(currentIndex);
             },
             child: CarouselSlider(
-              items: [
-                AdsCarouselItem(i: 0),
-                AdsCarouselItem(i: 1),
-                AdsCarouselItem(i: 2),
-                AdsCarouselItem(i: 3),
-                AdsCarouselItem(i: 4),
-                AdsCarouselItem(i: 5)
-              ],
+              items:  images.map(
+
+                (e) {
+                  return Center(
+                    child: fetched == false
+                        ? const CircularProgressIndicator(
+                      color: AppColors.primary,
+                    )
+                        : Container(
+                        decoration: BoxDecoration(
+                            image: DecorationImage(
+                                image: NetworkImage(e.largeImageURL),
+                                fit: BoxFit.cover))),
+                  );
+                },
+              ).toList(),
               carouselController: carouselController,
               options: CarouselOptions(
                 scrollPhysics: const BouncingScrollPhysics(),
