@@ -4,7 +4,7 @@ import 'package:e_commerce/screens/main_layout_screen.dart';
 import 'package:flutter/material.dart';
 
 class SplashScreen0 extends StatefulWidget {
-  const SplashScreen0({super.key});
+  const SplashScreen0({Key? key}) : super(key: key);
 
   @override
   State<SplashScreen0> createState() => _SplashScreen0State();
@@ -18,39 +18,50 @@ class _SplashScreen0State extends State<SplashScreen0> {
   ];
   int currentIndex = 0;
 
+  late Timer timer;
+
   @override
   void initState() {
     super.initState();
-    Timer.periodic(const Duration(seconds: 1), (Timer timer) {
-      if (currentIndex < imageUrls.length - 1) {
-        setState(() {
+    timer = Timer.periodic(const Duration(seconds: 2), (Timer t) {
+      setState(() {
+        if (currentIndex < imageUrls.length - 1) {
           currentIndex++;
-        });
-      } else {
-        timer.cancel();
-        Navigator.pushReplacement(
-          context,
-          MaterialPageRoute(
-            builder: (context) => const MainLayoutScreen(),
-          ),
-        );
-      }
+        } else {
+          timer.cancel();
+          Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(
+              builder: (context) => const MainLayoutScreen(),
+            ),
+          );
+        }
+      });
     });
   }
 
   @override
+  void dispose() {
+    timer.cancel();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return Container(
+    return SizedBox(
       width: double.infinity,
       height: double.infinity,
-      decoration: BoxDecoration(
-        image: DecorationImage(
-          image: AssetImage(imageUrls[currentIndex]),
-          fit: BoxFit.cover,
+      child: AnimatedSwitcher(
+        duration: const Duration(seconds: 1),
+        child: FadeTransition(
+          key: ValueKey<int>(currentIndex),
+          opacity: const AlwaysStoppedAnimation<double>(1.0),
+          child: Image.asset(
+            imageUrls[currentIndex],
+            key: ValueKey<int>(currentIndex),
+            fit: BoxFit.cover,
+          ),
         ),
-      ),
-      child: const Scaffold(
-        backgroundColor: Colors.transparent,
       ),
     );
   }
