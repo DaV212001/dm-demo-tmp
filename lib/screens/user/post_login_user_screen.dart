@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:e_commerce/models/user.dart';
 import 'package:e_commerce/screens/main_layout_screen.dart';
 import 'package:e_commerce/screens/user/sections/personal_details.dart';
@@ -8,6 +10,7 @@ import 'package:e_commerce/services/user_service.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:http/http.dart' as http;
 
 class PostLoginUserScreen extends StatefulWidget {
   User? user;
@@ -31,6 +34,47 @@ class _PostLoginUserScreenState extends State<PostLoginUserScreen> {
 // }   // *****************  This code will be executed when the real api is done do not delete it*****************
 
 
+  Future<Map<String, dynamic>> getUserData() async {
+    final SharedPreferences shared = await SharedPreferences.getInstance();
+    var access_token = shared.getString('access_token');
+    var token = User.token;
+    print("=====token===========${token}");
+    // Make a request to the user endpoint of the API.
+    final response = await http.get(
+      Uri.parse("https://api.digitalmerkato.co/api/account"),
+      headers: {
+        "Content-type":"application/json",
+        'Authorization': 'Bearer $token',
+      },
+    );
+
+    // Check the response status code.
+    if (response.statusCode == 200) {
+      // The request was successful.
+      final userData = jsonDecode(response.body);
+      print('response.body===== ${response.body}====');
+      print('userData===== ${userData}====');
+      print("userData101==========${userData["data"]}");
+      return userData;
+    } else {
+      // The request failed.
+      throw Exception('Failed to get user data');
+    }
+  }
+  void getu(){
+    try{
+      UserService user = UserService();
+      var mapofuser = user.getUserData();
+      print("map of user == ${mapofuser}");
+    }catch(e){
+
+    }
+  }
+  @override
+  initState(){
+    //getUserData();
+    getu();
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(

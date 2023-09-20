@@ -17,6 +17,8 @@ import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 
+import '../../models/cart.dart';
+
 class ItemScreen extends StatefulWidget {
   final Item item;
 
@@ -61,7 +63,6 @@ class _ItemScreenState extends State<ItemScreen> {
       print('Error: $error');
     }
   }
-
   @override
   void initState() {
     super.initState();
@@ -83,7 +84,7 @@ class _ItemScreenState extends State<ItemScreen> {
             },
             child: const AppBarSearchBar(),
           ),
-          actions: const [AppBarCartIcon()],
+          actions: [AppBarCartIcon()],
         ),
         body: FutureBuilder<Item>(
           future: fetchData(),

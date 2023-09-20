@@ -13,7 +13,7 @@ class Item {
   List<String>? imagesUrl;
   ItemType? itemType;
   List<ItemVariation>? itemVariations;
-  int? quantity;
+  int quantity=0;
 
   Item(
       {
@@ -28,5 +28,5 @@ class Item {
       this.imagesUrl,
       this.itemType,
       this.itemVariations,
-      this.quantity});
+      this.quantity = 0});
 }

@@ -161,7 +161,7 @@ class _AdsCarouselState extends State<AdsCarousel> {
                             Navigator.push(
                                 context,
                                 MaterialPageRoute(
-                                    builder: (context) => const CartScreen()));
+                                    builder: (context) => CartScreen()));
                           },
                           icon: const Icon(Icons.shopping_cart),
                           color: AppColors.primary,

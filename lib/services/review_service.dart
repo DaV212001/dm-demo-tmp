@@ -38,12 +38,9 @@ class ReviewService {
         user: User(
           first_name: reviewData["user"]["first_name"],
           last_name: reviewData["user"]["last_name"],
-          city: "",
-          country: "",
-          password: "",
-          phone_number: "",
-          email: "",
-          profile_picture_url: reviewData["user"]["avatar"]
+         password: "",
+          phone: "",
+          email: ""
         ),
         rating: reviewData["rating"],
         time: DateFormat("yyyy-MM-dd HH:mm").parse(reviewData["time"]),

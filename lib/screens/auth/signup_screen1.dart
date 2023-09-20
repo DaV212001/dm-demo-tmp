@@ -74,27 +74,42 @@ class _SignupScreen1State extends State<SignupScreen1> {
   }
 
 Future<http.Response?> _registeration() async{
-  String first_name = widget.firstName;
-  String last_name = widget.lastName;
-  String email = widget.email;
-  String phone_number = widget.phoneNumber;
-  String country = widget.country;
-  String city = widget.city;
-  String password = passwordController.text;
-  user = User(
+  try{
+    String first_name = widget.firstName;
+    String last_name = widget.lastName;
+    String email = widget.email;
+    String phone = widget.phoneNumber;
+    // String country = widget.country;
+    //String city = widget.city;
+    String password = passwordController.text;
+    user = User(
       first_name: first_name,
       last_name: last_name,
       email: email,
-      phone_number: phone_number,
-      country: country,
-      city: city,
+      phone: phone,
+      // country: country,
+      // city: city,
       password: password,
-      profile_picture_url: 'profile_picture_url'
-  );
+      //  profile_picture_url: 'profile_picture_url'
+    );
 
-  UserService service = UserService();
-  service.registeration(user);
-
+    UserService service = UserService();
+    var response = await service.registeration(user);
+    if (response.statusCode == 200) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Registration successful!')),
+      );
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Registration failed!')),
+      );
+    }
+  }catch(e){
+    print(e);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('Registration failed!')),
+    );
+  }
 
 }
 

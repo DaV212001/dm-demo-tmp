@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 
+import '../../components/button.dart';
+import '../../models/cart.dart';
+import 'component/cart_card.dart';
+
 class CartScreen extends StatefulWidget {
   const CartScreen({super.key});
 
@@ -11,11 +15,47 @@ class _CartScreenState extends State<CartScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Cart'),
+      body: ListView.builder(
+        itemCount: Cart.items.length,
+        itemBuilder: (context, index) {
+          return CartCard(
+              title: Cart.items[index].name,
+              thumbnailUrl: Cart.items[index].thumbnailUrl,
+              quantity: Cart.items[index].quantity,
+              delete: () {
+                setState(() {
+                  Cart.items.remove(Cart.items[index]);
+                });
+              },
+            decrement: () {
+              setState(() {
+                Cart.items[index].quantity--;
+              });
+            },
+            increment: () {
+              setState(() {
+                Cart.items[index].quantity++;
+              });
+            }
+            );
+        },
       ),
-      body: const Center(
-        child: Text('Cart'),
+      bottomNavigationBar: BottomAppBar(
+        child: Container(
+          height: 50,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text('Total: ${Cart.getTotalPrice.toString()}'),
+              Button(
+                press: () {
+                  //TODO goto checkout page
+                },
+                text: 'Checkout',
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

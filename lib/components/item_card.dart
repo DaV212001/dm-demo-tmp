@@ -5,6 +5,8 @@ import 'package:e_commerce/utils/app_colors.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
 
+import '../models/cart.dart';
+
 class ItemCard extends StatelessWidget {
   final Item item;
   final bool hasButton;
@@ -77,6 +79,26 @@ class ItemCard extends StatelessWidget {
                   height: ScreenUtils.isTablet(context) ? 40 : 30,
                   child: ElevatedButton(
                     onPressed: () {
+
+                      int index = Cart.items.indexWhere((itemInCart) => itemInCart.id == item.id);
+
+                      print("index == == ${index}");
+
+                      // If the item already exists in the cart, increment its quantity.
+                      if (index >= 0) {
+                        Cart.items[index].quantity++;
+                      } else {
+                        // Add the item to the cart with a quantity of 1.
+                        Cart.items.add(item);
+                      }
+                      Cart.items.forEach((element) {
+                        if(element.quantity==0){
+                          print(element.quantity);
+                          element.quantity++;
+                          print(element.quantity);
+                        }
+                      });
+                      Cart.updateItemCount();
 
                     },
                     style: ElevatedButton.styleFrom(
