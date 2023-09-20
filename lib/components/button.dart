@@ -21,7 +21,7 @@ class Button extends StatelessWidget {
           onPressed: press, // add this here
           child: Text(text,
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 20)
+              style: const TextStyle(fontSize: 17)
                   .copyWith(color: Colors.white, fontWeight: FontWeight.bold)),
         ),
       ),

@@ -3,14 +3,14 @@ import 'dart:async';
 import 'package:e_commerce/screens/main_layout_screen.dart';
 import 'package:flutter/material.dart';
 
-class SplashScreen0 extends StatefulWidget {
-  const SplashScreen0({Key? key}) : super(key: key);
+class SplashScreen extends StatefulWidget {
+  const SplashScreen({Key? key}) : super(key: key);
 
   @override
-  State<SplashScreen0> createState() => _SplashScreen0State();
+  State<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreen0State extends State<SplashScreen0> {
+class _SplashScreenState extends State<SplashScreen> {
   var imageUrls = [
     "assets/splash_screens/splash_screen0.png",
     "assets/splash_screens/splash_screen1.png",
@@ -23,7 +23,7 @@ class _SplashScreen0State extends State<SplashScreen0> {
   @override
   void initState() {
     super.initState();
-    timer = Timer.periodic(const Duration(microseconds: 1500), (Timer t) {
+    timer = Timer.periodic(const Duration(seconds: 3), (Timer t) {
       setState(() {
         if (currentIndex < imageUrls.length - 1) {
           currentIndex++;
