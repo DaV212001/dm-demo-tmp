@@ -23,7 +23,7 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
-    timer = Timer.periodic(const Duration(seconds: 3), (Timer t) {
+    timer = Timer.periodic(const Duration(seconds: 2), (Timer t) {
       setState(() {
         if (currentIndex < imageUrls.length - 1) {
           currentIndex++;

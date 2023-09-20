@@ -11,4 +11,5 @@ class AppColors {
   static const Color card = Color(0xFFEEEEEE);
   static const Color antiFlashWhite = Color(0xFFEEEEEE);
   static const Color text =  Color(0xFF2E2E2E);
+  static const Color danger =  Color(0xFFA82020);
 }
