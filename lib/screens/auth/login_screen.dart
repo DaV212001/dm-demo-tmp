@@ -6,6 +6,7 @@ import 'package:e_commerce/screens/auth/components/password_form_field.dart';
 import 'package:e_commerce/screens/auth/reset_password_screen0.dart';
 import 'package:e_commerce/screens/auth/signup_screen0.dart';
 import 'package:e_commerce/screens/main_layout_screen.dart';
+import 'package:e_commerce/services/user_service.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -26,31 +27,19 @@ class _LoginScreenState extends State<LoginScreen> {
   final formKey = GlobalKey<FormState>(); //key for form
   bool passwordToggle = true;
 
-  Future<String> getAccessToken(String email_or_phone, String password) async {
-    try{
-      print("loggin in");
-      final response = await http.post(
-        Uri.parse("https://api.digitalmerkato.co/api/login"),
-        body: {
-          'email_or_phone': email_or_phone,
-          'password': password,
-        },
-      );
 
+  Future<http.Response> login(String email_or_phone, String password) async{
+    var response;
+    try{
+      UserService service = UserService();
+      response = await service.login(email_or_phone, password);
       // Check the response status code.
       if (response.statusCode == 200) {
         // The login was successful.
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text('Login successful!')),
         );
-        //final access_token = jsonDecode(response.body)['access_token'];
-        print('====token1========${jsonDecode(response.body)['token']}');
-        var access_token = jsonDecode(response.body)['token'];
-        User.token = access_token;
-        final SharedPreferences shared = await SharedPreferences.getInstance();
-        shared.setString('access_token', access_token);
-        return "access_token";
-      } else {
+       } else {
         // The login failed.
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text('Login failed!')),
@@ -62,9 +51,8 @@ class _LoginScreenState extends State<LoginScreen> {
         SnackBar(content: Text('Login failed!')),
       );
     }
-    return "access_token";
+    return response;
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -129,8 +117,7 @@ class _LoginScreenState extends State<LoginScreen> {
                          final SharedPreferences shared = await SharedPreferences.getInstance();
                          shared.setString('email', email_or_phone);
 
-                        await getAccessToken(email_or_phone,password);
-
+                        await login(email_or_phone,password);
                         print('Login Success');
                         String? email = await shared.getString('email');
                         print("Login Screen Email ${email}");

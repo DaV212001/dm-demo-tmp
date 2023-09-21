@@ -23,6 +23,9 @@ class _AppBarCartIconState extends State<AppBarCartIcon> {
   @override
   void initState(){
     getcount();
+    setState(() {
+
+    });
   }
   @override
   Widget build(BuildContext context) {

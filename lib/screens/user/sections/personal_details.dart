@@ -2,12 +2,19 @@ import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class PersonalDetails extends StatelessWidget {
-
-  const PersonalDetails({super.key});
+  late String first_name = '';
+  late String last_name = '';
+  late String email = '';
+  late String phone = '';
+  PersonalDetails({super.key,
+    required this.first_name,
+    required this.last_name,
+    required this.email,
+    required this.phone});
 
   @override
   Widget build(BuildContext context) {
-    return const Padding(
+    return Padding(
       padding: EdgeInsets.symmetric(horizontal: 17),
       child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -16,16 +23,13 @@ class PersonalDetails extends StatelessWidget {
             Text("Personal Details",
                 style: TextStyle(
                     color: AppColors.greyDarker, fontSize: 16)),
-            Text("Firstname Lastname",
+            Text("${first_name} ${last_name}",
                 style: TextStyle(
                     color: AppColors.greyDarker, fontSize: 14)),
-            Text("Email",
+            Text("${email}",
                 style: TextStyle(
                     color: AppColors.greyDarker, fontSize: 14)),
-            Text("Phone number",
-                style: TextStyle(
-                    color: AppColors.greyDarker, fontSize: 14)),
-            Text("Country",
+            Text("${phone}",
                 style: TextStyle(
                     color: AppColors.greyDarker, fontSize: 14)),
           ]),

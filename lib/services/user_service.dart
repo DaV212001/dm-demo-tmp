@@ -19,39 +19,52 @@ class UserService{
     );
     print("new====res.body====${response.body}====res.body====new");
     var r = json.decode(response.body);
-    // User newUser = User.fromJson(r);
     return response;
   }
 
-
-  Future<Map<String, dynamic>> getUserData() async {
+  Future<User> fetchUser() async {
     final SharedPreferences shared = await SharedPreferences.getInstance();
     var access_token = shared.getString('access_token');
     var token = User.token;
     print("=====token===========${token}");
-    // Make a request to the user endpoint of the API.
     final response = await http.get(
       Uri.parse("https://api.digitalmerkato.co/api/account"),
       headers: {
         "Content-type":"application/json",
-        'Authorization': 'Bearer $token',
+        'Authorization': 'Bearer $access_token',
       },
     );
 
-    // Check the response status code.
     if (response.statusCode == 200) {
-      // The request was successful.
-      final userData = jsonDecode(response.body)['data'];
-      print('response.body===== ${response.body}====');
-      print('userData===== ${userData}====');
-      print("userData101==========${userData["data"]}");
-      return userData;
+      final jsonData = json.decode(response.body);
+      print("1==user==${jsonData}");
+      print("2==user==${response.body}");
+      print("3==user==${jsonData['data']}");
+      final user = User.fromJson(jsonData['data']);
+      print("4==user==${user}");
+      return user;
     } else {
-      // The request failed.
-      throw Exception('Failed to get user data');
+      throw Exception('Failed to fetch user data');
     }
   }
 
+  Future<http.Response> login(String email_or_phone, String password) async {
+
+      print("loggin in");
+      final response = await http.post(
+        Uri.parse("https://api.digitalmerkato.co/api/login"),
+        body: {
+          'email_or_phone': email_or_phone,
+          'password': password,
+        },
+      );
+      var access_token = jsonDecode(response.body)['token'];
+      User.token = access_token;
+      final SharedPreferences shared = await SharedPreferences.getInstance();
+      shared.setString('access_token', access_token);
+      return response;
+
+  }
 
 }
 

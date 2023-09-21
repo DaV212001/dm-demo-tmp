@@ -47,11 +47,11 @@ class _CartScreenState extends State<CartScreen> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text('Total: ${Cart.getTotalPrice.toString()}'),
-              Button(
-                press: () {
-                  //TODO goto checkout page
+              ElevatedButton(
+                onPressed: () {
+                  // TODO: Implement checkout functionality=
                 },
-                text: 'Checkout',
+                child: const Text('Checkout'),
               ),
             ],
           ),

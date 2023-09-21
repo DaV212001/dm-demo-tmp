@@ -9,13 +9,14 @@ import 'package:e_commerce/screens/user/sections/validation_alert_list.dart';
 import 'package:e_commerce/services/user_service.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:http/http.dart' as http;
 
 class PostLoginUserScreen extends StatefulWidget {
-  User? user;
 
-  PostLoginUserScreen({super.key, this.user});
+
+  PostLoginUserScreen({super.key});
 
   @override
   State<PostLoginUserScreen> createState() => _PostLoginUserScreenState();
@@ -33,8 +34,8 @@ class _PostLoginUserScreenState extends State<PostLoginUserScreen> {
 //     print(r);
 // }   // *****************  This code will be executed when the real api is done do not delete it*****************
 
-
-  Future<Map<String, dynamic>> getUserData() async {
+  late final jsonData;
+  Future<void> getUserData() async {
     final SharedPreferences shared = await SharedPreferences.getInstance();
     var access_token = shared.getString('access_token');
     var token = User.token;
@@ -51,29 +52,40 @@ class _PostLoginUserScreenState extends State<PostLoginUserScreen> {
     // Check the response status code.
     if (response.statusCode == 200) {
       // The request was successful.
-      final userData = jsonDecode(response.body);
-      print('response.body===== ${response.body}====');
-      print('userData===== ${userData}====');
-      print("userData101==========${userData["data"]}");
-      return userData;
+      final jsonData = json.decode(response.body);
+      print("=====${jsonData['data']}");
+      print("=====${jsonData['data']['first_name']}");
+
     } else {
       // The request failed.
       throw Exception('Failed to get user data');
     }
   }
-  void getu(){
+  var mapofuser;
+  late String first_name = '';
+  late String last_name = '';
+  late String email = '';
+  late String phone = '';
+  void getUser() async {
     try{
       UserService user = UserService();
-      var mapofuser = user.getUserData();
+      mapofuser = await user.fetchUser();
       print("map of user == ${mapofuser}");
+      print("name = ${mapofuser.first_name}");
+      setState(() {
+        first_name = mapofuser.first_name;
+        last_name = mapofuser.last_name;
+        email = mapofuser.email;
+        phone = mapofuser.phone;
+        print("first_name = ${first_name}");
+      });
     }catch(e){
-
+      print("error ${e}");
     }
   }
   @override
   initState(){
-    //getUserData();
-    getu();
+    getUser();
   }
   @override
   Widget build(BuildContext context) {
@@ -96,16 +108,28 @@ class _PostLoginUserScreenState extends State<PostLoginUserScreen> {
           )
         ]),
         backgroundColor: const Color(0xFFffffff),
-        body: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 17),
-            child: ListView(scrollDirection: Axis.vertical, children: [
-              UserScreenHeader(),
-              SizedBox(height: 30),
-              ValidationAlertList(),
-              SizedBox(height: 10),
-              RouteList(),
-              SizedBox(height: 10),
-              PersonalDetails()
-            ])));
+        body: Center(
+          child: first_name == ""? SpinKitCubeGrid(
+              color: AppColors.primary,
+              size: 100,
+          )
+                  :
+          Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 17),
+              child: ListView(scrollDirection: Axis.vertical, children: [
+                UserScreenHeader(),
+                SizedBox(height: 30),
+                ValidationAlertList(),
+                SizedBox(height: 10),
+                RouteList(),
+                SizedBox(height: 10),
+                PersonalDetails(
+                    first_name: first_name,
+                    last_name: last_name,
+                    email: email,
+                    phone: phone
+                )
+              ]))
+        ));
   }
 }

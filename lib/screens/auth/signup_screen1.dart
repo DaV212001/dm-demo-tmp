@@ -243,8 +243,8 @@ Future<http.Response?> _registeration() async{
                                     press: () async {
                                       if (formKey.currentState!.validate()) {
 
-                                        _registeration();
-                                        PostLoginUserScreen(user:user);
+                                        await _registeration();
+                                        PostLoginUserScreen();
                                         Navigator.pushReplacement(
                                             context,
                                             MaterialPageRoute(
