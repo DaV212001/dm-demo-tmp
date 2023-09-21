@@ -1,47 +1,66 @@
 import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/components/custom_dropdown_form_field.dart';
 import 'package:e_commerce/models/address.dart';
+import 'package:e_commerce/models/user.dart';
 import 'package:e_commerce/screens/address/components/custom_form_field.dart';
 import 'package:e_commerce/utils/app_colors.dart';
+import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
 
-class AddAddressScreen extends StatefulWidget {
-  const AddAddressScreen({super.key});
+class AddEditAddressScreen extends StatefulWidget {
+  final User user;
+  final Address? address;
+
+  const AddEditAddressScreen({super.key, this.address, required this.user});
 
   @override
-  State<AddAddressScreen> createState() => _AddAddressScreenState();
+  State<AddEditAddressScreen> createState() => _AddEditAddressScreenState();
 }
 
-class _AddAddressScreenState extends State<AddAddressScreen> {
+class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
   final formKey = GlobalKey<FormState>();
 
   final country = [
     "Ethiopia",
     "Kenya",
     "Somaliland",
-    "Eritrea"
+    "Eritrea",
+    "United States",
   ]; //Later get dropdown form api
   String? selectedCountry;
-  final city = ["Addis Ababa", "Nairobi", "Hargeisa", "Asmara"];
+  final city = [
+    "Addis Ababa",
+    "Nairobi",
+    "Hargeisa",
+    "Asmara",
+    "New York",
+    "Los Angeles"
+  ];
   String? selectedCity;
   final subCityController = TextEditingController();
   final woredaController = TextEditingController();
   final otherController = TextEditingController();
-
-  @override
-  void initState() {
-    super.initState();
-  }
+  String title = "Add";
 
   @override
   Widget build(BuildContext context) {
+    if (widget.address != null) {
+      title = "Edit";
+      selectedCity = widget.address?.city;
+      selectedCountry = widget.address?.country;
+      subCityController.text = widget.address!.subCity;
+      woredaController.text = widget.address!.woreda;
+      if (widget.address?.other != null) {
+        otherController.text = widget.address!.other!;
+      }
+    }
     return Scaffold(
         appBar: AppBar(
             backgroundColor: Colors.transparent,
             elevation: 0,
-            title: const Text(
-              "Add Address",
-              style: TextStyle(color: AppColors.primary),
+            title: Text(
+              "$title Address",
+              style: const TextStyle(color: AppColors.primary),
             ),
             leading: BackButton(
               onPressed: () {
@@ -52,7 +71,12 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
         body: SingleChildScrollView(
           child: SafeArea(
             child: Container(
-              padding: const EdgeInsets.only(left: 20, right: 20, top: 30),
+              alignment: Alignment.center,
+              margin: EdgeInsets.symmetric(
+                  horizontal: ScreenUtils.isTablet(context)
+                      ? ScreenUtils.width(context) / 4
+                      : 0),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
               child: Form(
                 key: formKey,
                 child: Column(
@@ -69,9 +93,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                         });
                       },
                     ),
-                    const SizedBox(
-                      height: 10,
-                    ),
+                    gap(context),
                     CustomDropdownFormField(
                       labelText: "City",
                       value: selectedCity,
@@ -82,23 +104,17 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                         });
                       },
                     ),
-                    const SizedBox(
-                      height: 10,
-                    ),
+                    gap(context),
                     CustomFormField(
                       controller: subCityController,
                       name: "Sub-City",
                     ),
-                    const SizedBox(
-                      height: 10,
-                    ),
+                    gap(context),
                     CustomFormField(
                       controller: woredaController,
                       name: "Woreda",
                     ),
-                    const SizedBox(
-                      height: 10,
-                    ),
+                    gap(context),
                     CustomFormField(
                       controller: otherController,
                       name: "Other",
@@ -112,12 +128,12 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                               city: selectedCity!,
                               subCity: subCityController.text,
                               woreda: woredaController.text,
-                              other: otherController.text
-                          );
-                          print("${address.country} ${address.woreda}");
+                              other: otherController.text);
+                          widget.user.addEditAddress(address);
+                          print(widget.user.toJson());
                         }
                       },
-                      text: 'Signup',
+                      text: "$title Address",
                     )
                   ],
                 ),
@@ -125,5 +141,11 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
             ),
           ),
         ));
+  }
+
+  Widget gap(BuildContext context) {
+    return SizedBox(
+      height: ScreenUtils.isTablet(context) ? 20 : 10,
+    );
   }
 }
