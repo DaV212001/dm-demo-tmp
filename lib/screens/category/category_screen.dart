@@ -52,7 +52,16 @@ class _CategoryScreenState extends State<CategoryScreen> {
             },
             child: const AppBarSearchBar(),
           ),
-          actions: const [AppBarCartIcon()],
+          actions: const [
+            AppBarIcon(//Later use actual numbers
+              icon: Icon(
+                Icons.shopping_cart_outlined,
+                color: Colors.black,
+                size: 40,
+              ),
+              number: 5,
+            )
+          ],
         ),
         body: FutureBuilder<List<Category>>(
           future: fetchData(),
@@ -117,20 +126,20 @@ class _CategoryScreenState extends State<CategoryScreen> {
         ),
         Expanded(
           child: GridView.builder(
-          itemCount: categories[selectedIndex]!.subcategories!.length!,
-          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: crossAxisCount,
-            childAspectRatio: childAspectRatio,
-            mainAxisSpacing: ScreenUtils.isTablet(context) ? 3 : 0,
-          ),
-          itemBuilder: (context, j) {
-            return SubcategoryCircularCard(
-              subcategory: Subcategory(
-                name: categories[selectedIndex]!.subcategories[j].name!,
-                imageUrl: "assets/images/laptop.png",
+              itemCount: categories[selectedIndex]!.subcategories!.length!,
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: crossAxisCount,
+                childAspectRatio: childAspectRatio,
+                mainAxisSpacing: ScreenUtils.isTablet(context) ? 3 : 0,
               ),
-            );
-          }),
+              itemBuilder: (context, j) {
+                return SubcategoryCircularCard(
+                  subcategory: Subcategory(
+                    name: categories[selectedIndex]!.subcategories[j].name!,
+                    imageUrl: "assets/images/laptop.png",
+                  ),
+                );
+              }),
         )
       ],
     );

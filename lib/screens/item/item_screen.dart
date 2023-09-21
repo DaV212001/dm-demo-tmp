@@ -71,7 +71,7 @@ class _ItemScreenState extends State<ItemScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: AppBar(
+        appBar: AppBar(//Later use actual numbers
           iconTheme: const IconThemeData(
             color: AppColors.primary,
           ),
@@ -83,7 +83,16 @@ class _ItemScreenState extends State<ItemScreen> {
             },
             child: const AppBarSearchBar(),
           ),
-          actions: const [AppBarCartIcon()],
+          actions:const [
+            AppBarIcon(
+              icon: Icon(
+                Icons.shopping_cart_outlined,
+                color: Colors.black,
+                size: 40,
+              ),
+              number: 5,
+            )
+          ]
         ),
         body: FutureBuilder<Item>(
           future: fetchData(),
