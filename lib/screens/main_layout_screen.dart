@@ -7,6 +7,7 @@ import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../models/cart.dart';
 import '../models/user.dart';
 import 'user/pre_login_user_screen.dart';
 import 'user/post_login_user_screen.dart';
@@ -44,7 +45,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
  void initState() {
    // getData();
    getValidationData();
-
+   Cart.getCartItems();
    super.initState();
  }
   final loggedInScreens = [

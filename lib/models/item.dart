@@ -19,7 +19,7 @@ class Item {
       {
       required this.id,
       required this.name,
-      required this.thumbnailUrl,
+        required this.thumbnailUrl,
       this.price,
       this.rating,
       this.discountPrice,
@@ -29,4 +29,22 @@ class Item {
       this.itemType,
       this.itemVariations,
       this.quantity = 0});
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'name': name,
+      'quantity': quantity,
+      'price': price,
+      'thumbnailUrl':thumbnailUrl
+    };
+  }
+  factory Item.fromJson(Map<String, dynamic> json) {
+    return Item(
+      id: json['id'],
+      name: json['name'],
+      quantity: json['quantity'],
+      price: json['price'],
+        thumbnailUrl: json['thumbnailUrl']
+    );
+  }
 }

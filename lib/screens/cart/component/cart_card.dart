@@ -35,11 +35,13 @@ class _CartCardState extends State<CartCard> {
               icon: const Icon(Icons.delete),
               onPressed: widget.delete,
             ),
-            Image.network(
-              widget.thumbnailUrl,
-              fit: BoxFit.fill,
-              height: 50,
-              width: 70
+            Container(
+              child:widget.thumbnailUrl==null?CircularProgressIndicator(): Image.network(
+                  widget.thumbnailUrl,
+                  fit: BoxFit.fill,
+                  height: 50,
+                  width: 70
+              ) ,
             ),
 
                 Expanded(

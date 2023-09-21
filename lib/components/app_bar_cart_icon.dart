@@ -2,8 +2,10 @@ import 'dart:async';
 
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/cart.dart';
+import '../models/item.dart';
 
 
 class AppBarCartIcon extends StatefulWidget {
@@ -15,28 +17,30 @@ class AppBarCartIcon extends StatefulWidget {
 }
 
 class _AppBarCartIconState extends State<AppBarCartIcon> {
+  var num = 0;
     void getcount1(){
-    setState(() {
-      Cart.updateItemCount();
-    });
+      if (mounted) {
+        setState(() {
+          Cart.updateItemCount();
+          num = Cart.num;
+        });
+      }
+
     Timer(Duration(milliseconds: 1), () {
       getcount2();
     });
   }
   void getcount2(){
-    setState(() {
       Cart.updateItemCount();
-    });
     Timer(Duration(milliseconds: 1), () {
       getcount1();
     });
   }
+
   @override
   void initState(){
     getcount1();
-    setState(() {
 
-    });
   }
   @override
   Widget build(BuildContext context) {
@@ -61,7 +65,7 @@ class _AppBarCartIconState extends State<AppBarCartIcon> {
         color: AppColors.primary,
         ),
         child: Text(
-          Cart.num.toString(),
+        num.toString(),
         style: TextStyle(
         color: Colors.white,
         fontWeight: FontWeight.bold,
