@@ -30,7 +30,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
    setState(() {
      if(obtainedEmail==null){
 
-         isLoggedIn = false;
+         isLoggedIn = true;
          print("isLoggedIn ${isLoggedIn}");
      }else{
 

@@ -82,14 +82,14 @@ Future<http.Response?> _registeration() async{
   String city = widget.city;
   String password = passwordController.text;
   user = User(
-      first_name: first_name,
-      last_name: last_name,
+      firstName: first_name,
+      lastName: last_name,
       email: email,
-      phone_number: phone_number,
+      phoneNumber: phone_number,
       country: country,
       city: city,
       password: password,
-      profile_picture_url: 'profile_picture_url'
+      profilePictureUrl: 'profile_picture_url'
   );
 
   UserService service = UserService();

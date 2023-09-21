@@ -1,3 +1,4 @@
+import 'package:e_commerce/screens/address/address_screen.dart';
 import 'package:e_commerce/screens/auth/change_password_screen.dart';
 import 'package:flutter/material.dart';
 
@@ -16,7 +17,12 @@ class RouteList extends StatelessWidget {
       {
         "title": "Addresses",
         "leadingIcon": Icons.location_city,
-        "onTap": () {},
+        "onTap": () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => const AddressScreen()),
+          );
+        },
       },
       {
         "title": "Change Password",

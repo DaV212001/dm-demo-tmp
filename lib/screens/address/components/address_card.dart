@@ -1,0 +1,79 @@
+import 'package:e_commerce/models/address.dart';
+import 'package:e_commerce/utils/app_colors.dart';
+import 'package:flutter/material.dart';
+
+class AddressCard extends StatelessWidget {
+  final Address address;
+  final VoidCallback? onTapEdit;
+  final VoidCallback? onTapRemove;
+
+  const AddressCard(
+      {super.key, required this.address, this.onTapEdit, this.onTapRemove});
+
+  @override
+  Widget build(BuildContext context) {
+    address.other ??= "";
+    return Container(
+      margin: const EdgeInsets.symmetric(horizontal: 10),
+      padding: const EdgeInsets.only(top: 10, right: 10,left: 10),
+      decoration: const BoxDecoration(
+        color: AppColors.card,
+        borderRadius: BorderRadius.all(Radius.circular(10)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        children: [
+          Text(
+            "${address.city}, ${address.country}",
+            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+          ),
+          Text(
+            "${address.subCity}, ${address.woreda}",
+            style: const TextStyle(color: AppColors.grey, fontSize: 13),
+          ),
+          Visibility(
+            visible: address.other != "",
+            child: Text(
+              address.other!,
+              style: const TextStyle(color: AppColors.grey, fontSize: 13),
+            ),
+          ),
+          const Divider(),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              InkWell(
+                onTap: onTapEdit,
+                child: const Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+                  child: Text(
+                    "Edit",
+                    style: TextStyle(
+                      color: AppColors.primary,
+                      fontWeight: FontWeight.normal,
+                      fontSize: 15,
+                    ),
+                  ),
+                ),
+              ),
+              InkWell(
+                onTap: onTapRemove,
+                child: const Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+                  child: Text(
+                    "Remove",
+                    style: TextStyle(
+                        color: AppColors.danger,
+                        fontWeight: FontWeight.normal,
+                        fontSize: 15),
+                  ),
+                ),
+              )
+            ],
+          )
+        ],
+      ),
+    );
+  }
+}

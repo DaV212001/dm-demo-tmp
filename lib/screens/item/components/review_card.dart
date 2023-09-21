@@ -43,7 +43,7 @@ class ReviewCard extends StatelessWidget {
                 width: 5,
               ),
               Text(
-                "${review.user.first_name} ${review.user.last_name}",
+                "${review.user.firstName} ${review.user.lastName}",
                 style: TextStyle(
                     color: AppColors.grey,
                     fontSize: ScreenUtils.isTablet(context) ? 18 : 15),

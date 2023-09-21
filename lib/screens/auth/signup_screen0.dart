@@ -1,5 +1,5 @@
 import 'package:e_commerce/components/button.dart';
-import 'package:e_commerce/screens/auth/components/custom_dropdown_form_field.dart';
+import 'package:e_commerce/components/custom_dropdown_form_field.dart';
 import 'package:e_commerce/screens/auth/components/name_form_field.dart';
 import 'package:e_commerce/screens/auth/components/phone_form_field.dart';
 import 'package:e_commerce/models/user.dart';
