@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:e_commerce/services/cart_service.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
@@ -44,10 +47,32 @@ class _CartScreenState extends State<CartScreen> {
       rethrow;
     }
   }
+  var num = 0;
+  void getcount1(){
+    if (mounted) {
+      setState(() {
+        Cart.updateItemCount();
+        num = Cart.num;
+      });
+    }
+
+    Timer(Duration(milliseconds: 1), () {
+      getcount2();
+    });
+  }
+  void getcount2(){
+    Cart.updateItemCount();
+    Timer(Duration(milliseconds: 1), () {
+      getcount1();
+    });
+  }
   @override
   void initState() {
     // TODO: implement initState
    // Cart.getCartItems();
+    setState(() {
+      num = Cart.num;
+    });
     getCartItems();
     _future = fetchData();
     super.initState();
@@ -61,8 +86,9 @@ class _CartScreenState extends State<CartScreen> {
         if (snapshot.hasData) {
           // The Future completed successfully.
           return Scaffold(
+
               appBar: AppBar(
-                title: Text("Shopping Cart", style: TextStyle(color: AppColors.greyDarker, fontSize: 21),),
+                title: Text("Shopping Cart\n${num} item(s)", style: TextStyle(color: AppColors.greyDarker, fontSize: 21),),
                 backgroundColor: Colors.transparent,
                 elevation: 0,
               ),
@@ -71,6 +97,7 @@ class _CartScreenState extends State<CartScreen> {
                 itemBuilder: (context, index) {
                   return CartCard(
                       title: Cart.items[index].name,
+                      price: Cart.items[index].price.toString(),
                       thumbnailUrl: Cart.items[index].thumbnailUrl,
                       quantity: Cart.items[index].quantity,
                       delete: ()  async{
@@ -114,22 +141,32 @@ class _CartScreenState extends State<CartScreen> {
                 },
               ),
               bottomNavigationBar: BottomAppBar(
+
                 child: Container(
-                  height: 50,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text('Total: ${Cart.getTotalPrice.toString()}'),
-                      ElevatedButton(
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: AppColors.primary,
+                  decoration: BoxDecoration(
+                    color: AppColors.lightPrimary,
+                    borderRadius: BorderRadius.only(topLeft: Radius.circular(20), topRight: Radius.circular(20))
+                  ),
+                  height: 80,
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 16, vertical: 2),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text('Total: ${Cart.getTotalPrice.toString()}',
+                        style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                         ),
-                        onPressed: () {
+                        ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: AppColors.primary,
+                          ),
+                          onPressed: () {
 // TODO: Implement checkout functionality=
-                        },
-                        child: const Text('Checkout'),
-                      ),
-                    ],
+                          },
+                          child: const Text('Checkout'),
+                        ),
+                      ],
+                    )
                   ),
                 ),
               )
