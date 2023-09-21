@@ -24,16 +24,10 @@ class CategoryScreen extends StatefulWidget {
 }
 
 class _CategoryScreenState extends State<CategoryScreen> {
-  var item_count=0;
-  void getcount(){
-    setState(() {
-      item_count = Cart.num;
-    });
-  }
+
   @override
   void initState() {
     super.initState();
-    getcount();
   }
 
   Future<List<Category>> fetchData() async {

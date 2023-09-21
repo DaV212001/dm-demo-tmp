@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../components/button.dart';
 import '../../models/cart.dart';
 import 'component/cart_card.dart';
 
@@ -25,16 +24,19 @@ class _CartScreenState extends State<CartScreen> {
               delete: () {
                 setState(() {
                   Cart.items.remove(Cart.items[index]);
+                  Cart.updateItemCount();
                 });
               },
             decrement: () {
               setState(() {
                 Cart.items[index].quantity--;
+                Cart.updateItemCount();
               });
             },
             increment: () {
               setState(() {
                 Cart.items[index].quantity++;
+                Cart.updateItemCount();
               });
             }
             );

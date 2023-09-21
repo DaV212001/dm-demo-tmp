@@ -4,7 +4,10 @@ class Cart {
   static final List<Item> items = [];
   static var num = 0;
   static void updateItemCount(){
-    num = items.length;
+    num = 0;
+    for (Item item in items) {
+      num += item.quantity;
+    }
   }
 
   static double get getTotalPrice {
