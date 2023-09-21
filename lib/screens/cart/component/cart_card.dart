@@ -29,7 +29,7 @@ class _CartCardState extends State<CartCard> {
   @override
   Widget build(BuildContext context) {
     return Card(
-      elevation: 2,
+      elevation: 10,
       shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(10)),
         child: Padding(
@@ -49,6 +49,7 @@ class _CartCardState extends State<CartCard> {
                     width: 70,
                 ) ,
               ),
+              SizedBox(width: 5),
 
               Expanded(
                   child: Column(
