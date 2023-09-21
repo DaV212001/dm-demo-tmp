@@ -18,11 +18,6 @@ class SignupScreen0 extends StatefulWidget {
 }
 
 class _SignupScreen0State extends State<SignupScreen0> {
-  _SignupScreen0State() {
-    selectedCountry = country[0];
-    selectedCity = city[0];
-  }
-
   late User personModel;
   final UserService service = UserService();
   final emailController = TextEditingController();
@@ -32,9 +27,9 @@ class _SignupScreen0State extends State<SignupScreen0> {
   final formKey = GlobalKey<FormState>();
 
   final country = ["Ethiopia", "Kenya", "Somaliland", "Eritrea"];
-  String selectedCountry = "";
+  String? selectedCountry;
   final city = ["Addis Ababa", "Nairobi", "Hargeisa", "Asmara"];
-  String selectedCity = "";
+  String? selectedCity;
 
   @override
   Widget build(BuildContext context) {
@@ -90,6 +85,7 @@ class _SignupScreen0State extends State<SignupScreen0> {
                     });
                   },
                 ),
+                const SizedBox(height: 20,),
                 CustomDropdownFormField(
                   labelText: "City",
                   value: selectedCity,
@@ -112,8 +108,8 @@ class _SignupScreen0State extends State<SignupScreen0> {
                                 lastName: lastNameController.text,
                                 email: emailController.text,
                                 phoneNumber: phoneNumberController.text,
-                                country: selectedCountry,
-                                city: selectedCity,
+                                country: selectedCountry!,
+                                city: selectedCity!,
                               )));
                     }
                   },

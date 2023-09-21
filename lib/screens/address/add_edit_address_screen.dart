@@ -27,7 +27,6 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
     "Eritrea",
     "United States",
   ]; //Later get dropdown form api
-  String? selectedCountry;
   final city = [
     "Addis Ababa",
     "Nairobi",
@@ -36,6 +35,7 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
     "New York",
     "Los Angeles"
   ];
+  String? selectedCountry;
   String? selectedCity;
   final subCityController = TextEditingController();
   final woredaController = TextEditingController();

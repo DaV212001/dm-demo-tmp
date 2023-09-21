@@ -74,18 +74,18 @@ class _SignupScreen1State extends State<SignupScreen1> {
   }
 
 Future<http.Response?> _registeration() async{
-  String first_name = widget.firstName;
-  String last_name = widget.lastName;
+  String firstName = widget.firstName;
+  String lastName = widget.lastName;
   String email = widget.email;
-  String phone_number = widget.phoneNumber;
+  String phoneNumber = widget.phoneNumber;
   String country = widget.country;
   String city = widget.city;
   String password = passwordController.text;
   user = User(
-      firstName: first_name,
-      lastName: last_name,
+      firstName: firstName,
+      lastName: lastName,
       email: email,
-      phoneNumber: phone_number,
+      phoneNumber: phoneNumber,
       country: country,
       city: city,
       password: password,
@@ -94,7 +94,6 @@ Future<http.Response?> _registeration() async{
 
   UserService service = UserService();
   service.registeration(user);
-
 
 }
 
