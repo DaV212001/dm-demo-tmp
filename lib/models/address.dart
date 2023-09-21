@@ -1,4 +1,5 @@
 class Address {
+  int? id;
   String country;
   String city;
   String subCity;
@@ -6,7 +7,8 @@ class Address {
   String? other;
 
   Address(
-      {required this.country,
+      {this.id,
+      required this.country,
       required this.city,
       required this.subCity,
       required this.woreda,

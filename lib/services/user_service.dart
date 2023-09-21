@@ -19,6 +19,9 @@ class UserService{
     print("new====res.body====${res.body}====res.body====new");
     var r = json.decode(res.body);
     // User newUser = User.fromJson(r);
+  }
+
+  Future<void> updateAddresses(User user) async{
 
   }
 

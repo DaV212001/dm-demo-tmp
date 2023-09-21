@@ -58,6 +58,7 @@ class CustomDropdownFormField extends StatelessWidget {
       onSaved: (value) {
         value = value.toString();
       },
+      value: value,
       buttonStyleData: const ButtonStyleData(
         padding: EdgeInsets.only(right: 8),
       ),
