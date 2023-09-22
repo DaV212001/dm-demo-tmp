@@ -29,7 +29,7 @@ class _MainAppBarState extends State<MainAppBar> {
   var num = 0;
   late Timer timer;
 
-  void getCartItemCounts() {
+  void getCartItemCounts() {//Later find a better way
     timer = Timer.periodic(const Duration(milliseconds: 1), (timer) {
       if (!mounted) {
         timer.cancel(); // Stop the timer if the widget is not mounted
