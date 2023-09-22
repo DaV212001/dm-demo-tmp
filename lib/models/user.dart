@@ -1,35 +1,36 @@
-import 'package:e_commerce/models/address.dart';
-import 'package:e_commerce/services/user_service.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 part 'user.g.dart';
 
 @JsonSerializable()
 class User {
-  String? id;//Later change to int
-  String? firstName;
-  String? lastName;
+  String? first_name;
+  String? last_name;
   String? email;
   String? password;
-  String? phoneNumber;
-  String? country;
-  String? city;
-  String? profilePictureUrl;
-  String? createdAt;
-  List<Address>? addresses;
+  String? phone;
+  static String? token;
+  int? id;
+  String? profile_picture = null;
+  String? email_verified_at = null;
+  String? role = null;
+  String? created_at = null;
+  String? updated_at = null;
+
+
 
   User({
-    this.firstName,
-    this.lastName,
+    this.first_name,
+    this.last_name,
     this.email,
     this.password,
-    this.phoneNumber,
-    this.country,
-    this.city,
-    this.profilePictureUrl,
+    this.phone,
     this.id,
-    this.createdAt,
-    this.addresses
+    this.profile_picture = null,
+    this.email_verified_at = null,
+    this.role = null,
+    this.created_at = null,
+    this.updated_at = null
   });
 
   factory User.fromJson(Map<String, dynamic> json)=> _$UserFromJson(json);

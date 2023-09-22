@@ -36,14 +36,11 @@ class ReviewService {
       return Review(
         title: reviewData["title"],
         user: User(
-          firstName: reviewData["user"]["first_name"],
-          lastName: reviewData["user"]["last_name"],
-          city: "",
-          country: "",
-          password: "",
-          phoneNumber: "",
-          email: "",
-          profilePictureUrl: reviewData["user"]["avatar"]
+          first_name: reviewData["user"]["first_name"],
+          last_name: reviewData["user"]["last_name"],
+         password: "",
+          phone: "",
+          email: ""
         ),
         rating: reviewData["rating"],
         time: DateFormat("yyyy-MM-dd HH:mm").parse(reviewData["time"]),

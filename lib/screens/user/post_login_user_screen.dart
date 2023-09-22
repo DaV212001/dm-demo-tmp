@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:e_commerce/models/user.dart';
 import 'package:e_commerce/screens/main_layout_screen.dart';
 import 'package:e_commerce/screens/user/sections/personal_details.dart';
@@ -7,12 +9,14 @@ import 'package:e_commerce/screens/user/sections/validation_alert_list.dart';
 import 'package:e_commerce/services/user_service.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:http/http.dart' as http;
 
 class PostLoginUserScreen extends StatefulWidget {
-  User? user;
 
-  PostLoginUserScreen({super.key, this.user});
+
+  PostLoginUserScreen({super.key});
 
   @override
   State<PostLoginUserScreen> createState() => _PostLoginUserScreenState();
@@ -30,7 +34,59 @@ class _PostLoginUserScreenState extends State<PostLoginUserScreen> {
 //     print(r);
 // }   // *****************  This code will be executed when the real api is done do not delete it*****************
 
+  late final jsonData;
+  Future<void> getUserData() async {
+    final SharedPreferences shared = await SharedPreferences.getInstance();
+    var access_token = shared.getString('access_token');
+    var token = User.token;
+    print("=====token===========${token}");
+    // Make a request to the user endpoint of the API.
+    final response = await http.get(
+      Uri.parse("https://api.digitalmerkato.co/api/account"),
+      headers: {
+        "Content-type":"application/json",
+        'Authorization': 'Bearer $token',
+      },
+    );
 
+    // Check the response status code.
+    if (response.statusCode == 200) {
+      // The request was successful.
+      final jsonData = json.decode(response.body);
+      print("=====${jsonData['data']}");
+      print("=====${jsonData['data']['first_name']}");
+
+    } else {
+      // The request failed.
+      throw Exception('Failed to get user data');
+    }
+  }
+  var mapofuser;
+  late String first_name = '';
+  late String last_name = '';
+  late String email = '';
+  late String phone = '';
+  void getUser() async {
+    try{
+      UserService user = UserService();
+      mapofuser = await user.fetchUser();
+      print("map of user == ${mapofuser}");
+      print("name = ${mapofuser.first_name}");
+      setState(() {
+        first_name = mapofuser.first_name;
+        last_name = mapofuser.last_name;
+        email = mapofuser.email;
+        phone = mapofuser.phone;
+        print("first_name = ${first_name}");
+      });
+    }catch(e){
+      print("error ${e}");
+    }
+  }
+  @override
+  initState(){
+    getUser();
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -52,16 +108,28 @@ class _PostLoginUserScreenState extends State<PostLoginUserScreen> {
           )
         ]),
         backgroundColor: const Color(0xFFffffff),
-        body: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 17),
-            child: ListView(scrollDirection: Axis.vertical, children: [
-              UserScreenHeader(),
-              SizedBox(height: 30),
-              ValidationAlertList(),
-              SizedBox(height: 10),
-              RouteList(),
-              SizedBox(height: 10),
-              PersonalDetails()
-            ])));
+        body: Center(
+          child: first_name == ""? SpinKitCubeGrid(
+              color: AppColors.primary,
+              size: 100,
+          )
+                  :
+          Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 17),
+              child: ListView(scrollDirection: Axis.vertical, children: [
+                UserScreenHeader(),
+                SizedBox(height: 30),
+                ValidationAlertList(),
+                SizedBox(height: 10),
+                RouteList(),
+                SizedBox(height: 10),
+                PersonalDetails(
+                    first_name: first_name,
+                    last_name: last_name,
+                    email: email,
+                    phone: phone
+                )
+              ]))
+        ));
   }
 }

@@ -12,6 +12,8 @@ import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 
+import '../../models/cart.dart';
+
 class CategoryScreen extends StatefulWidget {
   final Category? category;
 
@@ -22,6 +24,7 @@ class CategoryScreen extends StatefulWidget {
 }
 
 class _CategoryScreenState extends State<CategoryScreen> {
+
   @override
   void initState() {
     super.initState();
@@ -52,7 +55,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
             },
             child: const AppBarSearchBar(),
           ),
-          actions: const [AppBarCartIcon()],
+          actions: [AppBarCartIcon()],
         ),
         body: FutureBuilder<List<Category>>(
           future: fetchData(),

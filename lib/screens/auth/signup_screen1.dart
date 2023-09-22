@@ -74,26 +74,42 @@ class _SignupScreen1State extends State<SignupScreen1> {
   }
 
 Future<http.Response?> _registeration() async{
-  String firstName = widget.firstName;
-  String lastName = widget.lastName;
-  String email = widget.email;
-  String phoneNumber = widget.phoneNumber;
-  String country = widget.country;
-  String city = widget.city;
-  String password = passwordController.text;
-  user = User(
-      firstName: firstName,
-      lastName: lastName,
+  try{
+    String first_name = widget.firstName;
+    String last_name = widget.lastName;
+    String email = widget.email;
+    String phone = widget.phoneNumber;
+    // String country = widget.country;
+    //String city = widget.city;
+    String password = passwordController.text;
+    user = User(
+      first_name: first_name,
+      last_name: last_name,
       email: email,
-      phoneNumber: phoneNumber,
+      phone_number: phone_number,
       country: country,
       city: city,
       password: password,
-      profilePictureUrl: 'profile_picture_url'
+      profile_picture_url: 'profile_picture_url'
   );
 
-  UserService service = UserService();
-  service.registeration(user);
+    UserService service = UserService();
+    var response = await service.registeration(user);
+    if (response.statusCode == 200) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Registration successful!')),
+      );
+    } else {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Registration failed!')),
+      );
+    }
+  }catch(e){
+    print(e);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('Registration failed!')),
+    );
+  }
 
 }
 
@@ -227,8 +243,8 @@ Future<http.Response?> _registeration() async{
                                     press: () async {
                                       if (formKey.currentState!.validate()) {
 
-                                        _registeration();
-                                        PostLoginUserScreen(user:user);
+                                        await _registeration();
+                                        PostLoginUserScreen();
                                         Navigator.pushReplacement(
                                             context,
                                             MaterialPageRoute(
