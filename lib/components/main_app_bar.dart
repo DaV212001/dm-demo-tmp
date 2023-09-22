@@ -1,9 +1,12 @@
+import 'dart:async';
+
 import 'package:e_commerce/components/app_bar_cart_icon.dart';
 import 'package:e_commerce/components/app_bar_search_bar.dart';
+import 'package:e_commerce/models/cart.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 
-class MainAppBar extends StatelessWidget implements PreferredSizeWidget {
+class MainAppBar extends StatefulWidget implements PreferredSizeWidget {
   final String title;
   final bool hasSearchAndActions;
   final List<Widget>? specialAction;
@@ -16,7 +19,40 @@ class MainAppBar extends StatelessWidget implements PreferredSizeWidget {
   }) : super(key: key);
 
   @override
+  State<MainAppBar> createState() => _MainAppBarState();
+
+  @override
   Size get preferredSize => const Size.fromHeight(kToolbarHeight);
+}
+
+class _MainAppBarState extends State<MainAppBar> {
+  var num = 0;
+  late Timer timer;
+
+  void getCartItemCounts() {
+    timer = Timer.periodic(const Duration(milliseconds: 1), (timer) {
+      if (!mounted) {
+        timer.cancel(); // Stop the timer if the widget is not mounted
+        return;
+      }
+      setState(() {
+        Cart.updateItemCount();
+        num = Cart.num;
+      });
+    });
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    getCartItemCounts();
+  }
+
+  @override
+  void dispose() {
+    timer.cancel();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -26,14 +62,15 @@ class MainAppBar extends StatelessWidget implements PreferredSizeWidget {
       ),
       backgroundColor: Colors.transparent,
       elevation: 0,
-      title:buildTitle(),
+      title: buildTitle(),
       leading: buildLeading(context),
       actions: buildActionsList(),
-      automaticallyImplyLeading: !hasSearchAndActions,
+      automaticallyImplyLeading: !widget.hasSearchAndActions,
     );
   }
- Widget? buildLeading(BuildContext context){
-    if(!hasSearchAndActions && title != ""){
+
+  Widget? buildLeading(BuildContext context) {
+    if (!widget.hasSearchAndActions && widget.title != "") {
       return BackButton(
         onPressed: () {
           Navigator.of(context).pop();
@@ -42,9 +79,10 @@ class MainAppBar extends StatelessWidget implements PreferredSizeWidget {
       );
     }
     return null;
- }
+  }
+
   Widget buildTitle() {
-    if (hasSearchAndActions && specialAction == null) {
+    if (widget.hasSearchAndActions && widget.specialAction == null) {
       return GestureDetector(
         onTap: () {
           // Later go to search page
@@ -54,7 +92,7 @@ class MainAppBar extends StatelessWidget implements PreferredSizeWidget {
       );
     } else {
       return Text(
-        title,
+        widget.title,
         style: const TextStyle(
             color: AppColors.primary,
             fontSize: 20,
@@ -64,10 +102,28 @@ class MainAppBar extends StatelessWidget implements PreferredSizeWidget {
   }
 
   List<Widget>? buildActionsList() {
-    if (hasSearchAndActions && specialAction == null) {
-      return [const AppBarCartIcon()];
-    } else if(specialAction != null){
-      return specialAction;
+    if (widget.hasSearchAndActions && widget.specialAction == null) {
+      return [
+        const AppBarIcon(
+          //Later use actual numbers
+          icon: Icon(
+            Icons.notifications_none_outlined,
+            color: Colors.black,
+            size: 38,
+          ),
+          number: 0,
+        ),
+        AppBarIcon(
+          icon: const Icon(
+            Icons.shopping_cart_outlined,
+            color: Colors.black,
+            size: 40,
+          ),
+          number: num,
+        )
+      ];
+    } else if (widget.specialAction != null) {
+      return widget.specialAction;
     }
     return null;
   }

@@ -11,7 +11,6 @@ import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 
-
 class CategoryScreen extends StatefulWidget {
   final Category? category;
 
@@ -22,7 +21,6 @@ class CategoryScreen extends StatefulWidget {
 }
 
 class _CategoryScreenState extends State<CategoryScreen> {
-
   @override
   void initState() {
     super.initState();
@@ -106,20 +104,20 @@ class _CategoryScreenState extends State<CategoryScreen> {
         ),
         Expanded(
           child: GridView.builder(
-          itemCount: categories[selectedIndex]!.subcategories!.length!,
-          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: crossAxisCount,
-            childAspectRatio: childAspectRatio,
-            mainAxisSpacing: ScreenUtils.isTablet(context) ? 3 : 0,
-          ),
-          itemBuilder: (context, j) {
-            return SubcategoryCircularCard(
-              subcategory: Subcategory(
-                name: categories[selectedIndex]!.subcategories[j].name!,
-                imageUrl: "assets/images/laptop.png",
+              itemCount: categories[selectedIndex]!.subcategories!.length!,
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: crossAxisCount,
+                childAspectRatio: childAspectRatio,
+                mainAxisSpacing: ScreenUtils.isTablet(context) ? 3 : 0,
               ),
-            );
-          }),
+              itemBuilder: (context, j) {
+                return SubcategoryCircularCard(
+                  subcategory: Subcategory(
+                    name: categories[selectedIndex]!.subcategories[j].name!,
+                    imageUrl: "assets/images/laptop.png",
+                  ),
+                );
+              }),
         )
       ],
     );

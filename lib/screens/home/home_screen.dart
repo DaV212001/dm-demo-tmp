@@ -1,8 +1,8 @@
+import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/models/category.dart';
 import 'package:e_commerce/models/item.dart';
 import 'package:e_commerce/screens/home/sections/ads_carousel.dart';
 import 'package:e_commerce/screens/home/sections/best_deals.dart';
-import 'package:e_commerce/screens/home/sections/custom_search_bar.dart';
 import 'package:e_commerce/screens/home/sections/three_categories.dart';
 import 'package:e_commerce/services/category_service.dart';
 import 'package:e_commerce/services/item_service.dart';
@@ -62,19 +62,13 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget buildHomePage(List<Item> bestDealItems, List<Category> categories) {
-    return SingleChildScrollView(
-      child: Column(
-        children: [
-          const AdsCarousel(),
-          CustomSearchBar(),
-          BestDeals(
-            items: bestDealItems,
-          ),
-          ThreeCategories(
-            categories: categories,
-          ),
-        ],
-      ),
+    return Scaffold(
+      appBar: const MainAppBar(hasSearchAndActions: true),
+      body: SingleChildScrollView(child: Column(children: [
+        const AdsCarousel(),
+        BestDeals(items: bestDealItems,),
+        ThreeCategories(categories: categories,),
+      ],),),
     );
   }
 }
