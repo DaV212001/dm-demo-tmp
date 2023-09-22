@@ -1,7 +1,7 @@
 import 'package:e_commerce/models/review.dart';
+import 'package:e_commerce/models/user.dart';
 import 'package:intl/intl.dart';
 
-import '../models/user.dart';
 
 class ReviewService {
   Future<List<Review>> fetchReviews() async {
@@ -36,8 +36,8 @@ class ReviewService {
       return Review(
         title: reviewData["title"],
         user: User(
-          first_name: reviewData["user"]["first_name"],
-          last_name: reviewData["user"]["last_name"],
+          firstName: reviewData["user"]["first_name"],
+          lastName: reviewData["user"]["last_name"],
          password: "",
           phone: "",
           email: ""

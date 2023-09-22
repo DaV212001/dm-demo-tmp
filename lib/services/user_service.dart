@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:e_commerce/models/user.dart';
 import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
 
 class UserService{
   User sendUser = User();
@@ -62,6 +63,10 @@ class UserService{
       final SharedPreferences shared = await SharedPreferences.getInstance();
       shared.setString('access_token', access_token);
       return response;
+
+  }
+
+  void updateAddresses(User user) {
 
   }
 

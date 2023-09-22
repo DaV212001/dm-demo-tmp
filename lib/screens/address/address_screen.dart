@@ -1,3 +1,4 @@
+import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/models/address.dart';
 import 'package:e_commerce/models/user.dart';
 import 'package:e_commerce/screens/address/add_edit_address_screen.dart';
@@ -15,8 +16,9 @@ class AddressScreen extends StatefulWidget {
 }
 
 class _AddressScreenState extends State<AddressScreen> {
-  final user = User( //later get current user
-    id: "1",
+  final user = User(
+    //later get current user
+    id: 1,
     firstName: "John",
     lastName: "Doe",
     addresses: [
@@ -49,20 +51,9 @@ class _AddressScreenState extends State<AddressScreen> {
     final double childAspectRatio = desiredItemWidth / desiredItemHeight;
 
     return Scaffold(
-        appBar: AppBar(
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          title: const Text(
-            "Your Addresses",
-            style: TextStyle(color: AppColors.primary),
-          ),
-          leading: BackButton(
-            onPressed: () {
-              Navigator.of(context).pop();
-            },
-            color: AppColors.primary,
-          ),
-          actions: [
+        appBar: MainAppBar(
+          title: "Your Addresses",
+          specialAction: [
             IconButton(
               onPressed: () {
                 Navigator.push(

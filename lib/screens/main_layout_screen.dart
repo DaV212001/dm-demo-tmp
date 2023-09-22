@@ -11,7 +11,6 @@ import '../models/cart.dart';
 import '../models/user.dart';
 import 'user/pre_login_user_screen.dart';
 import 'user/post_login_user_screen.dart';
-import 'user/pre_login_user_screen.dart';
 
 class MainLayoutScreen extends StatefulWidget {
 
@@ -52,13 +51,13 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
   final loggedInScreens = [
     const HomeScreen(), //Home Page
     CategoryScreen(), //Category Page
-    CartScreen(),//Cart Page
+    const CartScreen(),//Cart Page
     PostLoginUserScreen()
   ];
  final loggedOutScreens = [
    const HomeScreen(), //Home Page
    CategoryScreen(), //Category Page
-   CartScreen(),//Cart Page
+   const CartScreen(),//Cart Page
    const PreLoginUserScreen()
  ];
   @override

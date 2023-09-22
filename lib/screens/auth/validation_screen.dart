@@ -1,7 +1,7 @@
 import 'package:e_commerce/components/button.dart';
+import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/screens/auth/components/email_from_field.dart';
 import 'package:e_commerce/screens/auth/components/phone_form_field.dart';
-import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 
 
@@ -22,19 +22,7 @@ class _ValidationScreenState extends State<ValidationScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: AppBar(
-            backgroundColor: Colors.transparent,
-            elevation: 0,
-            title: Text(
-              "Validate your ${widget.label}",
-              style: const TextStyle(color: AppColors.primary),
-            ),
-            leading: BackButton(
-              onPressed: () {
-                Navigator.of(context).pop();
-              },
-              color: AppColors.primary,
-            )),
+        appBar: MainAppBar(title: "Validate your ${widget.label}",),
         body: SingleChildScrollView(
           child: Container(
               padding: const EdgeInsets.only(

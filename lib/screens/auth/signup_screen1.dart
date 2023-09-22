@@ -1,44 +1,41 @@
 import 'dart:async';
 import 'dart:convert';
+
 import 'package:e_commerce/components/button.dart';
-import 'package:e_commerce/screens/auth/components/password_form_field.dart';
+import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/models/user.dart';
+import 'package:e_commerce/screens/auth/components/password_form_field.dart';
 import 'package:e_commerce/screens/user/post_login_user_screen.dart';
 import 'package:e_commerce/services/user_service.dart';
-import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 
 import '../main_layout_screen.dart';
 
 class SignupScreen1 extends StatefulWidget {
-  final String firstName, lastName, email, phoneNumber, country, city;
+  final String firstName, lastName, email, phoneNumber;
 
   const SignupScreen1(
       {super.key,
       required this.firstName,
       required this.lastName,
       required this.email,
-      required this.phoneNumber,
-      required this.country,
-      required this.city});
+      required this.phoneNumber});
 
   @override
   State<SignupScreen1> createState() => _SignupScreen1State();
 }
 
-
 class _SignupScreen1State extends State<SignupScreen1> {
-
   String stringResponse = '';
-  Map mapResponse = new Map();
-  Map dateResponse = new Map();
+  Map mapResponse = {};
+  Map dateResponse = {};
 
   late User user;
+
   Future apiCall() async {
     http.Response response;
-    response = await http.get(
-        Uri.parse("https://reqres.in/api/users/2"));
+    response = await http.get(Uri.parse("https://reqres.in/api/users/2"));
     if (response.statusCode == 200) {
       setState(() {
         //stringResponse = response.body;
@@ -73,45 +70,39 @@ class _SignupScreen1State extends State<SignupScreen1> {
     );
   }
 
-Future<http.Response?> _registeration() async{
-  try{
-    String first_name = widget.firstName;
-    String last_name = widget.lastName;
-    String email = widget.email;
-    String phone = widget.phoneNumber;
-    // String country = widget.country;
-    //String city = widget.city;
-    String password = passwordController.text;
-    user = User(
-      first_name: first_name,
-      last_name: last_name,
-      email: email,
-      phone_number: phone_number,
-      country: country,
-      city: city,
-      password: password,
-      profile_picture_url: 'profile_picture_url'
-  );
+  Future<http.Response?> _registration() async {
+    try {
+      String firstName = widget.firstName;
+      String lastName = widget.lastName;
+      String email = widget.email;
+      String phone = widget.phoneNumber;
+      String password = passwordController.text;
+      user = User(
+          firstName: firstName,
+          lastName: lastName,
+          email: email,
+          phone: phone,
+          password: password);
 
-    UserService service = UserService();
-    var response = await service.registeration(user);
-    if (response.statusCode == 200) {
+      UserService service = UserService();
+      var response = await service.registeration(user);
+      if (response.statusCode == 200) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Registration successful!')),
+        );
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Registration failed!')),
+        );
+      }
+    } catch (e) {
+      print(e);
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Registration successful!')),
-      );
-    } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Registration failed!')),
+        const SnackBar(content: Text('Registration failed!')),
       );
     }
-  }catch(e){
-    print(e);
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Registration failed!')),
-    );
+    return null;
   }
-
-}
 
   @override
   void initState() {
@@ -134,18 +125,7 @@ Future<http.Response?> _registeration() async{
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: AppBar(
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          title: const Text("Set password",style: TextStyle(color: AppColors.primary),),
-          leading: BackButton(
-            onPressed: (){
-              Navigator.of(context).pop();
-            },
-            color: AppColors.primary,
-          ),
-        ),
-        backgroundColor: const Color(0xFFffffff),
+        appBar: const MainAppBar(title: "Set Password"),
         body: ListView(
           scrollDirection: Axis.vertical,
           children: [
@@ -157,17 +137,13 @@ Future<http.Response?> _registeration() async{
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      const Row(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        children: [
-                          Text("Enter a code sent to your phone number")
-                        ],
-                      ),
+                      const Text("Enter a code sent to your phone number"),
                       const SizedBox(
-                        height: 10,
+                        height: 20,
                       ),
                       TextFormField(
-                          keyboardType: TextInputType.emailAddress,//Later change this to number only
+                          keyboardType: TextInputType.emailAddress,
+                          //Later change this to number only
                           controller: codeController,
                           decoration: const InputDecoration(
                             labelText: "Code",
@@ -180,87 +156,85 @@ Future<http.Response?> _registeration() async{
                             }
                             return null;
                           }),
-                      Container(
-                        child: correct == false ? Column(
-                              children: [
-                                Container(
-                                  child: resend == true ? Column(children: [
-                                          Button(
-                                            press: () {
-                                              apiCall();
-                                              setState(() {
-                                                startTimer();
-                                                resend = false;
-                                              });
-                                              print("Resend");
-                                              //Resend in code
-                                            },
-                                            text: 'Resend',
-                                          )
-                                        ])
-                                      : null,
-                                )
-                              ],
-                              )
-                            : null,
-                      ),
-                      Container(
-                        child: correct == false
-                            ? Column(children: [
-                                Text('${_start} second(s)'),
-                                Button(
-                                  press: () {
-                                    if (formKey.currentState!.validate()) {
-                                      String sentCode =
-                                          dateResponse['first_name'].toString();
-                                      if (codeController.text == sentCode) {
-                                        setState(() {
-                                          correct = true;
-                                        });
-                                      }
-
-                                      //Logging in code
-                                    }
-                                  },
-                                  text: 'Submit',
-                                )
-                              ])
-                            : const SizedBox.shrink(),
-                      ),
+                      buildResendButtonOrCountdown(),
                       const SizedBox(
                         height: 20,
                       ),
-                      Container(
-                        child: correct == true
-                            ? Column(
-                                children: [
-                                  PasswordFormField(
-                                    controller: passwordController,
-                                    label: "Password"
-                                  ),
-                                  const SizedBox(height: 20),
-                                  Button(
-                                    press: () async {
-                                      if (formKey.currentState!.validate()) {
-
-                                        await _registeration();
-                                        PostLoginUserScreen();
-                                        Navigator.pushReplacement(
-                                            context,
-                                            MaterialPageRoute(
-                                                builder: (context) => const MainLayoutScreen()));
-                                      }
-                                    },
-                                    text: 'Done',
-                                  )
-                                ],
-                              )
-                            : const SizedBox.shrink(),
-                      )
+                      buildPasswordInput()
                     ],
                   ),
                 ))
           ],
         ));
+  }
+
+  Widget buildResendButtonOrCountdown() {
+    Button submitButton = Button(
+      press: () {
+        if (formKey.currentState!.validate()) {
+          String sentCode = dateResponse['first_name'].toString();
+          if (codeController.text == sentCode) {
+            setState(() {
+              correct = true;
+            });
+          }
+          // Logging in code
+        }
+      },
+      text: 'Submit',
+    );
+    if (!correct && resend) {
+      return Column(
+        children: [
+          Button(
+            press: () {
+              apiCall();
+              setState(() {
+                startTimer();
+                resend = false;
+              });
+              print("Resend");
+              // Resend in code
+            },
+            text: 'Resend',
+          ),
+          submitButton
+        ],
+      );
+    } else if (!correct) {
+      return Column(
+        children: [
+          const SizedBox(height: 10,),
+          Text('$_start second(s)'),
+          submitButton
+        ],
+      );
+    } else {
+      return const SizedBox.shrink();
+    }
+  }
+
+  Widget buildPasswordInput() {
+    if (correct) {
+      return Column(children: [
+        PasswordFormField(controller: passwordController, label: "Password"),
+        const SizedBox(height: 20),
+        Button(
+          press: () async {
+            if (formKey.currentState!.validate()) {
+              await _registration();
+              PostLoginUserScreen();
+              Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) => const MainLayoutScreen()));
+            }
+          },
+          text: 'Done',
+        )
+      ]);
+    } else {
+      return const SizedBox.shrink();
+    }
   }
 }

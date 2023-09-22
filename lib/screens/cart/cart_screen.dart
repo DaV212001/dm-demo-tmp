@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
@@ -63,17 +64,12 @@ class _CartScreenState extends State<CartScreen> {
         if (snapshot.hasData) {
           // The Future completed successfully.
           return Scaffold(
-
-              appBar: AppBar(
-                title: Text("Shopping Cart\n${Cart.num} item(s)", style: TextStyle(color: AppColors.greyDarker, fontSize: 21),),
-                backgroundColor: Colors.transparent,
-                elevation: 0,
-              ),
+              appBar: MainAppBar(title: "Shopping Cart\n${Cart.num} item(s)"),
               body: ListView.builder(
                 itemCount: Cart.items.length,
                 itemBuilder: (context, index) {
                   return Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 10),
+                    padding: const EdgeInsets.symmetric(horizontal: 10),
                     child: CartCard(
                         title: Cart.items[index].name,
                         price: Cart.items[index].price.toString(),
@@ -122,25 +118,25 @@ class _CartScreenState extends State<CartScreen> {
               ),
               bottomNavigationBar: BottomAppBar(
                 child: Container(
-                  decoration: BoxDecoration(
+                  decoration: const BoxDecoration(
                     color: AppColors.lightPrimary,
                     borderRadius: BorderRadius.only(topLeft: Radius.circular(20), topRight: Radius.circular(20))
                   ),
                   height: 80,
                   child: Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 16, vertical: 2),
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text('Total: ${Cart.getTotalPrice.toString()}',
-                        style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                        style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
                         ),
                         ElevatedButton(
                           style: ElevatedButton.styleFrom(
                             backgroundColor: AppColors.primary,
                           ),
                           onPressed: () {
-// TODO: Implement checkout functionality=
+                            // TODO: Implement checkout functionality=
                           },
                           child: const Text('Checkout'),
                         ),
@@ -155,7 +151,7 @@ class _CartScreenState extends State<CartScreen> {
           return Text('Error: ${snapshot.error}');
         } else {
           // The Future is still in progress.
-          return Center(
+          return const Center(
             child: SpinKitCubeGrid(
               color: AppColors.primary,
               size: 100,

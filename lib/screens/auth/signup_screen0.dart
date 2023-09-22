@@ -1,11 +1,10 @@
 import 'package:e_commerce/components/button.dart';
-import 'package:e_commerce/components/custom_dropdown_form_field.dart';
+import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/screens/auth/components/name_form_field.dart';
 import 'package:e_commerce/screens/auth/components/phone_form_field.dart';
 import 'package:e_commerce/models/user.dart';
 import 'package:e_commerce/screens/auth/signup_screen1.dart';
 import 'package:e_commerce/services/user_service.dart';
-import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 
 import 'components/email_from_field.dart';
@@ -26,25 +25,10 @@ class _SignupScreen0State extends State<SignupScreen0> {
   final lastNameController = TextEditingController();
   final formKey = GlobalKey<FormState>();
 
-  final country = ["Ethiopia", "Kenya", "Somaliland", "Eritrea"];
-  String? selectedCountry;
-  final city = ["Addis Ababa", "Nairobi", "Hargeisa", "Asmara"];
-  String? selectedCity;
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: AppBar(
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          title: const Text("Create Account",style: TextStyle(color: AppColors.primary),),
-            leading: BackButton(
-              onPressed: (){
-                Navigator.of(context).pop();
-              },
-              color: AppColors.primary,
-            )
-        ),
+        appBar:  const MainAppBar(title: "Create Account"),
         body: SingleChildScrollView(
       child: SafeArea(
         child: Container(
@@ -74,28 +58,6 @@ class _SignupScreen0State extends State<SignupScreen0> {
                 ),
                 const SizedBox(height: 20),
                 PhoneFormField(controller: phoneNumberController),
-                const SizedBox(height: 20),
-                CustomDropdownFormField(
-                  labelText: "Country",
-                  value: selectedCountry,
-                  items: country,
-                  onChanged: (val) {
-                    setState(() {
-                      selectedCountry = val as String;
-                    });
-                  },
-                ),
-                const SizedBox(height: 20,),
-                CustomDropdownFormField(
-                  labelText: "City",
-                  value: selectedCity,
-                  items: city,
-                  onChanged: (val) {
-                    setState(() {
-                      selectedCity = val as String;
-                    });
-                  },
-                ),
                 Button(
                   press: () async {
                     if (formKey.currentState!.validate()) {
@@ -107,9 +69,7 @@ class _SignupScreen0State extends State<SignupScreen0> {
                                 firstName: firstNameController.text,
                                 lastName: lastNameController.text,
                                 email: emailController.text,
-                                phoneNumber: phoneNumberController.text,
-                                country: selectedCountry!,
-                                city: selectedCity!,
+                                phoneNumber: phoneNumberController.text
                               )));
                     }
                   },

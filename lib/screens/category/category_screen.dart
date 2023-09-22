@@ -1,7 +1,6 @@
 import 'dart:async';
 
-import 'package:e_commerce/components/app_bar_cart_icon.dart';
-import 'package:e_commerce/components/app_bar_search_bar.dart';
+import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/models/category.dart';
 import 'package:e_commerce/models/subcategory.dart';
 import 'package:e_commerce/screens/category/components/category_side_bar_card.dart';
@@ -12,7 +11,6 @@ import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 
-import '../../models/cart.dart';
 
 class CategoryScreen extends StatefulWidget {
   final Category? category;
@@ -44,19 +42,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: AppBar(
-          automaticallyImplyLeading: false,
-          backgroundColor: Colors.transparent,
-          elevation: 0.0,
-          title: GestureDetector(
-            onTap: () {
-              // Later go to search page
-              print("Tap detected+++++++++++++");
-            },
-            child: const AppBarSearchBar(),
-          ),
-          actions: [AppBarCartIcon()],
-        ),
+        appBar: const MainAppBar(hasSearchAndActions: true,),
         body: FutureBuilder<List<Category>>(
           future: fetchData(),
           builder: (context, snapshot) {

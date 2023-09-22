@@ -1,4 +1,5 @@
 import 'package:e_commerce/components/item_card.dart';
+import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/models/item.dart';
 import 'package:e_commerce/models/subcategory.dart';
 import 'package:e_commerce/services/item_service.dart';
@@ -33,20 +34,7 @@ class _SubcategoryScreenState extends State<SubcategoryScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: AppBar(
-          iconTheme: const IconThemeData(
-            color: Colors.black, // Change the color to your desired color
-          ),
-          title: Text(
-            widget.subcategory.name,
-            style: const TextStyle(
-                color: Colors.black,
-                fontSize: 15,
-                fontWeight: FontWeight.normal),
-          ),
-          backgroundColor: Colors.transparent,
-          elevation: 0.0,
-        ),
+        appBar: MainAppBar(title: widget.subcategory.name),
         body: FutureBuilder<List<Item>>(
           future: fetchData(),
           builder: (context, snapshot) {

@@ -1,5 +1,4 @@
-import 'package:e_commerce/components/app_bar_cart_icon.dart';
-import 'package:e_commerce/components/app_bar_search_bar.dart';
+import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/models/extra.dart';
 import 'package:e_commerce/models/item.dart';
 import 'package:e_commerce/models/review.dart';
@@ -17,7 +16,6 @@ import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 
-import '../../models/cart.dart';
 
 class ItemScreen extends StatefulWidget {
   final Item item;
@@ -72,20 +70,7 @@ class _ItemScreenState extends State<ItemScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: AppBar(
-          iconTheme: const IconThemeData(
-            color: AppColors.primary,
-          ),
-          backgroundColor: Colors.transparent,
-          elevation: 0.0,
-          title: GestureDetector(
-            onTap: () {
-              // Later go to search page
-            },
-            child: const AppBarSearchBar(),
-          ),
-          actions: [AppBarCartIcon()],
-        ),
+        appBar: const MainAppBar(hasSearchAndActions: true),
         body: FutureBuilder<Item>(
           future: fetchData(),
           builder: (context, snapshot) {

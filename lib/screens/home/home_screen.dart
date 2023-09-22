@@ -13,13 +13,15 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
-  @override State<HomeScreen> createState() => _HomeScreenState();
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
 }
 
 class _HomeScreenState extends State<HomeScreen> {
   Future? _future;
 
-  @override void initState() {
+  @override
+  void initState() {
     super.initState();
     _future = fetchData();
   }
@@ -38,29 +40,41 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
-  @override Widget build(BuildContext context) {
+  @override
+  Widget build(BuildContext context) {
     return FutureBuilder(
-        future: _future, builder: (context, AsyncSnapshot<dynamic> snapshot) {
-      if (snapshot.connectionState == ConnectionState.waiting) {
-        return const Center(
-            child: SpinKitCubeGrid(
+        future: _future,
+        builder: (context, AsyncSnapshot<dynamic> snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const Center(
+                child: SpinKitCubeGrid(
               color: AppColors.primary,
               size: 100,
             ));
-      }
-      if (snapshot.hasError) {
-        return Center(child: Text("${snapshot.error}")); //Later make an error widget
-      }
-       return buildHomePage(snapshot.data[0] as List<Item>, snapshot.data[1] as List<Category>);
-    });
+          }
+          if (snapshot.hasError) {
+            return Center(
+                child: Text("${snapshot.error}")); //Later make an error widget
+          }
+          return buildHomePage(snapshot.data[0] as List<Item>,
+              snapshot.data[1] as List<Category>);
+        });
   }
 
   Widget buildHomePage(List<Item> bestDealItems, List<Category> categories) {
-    return SingleChildScrollView(child: Column(children: [
-      const AdsCarousel(),
-      CustomSearchBar(),
-      BestDeals(items: bestDealItems,),
-      ThreeCategories(categories: categories,),
-    ],),);
+    return SingleChildScrollView(
+      child: Column(
+        children: [
+          const AdsCarousel(),
+          CustomSearchBar(),
+          BestDeals(
+            items: bestDealItems,
+          ),
+          ThreeCategories(
+            categories: categories,
+          ),
+        ],
+      ),
+    );
   }
 }

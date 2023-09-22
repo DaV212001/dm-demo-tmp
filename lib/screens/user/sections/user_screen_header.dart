@@ -21,10 +21,10 @@ class _UserScreenHeaderState extends State<UserScreenHeader> {
       UserService user = UserService();
       mapofuser = await user.fetchUser();
       print("map of user == ${mapofuser}");
-      print("name = ${mapofuser.first_name}");
+      print("name = ${mapofuser.firstName}");
       setState(() {
-        first_name = mapofuser.first_name;
-        last_name = mapofuser.last_name;
+        first_name = mapofuser.firstName;
+        last_name = mapofuser.lastName;
         email = mapofuser.email;
         phone = mapofuser.phone;
         print("first_name = ${first_name}");

@@ -1,6 +1,6 @@
 import 'package:e_commerce/components/button.dart';
+import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/screens/auth/components/password_form_field.dart';
-import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 class ChangePassword extends StatefulWidget {
   const ChangePassword({super.key});
@@ -17,17 +17,7 @@ class _ChangePasswordState extends State<ChangePassword> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: AppBar(
-            backgroundColor: Colors.transparent,
-            elevation: 0,
-            leading: BackButton(
-              onPressed: (){
-                Navigator.of(context).pop();
-              },
-              color: AppColors.primary,
-            ),
-          title: const Text("Change password",style: TextStyle(color: AppColors.primary),),
-        ),
+        appBar: const MainAppBar(title: "Change Password"),
         body: SingleChildScrollView(
           child: Container(
               padding: const EdgeInsets.only(

@@ -1,9 +1,9 @@
 import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/components/custom_dropdown_form_field.dart';
+import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/models/address.dart';
 import 'package:e_commerce/models/user.dart';
 import 'package:e_commerce/screens/address/components/custom_form_field.dart';
-import 'package:e_commerce/utils/app_colors.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
 
@@ -55,19 +55,7 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
       }
     }
     return Scaffold(
-        appBar: AppBar(
-            backgroundColor: Colors.transparent,
-            elevation: 0,
-            title: Text(
-              "$title Address",
-              style: const TextStyle(color: AppColors.primary),
-            ),
-            leading: BackButton(
-              onPressed: () {
-                Navigator.of(context).pop();
-              },
-              color: AppColors.primary,
-            )),
+        appBar: const MainAppBar(title: "Address"),
         body: SingleChildScrollView(
           child: SafeArea(
             child: Container(
