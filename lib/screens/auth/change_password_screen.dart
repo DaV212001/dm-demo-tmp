@@ -2,6 +2,12 @@ import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/screens/auth/components/password_form_field.dart';
 import 'package:flutter/material.dart';
+import 'package:e_commerce/services/user_service.dart';
+import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../main_layout_screen.dart';
+
 class ChangePassword extends StatefulWidget {
   const ChangePassword({super.key});
 
@@ -13,7 +19,39 @@ class _ChangePasswordState extends State<ChangePassword> {
   final formerPasswordController = TextEditingController();
   final newPasswordController = TextEditingController();
   final formKey = GlobalKey<FormState>(); //key for form
-
+  Future changePassword(String password, String new_password) async{
+    var response;
+    try{
+      UserService service = UserService();
+      response = await service.change_Password(password, new_password);
+      print("==========response1 ==== ${response.statusCode}");
+      if (response.statusCode == 200) {
+        // The login was successful.
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Password change successful!')),
+        );
+        final SharedPreferences shared =
+        await SharedPreferences.getInstance();
+        shared.remove('email');
+        await shared.clear();
+        Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(
+                builder: (context) => const MainLayoutScreen()));
+      } else {
+        // The login failed.
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Password change failed!')),
+        );
+      }
+    }catch(e){
+      print(e);
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Password change failed error url!')),
+      );
+    }
+    return response;
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -43,9 +81,9 @@ class _ChangePasswordState extends State<ChangePassword> {
 
                     const SizedBox(height: 10),
                     Button(
-                      press: () {
+                      press: () async {
                         if (formKey.currentState!.validate()) {
-                          print('Success');
+                          await changePassword(formerPasswordController.text,newPasswordController.text);
                         }
                       },
                       text: 'Submit',

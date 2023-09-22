@@ -69,6 +69,25 @@ class UserService{
   void updateAddresses(User user) {
 
   }
-
+  Future<http.Response> change_Password(String password, String new_password) async {
+    final Uri url = Uri.parse("https://api.digitalmerkato.co/api/change_password");
+    final SharedPreferences shared = await SharedPreferences.getInstance();
+    var access_token = shared.getString('access_token');
+    final body = {
+      "password" : password,
+      "new_password" : new_password
+    };
+    var token = User.token;
+    print("token = ${token}");
+    final response = await http.patch(
+        url,
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer $access_token'
+        }
+        , body: jsonEncode(body));
+    print("response = ${response.statusCode}");
+    return response;
+  }
 }
 

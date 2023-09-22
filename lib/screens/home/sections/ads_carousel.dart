@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../../../models/ads.dart';
 import '../../../services/ads_service.dart';
 import '../../cart/cart_screen.dart';
+import '../components/carousel_component.dart';
 
 class AdsCarousel extends StatefulWidget {
   const AdsCarousel({super.key});
@@ -20,7 +21,8 @@ class _AdsCarouselState extends State<AdsCarousel> {
     //fetchImages();;
     super.initState;
   }
-  List<PhotosModel> images =  [];
+
+  List<PhotosModel> images = [];
 
   // Future<void> fetchImages() async {
   //   try {
@@ -53,15 +55,40 @@ class _AdsCarouselState extends State<AdsCarousel> {
               print(currentIndex);
             },
             child: CarouselSlider(
-              items:  imageList
-                  .map(
-                    (item) => Image.asset(
-                  item['image_path'],
-                  fit: BoxFit.contain,
-                  width: double.infinity,
+              items: [
+                Container(
+                    decoration: const BoxDecoration(
+                        image: DecorationImage(
+                            image: AssetImage("assets/images/MERKATO_WEB_09.png"),
+                            fit: BoxFit.contain)),
+                    child:AdComponent(
+                      label: 'Latest trends at the best prices.',
+                      description: 'Everything at the tap of a button.',
+                    )
                 ),
-              )
-                  .toList(),
+                Container(
+                  decoration: const BoxDecoration(
+                      image: DecorationImage(
+                          image: AssetImage("assets/images/MERKATO_WEB_10.png"),
+                          fit: BoxFit.contain)),
+                  child: AdComponent(
+                    label: 'Shop our exclusive deals and discounts.',
+                    description: 'Exclusive deals and discounts to our customers.',
+                  ),
+
+                ),
+                Container(
+                    decoration: const BoxDecoration(
+                        image: DecorationImage(
+                            image:
+                            AssetImage("assets/images/MERKATO_WEB_11.png"),
+                            fit: BoxFit.contain)),
+                    child:  AdComponent(
+                        label: 'Get 40% Off',
+                        description: 'Stay up-to-date and get 40% off your '
+                            'next order today by signing up for our email list.'
+                    ))
+              ],
               carouselController: carouselController,
               options: CarouselOptions(
                 scrollPhysics: const BouncingScrollPhysics(),
@@ -77,65 +104,7 @@ class _AdsCarouselState extends State<AdsCarousel> {
             ),
           ),
           Positioned(
-              top: 10,
-              left: 0,
-              right: 0,
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 17),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-
-                    Row(
-                      children: [
-                        IconButton(
-                            onPressed: () {},
-                            icon: const Icon(
-                              Icons.notifications_outlined,
-                              color: AppColors.primary,
-                            )),
-                        IconButton(
-                            onPressed: () {},
-                            icon: const Icon(
-                              Icons.search,
-                              color: AppColors.primary,
-                            )),
-                      ],
-                    )
-                  ],
-                ),
-              )),
-          const Positioned(
-              bottom: 100,
-              left: 0,
-              right: 0,
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 17),
-                child: Text(
-                  'Get 40% Off',
-                  style: TextStyle(
-                      fontSize: 25,
-                      color: AppColors.primary,
-                      fontWeight: FontWeight.bold),
-                ),
-              )),
-          const Positioned(
-              bottom: 80,
-              left: 0,
-              right: 0,
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: 17),
-                child: Text(
-                  'Stay up-to-date and get 40% off your next order today by signing up for our email list.',
-                  style: TextStyle(
-                      fontSize: 10,
-                      color: AppColors.primary,
-                      fontWeight: FontWeight.bold),
-                ),
-              )),
-          Positioned(
               bottom: 10,
-              left: 0,
               right: 0,
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 17),
@@ -143,29 +112,6 @@ class _AdsCarouselState extends State<AdsCarousel> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.end,
                   children: [
-                    Container(
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(2),
-                          border: const Border(
-                              right: BorderSide(
-                                  color: AppColors.primary, width: 2),
-                              left: BorderSide(
-                                  color: AppColors.primary, width: 2),
-                              bottom: BorderSide(
-                                  color: AppColors.primary, width: 2),
-                              top: BorderSide(
-                                  color: AppColors.primary, width: 2)),
-                        ),
-                        child: IconButton(
-                          onPressed: () {
-                            Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                    builder: (context) => CartScreen()));
-                          },
-                          icon: const Icon(Icons.shopping_cart),
-                          color: AppColors.primary,
-                        )),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: imageList.asMap().entries.map((entry) {
