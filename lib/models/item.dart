@@ -5,6 +5,7 @@ class Item {
   int id;
   String name;
   String thumbnailUrl;
+  int quantity;
   double? price;
   double? rating;
   double? discountPrice;
@@ -13,7 +14,6 @@ class Item {
   List<String>? imagesUrl;
   ItemType? itemType;
   List<ItemVariation>? itemVariations;
-  int quantity=0;
 
   Item(
       {

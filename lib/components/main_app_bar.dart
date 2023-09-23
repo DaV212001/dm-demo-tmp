@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:e_commerce/components/app_bar_cart_icon.dart';
+import 'package:e_commerce/components/app_bar_icon.dart';
 import 'package:e_commerce/components/app_bar_search_bar.dart';
 import 'package:e_commerce/models/cart.dart';
 import 'package:e_commerce/utils/app_colors.dart';
