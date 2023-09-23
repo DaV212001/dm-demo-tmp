@@ -28,7 +28,7 @@ class _ChangePasswordState extends State<ChangePassword> {
       if (response.statusCode == 200) {
         // The login was successful.
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Password change successful!')),
+          const SnackBar(content: Text('Password change successful!')),
         );
         final SharedPreferences shared =
         await SharedPreferences.getInstance();
@@ -41,13 +41,13 @@ class _ChangePasswordState extends State<ChangePassword> {
       } else {
         // The login failed.
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Password change failed!')),
+          const SnackBar(content: Text('Password change failed!')),
         );
       }
     }catch(e){
       print(e);
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Password change failed error url!')),
+        const SnackBar(content: Text('Password change failed error url!')),
       );
     }
     return response;
