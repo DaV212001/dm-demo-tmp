@@ -2,6 +2,7 @@ import 'package:e_commerce/components/bottom_cost_bar.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/models/extra.dart';
 import 'package:e_commerce/models/item.dart';
+import 'package:e_commerce/models/measurement.dart';
 import 'package:e_commerce/models/review.dart';
 import 'package:e_commerce/models/variation.dart';
 import 'package:e_commerce/screens/item/sections/extra_info.dart';
@@ -50,7 +51,7 @@ class _ItemScreenState extends State<ItemScreen> {
       final reviewService = ReviewService();
       final extraService = ExtraService();
 
-      final similarItemsData = await itemService.fetchItemsWithBestDeals();
+      final similarItemsData = await itemService.fetchSimilarItems();
       final reviewData = await reviewService.fetchReviews();
       final extraData = await extraService.fetchExtras();
       setState(() {
@@ -69,6 +70,7 @@ class _ItemScreenState extends State<ItemScreen> {
     fetchOtherData();
   }
 
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -82,15 +84,23 @@ class _ItemScreenState extends State<ItemScreen> {
             return Center(
                 child: Text("${snapshot.error}")); //Later make an error widget
           }
-          return const Center(child:
-          SpinKitCubeGrid(
+          return const Center(
+              child: SpinKitCubeGrid(
             color: AppColors.primary,
             size: 100,
-          )
-          );
+          ));
         },
       ),
     );
+  }
+
+
+  int selectedAvailableIndex = 0;
+
+  void updateSelectedData(int newData) {
+    setState(() {
+      selectedAvailableIndex = newData;
+    });
   }
 
   Widget buildItemScreenBody(Item item) {
@@ -108,6 +118,7 @@ class _ItemScreenState extends State<ItemScreen> {
             VariationList(
               itemType: item.itemType!,
               itemVariations: item.itemVariations!,
+              onChanged: updateSelectedData,
             ),
             OtherInfo(extras: extras),
             SimilarItemsCarousel(items: similarItems),
@@ -117,7 +128,10 @@ class _ItemScreenState extends State<ItemScreen> {
           ],
         ),
       ),
-      bottomNavigationBar: BottomCostBar(item: item),
+      bottomNavigationBar: BottomCostBar(
+        item: item,
+        selectedAvailableVariation: selectedAvailableIndex,
+      ),
     );
   }
 }

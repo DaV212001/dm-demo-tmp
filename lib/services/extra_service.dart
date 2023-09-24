@@ -34,7 +34,7 @@ class ExtraService {
     ];
 
     // Simulate fetching time (remove this in the real implementation)
-    await Future.delayed(const Duration(microseconds: 500));
+    await Future.delayed(const Duration(microseconds: 200));
 
     final List<Extra> listOfExtras = jsonData.map((extraData) {
       return Extra(

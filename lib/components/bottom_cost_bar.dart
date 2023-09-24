@@ -3,23 +3,18 @@ import 'package:e_commerce/models/item.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 
-class BottomCostBar extends StatefulWidget {
-  final bool isAvailable;
+class BottomCostBar extends StatelessWidget {
+  final int selectedAvailableVariation;
   final Item? item;
-  final Future<List<Item>>?  refresh;
+  final Future<List<Item>>? refresh;
 
   const BottomCostBar({
     super.key,
-    this.isAvailable = true,
+    this.selectedAvailableVariation = 0,
     this.item,
     this.refresh
   });
 
-  @override
-  State<BottomCostBar> createState() => _BottomCostBarState();
-}
-
-class _BottomCostBarState extends State<BottomCostBar> {
   @override
   Widget build(BuildContext context) {
     return BottomAppBar(
@@ -36,19 +31,23 @@ class _BottomCostBarState extends State<BottomCostBar> {
   }
 
   Widget buildBottomAppBarContent() {
-    if (widget.isAvailable) {
+    if (selectedAvailableVariation >= 0) {
+      //when item is passed and selected variation exists
+      // or when nothing is passed and we are using this to show total estimate
+
       //details
       String cost = Cart.getTotalPrice.toString();
       String deliveryText = "Delivery Charges: ETB 0";
       String buttonText = "Checkout";
       Function() buttonOnPress = () {};
+
       //if this is called on the item screen
-      if (widget.item != null) {
-        cost = widget.item!.price.toString();
+      if (item != null) {
+        cost = item!.itemVariations![selectedAvailableVariation].price.toString();
         buttonText = "Add to cart";
         deliveryText = "Delivery Estimate: {Delivery date}";
         buttonOnPress = () {
-          Cart.addItem(widget.item!);
+          Cart.addItem(item!);
         };
       }
 
@@ -96,7 +95,10 @@ class _BottomCostBarState extends State<BottomCostBar> {
     } else {
       // out of stock
       return const Center(
-        child: Text("Product Out Of Stock"),
+        child: Text("Product currently available.\n"
+            "Please select a different variation",
+          textAlign: TextAlign.center,
+        ),
       );
     }
   }

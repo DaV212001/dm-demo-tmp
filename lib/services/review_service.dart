@@ -5,7 +5,7 @@ import 'package:intl/intl.dart';
 
 class ReviewService {
   Future<List<Review>> fetchReviews() async {
-    await Future.delayed(const Duration(microseconds: 500));
+    await Future.delayed(const Duration(microseconds: 200));
 
     List<Map<String, dynamic>> jsonData = [
       {
