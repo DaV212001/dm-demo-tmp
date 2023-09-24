@@ -9,6 +9,8 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/cart.dart';
+import '../models/user.dart';
+import '../screens/auth/login_screen.dart';
 
 class ItemCard extends StatefulWidget {
   final Item item;
@@ -88,38 +90,53 @@ class _ItemCardState extends State<ItemCard> {
                   child: ElevatedButton(
                     onPressed: () async {
                       final sharedPreferences = await SharedPreferences.getInstance();
-                      final jsonString = sharedPreferences.getString('cartItems') ?? '[]';
-                      if(jsonString != null){
-                        final cartItems = Cart.decodeCartItems(jsonString);
-                        Cart.items = cartItems;
-                      }
-                      int index = Cart.items.indexWhere((itemInCart) => itemInCart.id == widget.item.id);
-
-                      print("index == == ${index}");
-
-                      // If the item already exists in the cart, increment its quantity.
-                      if (index >= 0) {
-                        Cart.items[index].quantity++;
-                      } else {
-                        // Add the item to the cart with a quantity of 1.
-                        Cart.items.add(widget.item);
-                      }
-                      Cart.items.forEach((element) {
-                        if(element.quantity==0){
-                          print(element.quantity);
-                          element.quantity++;
-                          print(element.quantity);
+                      var access_token = sharedPreferences.getString('access_token');
+                      var obtainedEmail =  sharedPreferences.getString('email');
+                      var token = User.token;
+                      if(obtainedEmail != null || access_token !=null) {
+                        final jsonString = sharedPreferences.getString(
+                            'cartItems') ?? '[]';
+                        if (jsonString != null) {
+                          final cartItems = Cart.decodeCartItems(jsonString);
+                          Cart.items = cartItems;
                         }
-                      });
+                        int index = Cart.items.indexWhere((
+                            itemInCart) => itemInCart.id == widget.item.id);
+
+                        print("index == == ${index}");
+
+                        // If the item already exists in the cart, increment its quantity.
+                        if (index >= 0) {
+                          Cart.items[index].quantity++;
+                        } else {
+                          // Add the item to the cart with a quantity of 1.
+                          Cart.items.add(widget.item);
+                        }
+                        Cart.items.forEach((element) {
+                          if (element.quantity == 0) {
+                            print(element.quantity);
+                            element.quantity++;
+                            print(element.quantity);
+                          }
+                        });
 
 
-
-                      final jsonString0 = Cart.encodeCartItems(Cart.items);
-                      await sharedPreferences.setString('cartItems', jsonString0);
-                      setState(() {
-                        Cart.updateItemCount();
-                      });
-
+                        final jsonString0 = Cart.encodeCartItems(Cart.items);
+                        await sharedPreferences.setString(
+                            'cartItems', jsonString0);
+                        setState(() {
+                          Cart.updateItemCount();
+                        });
+                      }
+                      else{
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(content: Text('Login before adding to a cart')),
+                        );
+                        Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) => const LoginScreen()));
+                      }
 
                     },
                     style: ElevatedButton.styleFrom(

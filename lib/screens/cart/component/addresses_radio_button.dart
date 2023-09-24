@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../models/address.dart';
 import '../../../utils/app_colors.dart';
+import '../../address/add_edit_address_screen.dart';
 
 class RadioAddressButton extends StatefulWidget {
   final Function(bool) onAddressSelected;
@@ -16,8 +17,7 @@ class _RadioAddressButtonState extends State<RadioAddressButton> {
   Address? _radioValue;
   List<Address> addresses = [
     Address(country: 'Ethiopia', city: 'Addis Ababa', subCity: 'Bole', woreda: '123 Main Street'),
-    Address(country: 'Kenya', city: 'Nairobi', subCity: 'Westlands', woreda: '456 Elm Street'),
-    Address(country: 'Tanzania', city: 'Dar es Salaam', subCity: 'Masaki', woreda: '789 Ocean Avenue'),
+    Address(country: 'Kenya', city: 'Nairobi', subCity: 'Westlands', woreda: '456 Elm Street')
   ];
   @override
   Widget build(BuildContext context) {
@@ -52,8 +52,10 @@ class _RadioAddressButtonState extends State<RadioAddressButton> {
                     TextButton(
                       child: Text('Edit'),
                       onPressed: (){
-
-                        //TODO send the address to edit
+                        Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) => AddEditAddressScreen(address: address)));
 
                         print("Edit");
                         print("edit ${address.country}");

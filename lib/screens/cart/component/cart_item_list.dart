@@ -14,9 +14,9 @@ class CheckoutCartItems extends StatefulWidget {
 
 class _CheckoutCartItemsState extends State<CheckoutCartItems> {
   TextStyle _style = TextStyle(
-    fontSize: 12,
-    fontWeight: FontWeight.w200,
-    color: AppColors.grey
+    fontSize: 13,
+    fontWeight: FontWeight.w500,
+    color: AppColors.greyDarker
   );
   @override
   Widget build(BuildContext context) {

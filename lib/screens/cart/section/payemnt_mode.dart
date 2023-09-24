@@ -73,7 +73,6 @@ class _PaymentModeState extends State<PaymentMode> {
             scrollDirection: Axis.vertical,
             children: [
               Text("Mobile Banking",style: _style,),
-
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
@@ -93,7 +92,6 @@ class _PaymentModeState extends State<PaymentMode> {
                             },
                           ),
                       ),
-
                     SizedBox(width: 10)
                   ],
                 ),

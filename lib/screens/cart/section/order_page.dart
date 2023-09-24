@@ -107,8 +107,8 @@ class _OrderPageState extends State<OrderPage> {
       SizedBox(height: 5),
       Divider(
         color: Colors.black,
-        height: 4,
-        thickness: 3,
+        height: 2,
+        thickness: 1,
       ),
       SizedBox(height: 5),
     ],
