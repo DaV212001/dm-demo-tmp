@@ -239,4 +239,27 @@ class ItemService {
       throw Exception('Failed to load data');
     }
   }
+
+  Future<List<Item>> fetchItemBySearch(String query) async {
+    print("we are here we are here");
+    final response =
+        await http.get(Uri.parse('https://dummyjson.com/products/?limit=5'));
+    print("data fetched");
+    if (response.statusCode == 200) {
+      final Map<String, dynamic> jsonData = json.decode(response.body);
+      final List<dynamic> products = jsonData["products"];
+      final List<Item> listOfItems = products.map((item) {
+        return Item(
+          id: item["id"],
+          name: item["title"],
+          thumbnailUrl: item["thumbnail"],
+          price: item["price"].toDouble(),
+          rating: item["rating"].toDouble(),
+        );
+      }).toList();
+      return listOfItems;
+    } else {
+      throw Exception('Failed to load data');
+    }
+  }
 }

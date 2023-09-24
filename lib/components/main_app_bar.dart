@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:e_commerce/components/app_bar_icon.dart';
 import 'package:e_commerce/components/app_bar_search_bar.dart';
 import 'package:e_commerce/models/cart.dart';
+import 'package:e_commerce/screens/search/search_screen.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 
@@ -12,15 +13,20 @@ class MainAppBar extends StatefulWidget implements PreferredSizeWidget {
   final bool hasSearchField;
   final bool hasMainIcons;
   final List<Widget>? specialAction;
+  final ValueChanged<String>? onSearchQueryChange;
+  final FocusNode? focusNode;
 
-  const MainAppBar({
-    Key? key,
-    this.title = "",
-    this.specialAction,
-    this.hasMainIcons = true,
-    this.hasBackButton = true,
-    this.hasSearchField = true,
-  }) : super(key: key);
+  const MainAppBar(
+      {Key? key,
+      this.title = "",
+      this.specialAction,
+      this.hasMainIcons = true,
+      this.hasBackButton = true,
+      this.hasSearchField = true,
+      this.onSearchQueryChange,
+      this.focusNode
+      })
+      : super(key: key);
 
   @override
   State<MainAppBar> createState() => _MainAppBarState();
@@ -95,8 +101,23 @@ class _MainAppBarState extends State<MainAppBar> {
             fontSize: 20,
             fontWeight: FontWeight.bold),
       );
-    } else if(widget.hasSearchField) {
-      return const AppBarSearchBar(redirectToSearchScreen: true,);
+    } else if (widget.hasSearchField && widget.onSearchQueryChange == null) {
+      //every page with a search bar
+      return GestureDetector(
+        child: const AppBarSearchBar(
+          enabled: false,
+        ),
+        onTap: () {
+          Navigator.push(context,
+              MaterialPageRoute(builder: (context) => const SearchScreen()));
+        },
+      );
+    } else if (widget.onSearchQueryChange != null) {
+      return AppBarSearchBar(
+        enabled: true,
+        onSearchQueryChange: widget.onSearchQueryChange,
+        focusNode: widget.focusNode,
+      );
     }
     return null;
   }
