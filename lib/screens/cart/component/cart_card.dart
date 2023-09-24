@@ -1,24 +1,16 @@
+import 'package:e_commerce/models/cart.dart';
+import 'package:e_commerce/models/item.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class CartCard extends StatefulWidget {
-  final String title;
-  final String thumbnailUrl;
-  final int quantity;
-  final String price;
-  final VoidCallback delete;
-  final VoidCallback increment;
-  final VoidCallback decrement;
+  final int itemIndex;
+  final Future<List<Item>> refresh;
 
   const CartCard({
     Key? key,
-    required this.title,
-    required this.thumbnailUrl,
-    required this.quantity,
-    required this.price,
-    required this.delete,
-    required this.increment,
-    required this.decrement
+    required this.itemIndex,
+    required this.refresh,
   }) : super(key: key);
 
   @override
@@ -28,70 +20,113 @@ class CartCard extends StatefulWidget {
 class _CartCardState extends State<CartCard> {
   @override
   Widget build(BuildContext context) {
+    Item item = Cart.getItemAtIndex(widget.itemIndex);
+    int cartIndex = widget.itemIndex;
     return Card(
-      elevation: 10,
-      shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(10)),
-        child: Padding(
-          padding: EdgeInsets.symmetric(vertical: 12, horizontal: 5),
+      elevation: 2,
+      child: Stack(children: [
+        Padding(
+          padding: const EdgeInsets.only(top: 10, bottom: 10, left: 5),
           child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              IconButton(
-                icon: const Icon(Icons.delete),
-                onPressed: widget.delete,
+              ClipRRect(
+                borderRadius: const BorderRadius.only(
+                    topLeft: Radius.circular(5),
+                    bottomLeft: Radius.circular(5)),
+                child: Image.network(
+                  item.thumbnailUrl,
+                  fit: BoxFit.fill,
+                  height: 100,
+                  width: 110,
+                ),
               ),
-              Container(
-                height: 50,
-                child:widget.thumbnailUrl==null?CircularProgressIndicator(): Image.network(
-                    widget.thumbnailUrl,
-                    fit: BoxFit.fill,
-                    height: 90,
-                    width: 70,
-                ) ,
-              ),
-              SizedBox(width: 5),
-
+              const SizedBox(width: 10),
               Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        widget.title,
-                        style: TextStyle(fontSize: 15,
-                          fontWeight: FontWeight.w500,
-                        color: AppColors.primary
+                child: Column(
+                  // name description, and row of price and quantity selector
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    SizedBox(
+                      width: 235,
+                      child: Text(
+                        item.name,
+                        style: const TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.w500,
+                            color: AppColors.primary),
+                      ),
+                    ),
+                    Visibility(
+                      replacement: const SizedBox(
+                        height: 10,
+                      ),
+                      visible: item.description != null,
+                      child: SizedBox(
+                        width: 235,
+                        child: Text(
+                          item.description ?? "",
+                          style: const TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w500,
+                              color: Colors.black),
                         ),
-
                       ),
-                      Text(widget.price.toString())
-                    ],
-                  )
+                    ),
+                    Row(
+                      //prise and quantity selector
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text(item.price.toString()),
+                        Row(
+                          //quantity selector
+                          children: [
+                            IconButton(
+                                icon: const Icon(
+                                  Icons.remove,
+                                  size: 30,
+                                ),
+                                onPressed: () {
+                                  Cart.decrementItemAtIndex(cartIndex);
+                                  widget.refresh;
+                                }),
+                            Text(item.quantity.toString()),
+                            IconButton(
+                                icon: const Icon(
+                                  Icons.add,
+                                  size: 30,
+                                ),
+                                onPressed: () {
+                                  Cart.incrementItemAtIndex(cartIndex);
+                                  widget.refresh;
+                                },
+                                color: AppColors.primary),
+                          ],
+                        )
+                      ],
+                    )
+                  ],
+                ),
               ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      IconButton(
-                          icon: const Icon(Icons.remove),
-                          onPressed: widget.decrement
-                      ),
-                      Text(widget.quantity.toString()),
-                      IconButton.filled(
-                        icon: const Icon(Icons.add),
-                        onPressed: widget.increment,
-                          color: AppColors.primary
-
-                      )
-                    ],
-                  )
-                ],
-              )
             ],
           ),
         ),
+        Positioned(
+          top: 0,
+          right: 0,
+          child: IconButton(
+            icon: const Icon(
+              Icons.delete,
+              color: AppColors.secondary,
+            ),
+            onPressed: () {
+              Cart.removeItemAtIndex(cartIndex);
+              widget.refresh;
+            },
+          ),
+        ),
+      ]),
     );
   }
 }
-

@@ -1,22 +1,16 @@
-import 'dart:convert';
-
 import 'package:e_commerce/components/star_rating.dart';
 import 'package:e_commerce/models/item.dart';
 import 'package:e_commerce/screens/item/item_screen.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/cart.dart';
 
 class ItemCard extends StatefulWidget {
   final Item item;
-  final bool hasButton;
-  final bool hasDetails;
-
   const ItemCard(
-      {super.key, required this.item, this.hasButton = true, this.hasDetails = true});
+      {super.key, required this.item,});
 
   @override
   State<ItemCard> createState() => _ItemCardState();
@@ -51,7 +45,7 @@ class _ItemCardState extends State<ItemCard> {
             children: [
               SizedBox(
                 width: double.infinity,
-                height: ScreenUtils.isTablet(context) ? 150 : 100,
+                height: ScreenUtils.isTablet(context) ? 120 : 100,
                 child: Image.network(
                   widget.item.thumbnailUrl,
                   fit: BoxFit.fill,
@@ -65,73 +59,35 @@ class _ItemCardState extends State<ItemCard> {
                   color: AppColors.text,
                 ),
               ),
-              Visibility(
-                  visible: widget.hasDetails,
-                  child: StarRating(rating: widget.item.rating!)
-              ),
-              Visibility(
-                visible: widget.hasDetails,
-                child: Text(
-                  "ETB ${widget.item.price!.toStringAsFixed(2)}",
-                  style: TextStyle(
-                      color: AppColors.primary,
-                      fontWeight: FontWeight.normal,
-                      fontSize: ScreenUtils.isTablet(context) ? 20 : 13
-                  ),
+              StarRating(rating: widget.item.rating),
+              Text(
+                "ETB ${widget.item.price.toStringAsFixed(2)}",
+                style: TextStyle(
+                    color: AppColors.primary,
+                    fontWeight: FontWeight.normal,
+                    fontSize: ScreenUtils.isTablet(context) ? 20 : 13
                 ),
               ),
-              Visibility(
-                visible: widget.hasButton,
-                child: SizedBox( // LATER: Modularize into own stateless widget
-                  width: double.infinity,
-                  height: ScreenUtils.isTablet(context) ? 40 : 30,
-                  child: ElevatedButton(
-                    onPressed: () async {
-                      final sharedPreferences = await SharedPreferences.getInstance();
-                      final jsonString = sharedPreferences.getString('cartItems') ?? '[]';
-                      if(jsonString != null){
-                        final cartItems = Cart.decodeCartItems(jsonString);
-                        Cart.items = cartItems;
-                      }
-                      int index = Cart.items.indexWhere((itemInCart) => itemInCart.id == widget.item.id);
-
-                      print("index == == ${index}");
-
-                      // If the item already exists in the cart, increment its quantity.
-                      if (index >= 0) {
-                        Cart.items[index].quantity++;
-                      } else {
-                        // Add the item to the cart with a quantity of 1.
-                        Cart.items.add(widget.item);
-                      }
-                      Cart.items.forEach((element) {
-                        if(element.quantity==0){
-                          print(element.quantity);
-                          element.quantity++;
-                          print(element.quantity);
-                        }
-                      });
-
-
-
-                      final jsonString0 = Cart.encodeCartItems(Cart.items);
-                      await sharedPreferences.setString('cartItems', jsonString0);
-                      setState(() {
-                        Cart.updateItemCount();
-                      });
-
-
-                    },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: AppColors.primary,
-                    ),
-                    child: Text(
-                      'Add to cart',
-                      style: TextStyle(
-                          color: AppColors.antiFlashWhite,
-                          fontWeight: FontWeight.w400,
-                          fontSize: ScreenUtils.isTablet(context) ? 20 : 15
-                      ),
+              SizedBox( // LATER: Modularize into own stateless widget
+                width: double.infinity,
+                height: ScreenUtils.isTablet(context) ? 40 : 30,
+                child: ElevatedButton(
+                  onPressed: () async {//Later take this function to cart
+                    //Later add item by item variation 0
+                    Cart.addItem(widget.item);
+                    setState(() {
+                      Cart.updateItemCount();
+                    });
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: AppColors.primary,
+                  ),
+                  child: Text(
+                    'Add to cart',
+                    style: TextStyle(
+                        color: AppColors.antiFlashWhite,
+                        fontWeight: FontWeight.w400,
+                        fontSize: ScreenUtils.isTablet(context) ? 20 : 15
                     ),
                   ),
                 ),

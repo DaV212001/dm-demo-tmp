@@ -10,23 +10,22 @@ class SimilarItemsCarousel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final double desiredItemWidth = ScreenUtils.isTablet(context) ? 275 : 220;
+    final double desiredItemHeight = ScreenUtils.isTablet(context) ? 300 : 250;
     return Column(
       children: [
         const Header(title: "Similar Products"),
         SizedBox(
-          height:ScreenUtils.isTablet(context) ? 275 : 200,
+          height:desiredItemHeight,
           width: double.infinity,
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
             itemCount: items.length,
-            itemExtent: ScreenUtils.isTablet(context) ? 250 : 200,
+            itemExtent: desiredItemWidth,
             itemBuilder: (BuildContext context, int index) {
-              return Container(
-                  margin: const EdgeInsets.symmetric(horizontal: 5),
-                  child: ItemCard(
-                    item: items[index],
-                    hasDetails: false,
-                  ));
+              return ItemCard(
+                item: items[index],
+              );
             },
           ),
         )

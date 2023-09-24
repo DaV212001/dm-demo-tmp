@@ -8,9 +8,13 @@ import 'package:flutter/material.dart';
 class VariationList extends StatefulWidget {
   final ItemType itemType;
   final List<ItemVariation> itemVariations;
+  final ValueChanged<int> onChanged;
 
   const VariationList(
-      {super.key, required this.itemType, required this.itemVariations});
+      {super.key,
+      required this.itemType,
+      required this.itemVariations,
+      required this.onChanged});
 
   @override
   State<VariationList> createState() => _VariationListState();
@@ -18,12 +22,11 @@ class VariationList extends StatefulWidget {
 
 class _VariationListState extends State<VariationList> {
   late List<List<Measurement>> uniqueMeasurementsLists;
-  late List<Measurement?> selectedMeasurements;
+  List<Measurement> selectedMeasurements = [];
 
   @override
   void initState() {
     super.initState();
-    // Initialize unique measurements lists
     final int maxLength = widget.itemType.variationFields.length;
     uniqueMeasurementsLists = List.generate(maxLength, (_) => []);
 
@@ -35,7 +38,7 @@ class _VariationListState extends State<VariationList> {
         }
       }
     }
-    selectedMeasurements = List<Measurement?>.generate(maxLength, (_) => null);
+    selectedMeasurements.addAll(widget.itemVariations[0].measurements);
   }
 
   @override
@@ -54,15 +57,34 @@ class _VariationListState extends State<VariationList> {
                   variationField: widget.itemType.variationFields[index],
                   values: uniqueMeasurementsLists[index],
                   onChanged: (Measurement measurement) {
-                    setState(() {
-                      selectedMeasurements[index] = measurement;
-                      print(selectedMeasurements);
-                    });
+                    selectedMeasurements[index] = measurement;
+                    widget.onChanged(getSelectedIndex());
                   },
                 ),
               );
             }),
       ],
     );
+  }
+
+  int getSelectedIndex() {
+    int selectedAvailableIndex = -1;
+    for (int i = 0; i < widget.itemVariations.length; i++) {
+      if (haveEqualMeasurements(
+          widget.itemVariations[i].measurements, selectedMeasurements)) {
+        selectedAvailableIndex = i;
+        break;
+      }
+    }
+    return selectedAvailableIndex;
+  }
+
+  bool haveEqualMeasurements(List<Measurement> list1, List<Measurement> list2) {
+    for (int i = 0; i < list1.length; i++) {
+      if (list1[i] != list2[i]) {
+        return false;
+      }
+    }
+    return true;
   }
 }

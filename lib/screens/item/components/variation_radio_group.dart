@@ -19,6 +19,14 @@ class VariationRadioGroup extends StatefulWidget {
 class _VariationRadioGroupState extends State<VariationRadioGroup> {
 
   Measurement? selectedButton;
+
+  @override
+  void initState() {
+    selectedButton = widget.values[0];
+    //setting the default selections to first values of the variation selector
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Column(children: [
