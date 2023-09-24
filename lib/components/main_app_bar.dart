@@ -3,20 +3,30 @@ import 'dart:async';
 import 'package:e_commerce/components/app_bar_icon.dart';
 import 'package:e_commerce/components/app_bar_search_bar.dart';
 import 'package:e_commerce/models/cart.dart';
+import 'package:e_commerce/screens/search/search_screen.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class MainAppBar extends StatefulWidget implements PreferredSizeWidget {
   final String title;
-  final bool hasSearchAndActions;
+  final bool hasBackButton;
+  final bool hasSearchField;
+  final bool hasMainIcons;
   final List<Widget>? specialAction;
+  final ValueChanged<String>? onSearchQueryChange;
+  final FocusNode? focusNode;
 
-  const MainAppBar({
-    Key? key,
-    this.title = "",
-    this.hasSearchAndActions = false,
-    this.specialAction,
-  }) : super(key: key);
+  const MainAppBar(
+      {Key? key,
+      this.title = "",
+      this.specialAction,
+      this.hasMainIcons = true,
+      this.hasBackButton = true,
+      this.hasSearchField = true,
+      this.onSearchQueryChange,
+      this.focusNode
+      })
+      : super(key: key);
 
   @override
   State<MainAppBar> createState() => _MainAppBarState();
@@ -29,7 +39,8 @@ class _MainAppBarState extends State<MainAppBar> {
   var num = 0;
   late Timer timer;
 
-  void getCartItemCounts() {//Later find a better way
+  void getCartItemCounts() {
+    //Later find a better way
     timer = Timer.periodic(const Duration(milliseconds: 1), (timer) {
       if (!mounted) {
         timer.cancel(); // Stop the timer if the widget is not mounted
@@ -58,19 +69,19 @@ class _MainAppBarState extends State<MainAppBar> {
   Widget build(BuildContext context) {
     return AppBar(
       iconTheme: const IconThemeData(
-        color: Colors.black, // Change the color to your desired color
+        color: Colors.black,
       ),
       backgroundColor: Colors.transparent,
       elevation: 0,
       title: buildTitle(),
       leading: buildLeading(context),
       actions: buildActionsList(),
-      automaticallyImplyLeading: !widget.hasSearchAndActions,
+      automaticallyImplyLeading: widget.specialAction == null,
     );
   }
 
   Widget? buildLeading(BuildContext context) {
-    if (!widget.hasSearchAndActions && widget.title != "") {
+    if (widget.hasBackButton) {
       return BackButton(
         onPressed: () {
           Navigator.of(context).pop();
@@ -81,16 +92,8 @@ class _MainAppBarState extends State<MainAppBar> {
     return null;
   }
 
-  Widget buildTitle() {
-    if (widget.hasSearchAndActions && widget.specialAction == null) {
-      return GestureDetector(
-        onTap: () {
-          // Later go to search page
-          print("Tap detected+++++++++++++");
-        },
-        child: const AppBarSearchBar(),
-      );
-    } else {
+  Widget? buildTitle() {
+    if (widget.title != "") {
       return Text(
         widget.title,
         style: const TextStyle(
@@ -98,11 +101,29 @@ class _MainAppBarState extends State<MainAppBar> {
             fontSize: 20,
             fontWeight: FontWeight.bold),
       );
+    } else if (widget.hasSearchField && widget.onSearchQueryChange == null) {
+      //every page with a search bar
+      return GestureDetector(
+        child: const AppBarSearchBar(
+          enabled: false,
+        ),
+        onTap: () {
+          Navigator.push(context,
+              MaterialPageRoute(builder: (context) => const SearchScreen()));
+        },
+      );
+    } else if (widget.onSearchQueryChange != null) {
+      return AppBarSearchBar(
+        enabled: true,
+        onSearchQueryChange: widget.onSearchQueryChange,
+        focusNode: widget.focusNode,
+      );
     }
+    return null;
   }
 
   List<Widget>? buildActionsList() {
-    if (widget.hasSearchAndActions && widget.specialAction == null) {
+    if (widget.specialAction == null && widget.hasMainIcons) {
       return [
         const AppBarIcon(
           //Later use actual numbers
@@ -122,9 +143,8 @@ class _MainAppBarState extends State<MainAppBar> {
           number: num,
         )
       ];
-    } else if (widget.specialAction != null) {
+    } else {
       return widget.specialAction;
     }
-    return null;
   }
 }

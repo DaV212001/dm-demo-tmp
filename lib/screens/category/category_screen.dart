@@ -40,7 +40,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: const MainAppBar(hasSearchAndActions: true,),
+        appBar: const MainAppBar(hasBackButton: false,),
         body: FutureBuilder<List<Category>>(
           future: fetchData(),
           builder: (context, snapshot) {

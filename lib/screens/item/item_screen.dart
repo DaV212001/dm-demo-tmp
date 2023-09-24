@@ -43,7 +43,7 @@ class _ItemScreenState extends State<ItemScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const MainAppBar(hasSearchAndActions: true),
+      appBar: const MainAppBar(),
       body: FutureBuilder<Item>(
         future: item,
         builder: (context, snapshot) {

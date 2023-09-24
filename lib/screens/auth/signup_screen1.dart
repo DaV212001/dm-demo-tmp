@@ -10,8 +10,6 @@ import 'package:e_commerce/services/user_service.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 
-import '../main_layout_screen.dart';
-
 class SignupScreen1 extends StatefulWidget {
   final String firstName, lastName, email, phoneNumber;
 
@@ -125,7 +123,7 @@ class _SignupScreen1State extends State<SignupScreen1> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: const MainAppBar(title: "Set Password"),
+        appBar: const MainAppBar(title: "Set Password", hasMainIcons: false),
         body: ListView(
           scrollDirection: Axis.vertical,
           children: [
@@ -224,10 +222,9 @@ class _SignupScreen1State extends State<SignupScreen1> {
             if (formKey.currentState!.validate()) {
               await _registration();
               PostLoginUserScreen();
-              Navigator.pushReplacement(
-                  context,
-                  MaterialPageRoute(
-                      builder: (context) => const MainLayoutScreen()));
+              Navigator.pushNamedAndRemoveUntil(
+                context, '/main', (route) => false,
+              );
             }
           },
           text: 'Done',

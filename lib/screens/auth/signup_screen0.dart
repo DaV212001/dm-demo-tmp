@@ -28,7 +28,7 @@ class _SignupScreen0State extends State<SignupScreen0> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar:  const MainAppBar(title: "Create Account"),
+        appBar:  const MainAppBar(title: "Create Account", hasMainIcons: false),
         body: SingleChildScrollView(
       child: SafeArea(
         child: Container(

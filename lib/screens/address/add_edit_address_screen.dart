@@ -55,7 +55,7 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
       }
     }
     return Scaffold(
-        appBar: const MainAppBar(title: "Address"),
+        appBar: const MainAppBar(title: "Address", hasMainIcons: false,),
         body: SingleChildScrollView(
           child: SafeArea(
             child: Container(

@@ -4,8 +4,6 @@ import 'package:e_commerce/screens/auth/components/email_from_field.dart';
 import 'package:e_commerce/screens/auth/components/phone_form_field.dart';
 import 'package:flutter/material.dart';
 
-
-
 class ValidationScreen extends StatefulWidget {
   final String label;
 
@@ -22,7 +20,8 @@ class _ValidationScreenState extends State<ValidationScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: MainAppBar(title: "Validate your ${widget.label}",),
+        appBar: MainAppBar(
+            title: "Validate your ${widget.label}", hasMainIcons: false),
         body: SingleChildScrollView(
           child: Container(
               padding: const EdgeInsets.only(
