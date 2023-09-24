@@ -1,6 +1,7 @@
 import 'package:e_commerce/models/cart.dart';
 import 'package:e_commerce/models/item.dart';
 import 'package:e_commerce/utils/app_colors.dart';
+import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
 
 class BottomCostBar extends StatelessWidget {
@@ -25,12 +26,12 @@ class BottomCostBar extends StatelessWidget {
         height: 80,
         child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
-            child: buildBottomAppBarContent()),
+            child: buildBottomAppBarContent(context)),
       ),
     );
   }
 
-  Widget buildBottomAppBarContent() {
+  Widget buildBottomAppBarContent(BuildContext context) {
     if (selectedAvailableVariation >= 0) {
       //when item is passed and selected variation exists
       // or when nothing is passed and we are using this to show total estimate
@@ -60,24 +61,25 @@ class BottomCostBar extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  const Text(
+                  Text(
                     'Total: ',
                     style: TextStyle(
-                        fontSize: 18,
+                        fontSize: ScreenUtils.isTablet(context) ? 20 :18,
                         color: AppColors.greyDarker,
                         fontWeight: FontWeight.bold),
                   ),
                   Text(
                     cost,
-                    style: const TextStyle(
-                        fontSize: 18, fontWeight: FontWeight.bold),
+                    style: TextStyle(
+                        fontSize: ScreenUtils.isTablet(context) ? 20 : 18,
+                        fontWeight: FontWeight.bold),
                   ),
                 ],
               ),
               Text(
                 deliveryText,
-                style: const TextStyle(
-                    fontSize: 14,
+                style: TextStyle(
+                    fontSize: ScreenUtils.isTablet(context) ? 20 : 14,
                     color: AppColors.grey,
                     fontWeight: FontWeight.bold),
               ),
@@ -86,9 +88,18 @@ class BottomCostBar extends StatelessWidget {
           ElevatedButton(
             style: ElevatedButton.styleFrom(
               backgroundColor: AppColors.primary,
+              fixedSize: Size(
+                ScreenUtils.isTablet(context) ? 200 : 130,
+                ScreenUtils.isTablet(context) ? 50 : 35
+              )
             ),
             onPressed: buttonOnPress,
-            child: Text(buttonText),
+            child: Text(
+                buttonText,
+                style: TextStyle(
+                  fontSize: ScreenUtils.isTablet(context) ? 22 : 18,
+                ),
+            ),
           ),
         ],
       );

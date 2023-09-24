@@ -36,7 +36,7 @@ class Cart {
   static double get getTotalPrice {
     double total = 0.0;
     for (Item item in items) {
-      total += item.price! * item.quantity;
+      total += item.price * item.quantity;
     }
     return total;
   }
@@ -47,7 +47,6 @@ class Cart {
     final jsonString = sharedPreferences.getString('cartItems') ?? '[]';
     items = decodeCartItems(jsonString);
     int index = items.indexWhere((itemInCart) => itemInCart.id == item.id);
-
     // If the item already exists in the cart, increment its quantity.
     if (index >= 0) {
       items[index].quantity++;

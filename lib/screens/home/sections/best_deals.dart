@@ -11,26 +11,30 @@ class BestDeals extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final double desiredItemWidth = ScreenUtils.isTablet(context) ? 275 : 220;
+    final double desiredItemHeight = ScreenUtils.isTablet(context) ? 300 : 235;
+    final double childAspectRatio = desiredItemHeight / desiredItemWidth;
+    final double mainAxisSpacing = ScreenUtils.isTablet(context) ? 5 : 0;
+
     return Column(
       children: [
         const Header(
           title: "Best Deals",
-          showMore: true,
         ),
         SizedBox(
           width: double.infinity,
-          height: ScreenUtils.isTablet(context) ? 550 : 400,
+          height: desiredItemHeight * 2 + mainAxisSpacing * 4,
           child: GridView.builder(
               scrollDirection: Axis.horizontal,
               shrinkWrap: true,
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                childAspectRatio:  0.98,// increasing will make it thinner while decreasing will make it wider
+                childAspectRatio:  childAspectRatio,// increasing will make it thinner while decreasing will make it wider
                 crossAxisCount: 2,
-                mainAxisSpacing: ScreenUtils.isTablet(context) ? 5 : 0,
+                mainAxisSpacing: mainAxisSpacing,
               ),
               itemCount: items.length,
               itemBuilder: (context, index) {
-                return ItemCard(item: items[index], hasButton: false);
+                return ItemCard(item: items[index]);
               }),
         ),
       ],

@@ -48,19 +48,15 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: double.infinity,
-      height: double.infinity,
-      child: AnimatedSwitcher(
-        duration: const Duration(seconds: 1),
-        child: FadeTransition(
+    return AnimatedSwitcher(
+      duration: const Duration(seconds: 1),
+      child: FadeTransition(
+        key: ValueKey<int>(currentIndex),
+        opacity: const AlwaysStoppedAnimation<double>(1.0),
+        child: Image.asset(
+          imageUrls[currentIndex],
           key: ValueKey<int>(currentIndex),
-          opacity: const AlwaysStoppedAnimation<double>(1.0),
-          child: Image.asset(
-            imageUrls[currentIndex],
-            key: ValueKey<int>(currentIndex),
-            fit: BoxFit.cover,
-          ),
+          fit: BoxFit.fill,
         ),
       ),
     );

@@ -18,7 +18,7 @@ class _CategoryCarouselState extends State<CategoryCarousel> {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Header(title: widget.category.name, showMore: true),
+        Header(title: widget.category.name),
         SizedBox(
           height: ScreenUtils.isTablet(context) ? 200 : 150,
           width: double.infinity,
