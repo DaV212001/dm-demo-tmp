@@ -1,12 +1,9 @@
 import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/screens/auth/components/password_form_field.dart';
-import 'package:flutter/material.dart';
 import 'package:e_commerce/services/user_service.dart';
-import 'package:http/http.dart' as http;
+import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
-import '../main_layout_screen.dart';
 
 class ChangePassword extends StatefulWidget {
   const ChangePassword({super.key});
@@ -19,9 +16,9 @@ class _ChangePasswordState extends State<ChangePassword> {
   final formerPasswordController = TextEditingController();
   final newPasswordController = TextEditingController();
   final formKey = GlobalKey<FormState>(); //key for form
-  Future changePassword(String password, String new_password) async{
+  Future changePassword(String password, String new_password) async {
     var response;
-    try{
+    try {
       UserService service = UserService();
       response = await service.change_Password(password, new_password);
       print("==========response1 ==== ${response.statusCode}");
@@ -30,21 +27,21 @@ class _ChangePasswordState extends State<ChangePassword> {
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('Password change successful!')),
         );
-        final SharedPreferences shared =
-        await SharedPreferences.getInstance();
+        final SharedPreferences shared = await SharedPreferences.getInstance();
         shared.remove('email');
         await shared.clear();
-        Navigator.pushReplacement(
-            context,
-            MaterialPageRoute(
-                builder: (context) => const MainLayoutScreen()));
+        Navigator.pushNamedAndRemoveUntil(
+          context,
+          '/main',
+          (route) => false,
+        );
       } else {
         // The login failed.
         ScaffoldMessenger.of(context).showSnackBar(
           const SnackBar(content: Text('Password change failed!')),
         );
       }
-    }catch(e){
+    } catch (e) {
       print(e);
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Password change failed error url!')),
@@ -52,10 +49,14 @@ class _ChangePasswordState extends State<ChangePassword> {
     }
     return response;
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: const MainAppBar(title: "Change Password"),
+        appBar: const MainAppBar(
+          title: "Change Password",
+          hasMainIcons: false,
+        ),
         body: SingleChildScrollView(
           child: Container(
               padding: const EdgeInsets.only(
@@ -78,12 +79,12 @@ class _ChangePasswordState extends State<ChangePassword> {
                       controller: newPasswordController,
                       label: "New password",
                     ),
-
                     const SizedBox(height: 10),
                     Button(
                       press: () async {
                         if (formKey.currentState!.validate()) {
-                          await changePassword(formerPasswordController.text,newPasswordController.text);
+                          await changePassword(formerPasswordController.text,
+                              newPasswordController.text);
                         }
                       },
                       text: 'Submit',

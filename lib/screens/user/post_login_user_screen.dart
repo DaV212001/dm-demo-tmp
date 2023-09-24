@@ -94,6 +94,8 @@ class _PostLoginUserScreenState extends State<PostLoginUserScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: MainAppBar(
+          hasBackButton: false,
+          hasSearchField: false,
           specialAction: [
             TextButton(
               onPressed: () async {
