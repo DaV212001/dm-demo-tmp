@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:e_commerce/components/main_app_bar.dart';
+import 'package:e_commerce/screens/cart/section/order_page.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
@@ -11,6 +12,7 @@ import '../../models/item.dart';
 import '../../services/category_service.dart';
 import '../../services/item_service.dart';
 import 'component/cart_card.dart';
+import 'component/total_checkout.dart';
 
 class CartScreen extends StatefulWidget {
   const CartScreen({super.key});
@@ -46,11 +48,19 @@ class _CartScreenState extends State<CartScreen> {
       rethrow;
     }
   }
+  var num = 0;
+  late Timer timer;
 
+  void getCartItemCounts() {//Later find a better way
+    setState(() {
+      Cart.updateItemCount();
+      num = Cart.num;
+    });
+  }
   @override
   void initState() {
     // TODO: implement initState
-
+    getCartItemCounts();
     getCartItems();
     _future = fetchData();
     super.initState();
@@ -116,35 +126,14 @@ class _CartScreenState extends State<CartScreen> {
                   );
                 },
               ),
-              bottomNavigationBar: BottomAppBar(
-                child: Container(
-                  decoration: const BoxDecoration(
-                    color: AppColors.lightPrimary,
-                    borderRadius: BorderRadius.only(topLeft: Radius.circular(20), topRight: Radius.circular(20))
-                  ),
-                  height: 80,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text('Total: ${Cart.getTotalPrice.toString()}',
-                        style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-                        ),
-                        ElevatedButton(
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor: AppColors.primary,
-                          ),
-                          onPressed: () {
-                            // TODO: Implement checkout functionality=
-                          },
-                          child: const Text('Checkout'),
-                        ),
-                      ],
-                    )
-                  ),
-                ),
-              )
+              bottomNavigationBar: TotalAndCheckout(
+                  label: 'Checkout',
+                  press: (){
+                    Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => const OrderPage()));
+                  })
           );
         } else if (snapshot.hasError) {
           // The Future failed.

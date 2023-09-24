@@ -8,10 +8,10 @@ import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
 
 class AddEditAddressScreen extends StatefulWidget {
-  final User user;
+  final User? user;
   final Address? address;
 
-  const AddEditAddressScreen({super.key, this.address, required this.user});
+  const AddEditAddressScreen({super.key, this.address, this.user});
 
   @override
   State<AddEditAddressScreen> createState() => _AddEditAddressScreenState();
@@ -117,8 +117,8 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
                               subCity: subCityController.text,
                               woreda: woredaController.text,
                               other: otherController.text);
-                          widget.user.addEditAddress(address);
-                          print(widget.user.toJson());
+                          widget.user?.addEditAddress(address);
+                          print(widget.user?.toJson());
                         }
                       },
                       text: "$title Address",

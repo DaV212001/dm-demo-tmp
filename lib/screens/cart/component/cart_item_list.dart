@@ -1,0 +1,35 @@
+import 'package:flutter/material.dart';
+
+import '../../../utils/app_colors.dart';
+
+class CheckoutCartItems extends StatefulWidget {
+  String item_name;
+  String item_price;
+  String item_quantity;
+  CheckoutCartItems({super.key, required this.item_name, required this.item_quantity, required this.item_price});
+
+  @override
+  State<CheckoutCartItems> createState() => _CheckoutCartItemsState();
+}
+
+class _CheckoutCartItemsState extends State<CheckoutCartItems> {
+  TextStyle _style = TextStyle(
+    fontSize: 12,
+    fontWeight: FontWeight.w200,
+    color: AppColors.grey
+  );
+  @override
+  Widget build(BuildContext context) {
+    return  Padding(
+      padding: const EdgeInsets.only(top:8.0),
+      child: Flex(
+        direction: Axis.horizontal,
+        children: [
+          Expanded(child: Text(widget.item_name, style: _style),),
+          Expanded(child: Text('x${widget.item_quantity}', style: _style,)),
+          Text('ETB ${widget.item_price}', style: _style,)
+        ],
+      ),
+    );
+  }
+}

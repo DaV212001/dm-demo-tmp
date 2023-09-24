@@ -1,0 +1,149 @@
+import 'package:e_commerce/screens/cart/section/payment_field.dart';
+import 'package:flutter/material.dart';
+
+import '../../../utils/app_colors.dart';
+import '../component/circular_payment_card.dart';
+
+class PaymentMode extends StatefulWidget {
+  const PaymentMode({super.key});
+
+  @override
+  State<PaymentMode> createState() => _PaymentModeState();
+}
+
+class _PaymentModeState extends State<PaymentMode> {
+  final TextStyle _style = const TextStyle(
+  fontSize: 20,
+  fontWeight: FontWeight.bold,
+  );
+  final ScrollController _scrollController = ScrollController();
+  final List<Map<String, dynamic>> mobileBanking = [
+    {
+      "payment_name": "SahayPay",
+      "image_url": ""
+    },
+      {
+        "payment_name": "Hello Cash",
+        "image_url": ""
+      },
+      {
+        "payment_name": "Ebirr-coop",
+        "image_url": ""
+      },
+
+  ];
+  final List<Map<String, dynamic>> cash = [
+    {
+      "payment_name": "Cash",
+      "image_url": ""
+    }
+    ];
+
+  final List<Map<String, dynamic>> loan = [
+    {
+      "payment_name": "Neged Bank",
+      "image_url": ""
+    },
+    {
+      "payment_name": "Awash Bank",
+      "image_url": ""
+    },
+
+    {
+      "payment_name": "Dashen Bank",
+      "image_url": ""
+    }
+    ];
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        leading: IconButton(
+          color: AppColors.primary,
+          icon: Icon(Icons.arrow_back),
+          onPressed: () => Navigator.pop(context),
+        ),
+        title: const Text('Payment mode', style: TextStyle(color: Colors.black)),
+      ),
+      body: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 17.0),
+        child: ListView(
+            scrollDirection: Axis.vertical,
+            children: [
+              Text("Mobile Banking",style: _style,),
+
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    for (var index in mobileBanking)
+                      Expanded(
+                        child: CircularPaymentCard(
+                            payment_name: index['payment_name'],
+                            image_url: index['image_url'],
+                            press: (){
+                              Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                      builder: (context) => PaymentField(
+                                        payment_mode: index['payment_name'],
+                                        payment_instruction: "",
+                                      )));
+                            },
+                          ),
+                      ),
+
+                    SizedBox(width: 10)
+                  ],
+                ),
+              Text("Cash", style: _style,),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  for (var index in cash)
+                    CircularPaymentCard(
+                        payment_name: index['payment_name'],
+                        image_url: index['image_url'],
+                        press: (){
+                          Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) => PaymentField(
+                                    payment_mode: index['payment_name'],
+                                    payment_instruction: "",
+                                  )));
+                        },
+                      ),
+                  SizedBox(width: 10)
+                ],
+              ),
+              Text("Loan", style: _style,),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  for (var index in loan)
+                     Expanded(
+                       child: CircularPaymentCard(
+                          payment_name: index['payment_name'],
+                          image_url: index['image_url'],
+                          press: (){
+                            Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) => PaymentField(
+                                      payment_mode: index['payment_name'],
+                                      payment_instruction: "",
+                                    )));
+                          },
+                        ),
+                     ),
+                  SizedBox(width: 10)
+                ],
+              ),
+            ],
+          ),
+      )
+    );
+  }
+}

@@ -3,7 +3,6 @@ import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/screens/auth/components/password_form_field.dart';
 import 'package:flutter/material.dart';
 import 'package:e_commerce/services/user_service.dart';
-import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../main_layout_screen.dart';

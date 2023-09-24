@@ -60,20 +60,42 @@ class _AdsCarouselState extends State<AdsCarousel> {
                     decoration: const BoxDecoration(
                         image: DecorationImage(
                             image: AssetImage("assets/images/MERKATO_WEB_09.png"),
-                            fit: BoxFit.contain)),
+                            fit: BoxFit.cover)),
                     child:AdComponent(
-                      label: 'Latest trends at the best prices.',
-                      description: 'Everything at the tap of a button.',
+                      label: '',
+                      description: '',
+                      icon: IconButton(
+                        onPressed: () {
+                          Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) =>
+                                      const CartScreen()));
+                        },
+                        icon: const Icon(Icons.shopping_cart),
+                        color: AppColors.primary,
+                      )
                     )
                 ),
                 Container(
                   decoration: const BoxDecoration(
                       image: DecorationImage(
                           image: AssetImage("assets/images/MERKATO_WEB_10.png"),
-                          fit: BoxFit.contain)),
+                          fit: BoxFit.cover)),
                   child: AdComponent(
-                    label: 'Shop our exclusive deals and discounts.',
-                    description: 'Exclusive deals and discounts to our customers.',
+                    label: '',
+                    description: '',
+                    icon: IconButton(
+                      onPressed: () {
+                        Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) =>
+                                    CartScreen()));
+                      },
+                      icon: const Icon(Icons.shopping_cart),
+                      color: AppColors.primary,
+                    )
                   ),
 
                 ),
@@ -82,11 +104,21 @@ class _AdsCarouselState extends State<AdsCarousel> {
                         image: DecorationImage(
                             image:
                             AssetImage("assets/images/MERKATO_WEB_11.png"),
-                            fit: BoxFit.contain)),
+                            fit: BoxFit.cover)),
                     child:  AdComponent(
-                        label: 'Get 40% Off',
-                        description: 'Stay up-to-date and get 40% off your '
-                            'next order today by signing up for our email list.'
+                        label: '',
+                        description: '',
+                      icon: IconButton(
+                        onPressed: () {
+                          Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) =>
+                                      CartScreen()));
+                        },
+                        icon: const Icon(Icons.shopping_cart),
+                        color: AppColors.primary,
+                      )
                     ))
               ],
               carouselController: carouselController,
