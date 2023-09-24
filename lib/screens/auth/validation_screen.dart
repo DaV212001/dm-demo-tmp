@@ -22,7 +22,8 @@ class _ValidationScreenState extends State<ValidationScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: MainAppBar(title: "Validate your ${widget.label}",),
+        appBar: MainAppBar(
+            title: "Validate your ${widget.label}", hasMainIcons: false),
         body: SingleChildScrollView(
           child: Container(
               padding: const EdgeInsets.only(

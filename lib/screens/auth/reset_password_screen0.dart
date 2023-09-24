@@ -22,7 +22,7 @@ class _ResetPasswordScreen0State extends State<ResetPasswordScreen0> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: const MainAppBar(title: "Reset Password"),
+        appBar: const MainAppBar(title: "Reset Password", hasMainIcons: false),
         body: ListView(
           scrollDirection: Axis.vertical,
           children: [

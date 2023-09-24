@@ -34,7 +34,10 @@ class _SubcategoryScreenState extends State<SubcategoryScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: MainAppBar(title: widget.subcategory.name),
+        appBar: MainAppBar(
+          title: widget.subcategory.name,
+          hasSearchField: false,
+        ),
         body: FutureBuilder<List<Item>>(
           future: fetchData(),
           builder: (context, snapshot) {

@@ -106,7 +106,7 @@ class BottomCostBar extends StatelessWidget {
     } else {
       // out of stock
       return const Center(
-        child: Text("Product currently available.\n"
+        child: Text("Product currently unavailable.\n"
             "Please select a different variation",
           textAlign: TextAlign.center,
         ),

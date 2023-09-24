@@ -52,7 +52,7 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: const MainAppBar(title: "Login"),
+        appBar: const MainAppBar(title: "Login", hasMainIcons: false,),
         body: SingleChildScrollView(
           child: Container(
               padding: const EdgeInsets.only(
