@@ -51,6 +51,12 @@ dependencies:
 dev_dependencies:
   flutter_test:
     sdk: flutter
+  flutter_launcher_icons: "^0.13.1"
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/launcher.png"
 
   # The "flutter_lints" package below contains a set of recommended lints to
   # encourage good coding practices. The lint set provided by the package is
@@ -113,4 +119,6 @@ flutter:
     - assets/splash_screens/splash_screen1.png
     - assets/splash_screens/splash_screen2.png
     - assets/images/no_connection.png
+    - assets/images/MERKATO_LOGO_DESIGN_1_01.png
+    - assets/launcher.png
 

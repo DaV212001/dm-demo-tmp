@@ -130,7 +130,7 @@ class _MainAppBarState extends State<MainAppBar> {
           icon: Icon(
             Icons.notifications_none_outlined,
             color: Colors.black,
-            size: 38,
+            size: 35,
           ),
           number: 0,
         ),
@@ -138,10 +138,11 @@ class _MainAppBarState extends State<MainAppBar> {
           icon: const Icon(
             Icons.shopping_cart_outlined,
             color: Colors.black,
-            size: 40,
+            size: 35,
           ),
           number: num,
-        )
+        ),
+        const SizedBox(width: 10),
       ];
     } else {
       return widget.specialAction;

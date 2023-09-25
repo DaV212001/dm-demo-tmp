@@ -48,9 +48,14 @@ class _ItemScreenState extends State<ItemScreen> {
       body: FutureBuilder<Item>(
         future: item,
         builder: (context, snapshot) {
-          if (snapshot.hasData) {
-            return buildItemScreenBody(snapshot.data!);
-          } else if (snapshot.hasError) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return const Center(
+                child: SpinKitCubeGrid(
+                  color: AppColors.primary,
+                  size: 100,
+                ));
+          }
+          if (snapshot.hasError) {
             return Center(
                 child: ErrorCard(
                   refresh: () {
@@ -60,11 +65,7 @@ class _ItemScreenState extends State<ItemScreen> {
                   },
                 ));
           }
-          return const Center(
-              child: SpinKitCubeGrid(
-            color: AppColors.primary,
-            size: 100,
-          ));
+          return buildItemScreenBody(snapshot.data!);
         },
       ),
     );
@@ -87,7 +88,7 @@ class _ItemScreenState extends State<ItemScreen> {
             ItemInfo(
               title: item.name,
               description: item.description!,
-              rating: item.rating!,
+              rating: item.rating,
               noOfRating: item.noOfRating!,
             ),
             ItemImageCarousel(imageList: item.imagesUrl!),

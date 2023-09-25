@@ -1,4 +1,3 @@
-import 'package:e_commerce/components/header.dart';
 import 'package:e_commerce/components/item_card.dart';
 import 'package:e_commerce/models/item.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
@@ -11,16 +10,13 @@ class BestDeals extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final double desiredItemWidth = ScreenUtils.isTablet(context) ? 275 : 220;
-    final double desiredItemHeight = ScreenUtils.isTablet(context) ? 300 : 235;
+    final double desiredItemWidth = ScreenUtils.isTablet(context) ? 240 : 195;
+    final double desiredItemHeight = ScreenUtils.isTablet(context) ? 220 : 170;
     final double childAspectRatio = desiredItemHeight / desiredItemWidth;
     final double mainAxisSpacing = ScreenUtils.isTablet(context) ? 5 : 0;
 
     return Column(
       children: [
-        const Header(
-          title: "Best Deals",
-        ),
         SizedBox(
           width: double.infinity,
           height: desiredItemHeight * 2 + mainAxisSpacing * 4,
@@ -34,7 +30,7 @@ class BestDeals extends StatelessWidget {
               ),
               itemCount: items.length,
               itemBuilder: (context, index) {
-                return ItemCard(item: items[index]);
+                return ItemCard(item: items[index], hasDetails: false,);
               }),
         ),
       ],

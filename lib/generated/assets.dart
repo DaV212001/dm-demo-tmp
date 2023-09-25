@@ -2,6 +2,9 @@
 class Assets {
   Assets._();
 
+  static const String assetsImagesMERKATOLOGODESIGN101 = 'assets/images/MERKATO_LOGO_DESIGN_1_01.png';
+  static const String assetsImagesNoConnection = 'assets/images/no_connection.png';
+  static const String assetsLauncher = 'assets/launcher.png';
   static const String assetsSplashScreensSplashScreen0 = 'assets/splash_screens/splash_screen0.png';
   static const String assetsSplashScreensSplashScreen1 = 'assets/splash_screens/splash_screen1.png';
   static const String assetsSplashScreensSplashScreen2 = 'assets/splash_screens/splash_screen2.png';
