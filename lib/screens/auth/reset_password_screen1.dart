@@ -46,7 +46,7 @@ class _ResetPasswordScreen1State extends State<ResetPasswordScreen1> {
                             const SnackBar(content: Text("Please confirm your password.")),
                           );
                         }
-                        if(confirmPasswordController.text != confirmPasswordController.text){
+                        if(passwordController.text != confirmPasswordController.text){
                           ScaffoldMessenger.of(context).showSnackBar(
                             const SnackBar(content: Text("Please check your password and confirm password.")),
                           );

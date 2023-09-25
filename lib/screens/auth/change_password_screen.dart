@@ -87,7 +87,7 @@ class _ChangePasswordState extends State<ChangePassword> {
                     const SizedBox(height: 10),
                     Button(
                       press: () async {
-                        if(confirmNewPasswordController.text != confirmNewPasswordController.text){
+                        if(newPasswordController.text != confirmNewPasswordController.text){
                           ScaffoldMessenger.of(context).showSnackBar(
                             const SnackBar(content: Text("Please check your password and confirm password.")),
                           );

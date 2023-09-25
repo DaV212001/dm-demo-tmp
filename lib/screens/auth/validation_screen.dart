@@ -38,7 +38,7 @@ class _ValidationScreenState extends State<ValidationScreen> {
                   children: [
                     const SizedBox(height: 10),
                     Visibility(
-                      visible: widget.label == "Email",
+                      visible: widget.label == "Phone number",
                       replacement: EmailFormField(
                         controller: controller,
                       ),
