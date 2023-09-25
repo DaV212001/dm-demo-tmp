@@ -41,7 +41,7 @@ class _OrderPageState extends State<OrderPage> {
         title: Text('Checkout', style: TextStyle(color: Colors.black))
       ),
       body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 17),
+        padding: EdgeInsets.symmetric(horizontal: 12),
         child: ListView(
           children: [
             Text(
@@ -57,8 +57,12 @@ class _OrderPageState extends State<OrderPage> {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text('Shipping Fee',style: styleTitle),
-            CircularProgressIndicator(strokeAlign: 0.4) // await for the api and integrate the Loading indicator
+            Text('Shipping Fee',style: TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w500,
+                color: AppColors.greyDarker
+            )),
+            CircularProgressIndicator(strokeAlign: 0.4) // await to calculate the shipping fee
           ]),
             customDivider(),
             Row(
@@ -106,9 +110,8 @@ class _OrderPageState extends State<OrderPage> {
     children: [
       SizedBox(height: 5),
       Divider(
-        color: Colors.black,
-        height: 2,
-        thickness: 1,
+          height: 2,
+          thickness: 2
       ),
       SizedBox(height: 5),
     ],

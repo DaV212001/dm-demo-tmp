@@ -135,7 +135,7 @@ class _SignupScreen1State extends State<SignupScreen1> {
                   key: formKey,
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       const Text("Enter a code sent to your phone number"),
                       const SizedBox(

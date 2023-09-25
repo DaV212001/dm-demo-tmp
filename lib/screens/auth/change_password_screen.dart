@@ -66,7 +66,7 @@ class _ChangePasswordState extends State<ChangePassword> {
                 key: formKey,
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     PasswordFormField(
                       controller: formerPasswordController,

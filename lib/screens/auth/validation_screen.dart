@@ -34,7 +34,7 @@ class _ValidationScreenState extends State<ValidationScreen> {
                 key: formKey,
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     const SizedBox(height: 10),
                     Visibility(
@@ -51,9 +51,9 @@ class _ValidationScreenState extends State<ValidationScreen> {
                       press: () async {
                         if (formKey.currentState!.validate()) {
                           if (widget.label == "Email") {
-                            //Email validation code
+                            //TODO Email validation code
                           } else {
-                            //Phone number validation code
+                            //TODO Phone number validation code
                           }
                         }
                       },

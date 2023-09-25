@@ -64,13 +64,13 @@ class _LoginScreenState extends State<LoginScreen> {
                 key: formKey,
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     const Icon(
                       Icons.perm_identity_outlined,
                       size: 124.0,
                     ),
-                    const Text('Login to continue'),
+                    const Center(child: Text('Login to continue'),),
                     const SizedBox(height: 10),
                     EmailOrPhoneNumberFormField(
                       controller: emailOrPhoneController,

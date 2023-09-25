@@ -20,38 +20,59 @@ class _PaymentModeState extends State<PaymentMode> {
   final List<Map<String, dynamic>> mobileBanking = [
     {
       "payment_name": "SahayPay",
-      "image_url": ""
+      "image_url": "",
+      "payment_instruction": "- SahayPay instruction one\n\n"
+                              "- SahayPay instruction two\n\n"
+                               "- SahayPay instruction three"
     },
       {
         "payment_name": "Hello Cash",
-        "image_url": ""
+        "image_url": "",
+      "payment_instruction": "- Hello Cash instruction one\n\n"
+                              "- Hello Cash instruction two\n\n"
+                                "- Hello Cash instruction three"
       },
       {
         "payment_name": "Ebirr-coop",
-        "image_url": ""
+        "image_url": "",
+        "payment_instruction":"- Ebirr-coop instruction one\n\n"
+                                "- Ebirr-coop instruction two\n\n"
+                                  "- Ebirr-coop instruction three"
       },
 
   ];
   final List<Map<String, dynamic>> cash = [
     {
       "payment_name": "Cash",
-      "image_url": ""
+      "image_url": "",
+      "payment_instruction":"- Cash instruction one\n\n"
+                              "- Cash instruction two\n\n"
+                                "- Cash instruction three"
     }
     ];
 
   final List<Map<String, dynamic>> loan = [
     {
       "payment_name": "Neged Bank",
-      "image_url": ""
+      "image_url": "",
+      "payment_instruction": "- Neged Bank instruction one\n\n"
+                              "- Neged Bank instruction two\n\n"
+                                 "- Neged Bank instruction three"
     },
     {
       "payment_name": "Awash Bank",
-      "image_url": ""
+      "image_url": "",
+      "payment_instruction":"- Awash Bank instruction one\n\n"
+                             "- Awash Bank instruction two\n\n"
+                              "- Awash Bank instruction three"
     },
 
     {
       "payment_name": "Dashen Bank",
-      "image_url": ""
+      "image_url": "",
+      "payment_instruction":"- Dashen Bank instruction one\n\n"
+                             "- Dashen Bank instruction two\n\n"
+                              "- Dashen Bank instruction three"
     }
     ];
   @override
@@ -68,7 +89,7 @@ class _PaymentModeState extends State<PaymentMode> {
         title: const Text('Payment mode', style: TextStyle(color: Colors.black)),
       ),
       body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 17.0),
+        padding: const EdgeInsets.symmetric(horizontal: 12.0),
         child: ListView(
             scrollDirection: Axis.vertical,
             children: [
@@ -87,14 +108,14 @@ class _PaymentModeState extends State<PaymentMode> {
                                   MaterialPageRoute(
                                       builder: (context) => PaymentField(
                                         payment_mode: index['payment_name'],
-                                        payment_instruction: "",
+                                        payment_instruction: index['payment_instruction'],
                                       )));
                             },
                           ),
                       ),
-                    SizedBox(width: 10)
                   ],
                 ),
+              customDivider(),
               Text("Cash", style: _style,),
               Row(
                 mainAxisAlignment: MainAxisAlignment.start,
@@ -109,13 +130,14 @@ class _PaymentModeState extends State<PaymentMode> {
                               MaterialPageRoute(
                                   builder: (context) => PaymentField(
                                     payment_mode: index['payment_name'],
-                                    payment_instruction: "",
+                                    payment_instruction: index['payment_instruction'],
                                   )));
                         },
                       ),
                   SizedBox(width: 10)
                 ],
               ),
+              customDivider(),
               Text("Loan", style: _style,),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -131,17 +153,28 @@ class _PaymentModeState extends State<PaymentMode> {
                                 MaterialPageRoute(
                                     builder: (context) => PaymentField(
                                       payment_mode: index['payment_name'],
-                                      payment_instruction: "",
+                                      payment_instruction: index['payment_instruction'],
                                     )));
                           },
                         ),
                      ),
-                  SizedBox(width: 10)
                 ],
               ),
             ],
           ),
       )
+    );
+  }
+  Widget customDivider(){
+    return const Column(
+      children: [
+        SizedBox(height: 5),
+        Divider(
+            height: 2,
+            thickness: 2
+        ),
+        SizedBox(height: 5),
+      ],
     );
   }
 }
