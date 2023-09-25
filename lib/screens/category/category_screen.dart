@@ -11,20 +11,19 @@ import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 
+import '../../components/error_card.dart';
+
 class CategoryScreen extends StatefulWidget {
   final Category? category;
 
-  CategoryScreen({super.key, this.category});
+  const CategoryScreen({super.key, this.category});
 
   @override
   State<CategoryScreen> createState() => _CategoryScreenState();
 }
 
 class _CategoryScreenState extends State<CategoryScreen> {
-  @override
-  void initState() {
-    super.initState();
-  }
+  late Future<List<Category>> categories;
 
   Future<List<Category>> fetchData() async {
     try {
@@ -38,24 +37,38 @@ class _CategoryScreenState extends State<CategoryScreen> {
   }
 
   @override
+  void initState() {
+    super.initState();
+    categories = fetchData();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: const MainAppBar(hasBackButton: false,),
+        appBar: const MainAppBar(
+          hasBackButton: false,
+        ),
         body: FutureBuilder<List<Category>>(
-          future: fetchData(),
+          future: categories,
           builder: (context, snapshot) {
-            if (snapshot.hasData) {
-              return buildCategoryScreen(snapshot.data!);
-            } else if (snapshot.hasError) {
-              return Center(
-                  child:
-                      Text("${snapshot.error}")); //Later make an error widget
+            if (snapshot.connectionState == ConnectionState.waiting) {
+              return const Center(
+                  child: SpinKitCubeGrid(
+                    color: AppColors.primary,
+                    size: 100,
+                  ));
             }
-            return const Center(
-                child: SpinKitCubeGrid(
-              color: AppColors.primary,
-              size: 100,
-            ));
+            if (snapshot.hasError) {
+              return Center(
+                  child: ErrorCard(
+                    refresh: () {
+                      setState(() {
+                        categories = fetchData();
+                      });
+                    },
+                  ));
+            }
+            return buildCategoryScreen(snapshot.data!);
           },
         ));
   }

@@ -1,4 +1,5 @@
 import 'package:e_commerce/components/bottom_cost_bar.dart';
+import 'package:e_commerce/components/error_card.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/models/item.dart';
 import 'package:e_commerce/screens/item/sections/extra_info.dart';
@@ -51,7 +52,13 @@ class _ItemScreenState extends State<ItemScreen> {
             return buildItemScreenBody(snapshot.data!);
           } else if (snapshot.hasError) {
             return Center(
-                child: Text("${snapshot.error}")); //Later make an error widget
+                child: ErrorCard(
+                  refresh: () {
+                    setState(() {
+                      item = fetchData();
+                    });
+                  },
+                ));
           }
           return const Center(
               child: SpinKitCubeGrid(

@@ -112,4 +112,5 @@ flutter:
     - assets/splash_screens/splash_screen0.png
     - assets/splash_screens/splash_screen1.png
     - assets/splash_screens/splash_screen2.png
+    - assets/images/no_connection.png
 

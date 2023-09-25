@@ -1,3 +1,4 @@
+import 'package:e_commerce/components/error_card.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/models/category.dart';
 import 'package:e_commerce/models/item.dart';
@@ -54,7 +55,13 @@ class _HomeScreenState extends State<HomeScreen> {
           }
           if (snapshot.hasError) {
             return Center(
-                child: Text("${snapshot.error}")); //Later make an error widget
+                child: ErrorCard(
+                  refresh: () {
+                    setState(() {
+                      _future = fetchData();
+                    });
+                  },
+                ));
           }
           return buildHomePage(snapshot.data[0] as List<Item>,
               snapshot.data[1] as List<Category>);

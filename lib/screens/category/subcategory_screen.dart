@@ -1,3 +1,4 @@
+import 'package:e_commerce/components/error_card.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/components/vertical_items_list.dart';
 import 'package:e_commerce/models/item.dart';
@@ -18,16 +19,24 @@ class SubcategoryScreen extends StatefulWidget {
 }
 
 class _SubcategoryScreenState extends State<SubcategoryScreen> {
+  late Future<List<Item>> items;
+
   Future<List<Item>> fetchData() async {
     try {
       final service = ItemService();
       final data =
-          await service.fetchItemsForSubcategory(widget.subcategory.name);
+      await service.fetchItemsForSubcategory(widget.subcategory.name);
       return data;
     } catch (error) {
       print('Error: $error');
       rethrow;
     }
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    items = fetchData();
   }
 
   @override
@@ -38,22 +47,28 @@ class _SubcategoryScreenState extends State<SubcategoryScreen> {
           hasSearchField: false,
         ),
         body: FutureBuilder<List<Item>>(
-          future: fetchData(),
+          future: items,
           builder: (context, snapshot) {
-            if (snapshot.hasData) {
+            if (snapshot.connectionState == ConnectionState.waiting) {
+              return const Center(
+                  child: SpinKitCubeGrid(
+                    color: AppColors.primary,
+                    size: 100,
+                  ));
+            }
+            if (snapshot.hasError) {
+              return Center(
+                  child: ErrorCard(
+                    refresh: () {
+                      setState(() {
+                        items = fetchData();
+                      });
+                    },
+                  ));
+            }
               return VerticalItemsList(
                 items: snapshot.data!,
               );
-            } else if (snapshot.hasError) {
-              return Center(
-                  child:
-                      Text("${snapshot.error}")); //Later make an error widget
-            }
-            return const Center(
-                child: SpinKitCubeGrid(
-              color: AppColors.primary,
-              size: 100,
-            ));
           },
         ));
   }

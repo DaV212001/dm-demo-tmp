@@ -1,3 +1,4 @@
+import 'package:e_commerce/components/error_card.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/components/vertical_items_list.dart';
 import 'package:e_commerce/models/item.dart';
@@ -16,6 +17,7 @@ class SearchScreen extends StatefulWidget {
 class _SearchScreenState extends State<SearchScreen> {
   List<Item> searchResults = [];
   bool isLoading = false;
+  bool hasError = false;
   late FocusNode _searchFieldFocusNode;
 
   @override
@@ -39,33 +41,54 @@ class _SearchScreenState extends State<SearchScreen> {
         onSearchQueryChange: onChange,
         focusNode: _searchFieldFocusNode,
       ),
-      body: isLoading
-          ? const Center(
-              child: SpinKitCubeGrid(
-              color: AppColors.primary,
-              size: 100,
-            ))
-          : VerticalItemsList(
-              items: searchResults,
-            ),
+      body:buildItemList(),
     );
+  }
+
+  Widget buildItemList(){
+    if(isLoading){
+      return const Center(
+          child: SpinKitCubeGrid(
+            color: AppColors.primary,
+            size: 100,
+          ));
+    }
+    if(hasError){
+      return SingleChildScrollView(
+        child: Center(
+            child: ErrorCard(
+              refresh: () {
+                setState(() {
+                  searchResults = [];
+                });
+              },
+            )),
+      );
+    }
+    return VerticalItemsList(
+      items: searchResults,
+    );
+
   }
 
   void onChange(String query) {
     ItemService service = ItemService();
     setState(() {
+      hasError = false;
       isLoading = true;
     });
+
     service.fetchItemBySearch(query).then((results) {
       setState(() {
         searchResults = results;
         isLoading = false;
       });
     }).catchError((error) {
-      print("Error: $error");
       setState(() {
+        hasError = true;
         isLoading = false;
       });
     });
   }
+
 }
