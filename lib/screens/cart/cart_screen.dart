@@ -129,10 +129,17 @@ class _CartScreenState extends State<CartScreen> {
               bottomNavigationBar: TotalAndCheckout(
                   label: 'Checkout',
                   press: (){
-                    Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) => const OrderPage()));
+                    if(Cart.items.length == 0){
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text('Please add an item to the cart.')),
+                      );
+                    }else{
+                      Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => const OrderPage()));
+                    }
+
                   })
           );
         } else if (snapshot.hasError) {
