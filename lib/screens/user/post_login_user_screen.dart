@@ -122,18 +122,21 @@ class _PostLoginUserScreenState extends State<PostLoginUserScreen> {
                   )
                 : Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 17),
-                    child: ListView(scrollDirection: Axis.vertical, children: [
-                      UserScreenHeader(),
-                      SizedBox(height: 30),
-                      ValidationAlertList(),
-                      SizedBox(height: 10),
-                      RouteList(),
-                      SizedBox(height: 10),
-                      PersonalDetails(
-                          first_name: first_name,
-                          last_name: last_name,
-                          email: email,
-                          phone: phone)
-                    ]))));
+                    child: ListView(
+                        physics: const NeverScrollableScrollPhysics(),
+                        scrollDirection: Axis.vertical,
+                        children: [
+                          UserScreenHeader(),
+                          const SizedBox(height: 30),
+                          const ValidationAlertList(),
+                          const SizedBox(height: 10),
+                          const RouteList(),
+                          const SizedBox(height: 10),
+                          PersonalDetails(
+                              first_name: first_name,
+                              last_name: last_name,
+                              email: email,
+                              phone: phone)
+                        ]))));
   }
 }

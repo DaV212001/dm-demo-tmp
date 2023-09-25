@@ -48,15 +48,17 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedSwitcher(
-      duration: const Duration(seconds: 1),
-      child: FadeTransition(
-        key: ValueKey<int>(currentIndex),
-        opacity: const AlwaysStoppedAnimation<double>(1.0),
-        child: Image.asset(
-          imageUrls[currentIndex],
+    return SafeArea(
+      child: AnimatedSwitcher(
+        duration: const Duration(seconds: 1),
+        child: FadeTransition(
           key: ValueKey<int>(currentIndex),
-          fit: BoxFit.fill,
+          opacity: const AlwaysStoppedAnimation<double>(1.0),
+          child: Image.asset(
+            imageUrls[currentIndex],
+            key: ValueKey<int>(currentIndex),
+            fit: BoxFit.cover,
+          ),
         ),
       ),
     );

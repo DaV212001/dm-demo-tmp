@@ -118,7 +118,7 @@ class _CartCardState extends State<CartCard> {
           child: IconButton(
             icon: const Icon(
               Icons.delete,
-              color: AppColors.secondary,
+              color: AppColors.danger,
             ),
             onPressed: () {
               Cart.removeItemAtIndex(cartIndex);
