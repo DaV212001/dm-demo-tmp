@@ -1,9 +1,7 @@
-import 'package:e_commerce/screens/cart/section/payment_field.dart';
 import 'package:flutter/material.dart';
 
 import '../../../utils/app_colors.dart';
-import '../component/circular_payment_card.dart';
-import '../component/tryP.dart';
+import '../component/payment_methods.dart';
 
 class PaymentMode extends StatefulWidget {
   const PaymentMode({super.key});
