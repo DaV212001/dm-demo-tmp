@@ -114,12 +114,12 @@ class _PaymentModeState extends State<PaymentMode> {
   Widget customDivider(){
     return const Column(
       children: [
-        SizedBox(height: 5),
+        SizedBox(height: 15),
         Divider(
             height: 2,
             thickness: 2
         ),
-        SizedBox(height: 5),
+        SizedBox(height: 15),
       ],
     );
   }

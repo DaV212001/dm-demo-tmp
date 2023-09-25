@@ -22,9 +22,9 @@ class _PaymentMethodsState extends State<PaymentMethods> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(widget.payment_name,style: _style,),
-        const SizedBox(height:5),
+        const SizedBox(height:15),
         Row(
-          mainAxisAlignment: MainAxisAlignment.start,
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             for (var index in widget.payment_type)
               CircularPaymentCard(

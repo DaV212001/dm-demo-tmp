@@ -60,7 +60,7 @@ class _AdsCarouselState extends State<AdsCarousel> {
                     decoration: const BoxDecoration(
                         image: DecorationImage(
                             image: AssetImage("assets/images/MERKATO_WEB_09.png"),
-                            fit: BoxFit.cover)),
+                            fit: BoxFit.contain)),
                     child:AdComponent(
                       label: '',
                       description: '',
@@ -81,21 +81,10 @@ class _AdsCarouselState extends State<AdsCarousel> {
                   decoration: const BoxDecoration(
                       image: DecorationImage(
                           image: AssetImage("assets/images/MERKATO_WEB_10.png"),
-                          fit: BoxFit.cover)),
+                          fit: BoxFit.contain)),
                   child: AdComponent(
                     label: '',
-                    description: '',
-                    icon: IconButton(
-                      onPressed: () {
-                        Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                                builder: (context) =>
-                                    CartScreen()));
-                      },
-                      icon: const Icon(Icons.shopping_cart),
-                      color: AppColors.primary,
-                    )
+                    description: ''
                   ),
 
                 ),
@@ -104,21 +93,10 @@ class _AdsCarouselState extends State<AdsCarousel> {
                         image: DecorationImage(
                             image:
                             AssetImage("assets/images/MERKATO_WEB_11.png"),
-                            fit: BoxFit.cover)),
+                            fit: BoxFit.contain)),
                     child:  AdComponent(
                         label: '',
-                        description: '',
-                      icon: IconButton(
-                        onPressed: () {
-                          Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                  builder: (context) =>
-                                      CartScreen()));
-                        },
-                        icon: const Icon(Icons.shopping_cart),
-                        color: AppColors.primary,
-                      )
+                        description: ''
                     ))
               ],
               carouselController: carouselController,
