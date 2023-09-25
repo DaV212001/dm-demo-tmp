@@ -92,6 +92,7 @@ class _PaymentModeState extends State<PaymentMode> {
         child: ListView(
             scrollDirection: Axis.vertical,
             children: [
+              SizedBox(height: 15,),
               PaymentMethods(
                 payment_type: mobileBanking,
                 payment_name: "Mobile Banking"
