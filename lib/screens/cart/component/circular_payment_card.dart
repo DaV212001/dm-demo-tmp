@@ -16,8 +16,8 @@ class _CircularPaymentCardState extends State<CircularPaymentCard> {
     return InkWell(
         onTap: widget.press,
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Container(
                 height: 60,

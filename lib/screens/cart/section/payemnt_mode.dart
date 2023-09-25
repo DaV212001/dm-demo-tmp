@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../../../utils/app_colors.dart';
 import '../component/circular_payment_card.dart';
+import '../component/tryP.dart';
 
 class PaymentMode extends StatefulWidget {
   const PaymentMode({super.key});
@@ -93,72 +94,19 @@ class _PaymentModeState extends State<PaymentMode> {
         child: ListView(
             scrollDirection: Axis.vertical,
             children: [
-              Text("Mobile Banking",style: _style,),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceAround,
-                  children: [
-                    for (var index in mobileBanking)
-                      Expanded(
-                        child: CircularPaymentCard(
-                            payment_name: index['payment_name'],
-                            image_url: index['image_url'],
-                            press: (){
-                              Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                      builder: (context) => PaymentField(
-                                        payment_mode: index['payment_name'],
-                                        payment_instruction: index['payment_instruction'],
-                                      )));
-                            },
-                          ),
-                      ),
-                  ],
-                ),
-              customDivider(),
-              Text("Cash", style: _style,),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: [
-                  for (var index in cash)
-                    CircularPaymentCard(
-                        payment_name: index['payment_name'],
-                        image_url: index['image_url'],
-                        press: (){
-                          Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                  builder: (context) => PaymentField(
-                                    payment_mode: index['payment_name'],
-                                    payment_instruction: index['payment_instruction'],
-                                  )));
-                        },
-                      ),
-                  SizedBox(width: 10)
-                ],
+              PaymentMethods(
+                payment_type: mobileBanking,
+                payment_name: "Mobile Banking"
               ),
               customDivider(),
-              Text("Loan", style: _style,),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [
-                  for (var index in loan)
-                     Expanded(
-                       child: CircularPaymentCard(
-                          payment_name: index['payment_name'],
-                          image_url: index['image_url'],
-                          press: (){
-                            Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                    builder: (context) => PaymentField(
-                                      payment_mode: index['payment_name'],
-                                      payment_instruction: index['payment_instruction'],
-                                    )));
-                          },
-                        ),
-                     ),
-                ],
+              PaymentMethods(
+                  payment_type: cash,
+                  payment_name: 'Cash'
+              ),
+              customDivider(),
+              PaymentMethods(
+                  payment_type: loan,
+                  payment_name: 'Loan'
               ),
             ],
           ),
