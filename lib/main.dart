@@ -9,6 +9,7 @@ void main() {
   SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
     statusBarColor: AppColors.primary,
   ));
+  WidgetsFlutterBinding.ensureInitialized();
   runApp(MaterialApp(initialRoute: '/', routes: {
     '/': (context) => const SplashScreen(),
     '/main': (context) => const MainLayoutScreen()
