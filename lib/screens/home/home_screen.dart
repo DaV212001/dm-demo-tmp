@@ -8,6 +8,7 @@ import 'package:e_commerce/screens/home/sections/best_deals.dart';
 import 'package:e_commerce/screens/home/sections/three_categories.dart';
 import 'package:e_commerce/services/category_service.dart';
 import 'package:e_commerce/services/item_service.dart';
+import 'package:e_commerce/utils/update_manager.dart';
 import 'package:flutter/material.dart';
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -23,6 +24,8 @@ class _HomeScreenState extends State<HomeScreen> {
   void initState() {
     super.initState();
     _future = fetchData();
+    UpdateManager um = UpdateManager();
+    um.showUpdateDialog(context);
   }
 
   Future<dynamic> fetchData() async {

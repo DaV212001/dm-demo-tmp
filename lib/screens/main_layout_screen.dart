@@ -9,61 +9,66 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/cart.dart';
 import '../models/user.dart';
-import 'user/pre_login_user_screen.dart';
 import 'user/post_login_user_screen.dart';
+import 'user/pre_login_user_screen.dart';
 
 class MainLayoutScreen extends StatefulWidget {
-
   const MainLayoutScreen({super.key});
+
   @override
   State<MainLayoutScreen> createState() => _MainLayoutScreenState();
 }
+
 var isLoggedIn = false;
 var finalEmail;
+
 class _MainLayoutScreenState extends State<MainLayoutScreen> {
-
- var y = false;
+  var y = false;
   int _currentIndex = 0;
- User user = User();
- Future getValidationData() async{
-   final SharedPreferences shared = await SharedPreferences.getInstance();
-   var obtainedEmail = shared.getString('email');
-   setState(() {
-     if(obtainedEmail==null){
+  User user = User();
 
-         isLoggedIn = false;
-         print("isLoggedIn ${isLoggedIn}");
-     }else{
+  Future getValidationData() async {
+    final SharedPreferences shared = await SharedPreferences.getInstance();
+    var obtainedEmail = shared.getString('email');
+    setState(() {
+      if (obtainedEmail == null) {
+        isLoggedIn = false;
+        print("isLoggedIn ${isLoggedIn}");
+      } else {
+        isLoggedIn = true;
+        print("isLoggedIn ${isLoggedIn}");
+      }
+    });
+  }
 
-         isLoggedIn = true;
-         print("isLoggedIn ${isLoggedIn}");
+  @override
+  void initState() {
+    // getData();
+    getValidationData();
+    Cart.getCartItems();
+    super.initState();
+  }
 
-     }
-   });
- }
- @override
- void initState() {
-   // getData();
-   getValidationData();
-   Cart.getCartItems();
-   super.initState();
- }
   final loggedInScreens = [
     const HomeScreen(), //Home Page
     const CategoryScreen(), //Category Page
-    const CartScreen(),//Cart Page
+    const CartScreen(), //Cart Page
     PostLoginUserScreen()
   ];
- final loggedOutScreens = [
-   const HomeScreen(), //Home Page
-   const CategoryScreen(), //Category Page
-   const CartScreen(),//Cart Page
-   const PreLoginUserScreen()
- ];
+  final loggedOutScreens = [
+    const HomeScreen(), //Home Page
+    const CategoryScreen(), //Category Page
+    const CartScreen(), //Cart Page
+    const PreLoginUserScreen()
+  ];
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(child: isLoggedIn==true?loggedInScreens[_currentIndex] : loggedOutScreens[_currentIndex]),
+      body: SafeArea(
+          child: isLoggedIn == true
+              ? loggedInScreens[_currentIndex]
+              : loggedOutScreens[_currentIndex]),
       bottomNavigationBar: BottomNavigationBar(
         elevation: 10,
         currentIndex: _currentIndex,
@@ -98,5 +103,4 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
       ),
     );
   }
-
 }
