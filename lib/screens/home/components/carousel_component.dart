@@ -5,8 +5,8 @@ import '../../cart/cart_screen.dart';
 class AdComponent extends StatefulWidget {
   String label;
   String description;
-
-  AdComponent({super.key, required this.label, required this.description});
+  IconButton icon;
+  AdComponent({super.key, required this.label, required this.description, required this.icon});
 
   @override
   State<AdComponent> createState() => _AdComponentState();
@@ -57,17 +57,7 @@ class _AdComponentState extends State<AdComponent> {
                               color: AppColors.primary,
                               width: 2)),
                     ),
-                    child: IconButton(
-                      onPressed: () {
-                        Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                                builder: (context) =>
-                                    CartScreen()));
-                      },
-                      icon: const Icon(Icons.shopping_cart),
-                      color: AppColors.primary,
-                    ))
+                    child: widget.icon)
               ],
             ))
       ],

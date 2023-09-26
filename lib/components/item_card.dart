@@ -1,11 +1,10 @@
 import 'package:e_commerce/components/star_rating.dart';
+import 'package:e_commerce/models/cart.dart';
 import 'package:e_commerce/models/item.dart';
 import 'package:e_commerce/screens/item/item_screen.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
-
-import '../models/cart.dart';
 
 class ItemCard extends StatefulWidget {
   final Item item;
@@ -36,7 +35,7 @@ class _ItemCardState extends State<ItemCard> {
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
           margin: EdgeInsets.symmetric(
-              vertical: 5, horizontal: ScreenUtils.isTablet(context) ? 10 : 7),
+              vertical: 5, horizontal: ScreenUtils.isTablet(context) ? 10 : 5),
           decoration: const BoxDecoration(
               color: AppColors.card,
               borderRadius: BorderRadius.all(Radius.circular(10))),
@@ -54,8 +53,7 @@ class _ItemCardState extends State<ItemCard> {
                 ),
               ),
               Visibility(
-                  visible:
-                  !widget.hasDetails && widget.item.name.length < 20,
+                  visible: !widget.hasDetails && widget.item.name.length < 20,
                   child: const SizedBox(
                     height: 20,
                   )),
@@ -84,13 +82,10 @@ class _ItemCardState extends State<ItemCard> {
               Visibility(
                 visible: widget.hasDetails,
                 child: SizedBox(
-                  // LATER: Modularize into own stateless widget
                   width: double.infinity,
                   height: ScreenUtils.isTablet(context) ? 40 : 30,
                   child: ElevatedButton(
-                    onPressed: () async {
-                      //Later take this function to cart
-                      //Later add item by item variation 0
+                    onPressed: () {
                       Cart.addItem(widget.item);
                       setState(() {
                         Cart.updateItemCount();

@@ -1,19 +1,25 @@
 import 'package:e_commerce/models/cart.dart';
 import 'package:e_commerce/models/item.dart';
+import 'package:e_commerce/models/user.dart';
+import 'package:e_commerce/screens/auth/login_screen.dart';
+import 'package:e_commerce/screens/cart/order_screen.dart';
+import 'package:e_commerce/screens/cart/payment_mode_screen.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class BottomCostBar extends StatelessWidget {
   final int selectedAvailableVariation;
   final Item? item;
   final Future<List<Item>>? refresh;
+  final String label;
 
   const BottomCostBar({
     super.key,
     this.selectedAvailableVariation = 0,
     this.item,
-    this.refresh
+    this.refresh, required this.label
   });
 
   @override
@@ -39,13 +45,45 @@ class BottomCostBar extends StatelessWidget {
       //details
       String cost = Cart.getTotalPrice.toString();
       String deliveryText = "Delivery Charges: ETB 0";
-      String buttonText = "Checkout";
-      Function() buttonOnPress = () {};
+      String buttonText = label;
+      Function() buttonOnPress = () async{
+        final sharedPreferences = await SharedPreferences.getInstance();
+        var access_token = sharedPreferences.getString('access_token');
+        var obtainedEmail = sharedPreferences.getString('email');
+        var token = User.token;
+
+        if (obtainedEmail != null || access_token != null) {
+          if(label == "Continue"){
+            Navigator.push(
+                context,
+                MaterialPageRoute(
+                    builder: (context) => const PaymentMode()));
+          }
+          else if(label == "Checkout"){
+            Navigator.push(
+                context,
+                MaterialPageRoute(
+                    builder: (context) => const OrderPage()));
+          }
+        } else {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('Login before checking out'),
+            ),
+          );
+          Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => const LoginScreen(),
+            ),
+          );
+        }
+      };
 
       //if this is called on the item screen
       if (item != null) {
-        cost = item!.itemVariations![selectedAvailableVariation].price.toString();
-        buttonText = "Add to cart";
+        cost =
+            item!.price.toString();
         deliveryText = "Delivery Estimate: {Delivery date}";
         buttonOnPress = () {
           Cart.addItem(item!);
@@ -64,7 +102,7 @@ class BottomCostBar extends StatelessWidget {
                   Text(
                     'Total: ',
                     style: TextStyle(
-                        fontSize: ScreenUtils.isTablet(context) ? 20 :18,
+                        fontSize: ScreenUtils.isTablet(context) ? 20 : 18,
                         color: AppColors.greyDarker,
                         fontWeight: FontWeight.bold),
                   ),
@@ -87,18 +125,18 @@ class BottomCostBar extends StatelessWidget {
           ),
           ElevatedButton(
             style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.primary,
-              fixedSize: Size(
-                ScreenUtils.isTablet(context) ? 200 : 130,
-                ScreenUtils.isTablet(context) ? 50 : 35
-              )
+                backgroundColor: AppColors.primary,
+                fixedSize: Size(
+                    ScreenUtils.isTablet(context) ? 200 : 130,
+                    ScreenUtils.isTablet(context) ? 50 : 35
+                )
             ),
             onPressed: buttonOnPress,
             child: Text(
-                buttonText,
-                style: TextStyle(
-                  fontSize: ScreenUtils.isTablet(context) ? 22 : 18,
-                ),
+              buttonText,
+              style: TextStyle(
+                fontSize: ScreenUtils.isTablet(context) ? 22 : 18,
+              ),
             ),
           ),
         ],

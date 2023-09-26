@@ -106,6 +106,7 @@ class _ItemScreenState extends State<ItemScreen> {
         ),
       ),
       bottomNavigationBar: BottomCostBar(
+        label: "Add to cart",
         item: item,
         selectedAvailableVariation: selectedAvailableIndex,
       ),

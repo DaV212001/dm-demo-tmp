@@ -102,6 +102,7 @@ class _CartScreenState extends State<CartScreen> {
                 bottomNavigationBar: Visibility(
                     visible: Cart.items.isNotEmpty,
                     child: BottomCostBar(
+                      label: "Checkout",
                       refresh: getCartItems(),
                     )));
           }
