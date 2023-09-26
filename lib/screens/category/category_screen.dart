@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:e_commerce/components/error_card.dart';
+import 'package:e_commerce/components/loading.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/models/category.dart';
 import 'package:e_commerce/models/subcategory.dart';
@@ -9,9 +11,6 @@ import 'package:e_commerce/services/category_service.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
-
-import '../../components/error_card.dart';
 
 class CategoryScreen extends StatefulWidget {
   final Category? category;
@@ -52,11 +51,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
           future: categories,
           builder: (context, snapshot) {
             if (snapshot.connectionState == ConnectionState.waiting) {
-              return const Center(
-                  child: SpinKitCubeGrid(
-                    color: AppColors.primary,
-                    size: 100,
-                  ));
+              return Loading();
             }
             if (snapshot.hasError) {
               return Center(

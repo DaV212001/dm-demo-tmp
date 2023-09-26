@@ -1,5 +1,6 @@
 import 'package:e_commerce/components/bottom_cost_bar.dart';
 import 'package:e_commerce/components/error_card.dart';
+import 'package:e_commerce/components/loading.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/models/item.dart';
 import 'package:e_commerce/screens/item/sections/extra_info.dart';
@@ -9,9 +10,7 @@ import 'package:e_commerce/screens/item/sections/reviews.dart';
 import 'package:e_commerce/screens/item/sections/similar_items_carousel.dart';
 import 'package:e_commerce/screens/item/sections/variation_list.dart';
 import 'package:e_commerce/services/item_service.dart';
-import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
 
 class ItemScreen extends StatefulWidget {
   final Item item;
@@ -49,11 +48,7 @@ class _ItemScreenState extends State<ItemScreen> {
         future: item,
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Center(
-                child: SpinKitCubeGrid(
-                  color: AppColors.primary,
-                  size: 100,
-                ));
+            return Loading();
           }
           if (snapshot.hasError) {
             return Center(

@@ -1,11 +1,10 @@
 import 'package:e_commerce/components/error_card.dart';
+import 'package:e_commerce/components/loading.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/components/vertical_items_list.dart';
 import 'package:e_commerce/models/item.dart';
 import 'package:e_commerce/services/item_service.dart';
-import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
 
 class SearchScreen extends StatefulWidget {
   const SearchScreen({Key? key}) : super(key: key);
@@ -47,11 +46,7 @@ class _SearchScreenState extends State<SearchScreen> {
 
   Widget buildItemList(){
     if(isLoading){
-      return const Center(
-          child: SpinKitCubeGrid(
-            color: AppColors.primary,
-            size: 100,
-          ));
+      return Loading();
     }
     if(hasError){
       return SingleChildScrollView(

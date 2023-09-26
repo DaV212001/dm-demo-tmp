@@ -1,13 +1,11 @@
 import 'package:e_commerce/components/error_card.dart';
+import 'package:e_commerce/components/loading.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/components/vertical_items_list.dart';
 import 'package:e_commerce/models/item.dart';
 import 'package:e_commerce/models/subcategory.dart';
 import 'package:e_commerce/services/item_service.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
-
-import '../../utils/app_colors.dart';
 
 class SubcategoryScreen extends StatefulWidget {
   final Subcategory subcategory;
@@ -50,11 +48,7 @@ class _SubcategoryScreenState extends State<SubcategoryScreen> {
           future: items,
           builder: (context, snapshot) {
             if (snapshot.connectionState == ConnectionState.waiting) {
-              return const Center(
-                  child: SpinKitCubeGrid(
-                    color: AppColors.primary,
-                    size: 100,
-                  ));
+              return Loading();
             }
             if (snapshot.hasError) {
               return Center(

@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:e_commerce/components/loading.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/models/user.dart';
 import 'package:e_commerce/screens/main_layout_screen.dart';
@@ -10,7 +11,6 @@ import 'package:e_commerce/screens/user/sections/validation_alert_list.dart';
 import 'package:e_commerce/services/user_service.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -116,10 +116,7 @@ class _PostLoginUserScreenState extends State<PostLoginUserScreen> {
         backgroundColor: const Color(0xFFffffff),
         body: Center(
             child: first_name == ""
-                ? const SpinKitCubeGrid(
-                    color: AppColors.primary,
-                    size: 100,
-                  )
+                ? const Loading()
                 : Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 17),
                     child: ListView(

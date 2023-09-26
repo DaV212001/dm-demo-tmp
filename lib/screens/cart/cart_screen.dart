@@ -2,15 +2,14 @@ import 'dart:async';
 
 import 'package:e_commerce/components/bottom_cost_bar.dart';
 import 'package:e_commerce/components/error_card.dart';
+import 'package:e_commerce/components/loading.dart';
+import 'package:e_commerce/models/cart.dart';
+import 'package:e_commerce/models/item.dart';
+import 'package:e_commerce/services/category_service.dart';
+import 'package:e_commerce/services/item_service.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
-import '../../models/cart.dart';
-import '../../models/item.dart';
-import '../../services/category_service.dart';
-import '../../services/item_service.dart';
 import 'component/cart_card.dart';
 
 class CartScreen extends StatefulWidget {
@@ -107,12 +106,7 @@ class _CartScreenState extends State<CartScreen> {
                     )));
           }
           if (snapshot.connectionState == ConnectionState.waiting) {
-            return const Center(
-              child: SpinKitCubeGrid(
-                color: AppColors.primary,
-                size: 100,
-              ),
-            );
+            return Loading();
           }
           return Center(child: ErrorCard(
             refresh: () {

@@ -5,9 +5,11 @@ class Assets {
   static const String assetsImagesMERKATOLOGODESIGN101 = 'assets/images/MERKATO_LOGO_DESIGN_1_01.png';
   static const String assetsImagesNoConnection = 'assets/images/no_connection.png';
   static const String assetsLauncher = 'assets/launcher.png';
+  static const String assetsMerkatoGif = 'assets/merkato_gif.gif';
   static const String assetsSplashScreensSplashScreen0 = 'assets/splash_screens/splash_screen0.png';
   static const String assetsSplashScreensSplashScreen1 = 'assets/splash_screens/splash_screen1.png';
   static const String assetsSplashScreensSplashScreen2 = 'assets/splash_screens/splash_screen2.png';
+  static const String eCommerceMobileAssetsLauncher = 'assets/launcher.png';
   static const String fontsFontPlaceholder = 'assets/fonts/font_placeholder';
   static const String iconsIconPlaceholder = 'assets/icons/icon_placeholder';
   static const String imagesLaptop = 'assets/images/laptop.png';
