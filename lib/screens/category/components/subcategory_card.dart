@@ -3,6 +3,7 @@ import 'package:e_commerce/screens/category/subcategory_screen.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
+import 'package:transparent_image/transparent_image.dart';
 
 class SubcategoryCard extends StatelessWidget {
   final Subcategory subcategory;
@@ -36,9 +37,10 @@ class SubcategoryCard extends StatelessWidget {
               //   borderRadius: BorderRadius.all(Radius.circular(10)),
               //   color: AppColors.card,
               // ),
-              child: Image.asset( //Later use network url
-                subcategory.imageUrl,
+              child: FadeInImage.memoryNetwork(
+                image: subcategory.imageUrl,
                 fit: BoxFit.contain,
+                placeholder: kTransparentImage,
               ),
             ),
             Text(

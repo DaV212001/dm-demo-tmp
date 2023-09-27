@@ -5,6 +5,7 @@ import 'package:e_commerce/screens/item/item_screen.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
+import 'package:transparent_image/transparent_image.dart';
 
 class ItemCard extends StatefulWidget {
   final Item item;
@@ -47,9 +48,10 @@ class _ItemCardState extends State<ItemCard> {
               SizedBox(
                 width: double.infinity,
                 height: ScreenUtils.isTablet(context) ? 120 : 100,
-                child: Image.network(
-                  widget.item.thumbnailUrl,
+                child: FadeInImage.memoryNetwork(
+                  image: widget.item.thumbnailUrl,
                   fit: BoxFit.fill,
+                  placeholder: kTransparentImage,
                 ),
               ),
               Visibility(
