@@ -1,6 +1,7 @@
 import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 
 class ErrorCard extends StatelessWidget {
   final VoidCallback refresh;
@@ -11,10 +12,11 @@ class ErrorCard extends StatelessWidget {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Image.asset(
-            "assets/images/no_connection.png",
-            width: 300,
-            height: 300),
+        SvgPicture.asset(
+          "assets/images/no_connection.svg",
+          width: 300,
+          height: 300,
+        ),
         const Padding(
           padding: EdgeInsets.all(8.0),
           child: Text("No internet connection",
