@@ -32,7 +32,7 @@ class _ChangeProfileState extends State<ChangeProfile> {
       'last_name': last_name,
       'profile_picture': "profile_picture"
     };
-    print("==token== ${token}");
+    print("==token== ${access_token}");
 
     final response = await http.post(
       // url
