@@ -152,6 +152,27 @@ class _PostLoginUserScreenState extends State<PostLoginUserScreen> {
                                       context.setLocale(Locale('en'));
                                     });
                                   }),
+                              TextButton(
+                                  child: Text("Afaan Oromoo"),
+                                  onPressed: () {
+                                    setState(() {
+                                      context.setLocale(Locale('om'));
+                                    });
+                                  }),
+                              TextButton(
+                                  child: Text("ትግርኛ"),
+                                  onPressed: () {
+                                    setState(() {
+                                      context.setLocale(Locale('ti'));
+                                    });
+                                  }),
+                              TextButton(
+                                  child: Text("Somali"),
+                                  onPressed: () {
+                                    setState(() {
+                                      context.setLocale(Locale('so'));
+                                    });
+                                  }),
                             ],
                           )
 

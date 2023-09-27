@@ -5,6 +5,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:fast_cached_network_image/fast_cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 
 void main() async {
   //this changes the status bar color
@@ -17,26 +18,41 @@ void main() async {
 
   runApp(
     EasyLocalization(
-        supportedLocales: [Locale('en'), Locale('am')],
+        supportedLocales: [
+          Locale('ti'),
+          Locale('en'),
+          Locale('am'),
+          Locale('om'),
+          Locale('so')
+        ],
         path: 'assets/translations',
         fallbackLocale: Locale('en'),
-        child: DigitalMerkato()
-    ),
+        child: DigitalMerkato()),
   );
 }
 
-class DigitalMerkato extends StatelessWidget {
+class DigitalMerkato extends StatefulWidget {
+  @override
+  State<DigitalMerkato> createState() => _DigitalMerkatoState();
+}
+
+class _DigitalMerkatoState extends State<DigitalMerkato> {
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-        localizationsDelegates: context.localizationDelegates,
+        localizationsDelegates: [
+          ...context.localizationDelegates,
+          GlobalMaterialLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+        ],
         supportedLocales: context.supportedLocales,
         locale: context.locale,
         initialRoute: '/',
         routes: {
           '/': (context) => const SplashScreen(),
           '/main': (context) => const MainLayoutScreen()
-        }
-    );
+        });
   }
 }

@@ -19,5 +19,8 @@ class Assets {
   static const String splashScreensSplashScreen2 = 'assets/images/splash_screens/splash_screen2.png';
   static const String translationsAm = 'assets/translations/am.json';
   static const String translationsEn = 'assets/translations/en.json';
+  static const String translationsOm = 'assets/translations/om.json';
+  static const String translationsSo = 'assets/translations/so.json';
+  static const String translationsTi = 'assets/translations/ti.json';
 
 }
