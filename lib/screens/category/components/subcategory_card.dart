@@ -1,9 +1,9 @@
+import 'package:e_commerce/components/cached_image.dart';
 import 'package:e_commerce/models/subcategory.dart';
 import 'package:e_commerce/screens/category/subcategory_screen.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
-import 'package:transparent_image/transparent_image.dart';
 
 class SubcategoryCard extends StatelessWidget {
   final Subcategory subcategory;
@@ -33,15 +33,10 @@ class SubcategoryCard extends StatelessWidget {
           children: [
             SizedBox(
               height: ScreenUtils.isTablet(context) ? 120 : 100,
-              // decoration: const BoxDecoration(
-              //   borderRadius: BorderRadius.all(Radius.circular(10)),
-              //   color: AppColors.card,
-              // ),
-              child: FadeInImage.memoryNetwork(
-                image: subcategory.imageUrl,
+              child: CachedImage(
+                url: subcategory.imageUrl,
                 fit: BoxFit.contain,
-                placeholder: kTransparentImage,
-              ),
+              )
             ),
             Text(
               subcategory.name.replaceAll("-", " "),

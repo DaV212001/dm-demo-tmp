@@ -4,7 +4,6 @@ import 'package:e_commerce/components/error_card.dart';
 import 'package:e_commerce/components/loading.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/models/category.dart';
-import 'package:e_commerce/models/subcategory.dart';
 import 'package:e_commerce/screens/category/components/category_side_bar_card.dart';
 import 'package:e_commerce/screens/category/components/subcategory_circular_card.dart';
 import 'package:e_commerce/services/category_service.dart';
@@ -92,8 +91,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
                 return Column(
                   children: [
                     CategorySideBarCard(
-                      title: categories[i].name,
-                      imageTitle: "assets/images/laptop.png",
+                      category: categories[i],
                       onTap: () {
                         setState(() {
                           selectedIndex = i;
@@ -112,7 +110,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
         ),
         Expanded(
           child: GridView.builder(
-              itemCount: categories[selectedIndex]!.subcategories!.length!,
+              itemCount: categories[selectedIndex].subcategories.length,
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: crossAxisCount,
                 childAspectRatio: childAspectRatio,
@@ -120,10 +118,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
               ),
               itemBuilder: (context, j) {
                 return SubcategoryCircularCard(
-                  subcategory: Subcategory(
-                    name: categories[selectedIndex]!.subcategories[j].name!,
-                    imageUrl: "assets/images/laptop.png",
-                  ),
+                  subcategory: categories[selectedIndex].subcategories[j]
                 );
               }),
         )

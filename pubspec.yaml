@@ -46,7 +46,7 @@ dependencies:
   flutter_svg: ^2.0.7
   dropdown_button2: ^2.3.9
   package_info_plus: ^4.1.0
-  transparent_image: ^2.0.1
+  fast_cached_network_image: ^1.2.0
 
 dev_dependencies:
   flutter_test:
