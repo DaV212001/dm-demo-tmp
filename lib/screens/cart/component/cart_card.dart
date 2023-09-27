@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 
 class CartCard extends StatefulWidget {
   final int itemIndex;
-  final Future<List<Item>> refresh;
+  final ValueChanged<int> refresh;
 
   const CartCard({
     Key? key,
@@ -89,7 +89,7 @@ class _CartCardState extends State<CartCard> {
                                 ),
                                 onPressed: () {
                                   Cart.decrementItemAtIndex(cartIndex);
-                                  widget.refresh;
+                                  widget.refresh(0);
                                 }),
                             Text(item.quantity.toString()),
                             IconButton(
@@ -99,7 +99,7 @@ class _CartCardState extends State<CartCard> {
                                 ),
                                 onPressed: () {
                                   Cart.incrementItemAtIndex(cartIndex);
-                                  widget.refresh;
+                                  widget.refresh(0);
                                 },
                                 color: AppColors.primary),
                           ],
@@ -122,7 +122,7 @@ class _CartCardState extends State<CartCard> {
             ),
             onPressed: () {
               Cart.removeItemAtIndex(cartIndex);
-              widget.refresh;
+              widget.refresh(0);
             },
           ),
         ),

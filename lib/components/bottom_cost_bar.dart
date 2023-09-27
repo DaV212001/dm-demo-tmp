@@ -12,7 +12,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 class BottomCostBar extends StatelessWidget {
   final int selectedAvailableVariation;
   final Item? item;
-  final Future<List<Item>>? refresh;
+  final ValueChanged<Null>? refresh;
   final String label;
 
   const BottomCostBar({
