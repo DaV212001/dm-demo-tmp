@@ -51,7 +51,13 @@ class _UserScreenHeaderState extends State<UserScreenHeader> {
             margin: EdgeInsets.only(bottom: bottom),
             child: Container(
                 height: coverHeight,
-                color: Colors.black
+                decoration: BoxDecoration(
+                    // `image: DecorationImage(
+                    // //  image: AssetImage("assets/images/profile_background.jpg"),
+                    //   fit: BoxFit.cover
+                    // ),`
+                  color: Colors.black,
+                )
             ),
           ),Positioned(
             top:top,

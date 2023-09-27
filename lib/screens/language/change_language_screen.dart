@@ -42,32 +42,38 @@ class _LanguageSelectorState extends State<LanguageSelector> {
       body: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            CustomRadioButton(
-              elevation: 0,
-              absoluteZeroSpacing: true,
-              horizontal: true,
-              unSelectedColor: Theme.of(context).canvasColor,
-              buttonLables: const [
-                'Amharic',
-                'English',
-                'Spanish',
-                'French',
-                'German'
-              ],
-              buttonValues: const [
-                'Amharic',
-                'English',
-                'Spanish',
-                'French',
-                'German'
-              ],
-              buttonTextStyle: const ButtonTextStyle(
-                  selectedColor: Colors.white,
-                  unSelectedColor: Colors.black,
-                  textStyle: TextStyle(fontSize: 16)),
-              radioButtonValue: radioFunction,
-              selectedColor: AppColors.primary,
-              defaultSelected: radioValue
+            Padding(
+              padding: const EdgeInsets.only(
+                left: 40,
+                right: 40
+              ),
+              child: CustomRadioButton(
+                elevation: 0,
+                absoluteZeroSpacing: true,
+                horizontal: true,
+                unSelectedColor: Theme.of(context).canvasColor,
+                buttonLables: const [
+                  'Amharic',
+                  'English',
+                  'Spanish',
+                  'French',
+                  'German'
+                ],
+                buttonValues: const [
+                  'Amharic',
+                  'English',
+                  'Spanish',
+                  'French',
+                  'German'
+                ],
+                buttonTextStyle: const ButtonTextStyle(
+                    selectedColor: Colors.white,
+                    unSelectedColor: Colors.black,
+                    textStyle: TextStyle(fontSize: 16)),
+                radioButtonValue: radioFunction,
+                selectedColor: AppColors.primary,
+                defaultSelected: radioValue
+              ),
             ),
           ]
       ),

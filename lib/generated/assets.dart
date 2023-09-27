@@ -2,8 +2,6 @@
 class Assets {
   Assets._();
 
-  static const String assetsImagesMERKATOLOGODESIGN101 = 'assets/images/MERKATO_LOGO_DESIGN_1_01.png';
-  static const String assetsImagesNoConnection = 'assets/images/no_connection.png';
   static const String assetsLauncher = 'assets/launcher.png';
   static const String assetsSplashScreensSplashScreen0 = 'assets/splash_screens/splash_screen0.png';
   static const String assetsSplashScreensSplashScreen1 = 'assets/splash_screens/splash_screen1.png';
@@ -16,6 +14,7 @@ class Assets {
   static const String imagesMERKATOWEB10 = 'assets/images/MERKATO_WEB_10.png';
   static const String imagesMERKATOWEB11 = 'assets/images/MERKATO_WEB_11.png';
   static const String imagesNoConnection = 'assets/images/no_connection.png';
+  static const String imagesProfileBackground = 'assets/images/profile_background.jpg';
   static const String logoMERKATOLOGODESIGNSvg01 = 'assets/logo/MERKATO_LOGO_DESIGN_svg_01.svg';
   static const String splashScreensSplashScreen0 = 'assets/splash_screens/splash_screen0.png';
   static const String splashScreensSplashScreen1 = 'assets/splash_screens/splash_screen1.png';

@@ -110,7 +110,7 @@ class _PostLoginUserScreenState extends State<PostLoginUserScreen> {
                   const RouteList(),
 
                   Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 12.0),
+                    padding: const EdgeInsets.only(left: 12.0, right: 12.0, bottom: 10),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
