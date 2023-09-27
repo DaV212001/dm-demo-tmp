@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../../components/button.dart';
@@ -56,7 +57,7 @@ class _PaymentFieldState extends State<PaymentField> {
               )),
           PhoneFormField(controller: phoneNumberController),
           Button(
-            text: 'Submit',
+            text: 'submit'.tr(),
           press: () async {
               switch(widget.payment_mode){
                 case 'Mobile Banking':

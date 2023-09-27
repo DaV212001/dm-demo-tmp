@@ -1,4 +1,5 @@
 import 'package:e_commerce/utils/app_colors.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class CustomFormField extends StatelessWidget {
@@ -31,7 +32,7 @@ class CustomFormField extends StatelessWidget {
       ),
       validator: (value) {
         if (value!.isEmpty && required) {
-          return "$name is required";
+          return "is_required".tr(args: [name]);
         }
         return null;
       },

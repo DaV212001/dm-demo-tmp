@@ -1,4 +1,5 @@
 import 'package:e_commerce/utils/app_colors.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class AppBarSearchBar extends StatefulWidget {
@@ -30,8 +31,8 @@ class _AppBarSearchBarState extends State<AppBarSearchBar> {
         enabled: widget.enabled,
         keyboardType: TextInputType.text,
         textAlignVertical: TextAlignVertical.center,
-        decoration: const InputDecoration(
-          hintText: "Search",
+        decoration: InputDecoration(
+          hintText: "search".tr(),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.all(Radius.circular(10)),
             borderSide: BorderSide(

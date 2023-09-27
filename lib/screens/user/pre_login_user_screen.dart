@@ -1,5 +1,6 @@
 import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/screens/auth/login_screen.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class PreLoginUserScreen extends StatefulWidget {
@@ -21,13 +22,13 @@ class _PreLoginUserScreenState extends State<PreLoginUserScreen> {
              Icons.perm_identity_outlined,
              size: 24.0,
            ),
-           const Text('Login to access your account details and orders',),
+           Text("why_login".tr()),
            Button(press: (){
              Navigator.push(
                context,
                MaterialPageRoute(builder: (context) => const LoginScreen()),
              );
-           },text: 'Login',)
+           },text: 'login'.tr(),)
          ],
        ),
     );

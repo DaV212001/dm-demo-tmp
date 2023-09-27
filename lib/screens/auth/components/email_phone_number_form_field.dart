@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class EmailOrPhoneNumberFormField extends StatelessWidget {
@@ -13,8 +14,8 @@ class EmailOrPhoneNumberFormField extends StatelessWidget {
     return TextFormField(
       keyboardType: TextInputType.emailAddress,
       controller: controller,
-      decoration: const InputDecoration(
-        labelText: "Email or Phone number",
+      decoration: InputDecoration(
+        labelText: "email_or_phone".tr(),
         border: OutlineInputBorder(),
         prefixIcon:   Icon(Icons.email),
       ),
@@ -23,11 +24,11 @@ class EmailOrPhoneNumberFormField extends StatelessWidget {
         RegExp(r'^(?:[+0]9)?[0-9]{10}$').hasMatch(value!);
         bool emailValid =
         RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w]{2,4}')
-            .hasMatch(value!);
+            .hasMatch(value);
         if (value.isEmpty) {
-          return "Email is required";
+          return "email_is_required".tr();
         } else if (!emailValid && !phone_number_valid) {
-          return "Invalid";
+          return "invalid".tr();
         }
         return null;
       },

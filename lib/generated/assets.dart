@@ -7,8 +7,6 @@ class Assets {
   static const String assetsMerkatoGif = 'assets/merkato_gif.gif';
   static const String eCommerceMobileAssetsMerkatoGif = 'assets/merkato_gif.gif';
   static const String fontsFontPlaceholder = 'assets/fonts/font_placeholder';
-  static const String i18nAmET = 'assets/i18n/am.json';
-  static const String i18nEnUS = 'assets/i18n/en.json';
   static const String imagesLaptop = 'assets/images/laptop.png';
   static const String imagesLogo = 'assets/images/logo.svg';
   static const String imagesMERKATOWEB09 = 'assets/images/MERKATO_WEB_09.jpg';
@@ -19,5 +17,7 @@ class Assets {
   static const String splashScreensSplashScreen0 = 'assets/images/splash_screens/splash_screen0.png';
   static const String splashScreensSplashScreen1 = 'assets/images/splash_screens/splash_screen1.png';
   static const String splashScreensSplashScreen2 = 'assets/images/splash_screens/splash_screen2.png';
+  static const String translationsAm = 'assets/translations/am.json';
+  static const String translationsEn = 'assets/translations/en.json';
 
 }

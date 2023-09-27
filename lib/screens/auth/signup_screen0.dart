@@ -5,6 +5,7 @@ import 'package:e_commerce/screens/auth/components/phone_form_field.dart';
 import 'package:e_commerce/models/user.dart';
 import 'package:e_commerce/screens/auth/signup_screen1.dart';
 import 'package:e_commerce/services/user_service.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import 'components/email_from_field.dart';
@@ -28,7 +29,7 @@ class _SignupScreen0State extends State<SignupScreen0> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar:  const MainAppBar(title: "Create Account", hasMainIcons: false),
+        appBar: MainAppBar(title: "create_account".tr(), hasMainIcons: false),
         body: SingleChildScrollView(
       child: SafeArea(
         child: Container(
@@ -43,12 +44,12 @@ class _SignupScreen0State extends State<SignupScreen0> {
                   children: [
                     NameFormField(
                       controller: firstNameController,
-                      nameType: "First ",
+                      nameType: "first".tr(),
                     ),
                     const SizedBox(width: 10),
                     NameFormField(
                       controller: lastNameController,
-                      nameType: "Last ",
+                      nameType: "last".tr(),
                     ),
                   ],
                 ),
@@ -73,7 +74,7 @@ class _SignupScreen0State extends State<SignupScreen0> {
                               )));
                     }
                   },
-                  text: 'Signup',
+                  text: 'signup'.tr(),
                 )
               ],
             ),

@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../../../models/address.dart';
@@ -50,7 +51,7 @@ class _RadioAddressButtonState extends State<RadioAddressButton> {
                       ),
                     ),
                     TextButton(
-                      child: Text('Edit'),
+                      child: Text('edit'.tr()),
                       onPressed: (){
                         Navigator.push(
                             context,

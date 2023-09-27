@@ -4,6 +4,7 @@ import 'package:e_commerce/models/user.dart';
 import 'package:e_commerce/screens/address/add_edit_address_screen.dart';
 import 'package:e_commerce/screens/address/components/address_card.dart';
 import 'package:e_commerce/utils/app_colors.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../../utils/screen_utils.dart';
@@ -52,7 +53,7 @@ class _AddressScreenState extends State<AddressScreen> {
 
     return Scaffold(
         appBar: MainAppBar(
-          title: "Your Addresses",
+          title: "your_addresses".tr(),
           specialAction: [
             IconButton(
               onPressed: () {

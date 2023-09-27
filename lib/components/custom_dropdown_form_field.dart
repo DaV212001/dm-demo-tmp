@@ -1,5 +1,6 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:e_commerce/utils/app_colors.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class CustomDropdownFormField extends StatelessWidget {
@@ -34,7 +35,7 @@ class CustomDropdownFormField extends StatelessWidget {
           ),
       ),
       hint: Text(
-        'Select Your $labelText',
+        "select_your".tr(args: [labelText]),
         style: const TextStyle(fontSize: 15),
       ),
       items: items
@@ -50,7 +51,7 @@ class CustomDropdownFormField extends StatelessWidget {
           .toList(),
       validator: (value) {
         if (value == null) {
-          return 'Please select $labelText.';
+          return "please_select".tr(args: [labelText]);
         }
         return null;
       },

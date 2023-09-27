@@ -1,5 +1,6 @@
 import 'package:e_commerce/models/address.dart';
 import 'package:e_commerce/utils/app_colors.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class AddressCard extends StatelessWidget {
@@ -15,7 +16,7 @@ class AddressCard extends StatelessWidget {
     address.other ??= "";
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 10),
-      padding: const EdgeInsets.only(top: 10, right: 10,left: 10),
+      padding: const EdgeInsets.only(top: 10, right: 10, left: 10),
       decoration: const BoxDecoration(
         color: AppColors.card,
         borderRadius: BorderRadius.all(Radius.circular(10)),
@@ -45,10 +46,11 @@ class AddressCard extends StatelessWidget {
             children: [
               InkWell(
                 onTap: onTapEdit,
-                child: const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+                child: Padding(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
                   child: Text(
-                    "Edit",
+                    "edit".tr(),
                     style: TextStyle(
                       color: AppColors.primary,
                       fontWeight: FontWeight.normal,
@@ -59,10 +61,11 @@ class AddressCard extends StatelessWidget {
               ),
               InkWell(
                 onTap: onTapRemove,
-                child: const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+                child: Padding(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
                   child: Text(
-                    "Remove",
+                    "remove".tr(),
                     style: TextStyle(
                         color: AppColors.danger,
                         fontWeight: FontWeight.normal,

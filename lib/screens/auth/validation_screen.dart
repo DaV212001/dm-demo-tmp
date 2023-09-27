@@ -22,7 +22,7 @@ class _ValidationScreenState extends State<ValidationScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: MainAppBar(
-            title: "validate_your".tr() +  widget.label, hasMainIcons: false),
+            title: "validate_your".tr(args: [widget.label]), hasMainIcons: false),
         body: SingleChildScrollView(
           child: Container(
               padding: const EdgeInsets.only(

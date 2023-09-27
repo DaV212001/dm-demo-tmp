@@ -5,6 +5,7 @@ import 'package:e_commerce/models/address.dart';
 import 'package:e_commerce/models/user.dart';
 import 'package:e_commerce/screens/address/components/custom_form_field.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class AddEditAddressScreen extends StatefulWidget {
@@ -40,12 +41,12 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
   final subCityController = TextEditingController();
   final woredaController = TextEditingController();
   final otherController = TextEditingController();
-  String title = "Add";
+  String title = "add".tr();
 
   @override
   Widget build(BuildContext context) {
     if (widget.address != null) {
-      title = "Edit";
+      title = "edit".tr();
       selectedCity = widget.address?.city;
       selectedCountry = widget.address?.country;
       subCityController.text = widget.address!.subCity;
@@ -55,7 +56,10 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
       }
     }
     return Scaffold(
-        appBar: const MainAppBar(title: "Address", hasMainIcons: false,),
+        appBar: MainAppBar(
+          title: "_address".tr(args: [title]),
+          hasMainIcons: false,
+        ),
         body: SingleChildScrollView(
           child: SafeArea(
             child: Container(
@@ -72,7 +76,7 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     CustomDropdownFormField(
-                      labelText: "Country",
+                      labelText: "country".tr(),
                       value: selectedCountry,
                       items: country,
                       onChanged: (val) {
@@ -83,7 +87,7 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
                     ),
                     gap(context),
                     CustomDropdownFormField(
-                      labelText: "City",
+                      labelText: "city".tr(),
                       value: selectedCity,
                       items: city,
                       onChanged: (val) {
@@ -95,17 +99,17 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
                     gap(context),
                     CustomFormField(
                       controller: subCityController,
-                      name: "Sub-City",
+                      name: "sub_city".tr(),
                     ),
                     gap(context),
                     CustomFormField(
                       controller: woredaController,
-                      name: "Woreda",
+                      name: "woreda".tr(),
                     ),
                     gap(context),
                     CustomFormField(
                       controller: otherController,
-                      name: "Other",
+                      name: "other".tr(),
                       required: false,
                     ),
                     Button(
@@ -121,7 +125,7 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
                           print(widget.user?.toJson());
                         }
                       },
-                      text: "$title Address",
+                      text: "_address".tr(args: [title]),
                     )
                   ],
                 ),

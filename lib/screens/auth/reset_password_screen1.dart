@@ -1,6 +1,7 @@
 import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/screens/auth/components/password_form_field.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class ResetPasswordScreen1 extends StatefulWidget {
@@ -19,7 +20,7 @@ class _ResetPasswordScreen1State extends State<ResetPasswordScreen1> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar:  const MainAppBar(title: "Reset Password", hasMainIcons: false),
+        appBar:  MainAppBar(title: "reset_password".tr(), hasMainIcons: false),
         backgroundColor: const Color(0xFFffffff),
         body: ListView(
           scrollDirection: Axis.vertical,
@@ -35,14 +36,14 @@ class _ResetPasswordScreen1State extends State<ResetPasswordScreen1> {
                       const SizedBox(height: 10),
                       PasswordFormField(
                         controller: passwordController,
-                        label: "Password",),
+                        label: "password".tr(),),
                       const SizedBox(height: 10),
                       Button(press: () {
                         if (formKey.currentState!.validate()) {
                           print('success');
                           //Logging in code
                         }
-                      }, text: 'Reset',)
+                      }, text: 'reset'.tr(),)
                     ],
                   ),
                 )

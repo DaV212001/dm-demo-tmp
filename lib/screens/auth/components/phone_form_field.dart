@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class PhoneFormField extends StatefulWidget {
@@ -16,8 +17,8 @@ class _PhoneFormFieldState extends State<PhoneFormField> {
     return TextFormField(
       keyboardType: TextInputType.number,
       controller: widget.controller,
-      decoration: const InputDecoration(
-        labelText: "Phone number",
+      decoration: InputDecoration(
+        labelText: "phone_number".tr(),
         border: OutlineInputBorder(),
         prefixIcon: Icon(Icons.phone),
       ),
@@ -25,9 +26,9 @@ class _PhoneFormFieldState extends State<PhoneFormField> {
         bool phoneNumberValid =
         RegExp(r'^(?:[+0]9)?[0-9]{10}$').hasMatch(value!);
         if (value.isEmpty) {
-          return "Phone number is required";
+          return "phone_is_required".tr();
         } else if (!phoneNumberValid) {
-          return "Enter a valid phone number";
+          return "phone_invalid_error".tr();
         }
         return null;
       },

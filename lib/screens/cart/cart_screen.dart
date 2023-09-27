@@ -60,7 +60,7 @@ class _CartScreenState extends State<CartScreen> {
                         ),
                       ),
                       Text(
-                        "${Cart.num} item(s)",
+                        Cart.num.toString() + "item_s".tr(),
                         style: const TextStyle(
                           color: AppColors.grey,
                           fontSize: 14,
@@ -89,7 +89,7 @@ class _CartScreenState extends State<CartScreen> {
                 bottomNavigationBar: Visibility(
                     visible: Cart.items.isNotEmpty,
                     child: BottomCostBar(
-                      label: "Checkout",
+                      label: "checkout".tr(),
                       refresh:  (void x) {
                         setState(() {
                           _future =  getCartItems();

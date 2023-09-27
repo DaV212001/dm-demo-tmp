@@ -2,6 +2,7 @@ import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/screens/auth/components/password_form_field.dart';
 import 'package:e_commerce/services/user_service.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -25,7 +26,7 @@ class _ChangePasswordState extends State<ChangePassword> {
       if (response.statusCode == 200) {
         // The login was successful.
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Password change successful!')),
+          SnackBar(content: Text("password_change_successful".tr())),
         );
         final SharedPreferences shared = await SharedPreferences.getInstance();
         shared.remove('email');
@@ -38,13 +39,13 @@ class _ChangePasswordState extends State<ChangePassword> {
       } else {
         // The login failed.
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Password change failed!')),
+          SnackBar(content: Text("password_change_failed".tr())),
         );
       }
     } catch (e) {
       print(e);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Password change failed error url!')),
+        SnackBar(content: Text("password_change_error_url".tr())),
       );
     }
     return response;
@@ -53,8 +54,8 @@ class _ChangePasswordState extends State<ChangePassword> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: const MainAppBar(
-          title: "Change Password",
+        appBar: MainAppBar(
+          title: "change_password".tr(),
           hasMainIcons: false,
         ),
         body: SingleChildScrollView(
@@ -72,12 +73,12 @@ class _ChangePasswordState extends State<ChangePassword> {
                   children: [
                     PasswordFormField(
                       controller: formerPasswordController,
-                      label: "Old password",
+                      label: "old_password".tr(),
                     ),
                     const SizedBox(height: 10),
                     PasswordFormField(
                       controller: newPasswordController,
-                      label: "New password",
+                      label: "new_password".tr(),
                     ),
                     const SizedBox(height: 10),
                     Button(
@@ -87,7 +88,7 @@ class _ChangePasswordState extends State<ChangePassword> {
                               newPasswordController.text);
                         }
                       },
-                      text: 'Submit',
+                      text: 'submit'.tr(),
                     )
                   ],
                 ),

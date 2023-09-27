@@ -1,6 +1,7 @@
 
 import 'package:e_commerce/screens/cart/payment_field_screen.dart';
 import 'package:e_commerce/utils/app_colors.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'component/circular_payment_card.dart';
 
@@ -65,14 +66,14 @@ class _PaymentModeState extends State<PaymentMode> {
           icon: Icon(Icons.arrow_back),
           onPressed: () => Navigator.pop(context),
         ),
-        title: const Text('Payment mode', style: TextStyle(color: Colors.black)),
+        title: Text('payment_mode'.tr(), style: TextStyle(color: Colors.black)),
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 17.0),
         child: ListView(
             scrollDirection: Axis.vertical,
             children: [
-              Text("Mobile Banking",style: _style,),
+              Text("mobile_banking".tr(),style: _style,),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
@@ -95,7 +96,7 @@ class _PaymentModeState extends State<PaymentMode> {
                     SizedBox(width: 10)
                   ],
                 ),
-              Text("Cash", style: _style,),
+              Text("cash".tr(), style: _style,),
               Row(
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
@@ -116,7 +117,7 @@ class _PaymentModeState extends State<PaymentMode> {
                   SizedBox(width: 10)
                 ],
               ),
-              Text("Loan", style: _style,),
+              Text("loan".tr(), style: _style,),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [

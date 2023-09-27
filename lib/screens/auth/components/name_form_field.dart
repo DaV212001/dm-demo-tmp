@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class NameFormField extends StatelessWidget {
@@ -17,7 +18,7 @@ class NameFormField extends StatelessWidget {
         keyboardType: TextInputType.name,
         controller: controller,
         decoration: InputDecoration(
-          labelText: "${nameType}Name",
+          labelText: nameType + "name".tr(),
           border: const OutlineInputBorder(),
           prefixIcon:  const Icon(Icons.person),
         ),
@@ -25,9 +26,9 @@ class NameFormField extends StatelessWidget {
           bool nameValid =
           RegExp(r'^[a-zA-Z]+$').hasMatch(value!);
           if (value.isEmpty) {
-            return "${nameType}Name is required";
+            return "name_is_required".tr(args: [nameType]);
           } else if (!nameValid) {
-            return "Enter a valid ${nameType}Name";
+            return "enter_a_valid".tr()+ "name".tr(args: [nameType]);
           }
           return null;
         },

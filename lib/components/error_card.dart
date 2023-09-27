@@ -1,5 +1,6 @@
 import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/utils/app_colors.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
@@ -17,9 +18,9 @@ class ErrorCard extends StatelessWidget {
           width: 300,
           height: 300,
         ),
-        const Padding(
-          padding: EdgeInsets.all(8.0),
-          child: Text("No internet connection",
+        Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Text("no_connection".tr(),
             textAlign: TextAlign.center,
             style: TextStyle(
                 color: AppColors.greyDarker,
@@ -28,9 +29,9 @@ class ErrorCard extends StatelessWidget {
             ),
           ),
         ),
-        const Padding(
-          padding: EdgeInsets.all(8.0),
-          child: Text("Check your connection and refresh the page.",
+        Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Text("no_connection_text".tr(),
             textAlign: TextAlign.center,
             style: TextStyle(
                 color: AppColors.greyDarker,
@@ -40,7 +41,7 @@ class ErrorCard extends StatelessWidget {
           ),
         ),
         Button(
-          text: "Refresh",
+          text: "refresh".tr(),
           press: refresh,
         )
       ],
