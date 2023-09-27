@@ -37,25 +37,48 @@ class _UserScreenHeaderState extends State<UserScreenHeader> {
   initState(){
     getUser();
   }
+  final double coverHeight = 200;
+  final double imageHeight = 144;
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: first_name==""?CircularProgressIndicator():
-      Column(
+    final bottom = coverHeight/2;
+    final top = coverHeight - imageHeight / 2;
+    return Stack(
+        clipBehavior: Clip.none,
+        alignment: Alignment.center,
         children: [
-          CircleAvatar(
-            backgroundColor: AppColors.primary,
-            radius: 50,
-            child: Text("${first_name[0].toUpperCase()}${last_name[0].toUpperCase()}", style: TextStyle(color: AppColors.card, fontSize: 20)),
+          Container(
+            margin: EdgeInsets.only(bottom: bottom),
+            child: Container(
+                height: coverHeight,
+                color: Colors.black
+            ),
+          ),Positioned(
+            top:top,
+            child: Column(
+              children: [
+                Center(
+                  child: first_name==""?CircularProgressIndicator(): Container(
+                      decoration: BoxDecoration(
+                          border: Border.all(width: 5, color: Color(0xFFffffff)),
+                          borderRadius: BorderRadius.circular(100)
+                      ),
+                      child: CircleAvatar(
+                          backgroundColor: Colors.white,
+                          // backgroundImage: NetworkImage("assets/images/laptop.png"),
+                          // TODO profile picture will be added when the profile picture link on the api is fixed
+                          radius: imageHeight/2,
+                          child: Text("${first_name[0].toUpperCase()}${last_name[0].toUpperCase()}")
+                      )
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Center(child: first_name==""?CircularProgressIndicator():
+                Text("${first_name} ${last_name}", style: TextStyle(color: AppColors.primary, fontSize: 20)))
+              ],
+            ),
           ),
-          SizedBox(height: 10),
-          Center(
-            child: Text("${first_name} ${last_name}", style: TextStyle(color: AppColors.primary, fontSize: 20)),
-          ),
-        ],
-      )
-      ,
+        ]
     );
   }
 }
-

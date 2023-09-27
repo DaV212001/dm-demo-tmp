@@ -14,6 +14,8 @@ import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../components/button.dart';
+
 class PostLoginUserScreen extends StatefulWidget {
   PostLoginUserScreen({super.key});
 
@@ -93,26 +95,6 @@ class _PostLoginUserScreenState extends State<PostLoginUserScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: MainAppBar(
-          hasBackButton: false,
-          hasSearchField: false,
-          specialAction: [
-            TextButton(
-              onPressed: () async {
-                final SharedPreferences shared =
-                    await SharedPreferences.getInstance();
-                shared.remove('email');
-                await shared.clear();
-                Navigator.pushReplacement(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) => const MainLayoutScreen()));
-              },
-              child: const Text("Log out",
-                  style: TextStyle(color: AppColors.primary, fontSize: 12)),
-            )
-          ],
-        ),
         backgroundColor: const Color(0xFFffffff),
         body: Center(
             child: first_name == ""
@@ -120,23 +102,33 @@ class _PostLoginUserScreenState extends State<PostLoginUserScreen> {
                     color: AppColors.primary,
                     size: 100,
                   )
-                : Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 17),
-                    child: ListView(
-                        physics: const NeverScrollableScrollPhysics(),
-                        scrollDirection: Axis.vertical,
-                        children: [
-                          UserScreenHeader(),
-                          const SizedBox(height: 30),
-                          const ValidationAlertList(),
-                          const SizedBox(height: 10),
-                          const RouteList(),
-                          const SizedBox(height: 10),
-                          PersonalDetails(
-                              first_name: first_name,
-                              last_name: last_name,
-                              email: email,
-                              phone: phone)
-                        ]))));
+                : ListView(
+                scrollDirection: Axis.vertical,
+                children: [
+                  UserScreenHeader(),
+                  const RouteList(),
+
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 12.0),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Button(
+                          press: () async {
+                            final SharedPreferences shared =
+                            await SharedPreferences.getInstance();
+                            shared.remove('email');
+                            await shared.clear();
+                            Navigator.pushReplacement(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) => const MainLayoutScreen()));
+                          },
+                          text: 'Logout',
+                        )
+                      ],
+                    ),
+                  )
+                ])));
   }
 }
