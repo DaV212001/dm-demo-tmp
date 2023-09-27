@@ -37,7 +37,7 @@ class _UserScreenHeaderState extends State<UserScreenHeader> {
   initState(){
     getUser();
   }
-  final double coverHeight = 200;
+  final double coverHeight = 210;
   final double imageHeight = 144;
   @override
   Widget build(BuildContext context) {
@@ -60,15 +60,16 @@ class _UserScreenHeaderState extends State<UserScreenHeader> {
                 Center(
                   child: first_name==""?CircularProgressIndicator(): Container(
                       decoration: BoxDecoration(
-                          border: Border.all(width: 5, color: Color(0xFFffffff)),
+                          border: Border.all(width: 5, color: AppColors.grey),
                           borderRadius: BorderRadius.circular(100)
                       ),
                       child: CircleAvatar(
-                          backgroundColor: Colors.white,
+                          backgroundColor: AppColors.primary,
                           // backgroundImage: NetworkImage("assets/images/laptop.png"),
                           // TODO profile picture will be added when the profile picture link on the api is fixed
                           radius: imageHeight/2,
-                          child: Text("${first_name[0].toUpperCase()}${last_name[0].toUpperCase()}")
+                          child: Text("${first_name[0].toUpperCase()}",
+                              style:TextStyle(color: Colors.white))
                       )
                   ),
                 ),
@@ -77,7 +78,7 @@ class _UserScreenHeaderState extends State<UserScreenHeader> {
                 Text("${first_name} ${last_name}", style: TextStyle(color: AppColors.primary, fontSize: 20)))
               ],
             ),
-          ),
+          )
         ]
     );
   }

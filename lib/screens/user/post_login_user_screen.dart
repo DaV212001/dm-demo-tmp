@@ -106,6 +106,7 @@ class _PostLoginUserScreenState extends State<PostLoginUserScreen> {
                 scrollDirection: Axis.vertical,
                 children: [
                   UserScreenHeader(),
+                  const SizedBox(width: 8),
                   const RouteList(),
 
                   Padding(
