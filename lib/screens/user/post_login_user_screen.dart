@@ -10,6 +10,7 @@ import 'package:e_commerce/screens/user/sections/user_screen_header.dart';
 import 'package:e_commerce/screens/user/sections/validation_alert_list.dart';
 import 'package:e_commerce/services/user_service.dart';
 import 'package:e_commerce/utils/app_colors.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -86,8 +87,9 @@ class _PostLoginUserScreenState extends State<PostLoginUserScreen> {
   }
 
   @override
-  initState() {
+  void initState() {
     getUser();
+    super.initState();
   }
 
   @override
@@ -108,7 +110,7 @@ class _PostLoginUserScreenState extends State<PostLoginUserScreen> {
                     MaterialPageRoute(
                         builder: (context) => const MainLayoutScreen()));
               },
-              child: const Text("Log out",
+              child: Text("log_out".tr(),
                   style: TextStyle(color: AppColors.primary, fontSize: 12)),
             )
           ],
@@ -133,7 +135,26 @@ class _PostLoginUserScreenState extends State<PostLoginUserScreen> {
                               first_name: first_name,
                               last_name: last_name,
                               email: email,
-                              phone: phone)
+                              phone: phone),
+                          Row(
+                            children: [
+                              TextButton(
+                                  child: Text("አማርኛ"),
+                                  onPressed: () {
+                                    setState(() {
+                                      context.setLocale(Locale('am'));
+                                    });
+                                  }),
+                              TextButton(
+                                  child: Text("English"),
+                                  onPressed: () {
+                                    setState(() {
+                                      context.setLocale(Locale('en'));
+                                    });
+                                  }),
+                            ],
+                          )
+
                         ]))));
   }
 }

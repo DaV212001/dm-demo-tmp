@@ -1,5 +1,6 @@
 import 'package:e_commerce/screens/address/address_screen.dart';
 import 'package:e_commerce/screens/auth/change_password_screen.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class RouteList extends StatelessWidget {
@@ -10,12 +11,12 @@ class RouteList extends StatelessWidget {
 
     final List<Map<String, dynamic>> itemList = [
       {
-        "title": "My orders",
+        "title": "my_orders".tr(),
         "leadingIcon": Icons.location_city,
         "onTap": () {},
       },
       {
-        "title": "Addresses",
+        "title": "addresses".tr(),
         "leadingIcon": Icons.location_city,
         "onTap": () {
           Navigator.push(
@@ -25,7 +26,7 @@ class RouteList extends StatelessWidget {
         },
       },
       {
-        "title": "Change Password",
+        "title": "change_password".tr(),
         "leadingIcon": Icons.password,
         "onTap": () {
           Navigator.push(
@@ -35,12 +36,12 @@ class RouteList extends StatelessWidget {
         },
       },
       {
-        "title": "Privacy Policy",
+        "title": "privacy_policy".tr(),
         "leadingIcon": Icons.privacy_tip,
         "onTap": () {},
       },
       {
-        "title": "Delete your account",
+        "title": "delete_your_account".tr(),
         "leadingIcon": Icons.delete,
         "onTap": () {},
       },

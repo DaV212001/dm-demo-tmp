@@ -1,0 +1,21 @@
+{
+  "home" : "Home",
+  "category" : "Category",
+  "cart" : "Cart",
+  "profile" : "Profile",
+  "add_to_cart": "Add to cart",
+  "etb" : "ETB",
+  "personal_details": "Personal Details",
+  "my_orders": "My Orders",
+  "addresses": "Addresses",
+  "change_password": "Change Password",
+  "privacy_policy": "Privacy Policy",
+  "delete_your_account": "Delete your account",
+  "validate_your": "Validate your ",
+  "validate": "Validate",
+  "email": "Email",
+  "phone_number": "Phone number",
+  "submit": "Submit",
+  "log_out": "Log out",
+  "shopping_cart": "Shopping Cart"
+}

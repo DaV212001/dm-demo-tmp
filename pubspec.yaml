@@ -47,6 +47,7 @@ dependencies:
   dropdown_button2: ^2.3.9
   package_info_plus: ^4.1.0
   fast_cached_network_image: ^1.2.0
+  easy_localization: ^3.0.3
 
 dev_dependencies:
   flutter_test:
@@ -115,4 +116,5 @@ flutter:
     - assets/images/splash_screens/
     - assets/merkato_gif.gif
     - assets/images/MERKATO_WEB_09.jpg
+    - assets/translations/
 

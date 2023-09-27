@@ -1,0 +1,21 @@
+{
+  "home": "ቤት",
+  "category": "ምድብ",
+  "cart": "ጋሪ",
+  "profile": "መገለጫ",
+  "add_to_cart": "ወደ ግዢው ጋሪ ጨምር",
+  "etb": "ኢ.ቲ.ቢ",
+  "personal_details": "የግል መረጃ",
+  "my_orders": "የእኔ ትዕዛዞች",
+  "addresses": "አድራሻዎች",
+  "change_password": "የሚስጥር ቁልፍ ይቀይሩ",
+  "privacy_policy": "የ ግል የሆነ",
+  "delete_your_account": "መለያህን ሰርዝ",
+  "validate_your": "የእርስዎን ያረጋግጡ ",
+  "validate": "አረጋግጥ",
+  "email": "ኢሜይል",
+  "phone_number": "ስልክ ቁጥር",
+  "submit": "አስገባ",
+  "log_out": "ውጣ",
+  "shopping_cart": "የግዢ ጋሪ"
+}

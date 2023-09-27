@@ -1,11 +1,12 @@
 import 'package:e_commerce/utils/app_colors.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class PersonalDetails extends StatelessWidget {
-  late String first_name = '';
-  late String last_name = '';
-  late String email = '';
-  late String phone = '';
+  final String first_name;
+  final String last_name;
+  final String email;
+  final String phone;
   PersonalDetails({super.key,
     required this.first_name,
     required this.last_name,
@@ -20,7 +21,7 @@ class PersonalDetails extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.start,
           children: [
-            Text("Personal Details",
+            Text("personal_details".tr(),
                 style: TextStyle(
                     color: AppColors.greyDarker, fontSize: 16)),
             Text("${first_name} ${last_name}",

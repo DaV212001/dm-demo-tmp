@@ -1,21 +1,42 @@
 import 'package:e_commerce/screens/main_layout_screen.dart';
 import 'package:e_commerce/screens/splash_screen.dart';
 import 'package:e_commerce/utils/app_colors.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:fast_cached_network_image/fast_cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-void main() async{
+void main() async {
   //this changes the status bar color
   SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
     statusBarColor: AppColors.primary,
   ));
   WidgetsFlutterBinding.ensureInitialized();
-
   await FastCachedImageConfig.init(clearCacheAfter: const Duration(days: 15));
+  await EasyLocalization.ensureInitialized();
 
-  runApp(MaterialApp(initialRoute: '/', routes: {
-    '/': (context) => const SplashScreen(),
-    '/main': (context) => const MainLayoutScreen()
-  }));
+  runApp(
+    EasyLocalization(
+        supportedLocales: [Locale('en'), Locale('am')],
+        path: 'assets/translations',
+        fallbackLocale: Locale('en'),
+        child: DigitalMerkato()
+    ),
+  );
+}
+
+class DigitalMerkato extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+        localizationsDelegates: context.localizationDelegates,
+        supportedLocales: context.supportedLocales,
+        locale: context.locale,
+        initialRoute: '/',
+        routes: {
+          '/': (context) => const SplashScreen(),
+          '/main': (context) => const MainLayoutScreen()
+        }
+    );
+  }
 }

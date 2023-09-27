@@ -2,9 +2,13 @@
 class Assets {
   Assets._();
 
+  static const String assetsImagesMERKATOWEB09 = 'assets/images/MERKATO_WEB_09.jpg';
   static const String assetsLauncher = 'assets/launcher.png';
   static const String assetsMerkatoGif = 'assets/merkato_gif.gif';
+  static const String eCommerceMobileAssetsMerkatoGif = 'assets/merkato_gif.gif';
   static const String fontsFontPlaceholder = 'assets/fonts/font_placeholder';
+  static const String i18nAmET = 'assets/i18n/am.json';
+  static const String i18nEnUS = 'assets/i18n/en.json';
   static const String imagesLaptop = 'assets/images/laptop.png';
   static const String imagesLogo = 'assets/images/logo.svg';
   static const String imagesMERKATOWEB09 = 'assets/images/MERKATO_WEB_09.jpg';
