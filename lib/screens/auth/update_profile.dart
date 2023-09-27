@@ -38,7 +38,6 @@ class _ChangeProfileState extends State<ChangeProfile> {
       // url
       Uri.https("api.digitalmerkato.co", "/api/update_account"),
       headers: {
-        'Authorization': 'Bearer $token',
         'Content-Type': 'application/json'
       },
       body: jsonEncode(body),
@@ -51,39 +50,39 @@ class _ChangeProfileState extends State<ChangeProfile> {
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: const MainAppBar(title: "Update Profile", hasMainIcons: false),
-        body: SingleChildScrollView(
-          child: SafeArea(
-            child: Container(
-              padding: const EdgeInsets.only(left: 40, right: 40, top: 30),
-              child: Form(
-                key: formKey,
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    NameFormField(
-                      controller: firstNameController,
-                      nameType: "First ",
-                    ),
-                    const SizedBox(height: 20),
-                    NameFormField(
-                      controller: lastNameController,
-                      nameType: "Last ",
-                    ),
-                    Button(
-                      press: () async {
-                        if (formKey.currentState!.validate()) {
-                          //Send the form to the second sign up page for authentication and password generation.
-                          await updateUserAccount(firstNameController.text, lastNameController.text);
-                        }
-                      },
-                      text: 'Submit',
-                    )
-                  ],
+        body:Form(
+          key: formKey,
+          child: Padding(
+            padding: const EdgeInsets.only(
+              left: 40,
+              right: 40,
+              top: 50,
+            ),
+            child: ListView(
+              scrollDirection: Axis.vertical,
+              children: [
+                NameFormField(
+                  controller: firstNameController,
+                  nameType: "First ",
                 ),
-              ),
+                const SizedBox(height: 10),
+                NameFormField(
+                  controller: lastNameController,
+                  nameType: "Last ",
+                ),
+                Button(
+                  press: () async {
+                    if (formKey.currentState!.validate()) {
+                      //Send the form to the second sign up page for authentication and password generation.
+                      await updateUserAccount(firstNameController.text, lastNameController.text);
+                    }
+                  },
+                  text: 'Submit',
+                )
+              ],
             ),
           ),
-        ));
+        )
+    );
   }
 }
