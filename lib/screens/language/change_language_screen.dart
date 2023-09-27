@@ -53,18 +53,18 @@ class _LanguageSelectorState extends State<LanguageSelector> {
                 horizontal: true,
                 unSelectedColor: Theme.of(context).canvasColor,
                 buttonLables: const [
-                  'Amharic',
-                  'English',
-                  'Spanish',
-                  'French',
-                  'German'
+                  'አማርኛ',
+                  'Afan Oromoo',
+                  'ትግርኛ',
+                  'Af Somali',
+                  'English'
                 ],
                 buttonValues: const [
-                  'Amharic',
-                  'English',
-                  'Spanish',
-                  'French',
-                  'German'
+                  'አማርኛ',
+                  'Afan Oromoo',
+                  'ትግርኛ',
+                  'Af Somali',
+                  'English'
                 ],
                 buttonTextStyle: const ButtonTextStyle(
                     selectedColor: Colors.white,

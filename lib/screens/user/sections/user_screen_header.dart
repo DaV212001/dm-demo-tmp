@@ -52,10 +52,10 @@ class _UserScreenHeaderState extends State<UserScreenHeader> {
             child: Container(
                 height: coverHeight,
                 decoration: BoxDecoration(
-                    // `image: DecorationImage(
-                    // //  image: AssetImage("assets/images/profile_background.jpg"),
-                    //   fit: BoxFit.cover
-                    // ),`
+                    image: DecorationImage(
+                      image: AssetImage("assets/images/profile_background.jpg"),
+                      fit: BoxFit.cover
+                    ),
                   color: Colors.black,
                 )
             ),
