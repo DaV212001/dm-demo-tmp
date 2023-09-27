@@ -1,6 +1,7 @@
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 
 class UpdateCard extends StatelessWidget {
   final bool isRequired;
@@ -18,8 +19,10 @@ class UpdateCard extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
-          SizedBox(
-              height: 200, child: Image.asset("assets/images/update.png")),
+          SvgPicture.asset(
+          "assets/images/update.svg",
+            height: 200,
+          ),
           Text(
             "A new version is available!",
             textAlign: TextAlign.start,

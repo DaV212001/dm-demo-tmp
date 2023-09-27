@@ -1,3 +1,4 @@
+import 'package:e_commerce/components/cached_image.dart';
 import 'package:e_commerce/components/star_rating.dart';
 import 'package:e_commerce/models/cart.dart';
 import 'package:e_commerce/models/item.dart';
@@ -47,10 +48,10 @@ class _ItemCardState extends State<ItemCard> {
               SizedBox(
                 width: double.infinity,
                 height: ScreenUtils.isTablet(context) ? 120 : 100,
-                child: Image.network(
-                  widget.item.thumbnailUrl,
+                child: CachedImage(
+                  url: widget.item.thumbnailUrl,
                   fit: BoxFit.fill,
-                ),
+                )
               ),
               Visibility(
                   visible: !widget.hasDetails && widget.item.name.length < 20,

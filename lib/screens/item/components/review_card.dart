@@ -1,3 +1,4 @@
+import 'package:e_commerce/components/cached_image.dart';
 import 'package:e_commerce/components/star_rating.dart';
 import 'package:e_commerce/models/review.dart';
 import 'package:e_commerce/utils/app_colors.dart';
@@ -22,9 +23,8 @@ class ReviewCard extends StatelessWidget {
           Text(
             review.title,
             style: TextStyle(
-              fontSize: ScreenUtils.isTablet(context) ? 20 : 17,
-              fontWeight: FontWeight.w500
-            ),
+                fontSize: ScreenUtils.isTablet(context) ? 20 : 17,
+                fontWeight: FontWeight.w500),
           ),
           const SizedBox(
             height: 7,
@@ -36,9 +36,14 @@ class ReviewCard extends StatelessWidget {
               CircleAvatar(
                 backgroundColor: AppColors.greyDarker,
                 radius: ScreenUtils.isTablet(context) ? 25 : 15,
-                // backgroundImage: NetworkImage(review
-                //     .user.profile_picture_url),
+                child: ClipOval(
+                  child: CachedImage(
+                    url: review.user.profilePicture!,
+                    fit: BoxFit.cover,
+                  ),
+                ),
               ),
+
               const SizedBox(
                 width: 5,
               ),

@@ -12,9 +12,9 @@ class SplashScreen extends StatefulWidget {
 
 class _SplashScreenState extends State<SplashScreen> {
   var imageUrls = [
-    "assets/splash_screens/splash_screen0.png",
-    "assets/splash_screens/splash_screen1.png",
-    "assets/splash_screens/splash_screen2.png",
+    "assets/images/splash_screens/splash_screen0.png",
+    "assets/images/splash_screens/splash_screen1.png",
+    "assets/images/splash_screens/splash_screen2.png",
   ];
   int currentIndex = 0;
 

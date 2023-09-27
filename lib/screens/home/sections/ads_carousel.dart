@@ -3,7 +3,6 @@ import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 
 import '../../../models/ads.dart';
-import '../../../services/ads_service.dart';
 import '../../cart/cart_screen.dart';
 import '../components/carousel_component.dart';
 
@@ -37,9 +36,9 @@ class _AdsCarouselState extends State<AdsCarousel> {
   //   }
   // }
   List imageList = [
-    {"id": 1, "image_path": 'assets/images/MERKATO_WEB_09.png'},
-    {"id": 2, "image_path": 'assets/images/MERKATO_WEB_10.png'},
-    {"id": 3, "image_path": 'assets/images/MERKATO_WEB_11.png'}
+    {"id": 1, "image_path": 'assets/images/MERKATO_WEB_09.jpg'},
+    {"id": 2, "image_path": 'assets/images/MERKATO_WEB_10.jpg'},
+    {"id": 3, "image_path": 'assets/images/MERKATO_WEB_11.jpg'}
   ];
 
   final CarouselController carouselController = CarouselController();
@@ -59,8 +58,8 @@ class _AdsCarouselState extends State<AdsCarousel> {
                 Container(
                     decoration: const BoxDecoration(
                         image: DecorationImage(
-                            image: AssetImage("assets/images/MERKATO_WEB_09.png"),
-                            fit: BoxFit.cover)),
+                            image: AssetImage("assets/images/MERKATO_WEB_09.jpg"),
+                            fit: BoxFit.fill)),
                     child:AdComponent(
                       label: '',
                       description: '',
@@ -80,8 +79,8 @@ class _AdsCarouselState extends State<AdsCarousel> {
                 Container(
                   decoration: const BoxDecoration(
                       image: DecorationImage(
-                          image: AssetImage("assets/images/MERKATO_WEB_10.png"),
-                          fit: BoxFit.cover)),
+                          image: AssetImage("assets/images/MERKATO_WEB_10.jpg"),
+                          fit: BoxFit.fill)),
                   child: AdComponent(
                     label: '',
                     description: '',
@@ -103,8 +102,8 @@ class _AdsCarouselState extends State<AdsCarousel> {
                     decoration: const BoxDecoration(
                         image: DecorationImage(
                             image:
-                            AssetImage("assets/images/MERKATO_WEB_11.png"),
-                            fit: BoxFit.cover)),
+                            AssetImage("assets/images/MERKATO_WEB_11.jpg"),
+                            fit: BoxFit.fill)),
                     child:  AdComponent(
                         label: '',
                         description: '',

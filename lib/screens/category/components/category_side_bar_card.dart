@@ -1,13 +1,15 @@
-
+import 'package:e_commerce/components/cached_image.dart';
+import 'package:e_commerce/models/category.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 
+
 class CategorySideBarCard extends StatelessWidget {
-  final String imageTitle;
-  final String title;
+  final Category category;
   final VoidCallback onTap;
 
-  const CategorySideBarCard({super.key,required this.title,required this.imageTitle,required this.onTap});
+  const CategorySideBarCard(
+      {super.key, required this.category, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -17,16 +19,17 @@ class CategorySideBarCard extends StatelessWidget {
         child: InkWell(
           onTap: onTap,
           splashColor: AppColors.grey,
-          child: Column(
-            children:[
-              Expanded(child: Image.asset(imageTitle)),
-              Text(
-                title,
-                textAlign: TextAlign.center,
+          child: Column(children: [
+            Expanded(
+                child: CachedImage(
+              url: category.image,
+              fit: BoxFit.fill,
+            )),
+            Text(
+              category.name,
+              textAlign: TextAlign.center,
             ),
-
-            ]
-          ),
+          ]),
         ),
       ),
     );

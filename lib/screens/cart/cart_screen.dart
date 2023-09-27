@@ -5,8 +5,6 @@ import 'package:e_commerce/components/error_card.dart';
 import 'package:e_commerce/components/loading.dart';
 import 'package:e_commerce/models/cart.dart';
 import 'package:e_commerce/models/item.dart';
-import 'package:e_commerce/services/category_service.dart';
-import 'package:e_commerce/services/item_service.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -32,24 +30,10 @@ class _CartScreenState extends State<CartScreen> {
 
   Future? _future;
 
-  Future<dynamic> fetchData() async {
-    try {
-      final itemService = ItemService();
-      final categoryService = CategoryService();
-      final itemData = await itemService.fetchItemsWithBestDeals();
-      final categoryData = await categoryService.fetchCategories();
-      print("data fetched");
-      return [itemData, categoryData];
-    } catch (error) {
-      print('Error: $error');
-      rethrow;
-    }
-  }
 
   @override
   void initState() {
-    getCartItems();
-    _future = fetchData();
+    _future = getCartItems();
     super.initState();
   }
 
@@ -59,7 +43,6 @@ class _CartScreenState extends State<CartScreen> {
         future: _future,
         builder: (context, snapshot) {
           if (snapshot.hasData) {
-            // The Future completed successfully.
             return Scaffold(
                 backgroundColor: Colors.white,
                 appBar: AppBar(
@@ -93,7 +76,11 @@ class _CartScreenState extends State<CartScreen> {
                           horizontal: 5, vertical: 5),
                       child: CartCard(
                         itemIndex: index,
-                        refresh: getCartItems(),
+                        refresh: (int x) {
+                            setState(() {
+                              _future = getCartItems();
+                            });
+                          },
                       ),
                     );
                   },
@@ -102,7 +89,11 @@ class _CartScreenState extends State<CartScreen> {
                     visible: Cart.items.isNotEmpty,
                     child: BottomCostBar(
                       label: "Checkout",
-                      refresh: getCartItems(),
+                      refresh:  (void x) {
+                        setState(() {
+                          _future =  getCartItems();
+                        });
+                      },
                     )));
           }
           if (snapshot.connectionState == ConnectionState.waiting) {
@@ -112,7 +103,7 @@ class _CartScreenState extends State<CartScreen> {
             refresh: () {
               setState(() {
                 getCartItems();
-                _future = fetchData();
+                _future =  getCartItems();
               });
             },
           ));

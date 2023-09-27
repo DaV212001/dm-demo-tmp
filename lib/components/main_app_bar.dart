@@ -39,15 +39,19 @@ class _MainAppBarState extends State<MainAppBar> {
   var num = 0;
   late Timer timer;
 
-  void getCartItemCounts() {
+  void getCartItemCounts() async {
     //Later find a better way
-    timer = Timer.periodic(const Duration(milliseconds: 1), (timer) {
+    timer = Timer.periodic(const Duration(milliseconds: 500), (timer) {
       if (!mounted) {
-        timer.cancel(); // Stop the timer if the widget is not mounted
+        timer.cancel();
+        // Stop the timer if the widget is not mounted
+        return;
+      }
+      Cart.updateItemCount();
+      if(num == Cart.num){
         return;
       }
       setState(() {
-        Cart.updateItemCount();
         num = Cart.num;
       });
     });

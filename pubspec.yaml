@@ -46,6 +46,7 @@ dependencies:
   flutter_svg: ^2.0.7
   dropdown_button2: ^2.3.9
   package_info_plus: ^4.1.0
+  fast_cached_network_image: ^1.2.0
 
 dev_dependencies:
   flutter_test:
@@ -110,15 +111,8 @@ flutter:
 
   assets:
     - assets/fonts/
-    - assets/icons/
     - assets/images/
-    - assets/logo/
-    - assets/splash_screens/
-    - assets/splash_screens/splash_screen0.png
-    - assets/splash_screens/splash_screen1.png
-    - assets/splash_screens/splash_screen2.png
-    - assets/images/no_connection.png
-    - assets/images/MERKATO_LOGO_DESIGN_1_01.png
-    - assets/launcher.png
+    - assets/images/splash_screens/
     - assets/merkato_gif.gif
+    - assets/images/MERKATO_WEB_09.jpg
 
