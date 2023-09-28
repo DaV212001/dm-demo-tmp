@@ -1,9 +1,9 @@
+import 'package:e_commerce/locale/_OmMaterialLocalizationsDelegate.dart';
+import 'package:e_commerce/locale/_SoMaterialLocalizationsDelegate.dart';
+import 'package:e_commerce/locale/_TiMaterialLocalizationsDelegate.dart';
 import 'package:e_commerce/screens/main_layout_screen.dart';
-import 'package:e_commerce/screens/splash_screen.dart';
+import 'package:e_commerce/screens/splash/splash_screen.dart';
 import 'package:e_commerce/utils/app_colors.dart';
-import 'package:e_commerce/utils/locale_delegates/_OmMaterialLocalizationsDelegate.dart';
-import 'package:e_commerce/utils/locale_delegates/_SoMaterialLocalizationsDelegate.dart';
-import 'package:e_commerce/utils/locale_delegates/_TiMaterialLocalizationsDelegate.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:fast_cached_network_image/fast_cached_network_image.dart';
 import 'package:flutter/material.dart';
@@ -28,7 +28,7 @@ void main() async {
           Locale('om'),
           Locale('so')
         ],
-        path: 'assets/languages',
+        path: 'assets/locale',
         fallbackLocale: Locale('en'),
         child: DigitalMerkato()),
   );
@@ -40,7 +40,6 @@ class DigitalMerkato extends StatefulWidget {
 }
 
 class _DigitalMerkatoState extends State<DigitalMerkato> {
-
   @override
   Widget build(BuildContext context) {
     return MaterialApp(

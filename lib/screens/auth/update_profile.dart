@@ -1,8 +1,7 @@
 import 'dart:convert';
-
+import 'package:e_commerce/components/auth/name_form_field.dart';
 import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
-import 'package:e_commerce/screens/auth/components/name_form_field.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';

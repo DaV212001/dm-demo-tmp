@@ -119,5 +119,5 @@ flutter:
     - assets/images/splash_screens/
     - assets/merkato_gif.gif
     - assets/images/MERKATO_WEB_09.jpg
-    - assets/languages/
+    - assets/locale/
 

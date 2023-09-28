@@ -1,10 +1,9 @@
 import 'package:carousel_slider/carousel_slider.dart';
+import 'package:e_commerce/models/ads.dart';
+import 'package:e_commerce/screens/checkout/cart_screen.dart';
+import 'package:e_commerce/components/home/add_carousel_component.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
-
-import '../../../models/ads.dart';
-import '../../cart/cart_screen.dart';
-import '../components/carousel_component.dart';
 
 class AdsCarousel extends StatefulWidget {
   const AdsCarousel({super.key});
@@ -60,7 +59,7 @@ class _AdsCarouselState extends State<AdsCarousel> {
                         image: DecorationImage(
                             image: AssetImage("assets/images/MERKATO_WEB_09.jpg"),
                             fit: BoxFit.fill)),
-                    child:AdComponent(
+                    child:AdCarouselComponent(
                       label: '',
                       description: '',
                       icon: IconButton(
@@ -81,7 +80,7 @@ class _AdsCarouselState extends State<AdsCarousel> {
                       image: DecorationImage(
                           image: AssetImage("assets/images/MERKATO_WEB_10.jpg"),
                           fit: BoxFit.fill)),
-                  child: AdComponent(
+                  child: AdCarouselComponent(
                     label: '',
                     description: '',
                     icon: IconButton(
@@ -104,7 +103,7 @@ class _AdsCarouselState extends State<AdsCarousel> {
                             image:
                             AssetImage("assets/images/MERKATO_WEB_11.jpg"),
                             fit: BoxFit.fill)),
-                    child:  AdComponent(
+                    child:  AdCarouselComponent(
                         label: '',
                         description: '',
                       icon: IconButton(

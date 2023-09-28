@@ -1,7 +1,7 @@
+import 'package:e_commerce/components/phone_form_field.dart';
 import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
-import 'package:e_commerce/screens/auth/components/email_from_field.dart';
-import 'package:e_commerce/screens/auth/components/phone_form_field.dart';
+import 'package:e_commerce/components/auth/email_from_field.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 

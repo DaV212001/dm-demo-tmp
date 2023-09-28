@@ -1,6 +1,6 @@
+import 'package:e_commerce/components/auth/password_form_field.dart';
 import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
-import 'package:e_commerce/screens/auth/components/password_form_field.dart';
 import 'package:e_commerce/services/user_service.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';

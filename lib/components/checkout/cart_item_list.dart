@@ -1,12 +1,12 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
-import '../../../utils/app_colors.dart';
+import '../../utils/app_colors.dart';
 
 class CheckoutCartItems extends StatefulWidget {
-  String item_name;
-  String item_price;
-  String item_quantity;
+  final String item_name;
+  final String item_price;
+  final String item_quantity;
   CheckoutCartItems({super.key, required this.item_name, required this.item_quantity, required this.item_price});
 
   @override

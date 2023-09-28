@@ -1,18 +1,17 @@
+import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 
-import '../../../utils/app_colors.dart';
-import '../../cart/cart_screen.dart';
-class AdComponent extends StatefulWidget {
-  String label;
-  String description;
-  IconButton? icon;
-  AdComponent({super.key, required this.label, required this.description, this.icon});
+class AdCarouselComponent extends StatefulWidget {
+  final String label;
+  final String description;
+  final IconButton? icon;
+  AdCarouselComponent({super.key, required this.label, required this.description, this.icon});
 
   @override
-  State<AdComponent> createState() => _AdComponentState();
+  State<AdCarouselComponent> createState() => _AdCarouselComponentState();
 }
 
-class _AdComponentState extends State<AdComponent> {
+class _AdCarouselComponentState extends State<AdCarouselComponent> {
   @override
   Widget build(BuildContext context) {
     return Row(

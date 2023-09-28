@@ -1,6 +1,6 @@
 import 'package:e_commerce/models/cart.dart';
-import 'package:e_commerce/screens/cart/cart_screen.dart';
 import 'package:e_commerce/screens/category/category_screen.dart';
+import 'package:e_commerce/screens/checkout/cart_screen.dart';
 import 'package:e_commerce/screens/home/home_screen.dart';
 import 'package:e_commerce/screens/user/post_login_user_screen.dart';
 import 'package:e_commerce/screens/user/pre_login_user_screen.dart';
@@ -18,10 +18,14 @@ class MainLayoutScreen extends StatefulWidget {
 
 class _MainLayoutScreenState extends State<MainLayoutScreen> {
   int _currentIndex = 0;
-  late bool isLoggedIn;
+  bool isLoggedIn = false;
 
-  void getUserStatus() async {
-    isLoggedIn = await UserService.userIsLoggedIn();
+  void getUserStatus() async{
+    bool status = await UserService.userIsLoggedIn();
+    print("Logged in status = $status");
+    setState(()  {
+      isLoggedIn = status;
+    });
   }
 
   @override

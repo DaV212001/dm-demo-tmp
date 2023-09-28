@@ -1,14 +1,13 @@
 import 'package:e_commerce/components/bottom_cost_bar.dart';
+import 'package:e_commerce/components/checkout/addresses_radio_button.dart';
+import 'package:e_commerce/components/checkout/cart_item_list.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
-import 'package:e_commerce/screens/cart/payment_mode_screen.dart';
+import 'package:e_commerce/models/cart.dart';
+import 'package:e_commerce/screens/address/add_edit_address_screen.dart';
+import 'package:e_commerce/screens/checkout/payment_mode_screen.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-
-import '../../models/cart.dart';
-import '../address/add_edit_address_screen.dart';
-import 'component/addresses_radio_button.dart';
-import 'component/cart_item_list.dart';
 
 class OrderPage extends StatefulWidget {
   const OrderPage({super.key});

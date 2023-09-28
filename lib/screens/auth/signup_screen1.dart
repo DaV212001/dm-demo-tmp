@@ -1,10 +1,9 @@
 import 'dart:async';
 import 'dart:convert';
-
+import 'package:e_commerce/components/auth/password_form_field.dart';
 import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/models/user.dart';
-import 'package:e_commerce/screens/auth/components/password_form_field.dart';
 import 'package:e_commerce/screens/user/post_login_user_screen.dart';
 import 'package:e_commerce/services/user_service.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -58,6 +57,7 @@ class _SignupScreen1State extends State<SignupScreen1> {
           });
         } else {
           setState(() {
+
             _start--;
           });
         }

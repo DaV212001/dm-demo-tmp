@@ -1,7 +1,7 @@
+import 'package:e_commerce/components/auth/email_phone_number_form_field.dart';
+import 'package:e_commerce/components/auth/password_form_field.dart';
 import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
-import 'package:e_commerce/screens/auth/components/email_phone_number_form_field.dart';
-import 'package:e_commerce/screens/auth/components/password_form_field.dart';
 import 'package:e_commerce/screens/auth/reset_password_screen0.dart';
 import 'package:e_commerce/screens/auth/signup_screen0.dart';
 import 'package:e_commerce/services/user_service.dart';

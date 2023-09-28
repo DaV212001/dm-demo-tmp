@@ -1,19 +1,18 @@
 import 'dart:async';
-
 import 'package:e_commerce/components/bottom_cost_bar.dart';
+import 'package:e_commerce/components/checkout/cart_card.dart';
 import 'package:e_commerce/components/error_card.dart';
 import 'package:e_commerce/components/loading.dart';
 import 'package:e_commerce/models/cart.dart';
 import 'package:e_commerce/models/item.dart';
 import 'package:e_commerce/screens/auth/login_screen.dart';
-import 'package:e_commerce/screens/cart/order_screen.dart';
+import 'package:e_commerce/screens/checkout/order_screen.dart';
 import 'package:e_commerce/services/user_service.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'component/cart_card.dart';
 
 class CartScreen extends StatefulWidget {
   const CartScreen({super.key});

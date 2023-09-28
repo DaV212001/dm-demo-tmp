@@ -1,8 +1,8 @@
+import 'package:e_commerce/components/checkout/circular_payment_card.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
-import 'package:e_commerce/screens/cart/payment_field_screen.dart';
+import 'package:e_commerce/screens/checkout/payment_field_screen.dart';
 import 'package:flutter/material.dart';
 
-import 'component/circular_payment_card.dart';
 class PaymentMethodScreen extends StatefulWidget {
   final List<Map<String, dynamic>> payment_type;
   final String payment_name;

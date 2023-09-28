@@ -1,5 +1,5 @@
 import 'package:e_commerce/screens/auth/validation_screen.dart';
-import 'package:e_commerce/screens/user/components/validate_account_card.dart';
+import 'package:e_commerce/components/user/validate_account_card.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 

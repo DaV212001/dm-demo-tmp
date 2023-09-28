@@ -1,5 +1,5 @@
 import 'package:e_commerce/models/category.dart';
-import 'package:e_commerce/screens/home/components/category_carousel.dart';
+import 'package:e_commerce/components/home/category_carousel.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
 

@@ -95,7 +95,7 @@ class UserService {
     final sharedPreferences =
     await SharedPreferences.getInstance();
     String? access_token = sharedPreferences.getString('access_token');
-    return access_token == null;
+    return access_token != null;
   }
 
   void updateAddresses(User user) {

@@ -1,4 +1,5 @@
-import 'package:e_commerce/screens/category/components/subcategory_card.dart';
+import 'package:e_commerce/components/subcategory_card.dart';
+
 import 'package:e_commerce/models/category.dart';
 import 'package:e_commerce/components/header.dart';
 import 'package:e_commerce/utils/screen_utils.dart';

@@ -1,4 +1,4 @@
-import 'package:e_commerce/screens/item/components/review_card.dart';
+import 'package:e_commerce/components/item/review_card.dart';
 import 'package:e_commerce/models/review.dart';
 import 'package:e_commerce/components/header.dart';
 import 'package:easy_localization/easy_localization.dart';

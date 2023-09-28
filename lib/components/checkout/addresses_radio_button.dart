@@ -1,9 +1,9 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
-import '../../../models/address.dart';
-import '../../../utils/app_colors.dart';
-import '../../address/add_edit_address_screen.dart';
+import '../../models/address.dart';
+import '../../utils/app_colors.dart';
+import '../../screens/address/add_edit_address_screen.dart';
 
 class RadioAddressButton extends StatefulWidget {
   final Function(bool) onAddressSelected;

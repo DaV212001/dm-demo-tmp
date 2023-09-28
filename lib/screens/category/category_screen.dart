@@ -1,11 +1,11 @@
 import 'dart:async';
 
+import 'package:e_commerce/components/category/subcategory_circular_card.dart';
 import 'package:e_commerce/components/error_card.dart';
 import 'package:e_commerce/components/loading.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/models/category.dart';
-import 'package:e_commerce/screens/category/components/category_side_bar_card.dart';
-import 'package:e_commerce/screens/category/components/subcategory_circular_card.dart';
+import 'package:e_commerce/components/category/category_side_bar_card.dart';
 import 'package:e_commerce/services/category_service.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:e_commerce/utils/screen_utils.dart';

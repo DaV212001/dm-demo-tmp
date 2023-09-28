@@ -1,5 +1,5 @@
 import 'package:e_commerce/components/main_app_bar.dart';
-import 'package:e_commerce/screens/cart/payment_method_screen.dart';
+import 'package:e_commerce/screens/checkout/payment_method_screen.dart';
 import 'package:flutter/material.dart';
 
 class PaymentModeScreen extends StatefulWidget {

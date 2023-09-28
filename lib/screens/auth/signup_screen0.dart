@@ -1,14 +1,14 @@
+import 'package:e_commerce/components/auth/name_form_field.dart';
+import 'package:e_commerce/components/phone_form_field.dart';
 import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/models/user.dart';
-import 'package:e_commerce/screens/auth/components/name_form_field.dart';
-import 'package:e_commerce/screens/auth/components/phone_form_field.dart';
 import 'package:e_commerce/screens/auth/signup_screen1.dart';
 import 'package:e_commerce/services/user_service.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
-import 'components/email_from_field.dart';
+import '../../components/auth/email_from_field.dart';
 
 class SignupScreen0 extends StatefulWidget {
   const SignupScreen0({super.key});
