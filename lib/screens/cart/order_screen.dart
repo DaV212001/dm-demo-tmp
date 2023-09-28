@@ -1,5 +1,6 @@
 import 'package:e_commerce/components/bottom_cost_bar.dart';
 import 'package:e_commerce/utils/app_colors.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../../models/cart.dart';
@@ -33,13 +34,13 @@ class _OrderPageState extends State<OrderPage> {
             icon: Icon(Icons.arrow_back),
             onPressed: () => Navigator.pop(context),
           ),
-          title: Text('Checkout', style: TextStyle(color: Colors.black))),
+          title: Text('checkout'.tr(), style: TextStyle(color: Colors.black))),
       body: Padding(
           padding: EdgeInsets.symmetric(horizontal: 17),
           child: ListView(
             children: [
               Text(
-                'Order List',
+                'order_list'.tr(),
                 style: styleTitle,
               ),
               for (var item in Cart.items)
@@ -49,7 +50,7 @@ class _OrderPageState extends State<OrderPage> {
                   item_price: item.price.toString(),
                 ),
               Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                Text('Shipping Fee', style: styleTitle),
+                Text('shipping_fee'.tr(), style: styleTitle),
                 CircularProgressIndicator(strokeAlign: 0.4)
                 // await for the api and integrate the Loading indicator
               ]),
@@ -58,7 +59,7 @@ class _OrderPageState extends State<OrderPage> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   const Text('Order Total:'),
-                  Text('ETB ${Cart.getTotalPrice.toString()}',
+                  Text('etb'.tr(args: [Cart.getTotalPrice.toString()]),
                       style: styleOther)
                 ],
               ),
@@ -100,15 +101,15 @@ class _OrderPageState extends State<OrderPage> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        const Text(
-          'Shipping & Billing',
+        Text(
+          'shipping_billing'.tr(),
           style: TextStyle(
             fontSize: 17,
             fontWeight: FontWeight.bold,
           ),
         ),
         TextButton(
-            child: const Text('Add Address',
+            child: const Text("add_address",
                 style: TextStyle(color: AppColors.primary, fontSize: 14)),
             onPressed: () {
               Navigator.push(

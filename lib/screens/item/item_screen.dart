@@ -10,6 +10,7 @@ import 'package:e_commerce/screens/item/sections/reviews.dart';
 import 'package:e_commerce/screens/item/sections/similar_items_carousel.dart';
 import 'package:e_commerce/screens/item/sections/variation_list.dart';
 import 'package:e_commerce/services/item_service.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class ItemScreen extends StatefulWidget {
@@ -101,7 +102,7 @@ class _ItemScreenState extends State<ItemScreen> {
         ),
       ),
       bottomNavigationBar: BottomCostBar(
-        label: "Add to cart",
+        label: "add_to_cart".tr(),
         item: item,
         selectedAvailableVariation: selectedAvailableIndex,
       ),

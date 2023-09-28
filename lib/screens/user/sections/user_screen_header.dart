@@ -33,8 +33,9 @@ class _UserScreenHeaderState extends State<UserScreenHeader> {
       print("error ${e}");
     }
   }
+
   @override
-  initState(){
+  initState() {
     getUser();
     super.initState();
   }
@@ -90,3 +91,4 @@ class _UserScreenHeaderState extends State<UserScreenHeader> {
     );
   }
 }
+

@@ -2,6 +2,7 @@ import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/screens/auth/components/email_phone_number_form_field.dart';
 import 'package:e_commerce/screens/auth/reset_password_screen1.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class ResetPasswordScreen0 extends StatefulWidget {
@@ -22,7 +23,7 @@ class _ResetPasswordScreen0State extends State<ResetPasswordScreen0> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: const MainAppBar(title: "Reset Password", hasMainIcons: false),
+        appBar: MainAppBar(title: "reset_password".tr(), hasMainIcons: false),
         body: ListView(
           scrollDirection: Axis.vertical,
           children: [
@@ -38,6 +39,7 @@ class _ResetPasswordScreen0State extends State<ResetPasswordScreen0> {
                         Icons.perm_identity_outlined,
                         size: 124.0,
                       ),
+                      Text('login_to_continue'.tr()),
                       const SizedBox(height: 10),
                       EmailOrPhoneNumberFormField(controller: emailController),
                       const SizedBox(height: 10),
@@ -48,14 +50,14 @@ class _ResetPasswordScreen0State extends State<ResetPasswordScreen0> {
                                   TextFormField(
                                       keyboardType: TextInputType.emailAddress,
                                       controller: codeController,
-                                      decoration: const InputDecoration(
-                                        labelText: "Code",
+                                      decoration: InputDecoration(
+                                        labelText: "code".tr(),
                                         border: OutlineInputBorder(),
                                         prefixIcon: Icon(Icons.numbers),
                                       ),
                                       validator: (value) {
                                         if (value!.isEmpty) {
-                                          return "Code is required";
+                                          return "code_is_required".tr();
                                         }
                                         return null;
                                       })
@@ -79,7 +81,7 @@ class _ResetPasswordScreen0State extends State<ResetPasswordScreen0> {
                                           // resetting code
                                         }
                                       },
-                                      text: 'Submit Email')
+                                      text:  "submit_email".tr())
                                 ],
                               )
                             : Column(
@@ -97,7 +99,7 @@ class _ResetPasswordScreen0State extends State<ResetPasswordScreen0> {
                                                       const ResetPasswordScreen1()));
                                         }
                                       },
-                                      text: 'Submit Code')
+                                      text: 'submit_code'.tr())
                                 ],
                               ),
                       )

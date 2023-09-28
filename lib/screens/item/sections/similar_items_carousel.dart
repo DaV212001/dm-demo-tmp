@@ -2,6 +2,7 @@ import 'package:e_commerce/components/header.dart';
 import 'package:e_commerce/components/item_card.dart';
 import 'package:e_commerce/models/item.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class SimilarItemsCarousel extends StatelessWidget {
@@ -14,7 +15,7 @@ class SimilarItemsCarousel extends StatelessWidget {
     final double desiredItemHeight = ScreenUtils.isTablet(context) ? 300 : 250;
     return Column(
       children: [
-        const Header(title: "Similar Products"),
+        Header(title: "similar_products".tr()),
         SizedBox(
           height:desiredItemHeight,
           width: double.infinity,

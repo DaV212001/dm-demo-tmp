@@ -2,6 +2,7 @@ import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/screens/auth/components/email_from_field.dart';
 import 'package:e_commerce/screens/auth/components/phone_form_field.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class ValidationScreen extends StatefulWidget {
@@ -21,7 +22,7 @@ class _ValidationScreenState extends State<ValidationScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: MainAppBar(
-            title: "Validate your ${widget.label}", hasMainIcons: false),
+            title: "validate_your".tr(args: [widget.label]), hasMainIcons: false),
         body: SingleChildScrollView(
           child: Container(
               padding: const EdgeInsets.only(
@@ -37,7 +38,7 @@ class _ValidationScreenState extends State<ValidationScreen> {
                   children: [
                     const SizedBox(height: 10),
                     Visibility(
-                      visible: widget.label == "Phone number",
+                      visible: widget.label == "email".tr(),
                       replacement: EmailFormField(
                         controller: controller,
                       ),
@@ -49,14 +50,14 @@ class _ValidationScreenState extends State<ValidationScreen> {
                     Button(
                       press: () async {
                         if (formKey.currentState!.validate()) {
-                          if (widget.label == "Email") {
-                            //TODO Email validation code
+                          if (widget.label == "email".tr()) {
+                            //Email validation code
                           } else {
-                            //TODO Phone number validation code
+                            //Phone number validation code
                           }
                         }
                       },
-                      text: 'Submit',
+                      text: 'submit'.tr(),
                     ),
                   ],
                 ),

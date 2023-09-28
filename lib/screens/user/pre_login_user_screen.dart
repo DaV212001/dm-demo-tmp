@@ -1,5 +1,6 @@
 import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/screens/auth/login_screen.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class PreLoginUserScreen extends StatefulWidget {
@@ -12,31 +13,63 @@ class PreLoginUserScreen extends StatefulWidget {
 class _PreLoginUserScreenState extends State<PreLoginUserScreen> {
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(
-        left: 40,
-        right: 40,
-        top: 50,
-      ),
-      child: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            const Icon(
-              Icons.perm_identity_outlined,
-              size: 24.0,
-            ),
-            const Center(child:Text('Login to access your account details and orders',)),
-            Button(press: (){
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => const LoginScreen()),
-              );
-            },text: 'Login',)
-          ],
-        ),
-      ),
+    return Center(
+       child: Column(
+         mainAxisAlignment: MainAxisAlignment.center,
+         crossAxisAlignment: CrossAxisAlignment.center,
+         children: [
+           const Icon(
+             Icons.perm_identity_outlined,
+             size: 24.0,
+           ),
+           Text("why_login".tr()),
+           Button(press: (){
+             Navigator.push(
+               context,
+               MaterialPageRoute(builder: (context) => const LoginScreen()),
+             );
+           },text: 'login'.tr(),),
+           Row(
+             children: [
+               TextButton(
+                   child: Text("አማርኛ"),
+                   onPressed: () {
+                     setState(() {
+                       context.setLocale(Locale('am'));
+                     });
+                   }),
+               TextButton(
+                   child: Text("English"),
+                   onPressed: () {
+                     setState(() {
+                       context.setLocale(Locale('en'));
+                     });
+                   }),
+               TextButton(
+                   child: Text("Afaan Oromoo"),
+                   onPressed: () {
+                     setState(() {
+                       context.setLocale(Locale('om'));
+                     });
+                   }),
+               TextButton(
+                   child: Text("ትግርኛ"),
+                   onPressed: () {
+                     setState(() {
+                       context.setLocale(Locale('ti'));
+                     });
+                   }),
+               TextButton(
+                   child: Text("Somali"),
+                   onPressed: () {
+                     setState(() {
+                       context.setLocale(Locale('so'));
+                     });
+                   }),
+             ],
+           )
+         ],
+       ),
     );
   }
 }

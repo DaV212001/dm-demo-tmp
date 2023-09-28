@@ -5,6 +5,7 @@ import 'package:e_commerce/models/item.dart';
 import 'package:e_commerce/screens/item/item_screen.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class ItemCard extends StatefulWidget {
@@ -73,7 +74,7 @@ class _ItemCardState extends State<ItemCard> {
               Visibility(
                 visible: widget.hasDetails,
                 child: Text(
-                  "ETB ${widget.item.price.toStringAsFixed(2)}",
+                  "etb".tr() + widget.item.price.toStringAsFixed(2),
                   style: TextStyle(
                       color: AppColors.primary,
                       fontWeight: FontWeight.normal,
@@ -96,7 +97,7 @@ class _ItemCardState extends State<ItemCard> {
                       backgroundColor: AppColors.primary,
                     ),
                     child: Text(
-                      'Add to cart',
+                      'add_to_cart'.tr(),
                       style: TextStyle(
                           color: AppColors.antiFlashWhite,
                           fontWeight: FontWeight.w400,

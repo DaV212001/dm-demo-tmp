@@ -6,6 +6,7 @@ import 'package:e_commerce/screens/cart/order_screen.dart';
 import 'package:e_commerce/screens/cart/payment_mode_screen.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -44,7 +45,7 @@ class BottomCostBar extends StatelessWidget {
 
       //details
       String cost = Cart.getTotalPrice.toString();
-      String deliveryText = "Delivery Charges: ETB 0";
+      String deliveryText = "delivery_charges".tr();
       String buttonText = label;
       Function() buttonOnPress = () async{
         final sharedPreferences = await SharedPreferences.getInstance();
@@ -84,7 +85,7 @@ class BottomCostBar extends StatelessWidget {
       if (item != null) {
         cost =
             item!.price.toString();
-        deliveryText = "Delivery Estimate: {Delivery date}";
+        deliveryText = "delivery_estimate".tr(args: ["Date"]);
         buttonOnPress = () {
           Cart.addItem(item!);
         };
@@ -100,7 +101,7 @@ class BottomCostBar extends StatelessWidget {
               Row(
                 children: [
                   Text(
-                    'Total: ',
+                    'total'.tr(),
                     style: TextStyle(
                         fontSize: ScreenUtils.isTablet(context) ? 20 : 18,
                         color: AppColors.greyDarker,
@@ -143,9 +144,8 @@ class BottomCostBar extends StatelessWidget {
       );
     } else {
       // out of stock
-      return const Center(
-        child: Text("Product currently unavailable.\n"
-            "Please select a different variation",
+      return Center(
+        child: Text("unavailable_message".tr(),
           textAlign: TextAlign.center,
         ),
       );

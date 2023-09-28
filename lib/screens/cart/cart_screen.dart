@@ -6,6 +6,7 @@ import 'package:e_commerce/components/loading.dart';
 import 'package:e_commerce/models/cart.dart';
 import 'package:e_commerce/models/item.dart';
 import 'package:e_commerce/utils/app_colors.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'component/cart_card.dart';
@@ -51,15 +52,15 @@ class _CartScreenState extends State<CartScreen> {
                   title: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
-                        "Shopping Cart",
+                      Text(
+                        "shopping_cart".tr(),
                         style: TextStyle(
                           color: AppColors.greyDarker,
                           fontSize: 18,
                         ),
                       ),
                       Text(
-                        "${Cart.num} item(s)",
+                        Cart.num.toString() + "item_s".tr(),
                         style: const TextStyle(
                           color: AppColors.grey,
                           fontSize: 14,
@@ -88,7 +89,7 @@ class _CartScreenState extends State<CartScreen> {
                 bottomNavigationBar: Visibility(
                     visible: Cart.items.isNotEmpty,
                     child: BottomCostBar(
-                      label: "Checkout",
+                      label: "checkout".tr(),
                       refresh:  (void x) {
                         setState(() {
                           _future =  getCartItems();

@@ -1,5 +1,6 @@
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class Header extends StatelessWidget {
@@ -30,7 +31,7 @@ class Header extends StatelessWidget {
                 //Later : add a router link
               },
               child: Text(
-                "Show more",
+                "show_more".tr(),
                 style: TextStyle(
                     fontWeight: FontWeight.w300,
                     fontSize: ScreenUtils.isTablet(context) ? 20 : 12,

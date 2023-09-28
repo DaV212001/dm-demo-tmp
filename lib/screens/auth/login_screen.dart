@@ -6,6 +6,7 @@ import 'package:e_commerce/screens/auth/reset_password_screen0.dart';
 import 'package:e_commerce/screens/auth/signup_screen0.dart';
 import 'package:e_commerce/services/user_service.dart';
 import 'package:e_commerce/utils/app_colors.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -32,18 +33,18 @@ class _LoginScreenState extends State<LoginScreen> {
       if (response.statusCode == 200) {
         // The login was successful.
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Login successful!')),
+          SnackBar(content: Text('login_successful'.tr())),
         );
       } else {
         // The login failed.
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Login failed!')),
+          SnackBar(content: Text("login_failed".tr())),
         );
       }
     } catch (e) {
       print(e);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Login failed!')),
+         SnackBar(content: Text("login_failed".tr())),
       );
     }
     return response;
@@ -52,7 +53,7 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: const MainAppBar(title: "Login", hasMainIcons: false,),
+        appBar: MainAppBar(title: "login".tr(), hasMainIcons: false,),
         body: SingleChildScrollView(
           child: Container(
               padding: const EdgeInsets.only(
@@ -64,13 +65,13 @@ class _LoginScreenState extends State<LoginScreen> {
                 key: formKey,
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     const Icon(
                       Icons.perm_identity_outlined,
                       size: 124.0,
                     ),
-                    const Center(child: Text('Login to continue'),),
+                    Text('login_to_continue'.tr()),
                     const SizedBox(height: 10),
                     EmailOrPhoneNumberFormField(
                       controller: emailOrPhoneController,
@@ -78,7 +79,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     const SizedBox(height: 10),
                     PasswordFormField(
                       controller: passwordController,
-                      label: "Password",
+                      label: "password".tr(),
                     ),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.end,
@@ -92,8 +93,8 @@ class _LoginScreenState extends State<LoginScreen> {
                                       const ResetPasswordScreen0()),
                             );
                           },
-                          child: const Text(
-                            'Forgot Password?',
+                          child: Text(
+                            'forgot_password'.tr(),
                             style: TextStyle(color: AppColors.grey),
                           ),
                         ),
@@ -110,7 +111,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           shared.setString('email', email_or_phone);
 
                           await login(email_or_phone, password);
-                          print('Login Success');
+                          print('login_success'.tr());
                           String? email = await shared.getString('email');
                           print("Login Screen Email ${email}");
                           Navigator.pushNamedAndRemoveUntil(
@@ -118,7 +119,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           );
                         }
                       },
-                      text: 'Login',
+                      text: 'login'.tr(),
                     ),
                     TextButton(
                       onPressed: () {
@@ -127,8 +128,8 @@ class _LoginScreenState extends State<LoginScreen> {
                             MaterialPageRoute(
                                 builder: (context) => const SignupScreen0()));
                       },
-                      child: const Text(
-                        'Create Account',
+                      child: Text(
+                        'create_account'.tr(),
                         style: TextStyle(color: AppColors.primary),
                       ),
                     )

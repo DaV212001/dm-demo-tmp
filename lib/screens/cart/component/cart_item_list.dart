@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../../../utils/app_colors.dart';
@@ -27,7 +28,7 @@ class _CheckoutCartItemsState extends State<CheckoutCartItems> {
         children: [
           Expanded(child: Text(widget.item_name, style: _style),),
           Expanded(child: Text('x${widget.item_quantity}', style: _style,)),
-          Text('ETB ${widget.item_price}', style: _style,)
+          Text('etb'.tr(args:[widget.item_price]), style: _style,)
         ],
       ),
     );

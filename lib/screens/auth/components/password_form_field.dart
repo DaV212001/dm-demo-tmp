@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 class PasswordFormField extends StatefulWidget {
   final TextEditingController controller;
@@ -13,7 +14,6 @@ class _PasswordFormFieldState extends State<PasswordFormField> {
   bool obscure = true;
   @override
   Widget build(BuildContext context) {
-    bool passwordToggle = false;
 
     return TextFormField(
         keyboardType: TextInputType.text,
@@ -39,17 +39,18 @@ class _PasswordFormFieldState extends State<PasswordFormField> {
           ),
         ),
         validator:  (value) {
-          bool phone_number_valid =
-          RegExp(r'^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[!@#\$&*~]).{8,}$').hasMatch(value!);
-          if (value.isEmpty) {
-            return "Password is required";
-          }
-          else if (widget.controller.text.length < 8) {
-            return "Password length should not be less than 8";
-          }
-          else if (!phone_number_valid) {
-            return "Enter a valid password composed of small letter(a-z) capital letter(A-Z) numbers(0-9) "
-                "and symbols like(!@#\$&*~)";
+          if (value!.isEmpty) {
+            return "password_is_required".tr();
+          } else if (widget.controller.text.length < 8) {
+            return "password_length_error".tr();
+          } else if (!RegExp(r'(?=.*?[A-Z])').hasMatch(value)) {
+            return "password_capital_error".tr();
+          } else if (!RegExp(r'(?=.*?[a-z])').hasMatch(value)) {
+            return "password_small_error".tr();
+          } else if (!RegExp(r'(?=.*?[0-9])').hasMatch(value)) {
+            return "password_number_error".tr();
+          } else if (!RegExp(r'(?=.*?[!@#\\$&*~])').hasMatch(value)) {
+            return "password_symbol_error".tr();
           }
           return null;
         }

@@ -3,6 +3,7 @@ import 'package:e_commerce/models/item_type.dart';
 import 'package:e_commerce/models/item_variation.dart';
 import 'package:e_commerce/models/measurement.dart';
 import 'package:e_commerce/screens/item/components/variation_radio_group.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class VariationList extends StatefulWidget {
@@ -45,7 +46,7 @@ class _VariationListState extends State<VariationList> {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        const Header(title: "Product Variations", showMore: false),
+        Header(title: "product_variation".tr(), showMore: false),
         ListView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),

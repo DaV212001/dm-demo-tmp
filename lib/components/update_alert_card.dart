@@ -1,5 +1,6 @@
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
@@ -24,7 +25,7 @@ class UpdateCard extends StatelessWidget {
             height: 200,
           ),
           Text(
-            "A new version is available!",
+            "update_title".tr(),
             textAlign: TextAlign.start,
             style: TextStyle(
               fontSize: 20,
@@ -32,7 +33,7 @@ class UpdateCard extends StatelessWidget {
             ),
           ),
           Text(
-            "Update now to get all the latest features and content.",
+            "update_body".tr(),
             style: TextStyle(
               fontWeight: FontWeight.normal,
               fontSize: 15,
@@ -53,7 +54,7 @@ class UpdateCard extends StatelessWidget {
                     backgroundColor: AppColors.primary,
                   ),
                   child: Text(
-                    'Update',
+                    'update'.tr(),
                     style: TextStyle(
                         color: AppColors.antiFlashWhite,
                         fontWeight: FontWeight.w400,
@@ -68,7 +69,7 @@ class UpdateCard extends StatelessWidget {
                       Navigator.of(context).pop();
                     },
                     child: Text(
-                      "Update later",
+                      "update_later".tr(),
                       style: TextStyle(color: AppColors.secondary),
                     )),
               ),

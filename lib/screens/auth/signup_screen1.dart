@@ -7,6 +7,7 @@ import 'package:e_commerce/models/user.dart';
 import 'package:e_commerce/screens/auth/components/password_form_field.dart';
 import 'package:e_commerce/screens/user/post_login_user_screen.dart';
 import 'package:e_commerce/services/user_service.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 
@@ -86,17 +87,17 @@ class _SignupScreen1State extends State<SignupScreen1> {
       var response = await service.registeration(user);
       if (response.statusCode == 200) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Registration successful!')),
+          SnackBar(content: Text("registration_successful".tr())),
         );
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Registration failed!')),
+          SnackBar(content: Text("registration_failed".tr())),
         );
       }
     } catch (e) {
       print(e);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Registration failed!')),
+        SnackBar(content: Text("registration_failed".tr())),
       );
     }
     return null;
@@ -124,7 +125,7 @@ class _SignupScreen1State extends State<SignupScreen1> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: const MainAppBar(title: "Set Password", hasMainIcons: false),
+        appBar: MainAppBar(title: "set_password".tr(), hasMainIcons: false),
         body: ListView(
           scrollDirection: Axis.vertical,
           children: [
@@ -134,9 +135,9 @@ class _SignupScreen1State extends State<SignupScreen1> {
                   key: formKey,
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      const Text("Enter a code sent to your phone number"),
+                      Text("enter_otp_code".tr()),
                       const SizedBox(
                         height: 20,
                       ),
@@ -144,14 +145,14 @@ class _SignupScreen1State extends State<SignupScreen1> {
                           keyboardType: TextInputType.emailAddress,
                           //Later change this to number only
                           controller: codeController,
-                          decoration: const InputDecoration(
-                            labelText: "Code",
+                          decoration: InputDecoration(
+                            labelText: "code".tr(),
                             border: OutlineInputBorder(),
                             prefixIcon: Icon(Icons.numbers),
                           ),
                           validator: (value) {
                             if (value!.isEmpty) {
-                              return "Code is required";
+                              return "code_is_required".tr();
                             }
                             return null;
                           }),
@@ -180,11 +181,10 @@ class _SignupScreen1State extends State<SignupScreen1> {
           // Logging in code
         }
       },
-      text: 'Submit',
+      text: 'submit'.tr(),
     );
     if (!correct && resend) {
       return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Button(
             press: () {
@@ -193,10 +193,10 @@ class _SignupScreen1State extends State<SignupScreen1> {
                 startTimer();
                 resend = false;
               });
-              print("Resend");
+              print("resend".tr());
               // Resend in code
             },
-            text: 'Resend',
+            text: 'resend'.tr(),
           ),
           submitButton
         ],
@@ -205,7 +205,7 @@ class _SignupScreen1State extends State<SignupScreen1> {
       return Column(
         children: [
           const SizedBox(height: 10,),
-          Text('$_start second(s)'),
+          Text("_second_s".tr(args: [_start.toString()])),
           submitButton
         ],
       );
@@ -244,7 +244,7 @@ class _SignupScreen1State extends State<SignupScreen1> {
               );
             }
           },
-          text: 'Done',
+          text: 'done'.tr(),
         )
       ]);
     } else {

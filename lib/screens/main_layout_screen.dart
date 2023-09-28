@@ -4,6 +4,7 @@ import 'package:e_commerce/screens/cart/cart_screen.dart';
 import 'package:e_commerce/screens/category/category_screen.dart';
 import 'package:e_commerce/screens/home/home_screen.dart';
 import 'package:e_commerce/utils/app_colors.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -77,22 +78,22 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
         selectedItemColor: AppColors.primary,
         unselectedLabelStyle: const TextStyle(color: AppColors.greyDarker),
         unselectedIconTheme: const IconThemeData(color: AppColors.greyDarker),
-        items: const [
+        items: [
           BottomNavigationBarItem(
             icon: Icon(Icons.home_outlined),
-            label: 'Home',
+            label: 'home'.tr(),
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.category_outlined),
-            label: 'Category',
+            label: 'category'.tr(),
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.shopping_cart_outlined),
-            label: 'Cart',
+            label: 'cart'.tr(),
           ),
           BottomNavigationBarItem(
             icon: Icon(Icons.person_outline),
-            label: 'Profile',
+            label: 'profile'.tr(),
           )
         ],
         onTap: (index) {

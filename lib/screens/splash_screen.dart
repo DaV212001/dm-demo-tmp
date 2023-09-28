@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:e_commerce/screens/main_layout_screen.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -48,6 +49,7 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
+    context.setLocale(Locale('en'));
     return SafeArea(
       child: AnimatedSwitcher(
         duration: const Duration(seconds: 1),

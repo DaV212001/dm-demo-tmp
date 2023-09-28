@@ -2,22 +2,26 @@
 class Assets {
   Assets._();
 
+  static const String assetsImagesMERKATOWEB09 = 'assets/images/MERKATO_WEB_09.jpg';
   static const String assetsLauncher = 'assets/launcher.png';
-  static const String assetsSplashScreensSplashScreen0 = 'assets/splash_screens/splash_screen0.png';
-  static const String assetsSplashScreensSplashScreen1 = 'assets/splash_screens/splash_screen1.png';
-  static const String assetsSplashScreensSplashScreen2 = 'assets/splash_screens/splash_screen2.png';
+  static const String assetsMerkatoGif = 'assets/merkato_gif.gif';
+  static const String eCommerceMobileAssetsMerkatoGif = 'assets/merkato_gif.gif';
   static const String fontsFontPlaceholder = 'assets/fonts/font_placeholder';
-  static const String iconsIconPlaceholder = 'assets/icons/icon_placeholder';
   static const String imagesLaptop = 'assets/images/laptop.png';
-  static const String imagesMERKATOLOGODESIGN101 = 'assets/images/MERKATO_LOGO_DESIGN_1_01.png';
-  static const String imagesMERKATOWEB09 = 'assets/images/MERKATO_WEB_09.png';
-  static const String imagesMERKATOWEB10 = 'assets/images/MERKATO_WEB_10.png';
-  static const String imagesMERKATOWEB11 = 'assets/images/MERKATO_WEB_11.png';
-  static const String imagesNoConnection = 'assets/images/no_connection.png';
+  static const String imagesLogo = 'assets/images/logo.svg';
+  static const String imagesMERKATOWEB09 = 'assets/images/MERKATO_WEB_09.jpg';
+  static const String imagesMERKATOWEB10 = 'assets/images/MERKATO_WEB_10.jpg';
+  static const String imagesMERKATOWEB11 = 'assets/images/MERKATO_WEB_11.jpg';
+  static const String imagesNoConnection = 'assets/images/no_connection.svg';
   static const String imagesProfileBackground = 'assets/images/profile_background.jpg';
-  static const String logoMERKATOLOGODESIGNSvg01 = 'assets/logo/MERKATO_LOGO_DESIGN_svg_01.svg';
-  static const String splashScreensSplashScreen0 = 'assets/splash_screens/splash_screen0.png';
-  static const String splashScreensSplashScreen1 = 'assets/splash_screens/splash_screen1.png';
-  static const String splashScreensSplashScreen2 = 'assets/splash_screens/splash_screen2.png';
+  static const String imagesUpdate = 'assets/images/update.svg';
+  static const String splashScreensSplashScreen0 = 'assets/images/splash_screens/splash_screen0.png';
+  static const String splashScreensSplashScreen1 = 'assets/images/splash_screens/splash_screen1.png';
+  static const String splashScreensSplashScreen2 = 'assets/images/splash_screens/splash_screen2.png';
+  static const String translationsAm = 'assets/translations/am.json';
+  static const String translationsEn = 'assets/translations/en.json';
+  static const String translationsOm = 'assets/translations/om.json';
+  static const String translationsSo = 'assets/translations/so.json';
+  static const String translationsTi = 'assets/translations/ti.json';
 
 }

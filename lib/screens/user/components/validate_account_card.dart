@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../../../utils/app_colors.dart';
@@ -30,14 +31,14 @@ class _ValidateAccountCardState extends State<ValidateAccountCard> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Expanded(
-                      child: Text("Validate your ${widget.label}",
+                      child: Text("validate_your".tr() + widget.label,
                           style: const TextStyle(
                               color: AppColors.primary, fontSize: 12))),
                   MaterialButton(
                       onPressed: widget.onPress,
                       color: AppColors.primary,
                       height: 30,
-                      child: const Text('Validate',
+                      child: Text('validate'.tr(),
                           style:
                               TextStyle(color: AppColors.card, fontSize: 12)))
                 ],
