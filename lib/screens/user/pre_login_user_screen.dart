@@ -28,7 +28,46 @@ class _PreLoginUserScreenState extends State<PreLoginUserScreen> {
                context,
                MaterialPageRoute(builder: (context) => const LoginScreen()),
              );
-           },text: 'login'.tr(),)
+           },text: 'login'.tr(),),
+           Row(
+             children: [
+               TextButton(
+                   child: Text("አማርኛ"),
+                   onPressed: () {
+                     setState(() {
+                       context.setLocale(Locale('am'));
+                     });
+                   }),
+               TextButton(
+                   child: Text("English"),
+                   onPressed: () {
+                     setState(() {
+                       context.setLocale(Locale('en'));
+                     });
+                   }),
+               TextButton(
+                   child: Text("Afaan Oromoo"),
+                   onPressed: () {
+                     setState(() {
+                       context.setLocale(Locale('om'));
+                     });
+                   }),
+               TextButton(
+                   child: Text("ትግርኛ"),
+                   onPressed: () {
+                     setState(() {
+                       context.setLocale(Locale('ti'));
+                     });
+                   }),
+               TextButton(
+                   child: Text("Somali"),
+                   onPressed: () {
+                     setState(() {
+                       context.setLocale(Locale('so'));
+                     });
+                   }),
+             ],
+           )
          ],
        ),
     );

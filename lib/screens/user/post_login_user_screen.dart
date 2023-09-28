@@ -136,46 +136,6 @@ class _PostLoginUserScreenState extends State<PostLoginUserScreen> {
                               last_name: last_name,
                               email: email,
                               phone: phone),
-                          Row(
-                            children: [
-                              TextButton(
-                                  child: Text("አማርኛ"),
-                                  onPressed: () {
-                                    setState(() {
-                                      context.setLocale(Locale('am'));
-                                    });
-                                  }),
-                              TextButton(
-                                  child: Text("English"),
-                                  onPressed: () {
-                                    setState(() {
-                                      context.setLocale(Locale('en'));
-                                    });
-                                  }),
-                              TextButton(
-                                  child: Text("Afaan Oromoo"),
-                                  onPressed: () {
-                                    setState(() {
-                                      context.setLocale(Locale('om'));
-                                    });
-                                  }),
-                              TextButton(
-                                  child: Text("ትግርኛ"),
-                                  onPressed: () {
-                                    setState(() {
-                                      context.setLocale(Locale('ti'));
-                                    });
-                                  }),
-                              TextButton(
-                                  child: Text("Somali"),
-                                  onPressed: () {
-                                    setState(() {
-                                      context.setLocale(Locale('so'));
-                                    });
-                                  }),
-                            ],
-                          )
-
                         ]))));
   }
 }
