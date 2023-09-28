@@ -15,6 +15,7 @@ class RadioAddressButton extends StatefulWidget {
 
 class _RadioAddressButtonState extends State<RadioAddressButton> {
   Address? _radioValue;
+  bool isSelected = false;
   List<Address> addresses = [
     Address(country: 'Ethiopia', city: 'Addis Ababa', subCity: 'Bole', woreda: '123 Main Street'),
     Address(country: 'Kenya', city: 'Nairobi', subCity: 'Westlands', woreda: '456 Elm Street')
@@ -57,7 +58,9 @@ class _RadioAddressButtonState extends State<RadioAddressButton> {
                             MaterialPageRoute(
                                 builder: (context) => AddEditAddressScreen(address: address)));
 
+
                         print("Edit");
+
                         print("edit ${address.country}");
                         print(address.city);
                         print(address.subCity);
@@ -72,6 +75,7 @@ class _RadioAddressButtonState extends State<RadioAddressButton> {
                   setState(() {
                     _radioValue = value;
                     widget.onAddressSelected(true);
+
                     //TODO send the address to the api
                     print(value);
                     print(address.country);

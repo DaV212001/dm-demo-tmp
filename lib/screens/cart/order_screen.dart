@@ -73,8 +73,11 @@ class _OrderPageState extends State<OrderPage> {
               })
             ],
           )),
-      bottomNavigationBar: BottomCostBar(
-        label: "Continue",
+      bottomNavigationBar: Visibility(
+        visible: isAddressSelected,
+        child: BottomCostBar(// Later add "select address to continue"
+          label: "Continue",
+        ),
       ),
     );
   }

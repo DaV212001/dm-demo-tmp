@@ -14,6 +14,7 @@ class _ResetPasswordScreen1State extends State<ResetPasswordScreen1> {
 
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
+  final confirmPasswordController = TextEditingController();
   final formKey = GlobalKey<FormState>();
 
   @override
@@ -30,15 +31,28 @@ class _ResetPasswordScreen1State extends State<ResetPasswordScreen1> {
                   key: formKey,
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       const SizedBox(height: 10),
                       PasswordFormField(
                         controller: passwordController,
                         label: "Password",),
+                      const SizedBox(height: 20),
+                      PasswordFormField(controller: confirmPasswordController, label: "Confirm Password"),
                       const SizedBox(height: 10),
                       Button(press: () {
-                        if (formKey.currentState!.validate()) {
+                        if(confirmPasswordController.text.length==0){
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(content: Text("Please confirm your password.")),
+                          );
+                        }
+                        if(passwordController.text != confirmPasswordController.text){
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(content: Text("Please check your password and confirm password.")),
+                          );
+                        }
+                        if (formKey.currentState!.validate() &&
+                            passwordController.text == confirmPasswordController.text) {
                           print('success');
                           //Logging in code
                         }

@@ -22,16 +22,6 @@ class PostLoginUserScreen extends StatefulWidget {
 }
 
 class _PostLoginUserScreenState extends State<PostLoginUserScreen> {
-  // // *****************  This code will be executed when the real api is done do not delete it*****************
-//   void getData() async{
-//     var res = await http.get(Uri.parse("https://reqres.in/api/users/2/") );
-//     var r = json.decode(res.body);
-//     setState(() {
-//       user = User.fromJson(r);
-//       circular = false;
-//     });
-//     print(r);
-// }   // *****************  This code will be executed when the real api is done do not delete it*****************
 
   late final jsonData;
 

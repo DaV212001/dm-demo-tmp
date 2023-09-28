@@ -32,13 +32,12 @@ class _ResetPasswordScreen0State extends State<ResetPasswordScreen0> {
                   key: formKey,
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       const Icon(
                         Icons.perm_identity_outlined,
                         size: 124.0,
                       ),
-                      const Text('Login to continue'),
                       const SizedBox(height: 10),
                       EmailOrPhoneNumberFormField(controller: emailController),
                       const SizedBox(height: 10),

@@ -5,8 +5,8 @@ import '../../cart/cart_screen.dart';
 class AdComponent extends StatefulWidget {
   String label;
   String description;
-  IconButton icon;
-  AdComponent({super.key, required this.label, required this.description, required this.icon});
+  IconButton? icon;
+  AdComponent({super.key, required this.label, required this.description, this.icon});
 
   @override
   State<AdComponent> createState() => _AdComponentState();

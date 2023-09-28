@@ -117,6 +117,7 @@ class _SignupScreen1State extends State<SignupScreen1> {
 
   final codeController = TextEditingController();
   final passwordController = TextEditingController();
+  final confirmPasswordController = TextEditingController();
   final formKey = GlobalKey<FormState>();
   final UserService service = UserService();
 
@@ -133,7 +134,7 @@ class _SignupScreen1State extends State<SignupScreen1> {
                   key: formKey,
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       const Text("Enter a code sent to your phone number"),
                       const SizedBox(
@@ -183,6 +184,7 @@ class _SignupScreen1State extends State<SignupScreen1> {
     );
     if (!correct && resend) {
       return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Button(
             press: () {
@@ -214,12 +216,27 @@ class _SignupScreen1State extends State<SignupScreen1> {
 
   Widget buildPasswordInput() {
     if (correct) {
-      return Column(children: [
+      return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
         PasswordFormField(controller: passwordController, label: "Password"),
+        const SizedBox(height: 20),
+        PasswordFormField(controller: confirmPasswordController, label: "Confirm Password"),
         const SizedBox(height: 20),
         Button(
           press: () async {
-            if (formKey.currentState!.validate()) {
+            if(confirmPasswordController.text.length==0){
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text("Please confirm your password.")),
+              );
+            }
+            if(passwordController.text != confirmPasswordController.text){
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(content: Text("Please check your password and confirm password.")),
+              );
+            }
+            if (formKey.currentState!.validate() &&
+                passwordController.text == confirmPasswordController.text) {
               await _registration();
               PostLoginUserScreen();
               Navigator.pushNamedAndRemoveUntil(

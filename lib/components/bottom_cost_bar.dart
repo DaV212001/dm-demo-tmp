@@ -37,7 +37,7 @@ class BottomCostBar extends StatelessWidget {
     );
   }
 
-  Widget buildBottomAppBarContent(BuildContext context) {
+  Widget buildBottomAppBarContent(BuildContext context) { // Later sort this widget
     if (selectedAvailableVariation >= 0) {
       //when item is passed and selected variation exists
       // or when nothing is passed and we are using this to show total estimate
@@ -52,20 +52,7 @@ class BottomCostBar extends StatelessWidget {
         var obtainedEmail = sharedPreferences.getString('email');
         var token = User.token;
 
-        if (obtainedEmail != null || access_token != null) {
-          if(label == "Continue"){
-            Navigator.push(
-                context,
-                MaterialPageRoute(
-                    builder: (context) => const PaymentMode()));
-          }
-          else if(label == "Checkout"){
-            Navigator.push(
-                context,
-                MaterialPageRoute(
-                    builder: (context) => const OrderPage()));
-          }
-        } else {
+        if (obtainedEmail == null || access_token == null) {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(
               content: Text('Login before checking out'),
@@ -77,6 +64,19 @@ class BottomCostBar extends StatelessWidget {
               builder: (context) => const LoginScreen(),
             ),
           );
+        }
+        if(label == "Continue"){
+
+          Navigator.push(
+              context,
+              MaterialPageRoute(
+                  builder: (context) => const PaymentModeScreen()));
+        }
+        else if(label == "Checkout"){
+          Navigator.push(
+              context,
+              MaterialPageRoute(
+                  builder: (context) => const OrderPage()));
         }
       };
 
