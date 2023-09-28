@@ -86,24 +86,20 @@ class _CategoryScreenState extends State<CategoryScreen> {
           child: ListView.builder(
               scrollDirection: Axis.vertical,
               itemCount: categories.length,
-              itemExtent: ScreenUtils.isTablet(context) ? 210 : 160,
+              itemExtent: ScreenUtils.isTablet(context) ? 210 : 140,
               itemBuilder: (BuildContext context, i) {
                 return Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     CategorySideBarCard(
                       category: categories[i],
+                      isSelected: i == selectedIndex,
                       onTap: () {
                         setState(() {
                           selectedIndex = i;
                         });
                       },
                     ),
-                    Divider(
-                      color: selectedIndex == i
-                          ? AppColors.primary
-                          : AppColors.secondary,
-                      thickness: 2,
-                    )
                   ],
                 );
               }),

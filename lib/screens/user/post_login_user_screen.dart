@@ -1,18 +1,16 @@
 import 'dart:convert';
 
 import 'package:e_commerce/components/loading.dart';
-import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/models/user.dart';
 import 'package:e_commerce/screens/main_layout_screen.dart';
-import 'package:e_commerce/screens/user/sections/personal_details.dart';
 import 'package:e_commerce/screens/user/sections/route_list.dart';
 import 'package:e_commerce/screens/user/sections/user_screen_header.dart';
-import 'package:e_commerce/screens/user/sections/validation_alert_list.dart';
 import 'package:e_commerce/services/user_service.dart';
-import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../components/button.dart';
 
 class PostLoginUserScreen extends StatefulWidget {
   PostLoginUserScreen({super.key});
@@ -22,6 +20,16 @@ class PostLoginUserScreen extends StatefulWidget {
 }
 
 class _PostLoginUserScreenState extends State<PostLoginUserScreen> {
+  // // *****************  This code will be executed when the real api is done do not delete it*****************
+//   void getData() async{
+//     var res = await http.get(Uri.parse("https://reqres.in/api/users/2/") );
+//     var r = json.decode(res.body);
+//     setState(() {
+//       user = User.fromJson(r);
+//       circular = false;
+//     });
+//     print(r);
+// }   // *****************  This code will be executed when the real api is done do not delete it*****************
 
   late final jsonData;
 
@@ -78,52 +86,43 @@ class _PostLoginUserScreenState extends State<PostLoginUserScreen> {
   @override
   initState() {
     getUser();
+    super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: MainAppBar(
-          hasBackButton: false,
-          hasSearchField: false,
-          specialAction: [
-            TextButton(
-              onPressed: () async {
-                final SharedPreferences shared =
-                    await SharedPreferences.getInstance();
-                shared.remove('email');
-                await shared.clear();
-                Navigator.pushReplacement(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) => const MainLayoutScreen()));
-              },
-              child: const Text("Log out",
-                  style: TextStyle(color: AppColors.primary, fontSize: 12)),
-            )
-          ],
-        ),
         backgroundColor: const Color(0xFFffffff),
         body: Center(
             child: first_name == ""
                 ? const Loading()
-                : Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 17),
-                    child: ListView(
-                        physics: const NeverScrollableScrollPhysics(),
-                        scrollDirection: Axis.vertical,
+                : ListView(scrollDirection: Axis.vertical, children: [
+                    UserScreenHeader(),
+                    const SizedBox(width: 8),
+                    const RouteList(),
+                    Padding(
+                      padding: const EdgeInsets.only(
+                          left: 12.0, right: 12.0, bottom: 10),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          UserScreenHeader(),
-                          const SizedBox(height: 30),
-                          const ValidationAlertList(),
-                          const SizedBox(height: 10),
-                          const RouteList(),
-                          const SizedBox(height: 10),
-                          PersonalDetails(
-                              first_name: first_name,
-                              last_name: last_name,
-                              email: email,
-                              phone: phone)
-                        ]))));
+                          Button(
+                            press: () async {
+                              final SharedPreferences shared =
+                                  await SharedPreferences.getInstance();
+                              shared.remove('email');
+                              await shared.clear();
+                              Navigator.pushReplacement(
+                                  context,
+                                  MaterialPageRoute(
+                                      builder: (context) =>
+                                          const MainLayoutScreen()));
+                            },
+                            text: 'Logout',
+                          )
+                        ],
+                      ),
+                    )
+                  ])));
   }
 }

@@ -3,13 +3,16 @@ import 'package:e_commerce/models/category.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 
-
 class CategorySideBarCard extends StatelessWidget {
   final Category category;
+  final bool isSelected;
   final VoidCallback onTap;
 
   const CategorySideBarCard(
-      {super.key, required this.category, required this.onTap});
+      {super.key,
+      required this.category,
+      required this.onTap,
+      required this.isSelected});
 
   @override
   Widget build(BuildContext context) {
@@ -20,15 +23,19 @@ class CategorySideBarCard extends StatelessWidget {
           onTap: onTap,
           splashColor: AppColors.grey,
           child: Column(children: [
-            Expanded(
-                child: CachedImage(
+            CachedImage(
               url: category.image,
               fit: BoxFit.fill,
-            )),
+            ),
             Text(
               category.name,
               textAlign: TextAlign.center,
             ),
+            Divider(
+              color:
+                  isSelected ? AppColors.primary : AppColors.secondary,
+              thickness: 2,
+            )
           ]),
         ),
       ),
