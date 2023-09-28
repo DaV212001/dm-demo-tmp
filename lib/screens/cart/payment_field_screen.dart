@@ -1,3 +1,5 @@
+import 'package:e_commerce/components/main_app_bar.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../../components/button.dart';
@@ -17,15 +19,10 @@ class _PaymentFieldScreenState extends State<PaymentFieldScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        leading: IconButton(
-          color: AppColors.primary,
-          icon: Icon(Icons.arrow_back),
-          onPressed: () => Navigator.pop(context),
-        ),
-        title: Text(widget.payment_mode, style: TextStyle(color: Colors.black)),
+      appBar: MainAppBar(
+        title: 'checkout'.tr(),
+        hasMainIcons: false,
+        hasSearchField: false,
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12),

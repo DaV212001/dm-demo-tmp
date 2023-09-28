@@ -6,7 +6,6 @@ part 'user.g.dart';
 
 @JsonSerializable()
 class User {
-  static String? token;
   int? id;
   String? firstName;
   String? lastName;
@@ -20,24 +19,21 @@ class User {
   String? updatedAt;
   List<Address>? addresses;
 
+  User(
+      {this.firstName,
+      this.lastName,
+      this.email,
+      this.password,
+      this.phone,
+      this.id,
+      this.profilePicture,
+      this.emailVerifiedAt,
+      this.role,
+      this.createdAt,
+      this.updatedAt,
+      this.addresses});
 
-
-  User({
-    this.firstName,
-    this.lastName,
-    this.email,
-    this.password,
-    this.phone,
-    this.id,
-    this.profilePicture,
-    this.emailVerifiedAt,
-    this.role,
-    this.createdAt,
-    this.updatedAt,
-    this.addresses
-  });
-
-  factory User.fromJson(Map<String, dynamic> json)=> _$UserFromJson(json);
+  factory User.fromJson(Map<String, dynamic> json) => _$UserFromJson(json);
 
   Map<String, dynamic> toJson() => _$UserToJson(this);
 
@@ -59,10 +55,11 @@ class User {
     addresses!.add(address);
     service.updateAddresses(this);
   }
-  void removeAddress(int index){
+
+  void removeAddress(int index) {
     addresses!.removeAt(index);
     UserService service = UserService();
     service.updateAddresses(this);
-    }
+  }
 
 }

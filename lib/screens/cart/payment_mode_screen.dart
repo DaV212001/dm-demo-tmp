@@ -1,7 +1,6 @@
+import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/screens/cart/payment_method_screen.dart';
 import 'package:flutter/material.dart';
-
-import '../../../utils/app_colors.dart';
 
 class PaymentModeScreen extends StatefulWidget {
   const PaymentModeScreen({super.key});
@@ -72,15 +71,10 @@ class _PaymentModeScreenState extends State<PaymentModeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        leading: IconButton(
-          color: AppColors.primary,
-          icon: Icon(Icons.arrow_back),
-          onPressed: () => Navigator.pop(context),
-        ),
-        title: const Text('Payment mode', style: TextStyle(color: Colors.black)),
+      appBar: MainAppBar(
+        title: 'Payment mode',
+        hasMainIcons: false,
+        hasSearchField: false,
       ),
       body: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12.0),

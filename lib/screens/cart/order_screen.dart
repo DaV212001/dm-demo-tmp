@@ -1,4 +1,6 @@
 import 'package:e_commerce/components/bottom_cost_bar.dart';
+import 'package:e_commerce/components/main_app_bar.dart';
+import 'package:e_commerce/screens/cart/payment_mode_screen.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -26,15 +28,11 @@ class _OrderPageState extends State<OrderPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          leading: IconButton(
-            color: AppColors.primary,
-            icon: Icon(Icons.arrow_back),
-            onPressed: () => Navigator.pop(context),
-          ),
-          title: Text('checkout'.tr(), style: TextStyle(color: Colors.black))),
+      appBar: MainAppBar(
+        title: 'checkout'.tr(),
+        hasMainIcons: false,
+        hasSearchField: false,
+      ),
       body: Padding(
           padding: EdgeInsets.symmetric(horizontal: 17),
           child: ListView(
@@ -74,11 +72,22 @@ class _OrderPageState extends State<OrderPage> {
               })
             ],
           )),
-      bottomNavigationBar: Visibility(
-        visible: isAddressSelected,
-        child: BottomCostBar(// Later add "select address to continue"
-          label: "Continue",
-        ),
+      bottomNavigationBar: BottomCostBar(
+        buttonLabel: "Continue",
+        deliveryText: "delivery_charges".tr(),
+        cost: Cart.getTotalPrice.toString(),
+        onClick: () {
+          if (isAddressSelected) {
+            Navigator.push(
+                context,
+                MaterialPageRoute(
+                    builder: (context) => const PaymentModeScreen()));
+          } else {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(content: Text('Please select an address')),
+            );
+          }
+        },
       ),
     );
   }

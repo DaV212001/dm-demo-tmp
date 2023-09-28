@@ -1,10 +1,15 @@
 import 'package:flutter/material.dart';
 
 class CircularPaymentCard extends StatefulWidget {
-  String image_url;
-  String payment_name;
+  final String image_url;
+  final String payment_name;
   final VoidCallback press;
-  CircularPaymentCard({super.key, required this.image_url, required this.payment_name, required this.press});
+
+  CircularPaymentCard(
+      {super.key,
+      required this.image_url,
+      required this.payment_name,
+      required this.press});
 
   @override
   State<CircularPaymentCard> createState() => _CircularPaymentCardState();
@@ -15,7 +20,7 @@ class _CircularPaymentCardState extends State<CircularPaymentCard> {
   Widget build(BuildContext context) {
     return InkWell(
         onTap: widget.press,
-          child: Column(
+        child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
@@ -25,13 +30,10 @@ class _CircularPaymentCardState extends State<CircularPaymentCard> {
                 decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(50),
                     color: Colors.grey,
-                    image: DecorationImage
-                      (image: AssetImage(widget.image_url), fit: BoxFit.fill)
-                ),
+                    image: DecorationImage(
+                        image: AssetImage(widget.image_url), fit: BoxFit.fill)),
               ),
               Text(widget.payment_name)
-            ]
-          )
-    );
+            ]));
   }
 }

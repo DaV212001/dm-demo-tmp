@@ -2,6 +2,7 @@ import 'package:e_commerce/components/bottom_cost_bar.dart';
 import 'package:e_commerce/components/error_card.dart';
 import 'package:e_commerce/components/loading.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
+import 'package:e_commerce/models/cart.dart';
 import 'package:e_commerce/models/item.dart';
 import 'package:e_commerce/screens/item/sections/extra_info.dart';
 import 'package:e_commerce/screens/item/sections/image_carousel.dart';
@@ -102,9 +103,14 @@ class _ItemScreenState extends State<ItemScreen> {
         ),
       ),
       bottomNavigationBar: BottomCostBar(
-        label: "add_to_cart".tr(),
-        item: item,
-        selectedAvailableVariation: selectedAvailableIndex,
+        cost: item.price.toString(),
+        buttonLabel: "add_to_cart".tr(),
+        deliveryText: "delivery_estimate".tr(args: ["Date"]),
+        errorText: "unavailable_message".tr(),
+        showErrorText: selectedAvailableIndex == -1,
+        onClick: () {
+          Cart.addItem(item);
+        },
       ),
     );
   }

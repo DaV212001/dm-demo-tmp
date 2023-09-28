@@ -1,8 +1,8 @@
 import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
+import 'package:e_commerce/models/user.dart';
 import 'package:e_commerce/screens/auth/components/name_form_field.dart';
 import 'package:e_commerce/screens/auth/components/phone_form_field.dart';
-import 'package:e_commerce/models/user.dart';
 import 'package:e_commerce/screens/auth/signup_screen1.dart';
 import 'package:e_commerce/services/user_service.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -31,56 +31,57 @@ class _SignupScreen0State extends State<SignupScreen0> {
     return Scaffold(
         appBar: MainAppBar(title: "create_account".tr(), hasMainIcons: false),
         body: SingleChildScrollView(
-      child: SafeArea(
-        child: Container(
-          padding: const EdgeInsets.only(left: 40, right: 40, top: 30),
-          child: Form(
-            key: formKey,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Row(
+          child: SafeArea(
+            child: Container(
+              padding: const EdgeInsets.only(left: 40, right: 40, top: 30),
+              child: Form(
+                key: formKey,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    NameFormField(
-                      controller: firstNameController,
-                      nameType: "first".tr(),
+                    Row(
+                      children: [
+                        NameFormField(
+                          controller: firstNameController,
+                          nameType: "first".tr(),
+                        ),
+                        const SizedBox(width: 10),
+                        NameFormField(
+                          controller: lastNameController,
+                          nameType: "last".tr(),
+                        ),
+                      ],
                     ),
-                    const SizedBox(width: 10),
-                    NameFormField(
-                      controller: lastNameController,
-                      nameType: "last".tr(),
+                    const SizedBox(height: 20),
+                    EmailFormField(
+                      controller: emailController,
                     ),
+                    const SizedBox(height: 20),
+                    PhoneFormField(controller: phoneNumberController),
+                    Button(
+                      press: () async {
+                        if (formKey.currentState!.validate()) {
+                          User user = User(
+                              firstName: firstNameController.text,
+                              lastName: lastNameController.text,
+                              email: emailController.text,
+                              phone: phoneNumberController.text);
+                          //Send the form to the second sign up page for authentication and password generation.
+                          Navigator.pushReplacement(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) =>
+                                      SignupScreen1(user: user)));
+                        }
+                      },
+                      text: 'signup'.tr(),
+                    )
                   ],
                 ),
-                const SizedBox(height: 20),
-                EmailFormField(
-                  controller: emailController,
-                ),
-                const SizedBox(height: 20),
-                PhoneFormField(controller: phoneNumberController),
-                Button(
-                  press: () async {
-                    if (formKey.currentState!.validate()) {
-                      //Send the form to the second sign up page for authentication and password generation.
-                      Navigator.pushReplacement(
-                          context,
-                          MaterialPageRoute(
-                              builder: (context) => SignupScreen1(
-                                firstName: firstNameController.text,
-                                lastName: lastNameController.text,
-                                email: emailController.text,
-                                phoneNumber: phoneNumberController.text
-                              )));
-                    }
-                  },
-                  text: 'signup'.tr(),
-                )
-              ],
+              ),
             ),
           ),
-        ),
-      ),
-    ));
+        ));
   }
 }

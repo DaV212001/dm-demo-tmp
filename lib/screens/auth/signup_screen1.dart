@@ -12,14 +12,11 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 
 class SignupScreen1 extends StatefulWidget {
-  final String firstName, lastName, email, phoneNumber;
+  final User user;
 
   const SignupScreen1(
       {super.key,
-      required this.firstName,
-      required this.lastName,
-      required this.email,
-      required this.phoneNumber});
+      required this.user});
 
   @override
   State<SignupScreen1> createState() => _SignupScreen1State();
@@ -30,9 +27,8 @@ class _SignupScreen1State extends State<SignupScreen1> {
   Map mapResponse = {};
   Map dateResponse = {};
 
-  late User user;
-
   Future apiCall() async {
+    //TODO find a better way to send code
     http.Response response;
     response = await http.get(Uri.parse("https://reqres.in/api/users/2"));
     if (response.statusCode == 200) {
@@ -71,20 +67,9 @@ class _SignupScreen1State extends State<SignupScreen1> {
 
   Future<http.Response?> _registration() async {
     try {
-      String firstName = widget.firstName;
-      String lastName = widget.lastName;
-      String email = widget.email;
-      String phone = widget.phoneNumber;
-      String password = passwordController.text;
-      user = User(
-          firstName: firstName,
-          lastName: lastName,
-          email: email,
-          phone: phone,
-          password: password);
-
+      widget.user.password = passwordController.text;
       UserService service = UserService();
-      var response = await service.registeration(user);
+      var response = await service.registerUser(widget.user);
       if (response.statusCode == 200) {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text("registration_successful".tr())),
@@ -120,7 +105,6 @@ class _SignupScreen1State extends State<SignupScreen1> {
   final passwordController = TextEditingController();
   final confirmPasswordController = TextEditingController();
   final formKey = GlobalKey<FormState>();
-  final UserService service = UserService();
 
   @override
   Widget build(BuildContext context) {

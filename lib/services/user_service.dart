@@ -4,16 +4,16 @@ import 'package:e_commerce/models/user.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
-class UserService{
-  User sendUser = User();
-  late Map userMap;
-  late List userLists;
-  Future<http.Response> registeration(User user) async{
-    // reqres.in api/users
+class UserService {
+  // User sendUser = User();
+  // late Map userMap;
+  // late List userLists;
+
+  Future<http.Response> registerUser(User user) async {
     var response = await http.post(
         Uri.https("api.digitalmerkato.co", "/api/register"),
         headers: {
-          "Content-type":"application/json"
+          "Content-type": "application/json"
         },
         body: json.encode(user.toJson())
     );
@@ -22,15 +22,14 @@ class UserService{
     return response;
   }
 
-  Future<User> fetchUser() async {
+  Future<User> fetchLoggedInUser() async {
     final SharedPreferences shared = await SharedPreferences.getInstance();
-    var access_token = shared.getString('access_token');
-    var token = User.token;
-    print("=====token===========${token}");
+    var access_token = shared.getString(
+        'access_token'); //Later store in secure storage
     final response = await http.get(
       Uri.parse("https://api.digitalmerkato.co/api/account"),
       headers: {
-        "Content-type":"application/json",
+        "Content-type": "application/json",
         'Authorization': 'Bearer $access_token',
       },
     );
@@ -49,36 +48,38 @@ class UserService{
   }
 
   Future<http.Response> login(String email_or_phone, String password) async {
-
-      print("loggin in");
-      final response = await http.post(
-        Uri.parse("https://api.digitalmerkato.co/api/login"),
-        body: {
-          'email_or_phone': email_or_phone,
-          'password': password,
-        },
-      );
-      var access_token = jsonDecode(response.body)['token'];
-      User.token = access_token;
-      final SharedPreferences shared = await SharedPreferences.getInstance();
-      shared.setString('access_token', access_token);
-      return response;
-
-  }
-
-  void updateAddresses(User user) {
-
-  }
-  Future<http.Response> change_Password(String password, String new_password) async {
-    final Uri url = Uri.parse("https://api.digitalmerkato.co/api/change_password");
+    print("loggin in");
+    final response = await http.post(
+      Uri.parse("https://api.digitalmerkato.co/api/login"),
+      body: {
+        'email_or_phone': email_or_phone,
+        'password': password,
+      },
+    );
+    var access_token = jsonDecode(response.body)['token'];
     final SharedPreferences shared = await SharedPreferences.getInstance();
-    var access_token = shared.getString('access_token');
+    shared.setString(
+        'access_token', access_token); //Later store in secure storage
+    return response;
+  }
+
+  static void logout() async {
+    final SharedPreferences shared = await SharedPreferences.getInstance();
+    shared.remove('email');
+    await shared.clear();
+  }
+
+  Future<http.Response> change_Password(String password,
+      String new_password) async {
+    final Uri url = Uri.parse(
+        "https://api.digitalmerkato.co/api/change_password");
+    final SharedPreferences shared = await SharedPreferences.getInstance();
+    var access_token = shared.getString(
+        'access_token'); //Later store in secure storage
     final body = {
-      "password" : password,
-      "new_password" : new_password
+      "password": password,
+      "new_password": new_password
     };
-    var token = User.token;
-    print("token = ${token}");
     final response = await http.patch(
         url,
         headers: {
@@ -89,5 +90,16 @@ class UserService{
     print("response = ${response.statusCode}");
     return response;
   }
-}
 
+  static Future<bool> userIsLoggedIn() async {
+    final sharedPreferences =
+    await SharedPreferences.getInstance();
+    String? access_token = sharedPreferences.getString('access_token');
+    return access_token == null;
+  }
+
+  void updateAddresses(User user) {
+
+  }
+
+}

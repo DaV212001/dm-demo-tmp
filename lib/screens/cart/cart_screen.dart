@@ -5,10 +5,14 @@ import 'package:e_commerce/components/error_card.dart';
 import 'package:e_commerce/components/loading.dart';
 import 'package:e_commerce/models/cart.dart';
 import 'package:e_commerce/models/item.dart';
+import 'package:e_commerce/screens/auth/login_screen.dart';
+import 'package:e_commerce/screens/cart/order_screen.dart';
+import 'package:e_commerce/services/user_service.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
 import 'component/cart_card.dart';
 
 class CartScreen extends StatefulWidget {
@@ -30,7 +34,6 @@ class _CartScreenState extends State<CartScreen> {
   }
 
   Future? _future;
-
 
   @override
   void initState() {
@@ -78,10 +81,10 @@ class _CartScreenState extends State<CartScreen> {
                       child: CartCard(
                         itemIndex: index,
                         refresh: (int x) {
-                            setState(() {
-                              _future = getCartItems();
-                            });
-                          },
+                          setState(() {
+                            _future = getCartItems();
+                          });
+                        },
                       ),
                     );
                   },
@@ -89,11 +92,33 @@ class _CartScreenState extends State<CartScreen> {
                 bottomNavigationBar: Visibility(
                     visible: Cart.items.isNotEmpty,
                     child: BottomCostBar(
-                      label: "checkout".tr(),
-                      refresh:  (void x) {
+                      buttonLabel: "checkout".tr(),
+                      deliveryText: "delivery_charges".tr(),
+                      cost: Cart.getTotalPrice.toString(),
+                      refresh: (void x) {
                         setState(() {
-                          _future =  getCartItems();
+                          _future = getCartItems();
                         });
+                      },
+                      onClick: () async {
+                        bool loggedIn = await UserService.userIsLoggedIn();
+                        if (loggedIn) {
+                          Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (context) => const OrderPage()));
+                        }
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text('Login before checking out'),
+                          ),
+                        );
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const LoginScreen(),
+                          ),
+                        );
                       },
                     )));
           }
@@ -104,7 +129,7 @@ class _CartScreenState extends State<CartScreen> {
             refresh: () {
               setState(() {
                 getCartItems();
-                _future =  getCartItems();
+                _future = getCartItems();
               });
             },
           ));

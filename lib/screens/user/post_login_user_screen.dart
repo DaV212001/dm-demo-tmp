@@ -1,5 +1,5 @@
-import 'dart:convert';
-
+import 'package:e_commerce/components/button.dart';
+import 'package:e_commerce/components/error_card.dart';
 import 'package:e_commerce/components/loading.dart';
 import 'package:e_commerce/models/user.dart';
 import 'package:e_commerce/screens/main_layout_screen.dart';
@@ -7,10 +7,6 @@ import 'package:e_commerce/screens/user/sections/route_list.dart';
 import 'package:e_commerce/screens/user/sections/user_screen_header.dart';
 import 'package:e_commerce/services/user_service.dart';
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
-import 'package:shared_preferences/shared_preferences.dart';
-
-import '../../components/button.dart';
 
 class PostLoginUserScreen extends StatefulWidget {
   PostLoginUserScreen({super.key});
@@ -30,99 +26,78 @@ class _PostLoginUserScreenState extends State<PostLoginUserScreen> {
 //     });
 //     print(r);
 // }   // *****************  This code will be executed when the real api is done do not delete it*****************
+//TODO: THIS DATA SHOULD BE FETCHED IN USER SERVICE
 
-  late final jsonData;
+  late Future<User> user;
 
-  Future<void> getUserData() async {
-    final SharedPreferences shared = await SharedPreferences.getInstance();
-    var access_token = shared.getString('access_token');
-    var token = User.token;
-    print("=====token===========${token}");
-    // Make a request to the user endpoint of the API.
-    final response = await http.get(
-      Uri.parse("https://api.digitalmerkato.co/api/account"),
-      headers: {
-        "Content-type": "application/json",
-        'Authorization': 'Bearer $token',
-      },
-    );
-
-    // Check the response status code.
-    if (response.statusCode == 200) {
-      // The request was successful.
-      final jsonData = json.decode(response.body);
-      print("=====${jsonData['data']}");
-      print("=====${jsonData['data']['first_name']}");
-    } else {
-      // The request failed.
-      throw Exception('Failed to get user data');
-    }
-  }
-
-  var mapofuser;
-  late String first_name = '';
-  late String last_name = '';
-  late String email = '';
-  late String phone = '';
-
-  void getUser() async {
+  Future<User> fetchUser() async {
     try {
-      UserService user = UserService();
-      mapofuser = await user.fetchUser();
-      print("map of user == ${mapofuser}");
-      print("name = ${mapofuser.firstName}");
-      setState(() {
-        first_name = mapofuser.firstName;
-        last_name = mapofuser.lastName;
-        email = mapofuser.email;
-        phone = mapofuser.phone;
-        print("first_name = ${first_name}");
-      });
-    } catch (e) {
-      print("error ${e}");
+      final userService = UserService();
+      final userData = await userService.fetchLoggedInUser();
+      return userData;
+    } catch (error) {
+      print('Error: $error');
+      rethrow;
     }
   }
 
   @override
   initState() {
-    getUser();
     super.initState();
+    user = fetchUser();
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
         backgroundColor: const Color(0xFFffffff),
-        body: Center(
-            child: first_name == ""
-                ? const Loading()
-                : ListView(scrollDirection: Axis.vertical, children: [
-                    UserScreenHeader(),
-                    const SizedBox(width: 8),
-                    const RouteList(),
-                    Padding(
-                      padding: const EdgeInsets.only(
-                          left: 12.0, right: 12.0, bottom: 10),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Button(
-                            press: () async {
-                              final SharedPreferences shared =
-                                  await SharedPreferences.getInstance();
-                              shared.remove('email');
-                              await shared.clear();
-                              Navigator.pushReplacement(
-                                  context,
-                                  MaterialPageRoute(
-                                      builder: (context) =>
-                                          const MainLayoutScreen()));
-                            },
-                            text: 'Logout',
-                          )
-                        ],
-                      ),
-                    )
-                  ])));
+        body: FutureBuilder<User>(
+          future: user,
+          builder: (context, snapshot) {
+            if (snapshot.connectionState == ConnectionState.waiting) {
+              return Loading();
+            }
+            if (snapshot.hasError) {
+              return Center(
+                  child: ErrorCard(
+                    refresh: () {
+                      setState(() {
+                        user = fetchUser();
+                      });
+                    },
+                  ));
+            }
+            return buildUserScreen(snapshot.data!);
+          },
+        ));
+  }
+
+  Widget buildUserScreen(User user) {
+    return Center(
+        child: ListView(scrollDirection: Axis.vertical, children: [
+          UserScreenHeader(user: user,),
+          const SizedBox(width: 8),
+          const RouteList(),
+          Padding(
+            padding: const EdgeInsets.only(
+                left: 12.0, right: 12.0, bottom: 10),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Button(
+                  press: () async {
+                    UserService.logout();
+                    Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) =>
+                            const MainLayoutScreen()));
+                  },
+                  text: 'Logout',
+                )
+              ],
+            ),
+          )
+        ]));
   }
 }

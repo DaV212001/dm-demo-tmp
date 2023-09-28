@@ -22,6 +22,7 @@ class _ResetPasswordScreen0State extends State<ResetPasswordScreen0> {
 
   @override
   Widget build(BuildContext context) {
+    //TODO clean this up like signup 1
     return Scaffold(
         appBar: MainAppBar(title: "reset_password".tr(), hasMainIcons: false),
         body: ListView(
@@ -109,4 +110,5 @@ class _ResetPasswordScreen0State extends State<ResetPasswordScreen0> {
           ],
         ));
   }
+
 }
