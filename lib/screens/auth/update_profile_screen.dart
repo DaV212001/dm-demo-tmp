@@ -2,18 +2,19 @@ import 'dart:convert';
 import 'package:e_commerce/components/auth/name_form_field.dart';
 import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
-class ChangeProfile extends StatefulWidget {
-  const ChangeProfile({super.key});
+class UpdateProfileScreen extends StatefulWidget {
+  const UpdateProfileScreen({super.key});
 
   @override
-  State<ChangeProfile> createState() => _ChangeProfileState();
+  State<UpdateProfileScreen> createState() => _UpdateProfileScreenState();
 }
 
-class _ChangeProfileState extends State<ChangeProfile> {
+class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
   final firstNameController = TextEditingController();
   final lastNameController = TextEditingController();
   final formKey = GlobalKey<FormState>();
@@ -66,12 +67,12 @@ class _ChangeProfileState extends State<ChangeProfile> {
               children: [
                 NameFormField(
                   controller: firstNameController,
-                  nameType: "First ",
+                  nameType: "first".tr(),
                 ),
                 const SizedBox(height: 10),
                 NameFormField(
                   controller: lastNameController,
-                  nameType: "Last ",
+                  nameType: "last".tr(),
                 ),
                 Button(
                   press: () async {
@@ -81,7 +82,7 @@ class _ChangeProfileState extends State<ChangeProfile> {
                           firstNameController.text, lastNameController.text);
                     }
                   },
-                  text: 'Submit',
+                  text: 'submit'.tr(),
                 )
               ],
             ),

@@ -15,13 +15,14 @@ class Assets {
   static const String imagesNoConnection = 'assets/images/no_connection.svg';
   static const String imagesProfileBackground = 'assets/images/profile_background.jpg';
   static const String imagesUpdate = 'assets/images/update.svg';
+  static const String localeAm = 'assets/locale/am.json';
+  static const String localeEn = 'assets/locale/en.json';
+  static const String localeNn = 'assets/locale/nn.json';
+  static const String localeOm = 'assets/locale/om.json';
+  static const String localeSo = 'assets/locale/so.json';
+  static const String localeTi = 'assets/locale/ti.json';
   static const String splashScreensSplashScreen0 = 'assets/images/splash_screens/splash_screen0.png';
   static const String splashScreensSplashScreen1 = 'assets/images/splash_screens/splash_screen1.png';
   static const String splashScreensSplashScreen2 = 'assets/images/splash_screens/splash_screen2.png';
-  static const String translationsAm = 'assets/translations/am.json';
-  static const String translationsEn = 'assets/translations/en.json';
-  static const String translationsOm = 'assets/translations/om.json';
-  static const String translationsSo = 'assets/translations/so.json';
-  static const String translationsTi = 'assets/translations/ti.json';
 
 }

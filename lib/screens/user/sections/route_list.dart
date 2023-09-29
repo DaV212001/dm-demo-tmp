@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../../../models/language.dart';
 import '../../../utils/app_colors.dart';
-import '../../auth/update_profile.dart';
+import '../../auth/update_profile_screen.dart';
 import '../../language/change_language_screen.dart';
 
 class RouteList extends StatefulWidget {
@@ -28,7 +28,7 @@ class _RouteListState extends State<RouteList> {
         "onTap": () {
           Navigator.push(
             context,
-            MaterialPageRoute(builder: (context) => const ChangeProfile()),
+            MaterialPageRoute(builder: (context) => const UpdateProfileScreen()),
           );
         },
         "trailing": Icon(Icons.chevron_right_outlined, color: AppColors.primary)
@@ -62,7 +62,7 @@ class _RouteListState extends State<RouteList> {
             )),
           );
         },
-        "trailing": Text(Language.selectedLanguage!)
+        "trailing": Text(Language.selectedLanguage)
       },
       {
         "title": "My orders",

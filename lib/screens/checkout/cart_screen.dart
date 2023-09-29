@@ -108,8 +108,8 @@ class _CartScreenState extends State<CartScreen> {
                                   builder: (context) => const OrderPage()));
                         }
                         ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            content: Text('Login before checking out'),
+                          SnackBar(
+                            content: Text("login_before_checking_out".tr()),
                           ),
                         );
                         Navigator.push(

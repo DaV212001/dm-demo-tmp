@@ -81,23 +81,24 @@ class _ChangePasswordState extends State<ChangePassword> {
                     const SizedBox(height: 20),
                     PasswordFormField(
                       controller: confirmNewPasswordController,
-                      label: "Confirm New password",
+                      label: "confirm_new_password".tr(),
                     ),
                     const SizedBox(height: 10),
                     Button(
                       press: () async {
+                        if (confirmNewPasswordController.text.length == 0) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                                content:
+                                    Text("confirm_your_password_error".tr())),
+                          );
+                        }
                         if (newPasswordController.text !=
                             confirmNewPasswordController.text) {
                           ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
+                            SnackBar(
                                 content: Text(
-                                    "Please check your password and confirm password.")),
-                          );
-                        }
-                        if (confirmNewPasswordController.text.length == 0) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                                content: Text("Please confirm your password.")),
+                                    "confirmation_is_different_error".tr())),
                           );
                         }
                         if (formKey.currentState!.validate() &&

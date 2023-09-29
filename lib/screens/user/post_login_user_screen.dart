@@ -6,6 +6,7 @@ import 'package:e_commerce/screens/main_layout_screen.dart';
 import 'package:e_commerce/screens/user/sections/route_list.dart';
 import 'package:e_commerce/screens/user/sections/user_screen_header.dart';
 import 'package:e_commerce/services/user_service.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class PostLoginUserScreen extends StatefulWidget {
@@ -93,7 +94,7 @@ class _PostLoginUserScreenState extends State<PostLoginUserScreen> {
                             builder: (context) =>
                             const MainLayoutScreen()));
                   },
-                  text: 'Logout',
+                  text: 'logout'.tr(),
                 )
               ],
             ),

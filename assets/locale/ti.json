@@ -103,5 +103,12 @@
   "reviews": "ሪኢቶታት",
   "similar_products": "ተመሳሳሊ ፍርያት",
   "product_variation": "ፍልልያት ፍርያት",
-  "why_login": "ዝርዝር ኣካውንትካን ትእዛዛትካን ንምርካብ እቶ"
+  "why_login": "ዝርዝር ኣካውንትካን ትእዛዛትካን ንምርካብ እቶ",
+  "confirm_new_password": "ሓድሽ ምልክት ቃል ኣረጋግጽ",
+  "confirm_your_password_error": "በጃኹም ፓስዎርድኩም ኣረጋግጹ።",
+  "confirmation_is_different_error": "በጃኹም ፓስዎርድኩምን ምርግጋጽ ፓስዎርድኩምን ሓደ ምዃኑ ኣረጋግጹ።",
+  "please_select_an_address": "በጃኹም ኣድራሻ ምረጹ",
+  "enter_phone_number": "ቁጽሪ ተሌፎንኩም ኣእትዉ",
+  "payment_instructions": "መምርሒ ክፍሊት\n",
+  "payment_method": "ኣገባብ ክፍሊት"
 }

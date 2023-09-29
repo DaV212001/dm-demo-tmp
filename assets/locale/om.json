@@ -103,5 +103,12 @@
   "reviews": "Irra deebiin",
   "similar_products": "Oomishaalee Walfakkaatan",
   "product_variation": "Garaagarummaa Omishaa",
-  "why_login": "Bal'ina akkaawuntii fi ajaja keessanii argachuuf seena"
+  "why_login": "Bal'ina akkaawuntii fi ajaja keessanii argachuuf seena",
+  "confirm_new_password": "Mirkaneessi Jecha icciitii haaraa",
+  "confirm_your_password_error": "Mee jecha icciitii keessan mirkaneessaa.",
+  "confirmation_is_different_error": "Mee password fi confirm password keessan tokko ta'uu isaa mirkaneessaa.",
+  "please_select_an_address": "Mee teessoo filadhu",
+  "enter_phone_number": "Lakkoofsa bilbila keessanii galchaa",
+  "payment_instructions": "Qajeelfama Kaffaltii\n",
+  "payment_method": "Mala Kaffaltii"
 }

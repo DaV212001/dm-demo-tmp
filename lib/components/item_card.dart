@@ -74,7 +74,7 @@ class _ItemCardState extends State<ItemCard> {
               Visibility(
                 visible: widget.hasDetails,
                 child: Text(
-                  "etb".tr() + widget.item.price.toStringAsFixed(2),
+                  "etb".tr(args: [widget.item.price.toStringAsFixed(2)]),
                   style: TextStyle(
                       color: AppColors.primary,
                       fontWeight: FontWeight.normal,

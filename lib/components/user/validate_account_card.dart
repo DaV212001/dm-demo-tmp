@@ -31,7 +31,7 @@ class _ValidateAccountCardState extends State<ValidateAccountCard> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Expanded(
-                      child: Text("validate_your".tr() + widget.label,
+                      child: Text("validate_your".tr(args: [widget.label]),
                           style: const TextStyle(
                               color: AppColors.primary, fontSize: 12))),
                   MaterialButton(

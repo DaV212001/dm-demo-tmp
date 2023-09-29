@@ -51,7 +51,7 @@ class _PaymentFieldScreenState extends State<PaymentFieldScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text('Payment Instructions\n', style: TextStyle(
+                      Text('payment_instructions'.tr(), style: TextStyle(
                         fontWeight: FontWeight.bold
                       )),
                       Row(
@@ -64,11 +64,11 @@ class _PaymentFieldScreenState extends State<PaymentFieldScreen> {
                   ),
                 )),
             customDivider(),
-            const Text('Please enter your phone number'),
+            Text('enter_phone_number'.tr()),
             SizedBox(height: 5,),
             PhoneFormField(controller: phoneNumberController),
             Button(
-                text: 'Submit',
+                text: 'submit'.tr(),
                 press: () async {
                   switch(widget.payment_mode){
                     case 'Mobile Banking':

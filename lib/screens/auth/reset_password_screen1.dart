@@ -12,7 +12,6 @@ class ResetPasswordScreen1 extends StatefulWidget {
 }
 
 class _ResetPasswordScreen1State extends State<ResetPasswordScreen1> {
-
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
   final confirmPasswordController = TextEditingController();
@@ -21,7 +20,7 @@ class _ResetPasswordScreen1State extends State<ResetPasswordScreen1> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar:  MainAppBar(title: "reset_password".tr(), hasMainIcons: false),
+        appBar: MainAppBar(title: "reset_password".tr(), hasMainIcons: false),
         backgroundColor: const Color(0xFFffffff),
         body: ListView(
           scrollDirection: Axis.vertical,
@@ -37,31 +36,39 @@ class _ResetPasswordScreen1State extends State<ResetPasswordScreen1> {
                       const SizedBox(height: 10),
                       PasswordFormField(
                         controller: passwordController,
-                        label: "password".tr(),),
+                        label: "password".tr(),
+                      ),
                       const SizedBox(height: 10),
-                      Button(press: () {
-                        if(confirmPasswordController.text.length==0){
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(content: Text("Please confirm your password.")),
-                          );
-                        }
-                        if(passwordController.text != confirmPasswordController.text){
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(content: Text("Please check your password and confirm password.")),
-                          );
-                        }
-                        if (formKey.currentState!.validate() &&
-                            passwordController.text == confirmPasswordController.text) {
-                          print('success');
-                          //Logging in code
-                        }
-                      }, text: 'reset'.tr(),)
+                      Button(
+                        press: () {
+                          if (confirmPasswordController.text.length == 0) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                  content:
+                                      Text("confirm_your_password_error".tr())),
+                            );
+                          }
+                          if (passwordController.text !=
+                              confirmPasswordController.text) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                  content: Text(
+                                      "confirmation_is_different_error".tr())),
+                            );
+                          }
+                          if (formKey.currentState!.validate() &&
+                              passwordController.text ==
+                                  confirmPasswordController.text) {
+                            print('success');
+                            //Logging in code
+                          }
+                        },
+                        text: 'reset'.tr(),
+                      )
                     ],
                   ),
-                )
-            )
+                ))
           ],
-        )
-    );
+        ));
   }
 }

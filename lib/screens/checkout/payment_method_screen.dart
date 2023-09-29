@@ -1,6 +1,7 @@
 import 'package:e_commerce/components/checkout/circular_payment_card.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/screens/checkout/payment_field_screen.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class PaymentMethodScreen extends StatefulWidget {
@@ -21,7 +22,7 @@ class _PaymentMethodScreenState extends State<PaymentMethodScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: MainAppBar(
-        title: "Payment method",
+        title: "payment_method".tr(),
         hasMainIcons: false,
         hasSearchField: false,
       ),

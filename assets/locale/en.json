@@ -103,5 +103,12 @@
   "reviews": "Reviews",
   "similar_products": "Similar Products",
   "product_variation": "Product Variations",
-  "why_login": "Login to access your account details and orders"
+  "why_login": "Login to access your account details and orders",
+  "confirm_new_password": "Confirm New password",
+  "confirm_your_password_error": "Please confirm your password.",
+  "confirmation_is_different_error": "Please make sure your password and confirm password are the same.",
+  "please_select_an_address": "Please select an address",
+  "enter_phone_number": "Please enter your phone number",
+  "payment_instructions": "Payment Instructions\n",
+  "payment_method": "Payment Method"
 }

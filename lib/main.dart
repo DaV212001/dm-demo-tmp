@@ -26,7 +26,7 @@ void main() async {
           Locale('en'),
           Locale('am'),
           Locale('om'),
-          Locale('so')
+          Locale('so'),
         ],
         path: 'assets/locale',
         fallbackLocale: Locale('en'),
@@ -42,10 +42,10 @@ class DigitalMerkato extends StatefulWidget {
 class _DigitalMerkatoState extends State<DigitalMerkato> {
   @override
   Widget build(BuildContext context) {
+    // context.setLocale(Locale('en'));
     return MaterialApp(
         localizationsDelegates: [
           GlobalMaterialLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
           GlobalWidgetsLocalizations.delegate,
           ...context.localizationDelegates,
           OmMaterialLocalizations.delegate,

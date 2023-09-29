@@ -203,20 +203,20 @@ class _SignupScreen1State extends State<SignupScreen1> {
       return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-        PasswordFormField(controller: passwordController, label: "Password"),
+        PasswordFormField(controller: passwordController, label: "password".tr()),
         const SizedBox(height: 20),
-        PasswordFormField(controller: confirmPasswordController, label: "Confirm Password"),
+        PasswordFormField(controller: confirmPasswordController, label: "confirm_password".tr()),
         const SizedBox(height: 20),
         Button(
           press: () async {
-            if(confirmPasswordController.text.length==0){
+            if(confirmPasswordController.text.length==0){//Todo this logic is implemented everywhere make DRY
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text("Please confirm your password.")),
+                  SnackBar(content:  Text("confirm_your_password_error".tr())),
               );
             }
             if(passwordController.text != confirmPasswordController.text){
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text("Please check your password and confirm password.")),
+                SnackBar(content: Text("confirmation_is_different_error".tr())),
               );
             }
             if (formKey.currentState!.validate() &&

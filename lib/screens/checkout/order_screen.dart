@@ -55,7 +55,7 @@ class _OrderPageState extends State<OrderPage> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text('Order Total:'),
+                  Text('order_total'.tr()),
                   Text('etb'.tr(args: [Cart.getTotalPrice.toString()]),
                       style: styleOther)
                 ],
@@ -72,7 +72,7 @@ class _OrderPageState extends State<OrderPage> {
             ],
           )),
       bottomNavigationBar: BottomCostBar(
-        buttonLabel: "Continue",
+        buttonLabel: "continue".tr(),
         deliveryText: "delivery_charges".tr(),
         cost: Cart.getTotalPrice.toString(),
         onClick: () {
@@ -83,7 +83,7 @@ class _OrderPageState extends State<OrderPage> {
                     builder: (context) => const PaymentModeScreen()));
           } else {
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Please select an address')),
+              SnackBar(content: Text('please_select_an_address'.tr())),
             );
           }
         },
@@ -117,7 +117,7 @@ class _OrderPageState extends State<OrderPage> {
           ),
         ),
         TextButton(
-            child: const Text("add_address",
+            child: Text("add_address".tr(),
                 style: TextStyle(color: AppColors.primary, fontSize: 14)),
             onPressed: () {
               Navigator.push(

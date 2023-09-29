@@ -6,9 +6,9 @@ class Language {
 
   static List<Language> get languages => [
     Language('አማርኛ', 'am'),
-    Language('Afan Oromoo', 'or'),
-    Language('ትግርኛ', 'tr'),
-    Language('Af Somali', 'sm'),
+    Language('Afan Oromoo', 'om'),
+    Language('ትግርኛ', 'ti'),
+    Language('Af Somali', 'so'),
     Language('English', 'en')
   ];
 }

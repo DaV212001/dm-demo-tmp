@@ -103,5 +103,12 @@
   "reviews": "Faallooyin",
   "similar_products": "Alaabooyin la mid ah",
   "product_variation": "Kala duwanaanshaha alaabta",
-  "why_login": "Soo gal si aad u gasho faahfaahinta akoonkaaga iyo dalabaadkaaga"
+  "why_login": "Soo gal si aad u gasho faahfaahinta akoonkaaga iyo dalabaadkaaga",
+  "confirm_new_password": "Xaqiiji erayga sirta ah ee cusub",
+  "confirm_your_password_error": "Fadlan xaqiiji eraygaaga sirta ah",
+  "confirmation_is_different_error": "Fadlan hubi in eraygaaga sirta ah iyo eraygaaga sirta ah uu isku mid yahay.",
+  "please_select_an_address": "Fadlan door ciwaan",
+  "enter_phone_number": "Fadlan geli lambarkaaga taleefanka",
+  "payment_instructions": "Tilmaamaha Lacag-bixinta\n",
+  "payment_method": "Qaabka mushaar-bixinta"
 }
