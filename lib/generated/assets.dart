@@ -17,10 +17,9 @@ class Assets {
   static const String imagesUpdate = 'assets/images/update.svg';
   static const String localeAm = 'assets/locale/am.json';
   static const String localeEn = 'assets/locale/en.json';
-  static const String localeNn = 'assets/locale/nn.json';
-  static const String localeOm = 'assets/locale/om.json';
-  static const String localeSo = 'assets/locale/so.json';
-  static const String localeTi = 'assets/locale/ti.json';
+  static const String localeEnAU = 'assets/locale/en-AU.json';
+  static const String localeEnCA = 'assets/locale/en-CA.json';
+  static const String localeEnGB = 'assets/locale/en-GB.json';
   static const String splashScreensSplashScreen0 = 'assets/images/splash_screens/splash_screen0.png';
   static const String splashScreensSplashScreen1 = 'assets/images/splash_screens/splash_screen1.png';
   static const String splashScreensSplashScreen2 = 'assets/images/splash_screens/splash_screen2.png';
