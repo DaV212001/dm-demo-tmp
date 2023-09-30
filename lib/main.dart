@@ -19,6 +19,7 @@ void main() async {
   runApp(
     EasyLocalization(
         supportedLocales: [
+          // needed to use these locales because om,ti and, sm where not supported
           Locale('en', 'AU'),
           Locale('en', 'CA'),
           Locale('am'),
@@ -39,7 +40,6 @@ class DigitalMerkato extends StatefulWidget {
 class _DigitalMerkatoState extends State<DigitalMerkato> {
   @override
   Widget build(BuildContext context) {
-    // context.setLocale(Locale('en'));
     return MaterialApp(
         localizationsDelegates: [
           GlobalMaterialLocalizations.delegate,
