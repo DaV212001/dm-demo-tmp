@@ -1,11 +1,14 @@
+import 'package:e_commerce/components/error_card.dart';
 import 'package:e_commerce/components/item_card.dart';
+import 'package:e_commerce/components/loading.dart';
 import 'package:e_commerce/models/item.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
+import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 
 class VerticalItemsList extends StatelessWidget {
-  final List<Item> items;
-  const VerticalItemsList({super.key, required this.items});
+  final PagingController<int, Item> pagingController;
+  const VerticalItemsList({super.key, required this.pagingController});
 
   @override
   Widget build(BuildContext context) {
@@ -15,16 +18,32 @@ class VerticalItemsList extends StatelessWidget {
 
     final int crossAxisCount = (screenWidth / desiredItemWidth).floor();
     final double childAspectRatio = desiredItemWidth / desiredItemHeight;
-    return GridView.builder(
+
+    //Later add all the Error cards
+    return PagedGridView<int, Item>(
+      pagingController: pagingController,
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: crossAxisCount,
         childAspectRatio: childAspectRatio,
         mainAxisSpacing: ScreenUtils.isTablet(context) ? 5 : 0,
       ),
-      itemCount: items.length,
-      itemBuilder: (context, index) {
-        return ItemCard(item: items[index]);
-      },
+      builderDelegate: PagedChildBuilderDelegate<Item>(
+        firstPageProgressIndicatorBuilder: (_) => Loading(),
+        newPageProgressIndicatorBuilder: (_) => Loading(),
+        noMoreItemsIndicatorBuilder: (_) => SizedBox.shrink(),
+        // noItemsFoundIndicatorBuilder: (_) => NoItemsFoundIndicator(),
+        firstPageErrorIndicatorBuilder: (_) => ErrorCard(
+          // error: _pagingController.error,
+          refresh: () => pagingController.refresh(),
+        ),
+        // newPageErrorIndicatorBuilder: (_) => NewPageErrorIndicator(
+        //   error: _pagingController.error,
+        //   onTryAgain: () => _pagingController.retryLastFailedRequest(),
+        // ),
+        itemBuilder: (context, item, index) {
+          return ItemCard(item: item);
+        },
+      ),
     );
   }
 }
