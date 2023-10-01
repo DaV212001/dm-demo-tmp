@@ -49,21 +49,21 @@ class _PreLoginUserScreenState extends State<PreLoginUserScreen> {
                    child: Text("Afaan Oromoo"),
                    onPressed: () {
                      setState(() {
-                       context.setLocale(Locale('om'));
+                       context.setLocale(Locale('en', 'GB'));
                      });
                    }),
                TextButton(
                    child: Text("ትግርኛ"),
                    onPressed: () {
                      setState(() {
-                       context.setLocale(Locale('ti'));
+                       context.setLocale(Locale('en', 'AU'));
                      });
                    }),
                TextButton(
                    child: Text("Somali"),
                    onPressed: () {
                      setState(() {
-                       context.setLocale(Locale('nn'));
+                       context.setLocale(Locale('en', 'GB'));
                      });
                    }),
              ],

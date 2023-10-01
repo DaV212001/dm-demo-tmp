@@ -51,7 +51,6 @@ dependencies:
   fast_cached_network_image: ^1.2.0
   easy_localization: ^3.0.3
   custom_radio_grouped_button: ^2.2.1
-  infinite_scroll_pagination: ^4.0.0
 
 dev_dependencies:
   flutter_test:

@@ -8,12 +8,12 @@ class CachedImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return FastCachedImage(
+    return FastCachedImage(//works with webp
       url: url,
       fit: fit,
       fadeInDuration: const Duration(milliseconds: 250),
       errorBuilder: (context, exception, stacktrace) {
-        return Text(stacktrace.toString());
+        return Text('Error loading picture');
       },
       loadingBuilder: (context, progress) {
         return Container(

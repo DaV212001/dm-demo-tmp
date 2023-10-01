@@ -1,6 +1,3 @@
-import 'package:e_commerce/locale/_OmMaterialLocalizationsDelegate.dart';
-import 'package:e_commerce/locale/_SoMaterialLocalizationsDelegate.dart';
-import 'package:e_commerce/locale/_TiMaterialLocalizationsDelegate.dart';
 import 'package:e_commerce/screens/main_layout_screen.dart';
 import 'package:e_commerce/screens/splash/splash_screen.dart';
 import 'package:e_commerce/utils/app_colors.dart';
@@ -22,11 +19,12 @@ void main() async {
   runApp(
     EasyLocalization(
         supportedLocales: [
-          Locale('ti'),
-          Locale('en'),
+          // needed to use these locales because om,ti and, sm where not supported
+          Locale('en', 'AU'),
+          Locale('en', 'CA'),
           Locale('am'),
-          Locale('om'),
-          Locale('so'),
+          Locale('en','GB'),
+          Locale('en'),
         ],
         path: 'assets/locale',
         fallbackLocale: Locale('en'),
@@ -42,15 +40,12 @@ class DigitalMerkato extends StatefulWidget {
 class _DigitalMerkatoState extends State<DigitalMerkato> {
   @override
   Widget build(BuildContext context) {
-    // context.setLocale(Locale('en'));
     return MaterialApp(
         localizationsDelegates: [
           GlobalMaterialLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
           GlobalWidgetsLocalizations.delegate,
           ...context.localizationDelegates,
-          OmMaterialLocalizations.delegate,
-          TiMaterialLocalizations.delegate,
-          SoMaterialLocalizations.delegate,
         ],
         supportedLocales: context.supportedLocales,
         locale: context.locale,
