@@ -110,5 +110,16 @@
   "please_select_an_address": "Mee teessoo filadhu",
   "enter_phone_number": "Lakkoofsa bilbila keessanii galchaa",
   "payment_instructions": "Qajeelfama Kaffaltii\n",
-  "payment_method": "Mala Kaffaltii"
+  "payment_method": "Mala Kaffaltii",
+  "500_title": "Dogoggora Sarvarii Keessaa",
+  "500_body": "Dogoggorri sarvarii keessoo uumame.",
+  "503_title": "Tajaajilli Hin Argamu",
+  "503_body": "Sarvarichi yeroodhaaf hin argamu.",
+  "404_title": "Hin Argamne",
+  "404_body": "Qabeenyi gaafatame hin argamne.",
+  "empty_cart_title": "Meeshaalee Gaarii Keessa Jiran Miti",
+  "empty_cart_body": "Meeshaalee gara gaarii keessanitti hin daballe.",
+  "empty_item_list_title": "Meeshaalee Asitti Argaman Miti",
+  "empty_item_list_body": "Meeshaalee gosa kana keessa jiran hin qabnu."
+
 }

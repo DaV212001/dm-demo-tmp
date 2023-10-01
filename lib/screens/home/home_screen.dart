@@ -53,6 +53,7 @@ class _HomeScreenState extends State<HomeScreen> {
           if (snapshot.hasError) {
             return Center(
                 child: ErrorCard(
+                  errorType: snapshot.error.toString(),
                   refresh: () {
                     setState(() {
                       _future = fetchData();

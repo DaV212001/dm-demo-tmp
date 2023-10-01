@@ -55,6 +55,7 @@ class _ItemScreenState extends State<ItemScreen> {
           if (snapshot.hasError) {
             return Center(
                 child: ErrorCard(
+                  errorType: snapshot.error.toString(),
                   refresh: () {
                     setState(() {
                       item = fetchData();

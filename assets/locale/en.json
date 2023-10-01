@@ -110,5 +110,15 @@
   "please_select_an_address": "Please select an address",
   "enter_phone_number": "Please enter your phone number",
   "payment_instructions": "Payment Instructions\n",
-  "payment_method": "Payment Method"
+  "payment_method": "Payment Method",
+  "500_title":  "Internal Server Error",
+  "500_body":  "An internal server error occurred.",
+  "503_title":  "Service Unavailable",
+  "503_body":  "The server is temporarily unavailable.",
+  "404_title":  "Not Found",
+  "404_body":  "The requested resource was not found.",
+  "empty_cart_title":  "Not Items In Cart",
+  "empty_cart_body":  "You have not added items to your cart.",
+  "empty_item_list_title":  "Not Items Found here",
+  "empty_item_list_body":  "We don't have items in this category."
 }

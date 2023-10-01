@@ -110,5 +110,15 @@
   "please_select_an_address": "Fadlan door ciwaan",
   "enter_phone_number": "Fadlan geli lambarkaaga taleefanka",
   "payment_instructions": "Tilmaamaha Lacag-bixinta\n",
-  "payment_method": "Qaabka mushaar-bixinta"
+  "payment_method": "Qaabka mushaar-bixinta",
+  "500_title": "Khaladka Server-ka Gudaha",
+  "500_body": "Khalad serfarka gudaha ah ayaa dhacay",
+  "503_title": "Adeeg lama heli karo",
+  "503_body": "Seerfarku si ku meel gaar ah looma hayo",
+  "404_title": "Lama helin",
+  "404_body": "Ilaha la codsaday lama helin",
+  "empty_cart_title": "Maaha Alaabaha Gaadhiga ku jira",
+  "empty_cart_body": "Alaabo kuma darin gaadhigaaga.",
+  "empty_item_list_title": "Waxyaabo aan halkan laga helin",
+  "empty_item_list_body": "Ma hayno alaab qaybtan."
 }

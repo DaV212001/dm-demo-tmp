@@ -263,7 +263,7 @@ class ItemService {
       }).toList();
       return listOfItems;
     } else {
-      throw Exception('Failed to load data');
+      throw Exception(response.statusCode.toString());
     }
   }
 }

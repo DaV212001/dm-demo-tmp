@@ -110,5 +110,15 @@
   "please_select_an_address": "በጃኹም ኣድራሻ ምረጹ",
   "enter_phone_number": "ቁጽሪ ተሌፎንኩም ኣእትዉ",
   "payment_instructions": "መምርሒ ክፍሊት\n",
-  "payment_method": "ኣገባብ ክፍሊት"
+  "payment_method": "ኣገባብ ክፍሊት",
+  "500_title": "ውሽጣዊ ኣገልጋሊ ጌጋ",
+  "500_body": "ውሽጣዊ ናይ ኣገልጋሊ ጌጋ ኣጋጢሙ።",
+  "503_title": "ኣገልግሎት ኣይርከብን።",
+  "503_body": "እቲ ሰርቨር ንግዚኡ ኣይርከብን እዩ።",
+  "404_title": "ኣይተረኽበን።",
+  "404_body": "እቲ ዝተሓተተ ጸጋ ኣይተረኽበን።",
+  "empty_cart_title": "ኣብ ሳጹን ዝርከቡ ኣቑሑት ኣይኮኑን።",
+  "empty_cart_body": "ኣብ ሳጹንካ ነገራት ኣይወሰኽካን።",
+  "empty_item_list_title": "ኣብዚ ዝተረኸቡ ኣቑሑት ኣይኮኑን።",
+  "empty_item_list_body": "ኣብዚ ምድብ ዝኣትዉ ነገራት የብልናን።"
 }

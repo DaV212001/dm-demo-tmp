@@ -33,8 +33,8 @@ class VerticalItemsList extends StatelessWidget {
         noMoreItemsIndicatorBuilder: (_) => SizedBox.shrink(),
         // noItemsFoundIndicatorBuilder: (_) => NoItemsFoundIndicator(),
         firstPageErrorIndicatorBuilder: (_) => ErrorCard(
-          // error: _pagingController.error,
           refresh: () => pagingController.refresh(),
+          errorType: pagingController.error.toString(),
         ),
         // newPageErrorIndicatorBuilder: (_) => NewPageErrorIndicator(
         //   error: _pagingController.error,

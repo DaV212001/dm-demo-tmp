@@ -71,23 +71,7 @@ class _CartScreenState extends State<CartScreen> {
                     ],
                   ),
                 ),
-                body: ListView.builder(
-                  itemCount: Cart.items.length,
-                  itemBuilder: (context, index) {
-                    return Padding(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 5, vertical: 5),
-                      child: CartCard(
-                        itemIndex: index,
-                        refresh: (int x) {
-                          setState(() {
-                            _future = getCartItems();
-                          });
-                        },
-                      ),
-                    );
-                  },
-                ),
+                body: buildBody(),
                 bottomNavigationBar: Visibility(
                     visible: Cart.items.isNotEmpty,
                     child: BottomCostBar(
@@ -125,6 +109,7 @@ class _CartScreenState extends State<CartScreen> {
             return Loading();
           }
           return Center(child: ErrorCard(
+            errorType: snapshot.error.toString(),
             refresh: () {
               setState(() {
                 getCartItems();
@@ -133,5 +118,28 @@ class _CartScreenState extends State<CartScreen> {
             },
           ));
         });
+  }
+
+  Widget buildBody(){
+    if (Cart.items.length == 0){
+      return ErrorCard(errorType: "empty_Cart");
+    }
+    return ListView.builder(
+      itemCount: Cart.items.length,
+      itemBuilder: (context, index) {
+        return Padding(
+          padding: const EdgeInsets.symmetric(
+              horizontal: 5, vertical: 5),
+          child: CartCard(
+            itemIndex: index,
+            refresh: (int x) {
+              setState(() {
+                _future = getCartItems();
+              });
+            },
+          ),
+        );
+      },
+    );
   }
 }
