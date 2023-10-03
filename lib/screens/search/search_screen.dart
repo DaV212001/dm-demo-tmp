@@ -38,7 +38,6 @@ class _SearchScreenState extends State<SearchScreen> {
       final data = await service.fetchItemBySearch(query,pageKey);
       return data;
     } catch (error) {
-      print('Error: $error');
       rethrow;
     }
   }

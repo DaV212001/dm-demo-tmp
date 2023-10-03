@@ -18,7 +18,6 @@ class UserService {
         body: json.encode(user.toJson())
     );
     print("new====res.body====${response.body}====res.body====new");
-    var r = json.decode(response.body);
     return response;
   }
 
@@ -43,7 +42,7 @@ class UserService {
       print("4==user==${user}");
       return user;
     } else {
-      throw Exception('Failed to fetch user data');
+      throw Exception(response.statusCode.toString());
     }
   }
 
@@ -95,6 +94,7 @@ class UserService {
     final sharedPreferences =
     await SharedPreferences.getInstance();
     String? access_token = sharedPreferences.getString('access_token');
+    print("token ============================= $access_token");
     return access_token != null;
   }
 

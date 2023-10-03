@@ -91,17 +91,19 @@ class _CartScreenState extends State<CartScreen> {
                               MaterialPageRoute(
                                   builder: (context) => const OrderPage()));
                         }
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text("login_before_checking_out".tr()),
-                          ),
-                        );
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => const LoginScreen(),
-                          ),
-                        );
+                        else {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text("login_before_checking_out".tr()),
+                            ),
+                          );
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const LoginScreen(),
+                            ),
+                          );
+                        }
                       },
                     )));
           }
@@ -122,7 +124,7 @@ class _CartScreenState extends State<CartScreen> {
 
   Widget buildBody(){
     if (Cart.items.length == 0){
-      return ErrorCard(errorType: "empty_Cart");
+      return Center(child: ErrorCard(errorType: "empty_cart"));
     }
     return ListView.builder(
       itemCount: Cart.items.length,

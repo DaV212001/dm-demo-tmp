@@ -19,7 +19,6 @@ class VerticalItemsList extends StatelessWidget {
     final int crossAxisCount = (screenWidth / desiredItemWidth).floor();
     final double childAspectRatio = desiredItemWidth / desiredItemHeight;
 
-    //Later add all the Error cards
     return PagedGridView<int, Item>(
       pagingController: pagingController,
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
@@ -31,7 +30,7 @@ class VerticalItemsList extends StatelessWidget {
         firstPageProgressIndicatorBuilder: (_) => Loading(),
         newPageProgressIndicatorBuilder: (_) => Loading(),
         noMoreItemsIndicatorBuilder: (_) => SizedBox.shrink(),
-        // noItemsFoundIndicatorBuilder: (_) => NoItemsFoundIndicator(),
+        noItemsFoundIndicatorBuilder: (_) => ErrorCard(errorType: "empty_list"),
         firstPageErrorIndicatorBuilder: (_) => ErrorCard(
           refresh: () => pagingController.refresh(),
           errorType: pagingController.error.toString(),

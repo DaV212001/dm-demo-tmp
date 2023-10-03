@@ -1,6 +1,7 @@
 import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/models/error_data.dart';
 import 'package:e_commerce/utils/app_colors.dart';
+import 'package:e_commerce/utils/error_util.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
@@ -12,13 +13,12 @@ class ErrorCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    print(errorType);
-    ErrorData error = ErrorData.getErrorType(errorType);
+    ErrorData error = ErrorUtil.getErrorType(errorType);
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         SvgPicture.asset(
-          error.title,
+          error.image,
           width: 300,
           height: 300,
         ),
@@ -49,7 +49,7 @@ class ErrorCard extends StatelessWidget {
     );
   }
   Widget buildButton(String? text){
-    if (text == null) {
+    if (text == null || refresh == null) {
       return SizedBox.shrink();
     }
     return Button(
