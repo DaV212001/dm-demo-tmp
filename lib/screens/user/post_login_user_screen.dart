@@ -61,6 +61,7 @@ class _PostLoginUserScreenState extends State<PostLoginUserScreen> {
             if (snapshot.hasError) {
               return Center(
                   child: ErrorCard(
+                    errorType: snapshot.error.toString(),
                     refresh: () {
                       setState(() {
                         user = fetchUser();

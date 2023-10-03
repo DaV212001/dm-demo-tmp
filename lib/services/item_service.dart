@@ -7,93 +7,112 @@ import 'package:e_commerce/models/item_variation.dart';
 import 'package:e_commerce/models/measurement.dart';
 import 'package:e_commerce/models/review.dart';
 import 'package:e_commerce/models/user.dart';
+import 'package:e_commerce/utils/error_util.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 
 class ItemService {
-  Future<List<Item>> fetchItemsForSubcategory(String subcategory) async {
-    final response = await http
-        .get(Uri.parse('https://dummyjson.com/products/category/$subcategory'));
+  Future<List<Item>> fetchItemsForSubcategory(
+      String subcategory, int pageKey) async {
+    try {
+      await ErrorUtil.checkConnection();
+      final response = await http.get(
+          Uri.parse('https://dummyjson.com/products/category/$subcategory'));
 
-    if (response.statusCode == 200) {
-      final Map<String, dynamic> jsonData = json.decode(response.body);
-      final List<dynamic> products = jsonData["products"];
-      final List<Item> listOfItems = products.map((item) {
-        return Item(
-          id: item["id"],
-          name: item["title"],
-          price: item["price"].toDouble(),
-          rating: item["rating"].toDouble(),
-          thumbnailUrl: item["thumbnail"],
-        );
-      }).toList();
-      return listOfItems;
-    } else {
-      throw Exception('Failed to load data');
+      if (response.statusCode == 200) {
+        final Map<String, dynamic> jsonData = json.decode(response.body);
+        final List<dynamic> products = jsonData["products"];
+        final List<Item> listOfItems = products.map((item) {
+          return Item(
+            id: item["id"],
+            name: item["title"],
+            price: item["price"].toDouble(),
+            rating: item["rating"].toDouble(),
+            thumbnailUrl: item["thumbnail"],
+          );
+        }).toList();
+        return listOfItems;
+      } else {
+        throw Exception(response.statusCode.toString());
+      }
+    } catch(error) {
+      rethrow;
     }
   }
 
   Future<List<Item>> fetchItemsWithBestDeals() async {
-    final response =
-        await http.get(Uri.parse('https://dummyjson.com/products/?limit=16'));
+    try {
+      await ErrorUtil.checkConnection();
+      final response =
+          await http.get(Uri.parse('https://dummyjson.com/products/?limit=16'));
 
-    if (response.statusCode == 200) {
-      final Map<String, dynamic> jsonData = json.decode(response.body);
-      final List<dynamic> products = jsonData["products"];
-      final List<Item> listOfItems = products.map((item) {
-        return Item(
-          id: item["id"],
-          name: item["title"],
-          price: item["price"].toDouble(),
-          rating: item["rating"].toDouble(),
-          thumbnailUrl: item["thumbnail"],
-        );
-      }).toList();
-      return listOfItems;
-    } else {
-      throw Exception('Failed to load data');
+      if (response.statusCode == 200) {
+        final Map<String, dynamic> jsonData = json.decode(response.body);
+        final List<dynamic> products = jsonData["products"];
+        final List<Item> listOfItems = products.map((item) {
+          return Item(
+            id: item["id"],
+            name: item["title"],
+            price: item["price"].toDouble(),
+            rating: item["rating"].toDouble(),
+            thumbnailUrl: item["thumbnail"],
+          );
+        }).toList();
+        return listOfItems;
+      } else {
+        throw Exception(response.statusCode.toString());
+      }
+    } catch (error) {
+      rethrow;
     }
   }
 
   Future<List<Item>> fetchSimilarItems() async {
-    final response =
-        await http.get(Uri.parse('https://dummyjson.com/products/?limit=5'));
+    try {
+      await ErrorUtil.checkConnection();
+      final response =
+          await http.get(Uri.parse('https://dummyjson.com/products/?limit=5'));
 
-    if (response.statusCode == 200) {
-      final Map<String, dynamic> jsonData = json.decode(response.body);
-      final List<dynamic> products = jsonData["products"];
-      final List<Item> listOfItems = products.map((item) {
-        return Item(
-          id: item["id"],
-          name: item["title"],
-          thumbnailUrl: item["thumbnail"],
-          price: item["price"].toDouble(),
-          rating: item["rating"].toDouble(),
-        );
-      }).toList();
-      return listOfItems;
-    } else {
-      throw Exception('Failed to load data');
+      if (response.statusCode == 200) {
+        final Map<String, dynamic> jsonData = json.decode(response.body);
+        final List<dynamic> products = jsonData["products"];
+        final List<Item> listOfItems = products.map((item) {
+          return Item(
+            id: item["id"],
+            name: item["title"],
+            thumbnailUrl: item["thumbnail"],
+            price: item["price"].toDouble(),
+            rating: item["rating"].toDouble(),
+          );
+        }).toList();
+        return listOfItems;
+      } else {
+        throw Exception(response.statusCode.toString());
+      }
+    } catch (error) {
+      rethrow;
     }
   }
 
   Future<Item> fetchItemById(int id) async {
-    //Later replace fake data
-    print("started fetching item by Id");
-    final response =
-        await http.get(Uri.parse('https://dummyjson.com/products/$id'));
+    try {
+      await ErrorUtil.checkConnection();
+      //Later replace fake data
+      print("started fetching item by Id");
+      final response =
+          await http.get(Uri.parse('https://dummyjson.com/products/$id'));
 
-    print("got response");
-    if (response.statusCode == 200) {
-      print("got 200 response");
-      final dynamic jsonData = json.decode(response.body);
-      final List<dynamic> dynamicImages = jsonData["images"];
+      print("got response");
+      if (response.statusCode == 200) {
+        print("got 200 response");
+        final dynamic jsonData = json.decode(response.body);
+        final List<dynamic> dynamicImages = jsonData["images"];
 
-      final List<String> images = dynamicImages.map((dynamic image) {
-        return image.toString();
-      }).toList();
+        final List<String> images = dynamicImages.map((dynamic image) {
+          return image.toString();
+        }).toList();
 
-      final Item itemData = Item(
+        final Item itemData = Item(
           id: jsonData["id"],
           name: jsonData["title"],
           thumbnailUrl: jsonData["thumbnail"],
@@ -233,33 +252,40 @@ class ItemService {
             ),
           ],
           similarProducts: await fetchSimilarItems(),
-      );
-      return itemData;
-    } else {
-      throw Exception('Failed to load data');
+        );
+        return itemData;
+      } else {
+        throw Exception(response.statusCode.toString());
+      }
+    } catch (error) {
+      rethrow;
     }
   }
 
-  Future<List<Item>> fetchItemBySearch(String query) async {
-    print("we are here we are here");
-    final response =
-        await http.get(Uri.parse('https://dummyjson.com/products/?limit=5'));
-    print("data fetched");
-    if (response.statusCode == 200) {
-      final Map<String, dynamic> jsonData = json.decode(response.body);
-      final List<dynamic> products = jsonData["products"];
-      final List<Item> listOfItems = products.map((item) {
-        return Item(
-          id: item["id"],
-          name: item["title"],
-          thumbnailUrl: item["thumbnail"],
-          price: item["price"].toDouble(),
-          rating: item["rating"].toDouble(),
-        );
-      }).toList();
-      return listOfItems;
-    } else {
-      throw Exception('Failed to load data');
+  Future<List<Item>> fetchItemBySearch(String query, int pageKey) async {
+    try {
+      await ErrorUtil.checkConnection();
+      final response = await http
+          .get(Uri.parse('https://dummyjson.com/products/search?q=$query'));
+      print("data fetched");
+      if (response.statusCode == 200) {
+        final Map<String, dynamic> jsonData = json.decode(response.body);
+        final List<dynamic> products = jsonData["products"];
+        final List<Item> listOfItems = products.map((item) {
+          return Item(
+            id: item["id"],
+            name: item["title"],
+            thumbnailUrl: item["thumbnail"],
+            price: item["price"].toDouble(),
+            rating: item["rating"].toDouble(),
+          );
+        }).toList();
+        return listOfItems;
+      } else {
+        throw Exception(response.statusCode.toString());
+      }
+    } catch (error) {
+      rethrow;
     }
   }
 }

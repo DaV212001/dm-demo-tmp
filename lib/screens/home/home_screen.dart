@@ -10,6 +10,7 @@ import 'package:e_commerce/services/category_service.dart';
 import 'package:e_commerce/services/item_service.dart';
 import 'package:e_commerce/utils/update_manager.dart';
 import 'package:flutter/material.dart';
+
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -34,10 +35,8 @@ class _HomeScreenState extends State<HomeScreen> {
       final categoryService = CategoryService();
       final itemData = await itemService.fetchItemsWithBestDeals();
       final categoryData = await categoryService.fetchCategories();
-      print("data fetched");
       return [itemData, categoryData];
     } catch (error) {
-      print('Error: $error');
       rethrow;
     }
   }
@@ -53,12 +52,13 @@ class _HomeScreenState extends State<HomeScreen> {
           if (snapshot.hasError) {
             return Center(
                 child: ErrorCard(
-                  refresh: () {
-                    setState(() {
-                      _future = fetchData();
-                    });
-                  },
-                ));
+              errorType: snapshot.error.toString(),
+              refresh: () {
+                setState(() {
+                  _future = fetchData();
+                });
+              },
+            ));
           }
           return buildHomePage(snapshot.data[0] as List<Item>,
               snapshot.data[1] as List<Category>);
@@ -67,12 +67,22 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget buildHomePage(List<Item> bestDealItems, List<Category> categories) {
     return Scaffold(
-      appBar: const MainAppBar(hasBackButton: false,),
-      body: SingleChildScrollView(child: Column(children: [
-        const AdsCarousel(),
-        BestDeals(items: bestDealItems,),
-        ThreeCategories(categories: categories,),
-      ],),),
+      appBar: const MainAppBar(
+        hasBackButton: false,
+      ),
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            const AdsCarousel(),
+            BestDeals(
+              items: bestDealItems,
+            ),
+            ThreeCategories(
+              categories: categories,
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

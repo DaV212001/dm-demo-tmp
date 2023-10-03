@@ -1,10 +1,9 @@
-import 'package:e_commerce/components/error_card.dart';
-import 'package:e_commerce/components/loading.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/components/vertical_items_list.dart';
 import 'package:e_commerce/models/item.dart';
 import 'package:e_commerce/services/item_service.dart';
 import 'package:flutter/material.dart';
+import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 
 class SearchScreen extends StatefulWidget {
   const SearchScreen({Key? key}) : super(key: key);
@@ -14,22 +13,33 @@ class SearchScreen extends StatefulWidget {
 }
 
 class _SearchScreenState extends State<SearchScreen> {
-  List<Item> searchResults = [];
-  bool isLoading = false;
-  bool hasError = false;
+  final PagingController<int, Item> _pagingController =
+      PagingController(firstPageKey: 1);
   late FocusNode _searchFieldFocusNode;
+  late String currentQuery = '';
 
   @override
   void initState() {
+    _pagingController.addPageRequestListener((pageKey) {
+      fetchData(currentQuery, pageKey).then((data) {
+        _pagingController.appendPage(data, pageKey + 1);
+      }).catchError((error) {
+        _pagingController.error = error;
+      });
+    });
     super.initState();
     _searchFieldFocusNode = FocusNode();
     _searchFieldFocusNode.requestFocus();
   }
 
-  @override
-  void dispose() {
-    _searchFieldFocusNode.dispose();
-    super.dispose();
+  Future<List<Item>> fetchData(String query, int pageKey) async {
+    try {
+      final service = ItemService();
+      final data = await service.fetchItemBySearch(query,pageKey);
+      return data;
+    } catch (error) {
+      rethrow;
+    }
   }
 
   @override
@@ -40,50 +50,20 @@ class _SearchScreenState extends State<SearchScreen> {
         onSearchQueryChange: onChange,
         focusNode: _searchFieldFocusNode,
       ),
-      body:buildItemList(),
+      body: VerticalItemsList(pagingController: _pagingController),
     );
-  }
-
-  Widget buildItemList(){
-    if(isLoading){
-      return Loading();
-    }
-    if(hasError){
-      return SingleChildScrollView(
-        child: Center(
-            child: ErrorCard(
-              refresh: () {
-                setState(() {
-                  searchResults = [];
-                });
-              },
-            )),
-      );
-    }
-    return VerticalItemsList(
-      items: searchResults,
-    );
-
   }
 
   void onChange(String query) {
-    ItemService service = ItemService();
-    setState(() {
-      hasError = false;
-      isLoading = true;
-    });
-
-    service.fetchItemBySearch(query).then((results) {
-      setState(() {
-        searchResults = results;
-        isLoading = false;
-      });
-    }).catchError((error) {
-      setState(() {
-        hasError = true;
-        isLoading = false;
-      });
-    });
+    if (currentQuery != query) {
+      _pagingController.refresh();
+      currentQuery = query;
+    }
   }
 
+  @override
+  void dispose() {
+    _searchFieldFocusNode.dispose();
+    super.dispose();
+  }
 }

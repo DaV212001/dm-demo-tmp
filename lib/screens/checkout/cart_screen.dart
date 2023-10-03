@@ -71,23 +71,7 @@ class _CartScreenState extends State<CartScreen> {
                     ],
                   ),
                 ),
-                body: ListView.builder(
-                  itemCount: Cart.items.length,
-                  itemBuilder: (context, index) {
-                    return Padding(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 5, vertical: 5),
-                      child: CartCard(
-                        itemIndex: index,
-                        refresh: (int x) {
-                          setState(() {
-                            _future = getCartItems();
-                          });
-                        },
-                      ),
-                    );
-                  },
-                ),
+                body: buildBody(),
                 bottomNavigationBar: Visibility(
                     visible: Cart.items.isNotEmpty,
                     child: BottomCostBar(
@@ -107,17 +91,19 @@ class _CartScreenState extends State<CartScreen> {
                               MaterialPageRoute(
                                   builder: (context) => const OrderPage()));
                         }
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(
-                            content: Text("login_before_checking_out".tr()),
-                          ),
-                        );
-                        Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => const LoginScreen(),
-                          ),
-                        );
+                        else {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text("login_before_checking_out".tr()),
+                            ),
+                          );
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => const LoginScreen(),
+                            ),
+                          );
+                        }
                       },
                     )));
           }
@@ -125,6 +111,7 @@ class _CartScreenState extends State<CartScreen> {
             return Loading();
           }
           return Center(child: ErrorCard(
+            errorType: snapshot.error.toString(),
             refresh: () {
               setState(() {
                 getCartItems();
@@ -133,5 +120,28 @@ class _CartScreenState extends State<CartScreen> {
             },
           ));
         });
+  }
+
+  Widget buildBody(){
+    if (Cart.items.length == 0){
+      return Center(child: ErrorCard(errorType: "empty_cart"));
+    }
+    return ListView.builder(
+      itemCount: Cart.items.length,
+      itemBuilder: (context, index) {
+        return Padding(
+          padding: const EdgeInsets.symmetric(
+              horizontal: 5, vertical: 5),
+          child: CartCard(
+            itemIndex: index,
+            refresh: (int x) {
+              setState(() {
+                _future = getCartItems();
+              });
+            },
+          ),
+        );
+      },
+    );
   }
 }
