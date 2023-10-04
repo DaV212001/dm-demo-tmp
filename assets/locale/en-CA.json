@@ -134,5 +134,9 @@
   "change_language": "Beddel luqadda",
   "change_profile": "Beddel Xogta",
   "about": "Ku saabsan",
-  "delete_account": "Tirtir akoonkaaga"
+  "delete_account": "Tirtir akoonkaaga",
+  "notifications": "Ogeysiisyada",
+  "mark_all_as_read": "Ku calaamadee dhammaan sida loo akhriyay",
+  "read": "Akhriso",
+  "delete": "Tirtir"
 }

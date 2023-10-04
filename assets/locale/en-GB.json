@@ -134,5 +134,9 @@
   "change_language": "Afaan Jijjiirraa",
   "change_profile": "Profaayilii Jijjiirraa",
   "about": "Waa'ee",
-  "delete_account": "Akkaawuntii keessan haqi"
+  "delete_account": "Akkaawuntii keessan haqi",
+  "notifications": "Beeksisa",
+  "mark_all_as_read": "Hundaa akka dubbifameetti mallatteessi",
+  "read": "Dubbisuu",
+  "delete": "Haquu"
 }

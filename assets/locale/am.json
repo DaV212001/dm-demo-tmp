@@ -134,5 +134,9 @@
   "change_language": "ቋንቋ ቀይር",
   "change_profile": "መገለጫ ቀይር",
   "about": "ስለ",
-  "delete_account": "መለያህን ሰርዝ"
+  "delete_account": "መለያህን ሰርዝ",
+  "notifications": "ማሳወቂያዎች",
+  "mark_all_as_read": "ሁሉንም እንደተነበቡ ምልክት ያድርጉበት",
+  "read": "አንብብ",
+  "delete": "ሰርዝ"
 }

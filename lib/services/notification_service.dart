@@ -39,4 +39,8 @@ class NotificationService {
   void markAllNotificationAsRead() async {}
 
   void markNotificationAsRead(String id) async {}
+
+  Future<int> getNumberOfUnreadNotification() async {
+    return 5;
+  }
 }

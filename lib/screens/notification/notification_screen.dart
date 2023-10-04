@@ -3,6 +3,7 @@ import 'package:e_commerce/components/notification/notification_card.dart';
 import 'package:e_commerce/models/notification_data.dart';
 import 'package:e_commerce/services/notification_service.dart';
 import 'package:e_commerce/utils/app_colors.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
@@ -25,7 +26,6 @@ class _NotificationScreenState extends State<NotificationScreen> {
       final data = await service.fetchNotifications(pageKey);
       return data;
     } catch (error) {
-      print('Error: $error');
       rethrow;
     }
   }
@@ -46,14 +46,14 @@ class _NotificationScreenState extends State<NotificationScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: MainAppBar(
-          title: "Notifications",
+          title: "notifications".tr(),
           hasSearchField: false,
           hasMainIcons: false,
           specialAction: [
             TextButton(onPressed: (){
                 markAllNotificationAsRead();
                 _pagingController.refresh();
-            }, child: Text("Mark all as read", style: TextStyle(color: AppColors.primary),))
+            }, child: Text("mark_all_as_read".tr(), style: TextStyle(color: AppColors.primary),))
           ],
         ),
         body: PagedListView(
@@ -84,7 +84,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                   backgroundColor: AppColors.primary,
                   foregroundColor: Colors.white,
                   icon: Icons.mark_email_read_outlined,
-                  label: 'Read',
+                  label: 'read'.tr(),
                 ),
           SlidableAction(
             onPressed: (context) {
@@ -96,7 +96,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
             backgroundColor: AppColors.danger,
             foregroundColor: Colors.white,
             icon: Icons.delete,
-            label: 'Delete',
+            label: 'delete'.tr(),
           ),
         ],
       ),

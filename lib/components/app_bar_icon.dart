@@ -4,16 +4,19 @@ import 'package:flutter/material.dart';
 class AppBarIcon extends StatelessWidget {
   final Icon icon;
   final int number;
-  const AppBarIcon({super.key, required this.icon, required this.number});
+  final Function() onPress;
+
+  const AppBarIcon(
+      {super.key,
+      required this.icon,
+      required this.number,
+      required this.onPress});
 
   @override
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        IconButton(
-            onPressed: () {},
-            icon:icon
-        ),
+        IconButton(onPressed: onPress, icon: icon),
         Visibility(
           visible: number != 0,
           child: Positioned(
@@ -30,8 +33,7 @@ class AppBarIcon extends StatelessWidget {
                 style: const TextStyle(
                     color: Colors.white,
                     fontWeight: FontWeight.bold,
-                    fontSize: 13
-                ),
+                    fontSize: 13),
               ),
             ),
           ),
@@ -40,5 +42,3 @@ class AppBarIcon extends StatelessWidget {
     );
   }
 }
-
-

@@ -3,7 +3,10 @@ import 'dart:async';
 import 'package:e_commerce/components/app_bar_icon.dart';
 import 'package:e_commerce/components/app_bar_search_bar.dart';
 import 'package:e_commerce/models/cart.dart';
+import 'package:e_commerce/screens/main_layout_screen.dart';
+import 'package:e_commerce/screens/notification/notification_screen.dart';
 import 'package:e_commerce/screens/search/search_screen.dart';
+import 'package:e_commerce/services/notification_service.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 
@@ -38,23 +41,27 @@ class MainAppBar extends StatefulWidget implements PreferredSizeWidget {
 }
 
 class _MainAppBarState extends State<MainAppBar> {
-  var num = 0;
+  var cartNum = 0;
+  var notificationNum = 0;
   late Timer timer;
 
   void getCartItemCounts() async {
     //Later find a better way
-    timer = Timer.periodic(const Duration(milliseconds: 500), (timer) {
+    timer = Timer.periodic(const Duration(milliseconds: 1000), (timer) async {
       if (!mounted) {
         timer.cancel();
         // Stop the timer if the widget is not mounted
         return;
       }
+      NotificationService service = NotificationService();
+      int newNotificationNum = await service.getNumberOfUnreadNotification();
       Cart.updateItemCount();
-      if(num == Cart.num){
+      if(cartNum == Cart.num && notificationNum == newNotificationNum){
         return;
       }
       setState(() {
-        num = Cart.num;
+        cartNum = Cart.num;
+        notificationNum = newNotificationNum;
       });
     });
   }
@@ -135,14 +142,21 @@ class _MainAppBarState extends State<MainAppBar> {
   List<Widget>? buildActionsList() {
     if (widget.specialAction == null && widget.hasMainIcons) {
       return [
-        const AppBarIcon(
-          //Later use actual numbers
+        AppBarIcon(
           icon: Icon(
             Icons.notifications_none_outlined,
             color: Colors.black,
             size: 35,
           ),
-          number: 0,
+          number: notificationNum,
+          onPress: (){
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => const NotificationScreen(),
+              ),
+            );
+          },
         ),
         AppBarIcon(
           icon: const Icon(
@@ -150,7 +164,18 @@ class _MainAppBarState extends State<MainAppBar> {
             color: Colors.black,
             size: 35,
           ),
-          number: num,
+          number: cartNum,
+          onPress: (){
+            Navigator.pushAndRemoveUntil(
+              context,
+              MaterialPageRoute(
+                  builder: (context) => const MainLayoutScreen(
+                    selectedIndex: 2,
+                  )),
+                  (route) =>
+              false,
+            );
+          },
         ),
         const SizedBox(width: 10),
       ];

@@ -134,5 +134,9 @@
   "change_language": "ቋንቋ ምቕያር",
   "change_profile": "ፕሮፋይል ምቕያር",
   "about": "ብዝዕባ",
-  "delete_account": "ኣካውንትካ ደምስስ"
+  "delete_account": "ኣካውንትካ ደምስስ",
+  "notifications": "መፍለጢታት",
+  "mark_all_as_read": "ንኹሉ ከምቲ ዝተነበበ ምልክት ግበር",
+  "read": "ኣንብብ",
+  "delete": "ምድምሳስ"
 }
