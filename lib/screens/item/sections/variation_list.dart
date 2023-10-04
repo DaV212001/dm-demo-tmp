@@ -1,8 +1,8 @@
 import 'package:e_commerce/components/header.dart';
+import 'package:e_commerce/components/item/variation_card.dart';
 import 'package:e_commerce/models/item_type.dart';
 import 'package:e_commerce/models/item_variation.dart';
-import 'package:e_commerce/models/measurement.dart';
-import 'package:e_commerce/components/item/variation_radio_group.dart';
+import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
@@ -22,70 +22,53 @@ class VariationList extends StatefulWidget {
 }
 
 class _VariationListState extends State<VariationList> {
-  late List<List<Measurement>> uniqueMeasurementsLists;
-  List<Measurement> selectedMeasurements = [];
+  int? selectedButton;
 
   @override
   void initState() {
+    selectedButton = 0;
     super.initState();
-    final int maxLength = widget.itemType.variationFields.length;
-    uniqueMeasurementsLists = List.generate(maxLength, (_) => []);
-
-    for (var itemVariation in widget.itemVariations) {
-      for (int i = 0; i < itemVariation.measurements.length; i++) {
-        Measurement measurement = itemVariation.measurements[i];
-        if (!uniqueMeasurementsLists[i].contains(measurement)) {
-          uniqueMeasurementsLists[i].add(measurement);
-        }
-      }
-    }
-    selectedMeasurements.addAll(widget.itemVariations[0].measurements);
   }
 
   @override
   Widget build(BuildContext context) {
+
+    final double desiredItemWidth = ScreenUtils.isTablet(context) ? 170 : 200;
+    final double desiredItemHeight = ScreenUtils.isTablet(context) ? 120 : 100;
+    final double childAspectRatio = desiredItemHeight / desiredItemWidth;
+    final double mainAxisSpacing = ScreenUtils.isTablet(context) ? 5 : 0;
+
     return Column(
       children: [
         Header(title: "product_variation".tr(), showMore: false),
-        ListView.builder(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            itemCount: widget.itemType.variationFields.length,
-            itemBuilder: (BuildContext context, int index) {
-              return Padding(
-                padding: const EdgeInsets.only(bottom: 10),
-                child: VariationRadioGroup(
-                  variationField: widget.itemType.variationFields[index],
-                  values: uniqueMeasurementsLists[index],
-                  onChanged: (Measurement measurement) {
-                    selectedMeasurements[index] = measurement;
-                    widget.onChanged(getSelectedIndex());
+        SizedBox(
+          width: double.infinity,
+          height: desiredItemHeight * 2 + mainAxisSpacing * 4,
+          child: GridView.builder(
+              scrollDirection: Axis.horizontal,
+              shrinkWrap: true,
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                childAspectRatio:  childAspectRatio,
+                crossAxisCount: 2,
+                mainAxisSpacing: mainAxisSpacing,
+              ),
+              itemCount: widget.itemVariations.length,
+              itemBuilder: (context, index) {
+                return GestureDetector(
+                  onTap: () {
+                    setState(() {
+                      selectedButton = index;
+                    });
                   },
-                ),
-              );
-            }),
+                  child: VariationCard(
+                    variation: widget.itemVariations[index],
+                    itemType: widget.itemType,
+                    isSelected: selectedButton == index,
+                  ),
+                );
+              }),
+        )
       ],
     );
-  }
-
-  int getSelectedIndex() {
-    int selectedAvailableIndex = -1;
-    for (int i = 0; i < widget.itemVariations.length; i++) {
-      if (haveEqualMeasurements(
-          widget.itemVariations[i].measurements, selectedMeasurements)) {
-        selectedAvailableIndex = i;
-        break;
-      }
-    }
-    return selectedAvailableIndex;
-  }
-
-  bool haveEqualMeasurements(List<Measurement> list1, List<Measurement> list2) {
-    for (int i = 0; i < list1.length; i++) {
-      if (list1[i] != list2[i]) {
-        return false;
-      }
-    }
-    return true;
   }
 }

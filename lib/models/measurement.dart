@@ -11,14 +11,4 @@ class Measurement{
     }
     return '$value $unit';
   }
-  @override
-  bool operator ==(Object other) {
-    if (identical(this, other)) return true;
-    return other is Measurement &&
-        other.value == value &&
-        other.unit == unit;
-  }
-
-  @override
-  int get hashCode => value.hashCode ^ unit.hashCode;
 }
