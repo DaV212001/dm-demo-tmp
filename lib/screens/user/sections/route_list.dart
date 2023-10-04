@@ -1,5 +1,6 @@
 import 'package:e_commerce/screens/address/address_screen.dart';
 import 'package:e_commerce/screens/auth/change_password_screen.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../../../models/language.dart';
@@ -15,15 +16,12 @@ class RouteList extends StatefulWidget {
 }
 
 class _RouteListState extends State<RouteList> {
-
-  String? _selectedLanguage;
-
-
   @override
   Widget build(BuildContext context) {
+    String selectedLanguage = Language.getSelectedLanguage(context).name;
     final List<Map<String, dynamic>> itemList = [
       {
-        "title": "Change Profile",
+        "title": "change_profile".tr(),
         "leadingIcon": Icons.account_circle_sharp,
         "onTap": () {
           Navigator.push(
@@ -34,10 +32,10 @@ class _RouteListState extends State<RouteList> {
         "trailing": Icon(Icons.chevron_right_outlined, color: AppColors.primary)
       },
       {
-        "title": "Change Password",
+        "title": "change_password".tr(),
         "leadingIcon": Icons.password,
         "onTap": () {
-          Navigator.push(
+          Navigator.pushReplacement(
             context,
             MaterialPageRoute(builder: (context) => const ChangePassword()),
           );
@@ -45,33 +43,24 @@ class _RouteListState extends State<RouteList> {
         "trailing": Icon(Icons.chevron_right_outlined, color: AppColors.primary)
       },
       {
-        "title": "Change Language",
+        "title": "change_language".tr(),
         "leadingIcon": Icons.account_balance_sharp,
         "onTap": () {
           Navigator.push(
             context,
-            MaterialPageRoute(builder: (context) => LanguageSelector(
-              onLanguageChanged: (language) {
-
-                setState(() {
-                  _selectedLanguage = language;
-                  Language.selectedLanguage = _selectedLanguage!;
-                });
-              },
-              currentLanguage: Language.selectedLanguage
-            )),
+            MaterialPageRoute(builder: (context) => LanguageSelector()),
           );
         },
-        "trailing": Text(Language.selectedLanguage)
+        "trailing": Text(selectedLanguage)
       },
       {
-        "title": "My orders",
+        "title": "my_orders".tr(),
         "leadingIcon": Icons.list_alt,
         "onTap": () {},
         "trailing": Icon(Icons.chevron_right_outlined, color: AppColors.primary)
       },
       {
-        "title": "Addresses",
+        "title": "addresses".tr(),
         "leadingIcon": Icons.location_city,
         "onTap": () {
           Navigator.push(
@@ -82,19 +71,19 @@ class _RouteListState extends State<RouteList> {
         "trailing": Icon(Icons.chevron_right_outlined, color: AppColors.primary)
       },
       {
-        "title": "Privacy Policy",
+        "title": "privacy_policy".tr(),
         "leadingIcon": Icons.privacy_tip,
         "onTap": () {},
         "trailing": Icon(Icons.chevron_right_outlined, color: AppColors.primary)
       },
       {
-        "title": "About",
+        "title": "about".tr(),
         "leadingIcon": Icons.info_rounded,
         "onTap": () {},
         "trailing": Icon(Icons.chevron_right_outlined, color: AppColors.primary)
       },
       {
-        "title": "Delete your account",
+        "title": "delete_account".tr(),
         "leadingIcon": Icons.delete,
         "onTap": () {},
         "trailing": Icon(Icons.chevron_right_outlined, color: AppColors.primary)

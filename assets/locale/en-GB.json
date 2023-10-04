@@ -16,7 +16,7 @@
   "email": "Imeelii",
   "phone_number": "Lakkoofsa bilbilaa",
   "submit": "Galchuu",
-  "log_out": "Ba'aa",
+  "logout": "Ba'aa",
   "shopping_cart": "Gaarii Bittaa",
   "item_s": " wantoota)",
   "total": "Ida'ama: ",
@@ -130,5 +130,9 @@
   "empty_item_list_title": "Meeshaalee Asitti Argaman Miti",
   "empty_item_list_body": "Meeshaalee gosa kana keessa jiran hin qabnu.",
   "unknown_title": "Dogoggora Hin Beekamne",
-  "unknown_body": "Dogoggorri hin eegamne uumame."
+  "unknown_body": "Dogoggorri hin eegamne uumame.",
+  "change_language": "Afaan Jijjiirraa",
+  "change_profile": "Profaayilii Jijjiirraa",
+  "about": "Waa'ee",
+  "delete_account": "Akkaawuntii keessan haqi"
 }

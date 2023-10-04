@@ -15,6 +15,7 @@ class MainAppBar extends StatefulWidget implements PreferredSizeWidget {
   final List<Widget>? specialAction;
   final ValueChanged<String>? onSearchQueryChange;
   final FocusNode? focusNode;
+  final Function()? specialBackButton;
 
   const MainAppBar(
       {Key? key,
@@ -24,7 +25,8 @@ class MainAppBar extends StatefulWidget implements PreferredSizeWidget {
       this.hasBackButton = true,
       this.hasSearchField = true,
       this.onSearchQueryChange,
-      this.focusNode
+      this.focusNode,
+      this.specialBackButton
       })
       : super(key: key);
 
@@ -88,7 +90,11 @@ class _MainAppBarState extends State<MainAppBar> {
     if (widget.hasBackButton) {
       return BackButton(
         onPressed: () {
-          Navigator.of(context).pop();
+          if(widget.specialBackButton == null){
+            Navigator.of(context).pop();
+          } else {
+            widget.specialBackButton!();
+          }
         },
         color: AppColors.primary,
       );

@@ -63,7 +63,7 @@ class _PreLoginUserScreenState extends State<PreLoginUserScreen> {
                    child: Text("Somali"),
                    onPressed: () {
                      setState(() {
-                       context.setLocale(Locale('en', 'GB'));
+                       context.setLocale(Locale('en', 'CA'));
                      });
                    }),
              ],

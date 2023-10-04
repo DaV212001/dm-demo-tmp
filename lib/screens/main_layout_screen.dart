@@ -10,7 +10,8 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class MainLayoutScreen extends StatefulWidget {
-  const MainLayoutScreen({super.key});
+  final int selectedIndex;
+  const MainLayoutScreen({super.key, this.selectedIndex = 0});
 
   @override
   State<MainLayoutScreen> createState() => _MainLayoutScreenState();
@@ -30,6 +31,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
 
   @override
   void initState() {
+    _currentIndex = widget.selectedIndex;
     getUserStatus();
     Cart.getCartItems();
     super.initState();

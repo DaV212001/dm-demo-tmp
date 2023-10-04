@@ -16,7 +16,7 @@
   "email": "ኢመይል",
   "phone_number": "ቁጽሪ ተሌፎን።",
   "submit": "ኣእትው",
-  "log_out": "ውጻእ",
+  "logout": "ውጻእ",
   "shopping_cart": "ናይ ዕዳጋ ሳጹን።",
   "item_s": " ኣቕሑ)",
   "total": "ድምር: ",
@@ -130,5 +130,9 @@
   "empty_item_list_title": "ኣብዚ ዝተረኸቡ ኣቑሑት ኣይኮኑን።",
   "empty_item_list_body": "ኣብዚ ምድብ ዝኣትዉ ነገራት የብልናን።",
   "unknown_title": "ዘይፍለጥ ጌጋ",
-  "unknown_body": "ዘይተጸበናዮ ጌጋ ኣጋጢሙ።"
+  "unknown_body": "ዘይተጸበናዮ ጌጋ ኣጋጢሙ።",
+  "change_language": "ቋንቋ ምቕያር",
+  "change_profile": "ፕሮፋይል ምቕያር",
+  "about": "ብዝዕባ",
+  "delete_account": "ኣካውንትካ ደምስስ"
 }

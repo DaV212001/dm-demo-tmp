@@ -6,9 +6,9 @@
     <array>
         <string>en</string>
         <string>am</string>
-        <string>om</string>
-        <string>so</string>
-        <string>ti</string>
+        <string>en_GB</string>
+        <string>en_AU</string>
+        <string>en_CA</string>
     </array>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>

@@ -16,7 +16,7 @@
   "email": "Email",
   "phone_number": "Phone number",
   "submit": "Submit",
-  "log_out": "Log out",
+  "logout": "Log out",
   "shopping_cart": "Shopping Cart",
   "item_s": " item(s)",
   "total": "Total: ",
@@ -130,5 +130,9 @@
   "empty_item_list_title":  "Not Items Found here",
   "empty_item_list_body":  "We don't have items in this category.",
   "unknown_title": "Unknown Error",
-  "unknown_body": "An unexpected error occurred."
+  "unknown_body": "An unexpected error occurred.",
+  "change_language": "Change Language",
+  "change_profile": "Change Profile",
+  "about": "About",
+  "delete_account": "Delete your account"
 }

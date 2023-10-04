@@ -16,7 +16,7 @@
   "email": "ኢሜይል",
   "phone_number": "ስልክ ቁጥር",
   "submit": "አስገባ",
-  "log_out": "ውጣ",
+  "logout": "ውጣ",
   "shopping_cart": "የግዢ ጋሪ",
   "item_s": " ንጥል(ዎች)",
   "total": "ጠቅላላ፡ ",
@@ -130,5 +130,9 @@
   "empty_item_list_title": "እቃዎች እዚህ አልተገኙም።",
   "empty_item_list_body": "በዚህ ምድብ ውስጥ እቃዎች የሉንም።",
   "unknown_title": "ያልታወቀ ስህተት",
-  "unknown_body": "ያልተጠበቀ ስህተት ተከስቷል።"
+  "unknown_body": "ያልተጠበቀ ስህተት ተከስቷል።",
+  "change_language": "ቋንቋ ቀይር",
+  "change_profile": "መገለጫ ቀይር",
+  "about": "ስለ",
+  "delete_account": "መለያህን ሰርዝ"
 }

@@ -16,7 +16,7 @@
   "email": "iimaylka",
   "phone_number": "Lambarka taleefanka",
   "submit": "Gudbi",
-  "log_out": "Ka bax",
+  "logout": "Ka bax",
   "shopping_cart": "Gaariga wax iibsiga",
   "item_s": " shay(yada)",
   "total": "Wadarta: ",
@@ -130,5 +130,9 @@
   "empty_item_list_title": "Waxyaabo aan halkan laga helin",
   "empty_item_list_body": "Ma hayno alaab qaybtan.",
   "unknown_title": "Khalad aan la garanayn",
-  "unknown_body": "Khalad lama filaan ah ayaa dhacay"
+  "unknown_body": "Khalad lama filaan ah ayaa dhacay",
+  "change_language": "Beddel luqadda",
+  "change_profile": "Beddel Xogta",
+  "about": "Ku saabsan",
+  "delete_account": "Tirtir akoonkaaga"
 }
