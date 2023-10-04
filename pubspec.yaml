@@ -51,6 +51,8 @@ dependencies:
   fast_cached_network_image: ^1.2.0
   easy_localization: ^3.0.3
   custom_radio_grouped_button: ^2.2.1
+  image_picker: ^1.0.4
+  file: ^6.1.4
 
 dev_dependencies:
   flutter_test:
@@ -120,4 +122,3 @@ flutter:
     - assets/merkato_gif.gif
     - assets/images/MERKATO_WEB_09.jpg
     - assets/locale/
-

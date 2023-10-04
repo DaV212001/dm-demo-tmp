@@ -15,6 +15,7 @@ class MainAppBar extends StatefulWidget implements PreferredSizeWidget {
   final List<Widget>? specialAction;
   final ValueChanged<String>? onSearchQueryChange;
   final FocusNode? focusNode;
+  final Color? color;
 
   const MainAppBar(
       {Key? key,
@@ -24,7 +25,8 @@ class MainAppBar extends StatefulWidget implements PreferredSizeWidget {
       this.hasBackButton = true,
       this.hasSearchField = true,
       this.onSearchQueryChange,
-      this.focusNode
+      this.focusNode,
+        this.color
       })
       : super(key: key);
 
@@ -75,7 +77,7 @@ class _MainAppBarState extends State<MainAppBar> {
       iconTheme: const IconThemeData(
         color: Colors.black,
       ),
-      backgroundColor: Colors.transparent,
+      backgroundColor: widget.color ?? Colors.transparent,
       elevation: 0,
       title: buildTitle(),
       leading: buildLeading(context),

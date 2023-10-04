@@ -24,24 +24,30 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
     //TODO: MOVE TO USER SERVICE
     // Set the API endpoint
     final Uri url =
-        Uri.parse('https://api.digitalmerkato.co/api/update_account');
+    Uri.https("api.digitalmerkato.co", "/api/update_account");
+    // Get the access token from shared preferences
     final SharedPreferences shared = await SharedPreferences.getInstance();
     var access_token = shared.getString('access_token');
+
     // Create the request body
     final body = {
       'first_name': first_name,
       'last_name': last_name,
       'profile_picture': "profile_picture"
     };
-    print("==token== ${access_token}");
 
+    // Add the access token to the request headers
+    final headers = {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer $access_token'
+    };
+
+    // Make the POST request
     final response = await http.post(
-      // url
-      Uri.https("api.digitalmerkato.co", "/api/update_account"),
-      headers: {'Content-Type': 'application/json'},
+      url,
+      headers: headers,
       body: jsonEncode(body),
     );
-    print("====response==== ${response.statusCode}");
 
     return response;
   }
@@ -78,8 +84,16 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                   press: () async {
                     if (formKey.currentState!.validate()) {
                       //Send the form to the second sign up page for authentication and password generation.
-                      await updateUserAccount(
+                      final response = await updateUserAccount(
                           firstNameController.text, lastNameController.text);
+
+                      if (response.statusCode == 200) {
+                        // The update was successful.
+                        print("The update was successful.");
+                      } else {
+                        // The update failed.
+                        print("The update failed.");
+                      }
                     }
                   },
                   text: 'submit'.tr(),

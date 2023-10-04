@@ -21,11 +21,6 @@ class _PaymentMethodScreenState extends State<PaymentMethodScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: MainAppBar(
-        title: "payment_method".tr(),
-        hasMainIcons: false,
-        hasSearchField: false,
-      ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

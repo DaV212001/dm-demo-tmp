@@ -1,7 +1,7 @@
 class Language {
   final String name;
   final String code;
-  static late String selectedLanguage = "አማርኛ";
+  static late Language selectedLanguage = languages[0];
   Language(this.name, this.code);
 
   static List<Language> get languages => [

@@ -6,6 +6,7 @@ import '../../../models/language.dart';
 import '../../../utils/app_colors.dart';
 import '../../auth/update_profile_screen.dart';
 import '../../language/change_language_screen.dart';
+import '../../order/order_screen.dart';
 
 class RouteList extends StatefulWidget {
   const RouteList({super.key});
@@ -16,7 +17,7 @@ class RouteList extends StatefulWidget {
 
 class _RouteListState extends State<RouteList> {
 
-  String? _selectedLanguage;
+  Language? _selectedLanguage;
 
 
   @override
@@ -55,19 +56,23 @@ class _RouteListState extends State<RouteList> {
 
                 setState(() {
                   _selectedLanguage = language;
-                  Language.selectedLanguage = _selectedLanguage!;
+                  Language.selectedLanguage = language!;
                 });
               },
-              currentLanguage: Language.selectedLanguage
+              currentLanguage: Language.selectedLanguage,
+                selectedLanguageCode: Language.selectedLanguage.code
             )),
           );
         },
-        "trailing": Text(Language.selectedLanguage)
+        "trailing": Text(Language.selectedLanguage.name)
       },
       {
         "title": "My orders",
         "leadingIcon": Icons.list_alt,
-        "onTap": () {},
+        "onTap": () {Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => const OrderScreen()));
+        },
         "trailing": Icon(Icons.chevron_right_outlined, color: AppColors.primary)
       },
       {
