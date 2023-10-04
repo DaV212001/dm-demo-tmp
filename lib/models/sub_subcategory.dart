@@ -12,7 +12,7 @@ class SubSubcategory {
     return SubSubcategory(
       id: json['id'],
       name: json['name'][Language.getLocaleCode()],
-      image: "https://picsum.photos/id/1/300/200",
+      image: "https://picsum.photos/id/1/300/300",
     );
   }
 }

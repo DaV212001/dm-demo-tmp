@@ -114,7 +114,6 @@ class _CategoryScreenState extends State<CategoryScreen> {
               ),
               itemBuilder: (context, j) {
                 return SubcategoryCircularCard(
-                  isSubCategory: true,
                   subcategory: categories[selectedIndex].subcategories[j]
                 );
               }),

@@ -17,7 +17,7 @@ class Subcategory {
     return Subcategory(
       id: json['id'],
       name: json['name'][Language.getLocaleCode()],
-      image: "https://picsum.photos/id/0/300/200",
+      image: "https://picsum.photos/id/0/300/300",
       subSubcategories: (json['sub_sub_categories'] as List)
           .map((subSubcategory) =>
           SubSubcategory.fromJson(subSubcategory))
