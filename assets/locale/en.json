@@ -134,5 +134,9 @@
   "change_language": "Change Language",
   "change_profile": "Change Profile",
   "about": "About",
-  "delete_account": "Delete your account"
+  "delete_account": "Delete your account",
+  "notifications": "Notifications",
+  "mark_all_as_read": "Mark all as read",
+  "read": "Read",
+  "delete": "Delete"
 }
