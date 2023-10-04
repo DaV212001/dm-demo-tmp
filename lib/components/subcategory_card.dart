@@ -34,7 +34,7 @@ class SubcategoryCard extends StatelessWidget {
             SizedBox(
               height: ScreenUtils.isTablet(context) ? 120 : 100,
               child: CachedImage(
-                url: subcategory.imageUrl,
+                url: subcategory.image,
                 fit: BoxFit.contain,
               )
             ),

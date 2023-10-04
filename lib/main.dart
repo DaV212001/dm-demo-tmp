@@ -1,3 +1,4 @@
+import 'package:e_commerce/models/language.dart';
 import 'package:e_commerce/screens/main_layout_screen.dart';
 import 'package:e_commerce/screens/splash/splash_screen.dart';
 import 'package:e_commerce/utils/app_colors.dart';
@@ -40,6 +41,7 @@ class DigitalMerkato extends StatefulWidget {
 class _DigitalMerkatoState extends State<DigitalMerkato> {
   @override
   Widget build(BuildContext context) {
+    Language.selectedLanguage = Language.getSelectedLanguage(context);
     return MaterialApp(
         localizationsDelegates: [
           GlobalMaterialLocalizations.delegate,

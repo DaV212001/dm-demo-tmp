@@ -12,12 +12,11 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 
 class ItemService {
-  Future<List<Item>> fetchItemsForSubcategory(
-      String subcategory, int pageKey) async {
+  Future<List<Item>> fetchItemsForSubSubcategory(int pageKey) async {
     try {
       await ErrorUtil.checkConnection();
       final response = await http.get(
-          Uri.parse('https://dummyjson.com/products/category/$subcategory'));
+          Uri.parse('https://dummyjson.com/products/'));
 
       if (response.statusCode == 200) {
         final Map<String, dynamic> jsonData = json.decode(response.body);

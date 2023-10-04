@@ -15,15 +15,24 @@ class Language {
         Language('English', Locale('en'))
       ];
 
+  static Language selectedLanguage = Language('English', Locale('en'));
+
   static Language getSelectedLanguage(BuildContext context) {
     final Locale currentLocale = context.locale;
     final Language lang  = languages.firstWhere((language) => language.code == currentLocale,
         orElse: () => languages.first);
-    print(lang.name);
-    print("+++++++++++++++++++++++");
     return lang;
   }
 
-
-
+  static String getLocaleCode(){
+    if(selectedLanguage == languages[0]){
+      return "am";
+    } else if (selectedLanguage == languages[1]){
+      return "om";
+    } else if (selectedLanguage == languages[2]){
+      return "ti";
+    } else {
+      return "en";
+    }
+  }
 }

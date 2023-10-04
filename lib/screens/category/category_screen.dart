@@ -29,7 +29,6 @@ class _CategoryScreenState extends State<CategoryScreen> {
       final data = await service.fetchCategories();
       return data;
     } catch (error) {
-      print('Error: $error');
       rethrow;
     }
   }
@@ -87,7 +86,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
           child: ListView.builder(
               scrollDirection: Axis.vertical,
               itemCount: categories.length,
-              itemExtent: ScreenUtils.isTablet(context) ? 210 : 140,
+              itemExtent: ScreenUtils.isTablet(context) ? 210 : 175,
               itemBuilder: (BuildContext context, i) {
                 return Column(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -115,6 +114,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
               ),
               itemBuilder: (context, j) {
                 return SubcategoryCircularCard(
+                  isSubCategory: true,
                   subcategory: categories[selectedIndex].subcategories[j]
                 );
               }),
