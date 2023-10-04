@@ -138,5 +138,9 @@
   "notifications": "መፍለጢታት",
   "mark_all_as_read": "ንኹሉ ከምቲ ዝተነበበ ምልክት ግበር",
   "read": "ኣንብብ",
-  "delete": "ምድምሳስ"
+  "delete": "ምድምሳስ",
+  "title": "ርእሲ",
+  "body": "ሰውነት",
+  "rating_": "ደረጃ ምሃብ፤ ",
+  "add_review": "ክለሳ ወስኸሉ።"
 }

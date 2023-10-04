@@ -138,5 +138,9 @@
   "notifications": "ማሳወቂያዎች",
   "mark_all_as_read": "ሁሉንም እንደተነበቡ ምልክት ያድርጉበት",
   "read": "አንብብ",
-  "delete": "ሰርዝ"
+  "delete": "ሰርዝ",
+  "title": "ርዕስ",
+  "body": "አካል",
+  "rating_": "ደረጃ፡ ",
+  "add_review": "ግምገማ ጨምር"
 }

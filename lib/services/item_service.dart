@@ -288,4 +288,19 @@ class ItemService {
       rethrow;
     }
   }
+
+  Future<void> addReview(Review review, int itemId) async {
+    try {
+      await ErrorUtil.checkConnection();
+      final response = await http
+          .get(Uri.parse('https://dummyjson.com/products/search?q='));
+      if (response.statusCode == 200) {
+        print("review added");
+      } else {
+        throw Exception(response.statusCode.toString());
+      }
+    } catch (error) {
+      rethrow;
+    }
+  }
 }

@@ -138,5 +138,9 @@
   "notifications": "Beeksisa",
   "mark_all_as_read": "Hundaa akka dubbifameetti mallatteessi",
   "read": "Dubbisuu",
-  "delete": "Haquu"
+  "delete": "Haquu",
+  "title": "Mata-duree",
+  "body": "Qaama",
+  "rating_": "Sadarkaa: 1.1. ",
+  "add_review": "Gamaaggama itti dabalaa"
 }

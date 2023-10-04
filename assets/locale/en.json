@@ -138,5 +138,9 @@
   "notifications": "Notifications",
   "mark_all_as_read": "Mark all as read",
   "read": "Read",
-  "delete": "Delete"
+  "delete": "Delete",
+  "title": "Title",
+  "body": "Body",
+  "rating_": "Rating: ",
+  "add_review": "Add review"
 }

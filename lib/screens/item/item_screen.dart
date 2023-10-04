@@ -99,6 +99,7 @@ class _ItemScreenState extends State<ItemScreen> {
             SimilarItemsCarousel(items: item.similarProducts!),
             Reviews(
               reviews: item.reviews!,
+              itemId: item.id,
             ),
           ],
         ),

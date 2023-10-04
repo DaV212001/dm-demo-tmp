@@ -1,18 +1,50 @@
 import 'package:e_commerce/components/item/review_card.dart';
 import 'package:e_commerce/models/review.dart';
 import 'package:e_commerce/components/header.dart';
+import 'package:e_commerce/models/user.dart';
+import 'package:e_commerce/screens/auth/login_screen.dart';
+import 'package:e_commerce/screens/review/add_review.dart';
+import 'package:e_commerce/services/user_service.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 
 class Reviews extends StatelessWidget {
+  final int itemId;
   final List<Review> reviews;
-  const Reviews({super.key, required this.reviews});
+
+  const Reviews({super.key, required this.reviews, required this.itemId});
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Header(title: "reviews".tr() ,showMore: false),
+        Header(title: "reviews".tr(),
+          showMore: true,
+          showMoreText: "add_review".tr(),
+          smLink: () async {
+            if (await UserService.userIsLoggedIn()) {
+              UserService service = UserService();
+              User user = await service.fetchLoggedInUser();
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => AddReview(itemId: itemId, user: user),
+                ),
+              );
+            } else {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(
+                  content: Text("login_before_checking_out".tr()),
+                ),
+              );
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const LoginScreen(),
+                ),
+              );
+            }
+          },),
         ListView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
@@ -24,4 +56,5 @@ class Reviews extends StatelessWidget {
       ],
     );
   }
+
 }

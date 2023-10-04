@@ -6,19 +6,26 @@ class CustomFormField extends StatelessWidget {
   final TextEditingController controller;
   final String name;
   final bool required;
+  final int maxLines;
+  final int minLines;
 
   const CustomFormField({
     required this.controller,
     required this.name,
     this.required = true,
+    this.maxLines = 1,
+    this.minLines = 1,
     Key? key,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      maxLines: maxLines,
+      minLines: minLines,
       keyboardType: TextInputType.name,
       controller: controller,
+      textAlignVertical: TextAlignVertical.top,
       decoration: InputDecoration(
         labelText: name,
           border: OutlineInputBorder(
