@@ -1,5 +1,6 @@
 import 'package:e_commerce/screens/address/address_screen.dart';
 import 'package:e_commerce/screens/auth/change_password_screen.dart';
+import 'package:e_commerce/screens/order/order_screen.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
@@ -56,7 +57,10 @@ class _RouteListState extends State<RouteList> {
       {
         "title": "my_orders".tr(),
         "leadingIcon": Icons.list_alt,
-        "onTap": () {},
+        "onTap": () {Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => const OrderScreen()));
+        },
         "trailing": Icon(Icons.chevron_right_outlined, color: AppColors.primary)
       },
       {
