@@ -13,4 +13,14 @@ class Review {
       required this.rating,
       required this.time,
       required this.body});
+
+  factory Review.fromJson(Map<String, dynamic> json) {
+    return Review(
+      title: json['title'],
+      user: User.fromReviewJson(json['user']),
+      rating: json['rating'],
+      time: DateTime.parse(json['created_at'] ?? "2023-09-29T16:53:08.000000Z"),
+      body: json['body'],
+    );
+  }
 }

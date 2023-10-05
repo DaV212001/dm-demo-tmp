@@ -62,4 +62,14 @@ class User {
     service.updateAddresses(this);
   }
 
+  factory User.fromReviewJson(Map<String, dynamic> json) {
+    return User(
+      id: json['id'],
+      firstName: json['first_name'],
+      lastName: json['last_name'],
+      profilePicture: json['profile_picture'],
+    );
+  }
+
+
 }
