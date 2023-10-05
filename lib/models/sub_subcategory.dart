@@ -17,11 +17,12 @@ class SubSubcategory {
       this.updatedAt});
 
   factory SubSubcategory.fromJson(Map<String, dynamic> json) {
+    // Later remove manual image
     return SubSubcategory(
       id: json['id'],
-      name: json['name'][Language.getLocaleCode()],
+      name: json['name'][Language.getLocaleCode()] ?? json['name']["en"],
       subcategoryId: json["sub_category_id"],
-      image: json["image"],
+      image: json['image'] ?? "https://commercepal.s3.af-south-1.amazonaws.com/WebThumbnail/Images/parent_1654505707041_831.png",
     );
   }
 }

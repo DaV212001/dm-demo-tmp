@@ -27,12 +27,12 @@ class Category {
   }
 
   factory Category.fromJson(Map<String, dynamic> json) {
-    print("$json\n");
+    // Later remove manual image
     return Category(
       id: json['id'],
-      name: json['name'][Language.getLocaleCode()],
-      image: json['image'],
-      subcategories: (json['sub_categories'] as List)
+      name: json['name'][Language.getLocaleCode()] ?? json['name']["en"],
+      image: json['image'] ?? "https://commercepal.s3.af-south-1.amazonaws.com/WebThumbnail/Images/parent_1654505707041_831.png",
+      subcategories: (json['sub_category'] as List)
           .map((subcategory) => Subcategory.fromJson(subcategory))
           .toList(),
     );

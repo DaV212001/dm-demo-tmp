@@ -1,17 +1,29 @@
+import 'dart:convert';
+
 import 'package:e_commerce/models/category.dart';
 import 'package:e_commerce/utils/error_util.dart';
+import 'package:http/http.dart' as http;
 
 
 class CategoryService {
   Future<List<Category>> fetchCategories() async {
     try {
       await ErrorUtil.checkConnection();
+      final response =
+      await http.get(Uri.parse('https://api.digitalmerkato.co/api/all_categories'));
 
-      await Future.delayed(const Duration(seconds: 1));
-      final List<Category> listOfCategories =
-      Category.convertJsonToCategories(jsonData);
-      return listOfCategories;
+      if (response.statusCode == 200) {
+        final Map<String, dynamic> jsonData = json.decode(response.body);
+        List<Category> listOfCategories = Category.convertJsonToCategories(
+            jsonData);
+        // listOfCategories =
+        //     Category.convertJsonToCategories(jsonData);
+        return listOfCategories;
+      } else {
+        throw Exception(response.statusCode.toString());
+      }
     } catch (error) {
+      print(error);
       rethrow;
     }
   }
@@ -32,7 +44,7 @@ class CategoryService {
         "https://commercepal.s3.af-south-1.amazonaws.com/WebThumbnail/Images/parent_1654505707041_831.png",
         "created_at": null,
         "updated_at": null,
-        "sub_categories": [
+        "sub_category": [
           {
             "id": 1,
             "name": {
@@ -47,7 +59,7 @@ class CategoryService {
             "category_id": 1,
             "created_at": null,
             "updated_at": null,
-            "sub_sub_categories": [
+            "sub_sub_category": [
               {
                 "id": 1,
                 "name": {
@@ -124,7 +136,7 @@ class CategoryService {
             "category_id": 1,
             "created_at": null,
             "updated_at": null,
-            "sub_sub_categories": [
+            "sub_sub_category": [
               {
                 "id": 1,
                 "name": {
@@ -216,7 +228,7 @@ class CategoryService {
             "category_id": 1,
             "created_at": null,
             "updated_at": null,
-            "sub_sub_categories": [
+            "sub_sub_category": [
               {
                 "id": 1,
                 "name": {
@@ -339,7 +351,7 @@ class CategoryService {
         "https://commercepal.s3.af-south-1.amazonaws.com/WebThumbnail/Images/parent_1654506002022_416.png",
         "created_at": null,
         "updated_at": null,
-        "sub_categories": [
+        "sub_category": [
           {
             "id": 1,
             "name": {
@@ -354,7 +366,7 @@ class CategoryService {
             "category_id": 2,
             "created_at": null,
             "updated_at": null,
-            "sub_sub_categories": [
+            "sub_sub_category": [
               {
                 "id": 1,
                 "name": {
@@ -461,7 +473,7 @@ class CategoryService {
             "category_id": 2,
             "created_at": null,
             "updated_at": null,
-            "sub_sub_categories": [
+            "sub_sub_category": [
               {
                 "id": 1,
                 "name": {
@@ -598,7 +610,7 @@ class CategoryService {
             "category_id": 2,
             "created_at": null,
             "updated_at": null,
-            "sub_sub_categories": [
+            "sub_sub_category": [
               {
                 "id": 1,
                 "name": {
@@ -660,7 +672,7 @@ class CategoryService {
             "category_id": 2,
             "created_at": null,
             "updated_at": null,
-            "sub_sub_categories": [
+            "sub_sub_category": [
               {
                 "id": 1,
                 "name": {
@@ -737,7 +749,7 @@ class CategoryService {
             "category_id": 2,
             "created_at": null,
             "updated_at": null,
-            "sub_sub_categories": [
+            "sub_sub_category": [
               {
                 "id": 1,
                 "name": {
@@ -889,7 +901,7 @@ class CategoryService {
             "category_id": 2,
             "created_at": null,
             "updated_at": null,
-            "sub_sub_categories": [
+            "sub_sub_category": [
               {
                 "id": 1,
                 "name": {
@@ -1042,7 +1054,7 @@ class CategoryService {
         "https://commercepal.s3.af-south-1.amazonaws.com/WebThumbnail/Images/parent_1654505799681_992.png",
         "created_at": null,
         "updated_at": null,
-        "sub_categories": [
+        "sub_category": [
           {
             "id": 1,
             "name": {
@@ -1057,7 +1069,7 @@ class CategoryService {
             "https://commercepal.s3.af-south-1.amazonaws.com/WebThumbnail/Images/parent_1654505707041_831.png",
             "created_at": null,
             "updated_at": null,
-            "sub_sub_categories": [
+            "sub_sub_category": [
               {
                 "id": 1,
                 "name": {
@@ -1164,7 +1176,7 @@ class CategoryService {
             "https://commercepal.s3.af-south-1.amazonaws.com/WebThumbnail/Images/parent_1654505707041_831.png",
             "created_at": null,
             "updated_at": null,
-            "sub_sub_categories": [
+            "sub_sub_category": [
               {
                 "id": 1,
                 "name": {
@@ -1256,7 +1268,7 @@ class CategoryService {
             "https://commercepal.s3.af-south-1.amazonaws.com/WebThumbnail/Images/parent_1654505707041_831.png",
             "created_at": null,
             "updated_at": null,
-            "sub_sub_categories": [
+            "sub_sub_category": [
               {
                 "id": 1,
                 "name": {
@@ -1318,7 +1330,7 @@ class CategoryService {
             "https://commercepal.s3.af-south-1.amazonaws.com/WebThumbnail/Images/parent_1654505707041_831.png",
             "created_at": null,
             "updated_at": null,
-            "sub_sub_categories": [
+            "sub_sub_category": [
               {
                 "id": 1,
                 "name": {
@@ -1440,7 +1452,7 @@ class CategoryService {
             "https://commercepal.s3.af-south-1.amazonaws.com/WebThumbnail/Images/parent_1654505707041_831.png",
             "created_at": null,
             "updated_at": null,
-            "sub_sub_categories": [
+            "sub_sub_category": [
               {
                 "id": 1,
                 "name": {

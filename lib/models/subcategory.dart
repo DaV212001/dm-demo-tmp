@@ -19,12 +19,13 @@ class Subcategory {
   });
 
   factory Subcategory.fromJson(Map<String, dynamic> json) {
+    // Later remove manual image
     return Subcategory(
       id: json['id'],
-      name: json['name'][Language.getLocaleCode()],
-      image: json["image"],
+      name: json['name'][Language.getLocaleCode()] ?? json['name']["en"],
+      image: json['image'] ?? "https://commercepal.s3.af-south-1.amazonaws.com/WebThumbnail/Images/parent_1654505707041_831.png",
       categoryId: json["category_id"],
-      subSubcategories: (json['sub_sub_categories'] as List)
+      subSubcategories: (json['sub_sub_category'] as List)
           .map((subSubcategory) =>
           SubSubcategory.fromJson(subSubcategory))
           .toList(),
