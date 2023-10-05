@@ -6,18 +6,24 @@ class Subcategory {
   String name;
   String image;
   List<SubSubcategory> subSubcategories;
+  int categoryId;
+  DateTime? createdAt;
+  DateTime? updatedAt;
 
-  Subcategory(
-      {required this.id,
-      required this.name,
-      required this.image,
-      required this.subSubcategories});
+  Subcategory({required this.id,
+    required this.name,
+    required this.image,
+    required this.subSubcategories,
+    required this.categoryId,
+    this.createdAt, this.updatedAt
+  });
 
   factory Subcategory.fromJson(Map<String, dynamic> json) {
     return Subcategory(
       id: json['id'],
       name: json['name'][Language.getLocaleCode()],
-      image: "https://picsum.photos/id/0/300/300",
+      image: json["image"],
+      categoryId: json["category_id"],
       subSubcategories: (json['sub_sub_categories'] as List)
           .map((subSubcategory) =>
           SubSubcategory.fromJson(subSubcategory))

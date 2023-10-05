@@ -6,17 +6,20 @@ class Category {
   String name;
   String image;
   List<Subcategory> subcategories;
+  DateTime? createdAt;
+  DateTime? updatedAt;
 
   Category(
       {required this.id,
       required this.name,
       required this.subcategories,
-      required this.image});
+      required this.image,
+        this.createdAt, this.updatedAt});
 
   static List<Category> convertJsonToCategories(Map<String, dynamic> jsonData) {
     List<Category> categories = [];
-    if (jsonData.containsKey('data') && jsonData['data'].containsKey('data')) {
-      var categoryData = jsonData['data']['data'];
+    if (jsonData.containsKey('data')) {
+      var categoryData = jsonData['data'];
       categories = List<Category>.from(
           categoryData.map((category) => Category.fromJson(category)));
     }
@@ -24,6 +27,7 @@ class Category {
   }
 
   factory Category.fromJson(Map<String, dynamic> json) {
+    print("$json\n");
     return Category(
       id: json['id'],
       name: json['name'][Language.getLocaleCode()],
