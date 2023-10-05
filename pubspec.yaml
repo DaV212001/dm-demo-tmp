@@ -51,6 +51,8 @@ dependencies:
   fast_cached_network_image: ^1.2.0
   easy_localization: ^3.0.3
   custom_radio_grouped_button: ^2.2.1
+  image_picker: ^1.0.4
+  file: ^6.1.4
   infinite_scroll_pagination: ^4.0.0
   internet_connection_checker: ^1.0.0+1
   flutter_slidable: ^3.0.0

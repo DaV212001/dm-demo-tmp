@@ -1,25 +1,28 @@
-import 'package:custom_radio_grouped_button/custom_radio_grouped_button.dart';
+import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/models/language.dart';
 import 'package:e_commerce/screens/main_layout_screen.dart';
+import 'package:e_commerce/utils/app_colors.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
-import '../../components/main_app_bar.dart';
-import '../../utils/app_colors.dart';
-
 class LanguageSelector extends StatefulWidget {
-  LanguageSelector({super.key});
+  LanguageSelector({
+    Key? key,
+  }) : super(key: key);
 
   @override
   State<LanguageSelector> createState() => _LanguageSelectorState();
 }
 
 class _LanguageSelectorState extends State<LanguageSelector> {
-  late Language radioValue;
+  late Language selectedLanguage;
 
-  void pickLanguage(Language language) {
+  void changeLanguage(Language? language) {
+    if (language == null) {
+      return;
+    }
     setState(() {
-      radioValue = language;
+      selectedLanguage = language;
       Language.selectedLanguage = language;
       context.setLocale(language.code);
     });
@@ -30,55 +33,76 @@ class _LanguageSelectorState extends State<LanguageSelector> {
       context,
       MaterialPageRoute(
           builder: (context) => const MainLayoutScreen(
-            selectedIndex: 3,
-          )),
-          (route) =>
-      false,
+                selectedIndex: 3,
+              )),
+      (route) => false,
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    radioValue = Language.getSelectedLanguage(context);
+    selectedLanguage = Language.getSelectedLanguage(context);
     return WillPopScope(
       onWillPop: () async {
         popAndRefreshApp();
         return false;
       },
       child: Scaffold(
-        appBar: MainAppBar(
-          title: "change_language".tr(),
-          hasMainIcons: false,
-          specialBackButton: () {
-            popAndRefreshApp();
-          },
-        ),
-        body: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-          Padding(
-            padding: const EdgeInsets.only(left: 40, right: 40),
-            child: CustomRadioButton(
-                elevation: 0,
-                absoluteZeroSpacing: true,
-                horizontal: true,
-                unSelectedColor: Theme.of(context).canvasColor,
-                buttonLables: const [
-                  'አማርኛ',
-                  'Afan Oromoo',
-                  'ትግርኛ',
-                  'Af Somali',
-                  'English'
-                ],
-                buttonValues: Language.languages,
-                buttonTextStyle: const ButtonTextStyle(
-                    selectedColor: Colors.white,
-                    unSelectedColor: Colors.black,
-                    textStyle: TextStyle(fontSize: 16)),
-                radioButtonValue: pickLanguage,
-                selectedColor: AppColors.primary,
-                defaultSelected: radioValue),
+          appBar: MainAppBar(
+            title: "change_language".tr(),
+            hasMainIcons: false,
+            specialBackButton: () {
+              popAndRefreshApp();
+            },
           ),
-        ]),
-      ),
+          body: Padding(
+            padding: const EdgeInsets.only(left: 20, right: 20, top: 30),
+            child: Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  for (var language in Language.languages)
+                    Container(
+                      margin: EdgeInsets.all(5),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(
+                            color: language == selectedLanguage
+                                ? AppColors.secondary
+                                : AppColors.primary,
+                            width: 2),
+                      ),
+                      child: RadioListTile<Language>(
+                        selected: true,
+                        dense: true,
+                        activeColor: AppColors.secondary,
+                        controlAffinity: ListTileControlAffinity.trailing,
+                        title: Flex(
+                          direction: Axis.horizontal,
+                          children: [
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisAlignment: MainAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    language.name,
+                                    style: TextStyle(
+                                        fontSize: 16,
+                                        color: AppColors.greyDarker),
+                                  )
+                                ],
+                              ),
+                            )
+                          ],
+                        ),
+                        value: language,
+                        groupValue: selectedLanguage,
+                        onChanged: changeLanguage,
+                      ),
+                    ),
+                ]),
+          )),
     );
   }
 }
