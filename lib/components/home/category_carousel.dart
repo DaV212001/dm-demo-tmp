@@ -31,6 +31,7 @@ class _CategoryCarouselState extends State<CategoryCarousel> {
               return Container(
                   margin: const EdgeInsets.symmetric(horizontal: 5),
                   child: SubcategoryCard(
+                    isSubCategory: true,
                     subcategory: widget.category.subcategories[index]
                   ));
             },

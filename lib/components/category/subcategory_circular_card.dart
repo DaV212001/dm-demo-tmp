@@ -8,7 +8,10 @@ import 'package:flutter/material.dart';
 class SubcategoryCircularCard extends StatelessWidget {
   final Subcategory subcategory;
 
-  const SubcategoryCircularCard({super.key, required this.subcategory});
+  const SubcategoryCircularCard({
+    super.key,
+    required this.subcategory,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -26,20 +29,21 @@ class SubcategoryCircularCard extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           CircleAvatar(
-              radius: ScreenUtils.isTablet(context) ? 45 : 30,
-              backgroundColor: AppColors.card,
-              child: Padding(
-                  padding: const EdgeInsets.all(8),
-                  child: CachedImage(
-                    url: subcategory.imageUrl,
-                    fit: BoxFit.contain,
-                  ))),
+            radius: 40,
+            backgroundColor: AppColors.card,
+            child: ClipOval(
+              child: CachedImage(
+                url: subcategory.image,
+                fit: BoxFit.cover,
+              ),
+            ),
+          ),
           const SizedBox(height: 5),
           Text(
-            subcategory.name.replaceAll("-", " "),
+            subcategory.name,
             textAlign: TextAlign.center,
             style: TextStyle(
-                fontSize: ScreenUtils.isTablet(context) ? 15 : 11,
+                fontSize: ScreenUtils.isTablet(context) ? 15 : 14,
                 color: AppColors.grey),
           )
         ],

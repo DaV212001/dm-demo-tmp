@@ -157,7 +157,7 @@ class _AdsCarouselState extends State<AdsCarousel> {
                             decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(10),
                                 color: currentIndex == entry.key
-                                    ? AppColors.primary
+                                    ? AppColors.secondary
                                     : AppColors.card),
                           ),
                         );

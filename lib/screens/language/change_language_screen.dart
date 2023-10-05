@@ -20,6 +20,7 @@ class _LanguageSelectorState extends State<LanguageSelector> {
   void pickLanguage(Language language) {
     setState(() {
       radioValue = language;
+      Language.selectedLanguage = language;
       context.setLocale(language.code);
     });
   }
