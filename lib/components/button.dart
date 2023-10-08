@@ -13,13 +13,13 @@ class Button extends StatelessWidget {
     return ElevatedButton(
       style: ElevatedButton.styleFrom(
           backgroundColor: AppColors.primary,
-          fixedSize: Size(ScreenUtils.isTablet(context) ? 200 : 180,
+          fixedSize: Size(ScreenUtils.isTablet(context) ? 200 : 170,
               ScreenUtils.isTablet(context) ? 50 : 35)),
       onPressed: press,
       child: Text(
         text,
         style: TextStyle(
-          fontSize: ScreenUtils.isTablet(context) ? 22 : 18,
+          fontSize: ScreenUtils.isTablet(context) ? 22 : 16,
         ),
       ),
     );
