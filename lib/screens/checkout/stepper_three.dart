@@ -14,7 +14,7 @@ class StepperThree extends StatefulWidget {
 class _StepperThreeState extends State<StepperThree> {
   String payment_name = '';
   String payment_instruction = '';
-  bool sele = true;
+  bool selected = true;
   void customOnStepBack() {
     widget.activePhase(1);
     setState(() {});
@@ -30,12 +30,12 @@ class _StepperThreeState extends State<StepperThree> {
               payment_mode: payment_name,
               selectedScreen: (value){
                 setState(() {
-                  sele = true;
+                  selected = true;
                   customOnStepBack();
                 });
               },
             ),
-            visible: sele,
+            visible: selected,
             child: PaymentModeScreen(
               paymentName: (name){
                 setState(() {
@@ -49,7 +49,7 @@ class _StepperThreeState extends State<StepperThree> {
               },
               selectedScreen: (value){
                 setState(() {
-                  sele = false;
+                  selected = false;
                 });
               },
             ))

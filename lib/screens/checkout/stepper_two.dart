@@ -14,11 +14,6 @@ class StepperTwo extends StatefulWidget {
 }
 
 class _StepperTwoState extends State<StepperTwo> {
-  String payment_name = '';
-  String payment_instruction = '';
-  bool sele = true;
-  List tabs = [];
-  final phoneNumberController = TextEditingController();
 
   TextStyle styleTitle = TextStyle(
     fontSize: 15,
@@ -28,8 +23,6 @@ class _StepperTwoState extends State<StepperTwo> {
       fontSize: 13, fontWeight: FontWeight.w500, color: AppColors.greyDarker);
   TextStyle styleOtherBolder =
   TextStyle(fontSize: 13, fontWeight: FontWeight.bold);
-  bool isAddressSelected = false;
-  int activePhase = 0;
   @override
   Widget build(BuildContext context) {
     return Column(
