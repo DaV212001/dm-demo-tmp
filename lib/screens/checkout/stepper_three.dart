@@ -1,12 +1,6 @@
-import 'package:e_commerce/components/button.dart';
-import 'package:e_commerce/components/checkout/circular_payment_card.dart';
-import 'package:e_commerce/components/phone_form_field.dart';
-import 'package:e_commerce/models/address.dart';
 import 'package:e_commerce/screens/checkout/payment_field_screen.dart';
 import 'package:e_commerce/screens/checkout/payment_mode_screen.dart';
 import 'package:e_commerce/utils/app_colors.dart';
-import 'package:e_commerce/utils/screen_utils.dart';
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class StepperThree extends StatefulWidget {

@@ -6,7 +6,7 @@ import 'package:e_commerce/components/loading.dart';
 import 'package:e_commerce/models/cart.dart';
 import 'package:e_commerce/models/item.dart';
 import 'package:e_commerce/screens/auth/login_screen.dart';
-import 'package:e_commerce/screens/checkout/order_screen.dart';
+import 'package:e_commerce/screens/checkout/checkout_screen.dart';
 import 'package:e_commerce/services/user_service.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:easy_localization/easy_localization.dart';
