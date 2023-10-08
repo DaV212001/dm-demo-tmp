@@ -113,9 +113,15 @@ class _StepperStepsState extends State<StepperSteps> {
       ),
       body: Stepper(
         onStepTapped: (index) {
-          setState(() {
-            activePhase = index;
-          });
+          if (isAddressSelected) {
+            setState(() {
+              activePhase = index;
+            });
+          }else{
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text('please_select_an_address'.tr())),
+            );
+          }
         },
         stepIconBuilder: (stepIndex, stepState) {
           switch (stepIndex) {
