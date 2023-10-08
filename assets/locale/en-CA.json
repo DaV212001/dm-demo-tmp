@@ -142,5 +142,18 @@
   "title": "Ciwaanka",
   "body": "Jirka",
   "rating_": "Qiimaynta: ",
-  "add_review": "Ku dar dib u eegis"
+  "add_review": "Ku dar dib u eegis",
+  "delivery": "gaarsiin",
+  "summary": "Soo koobid",
+  "payment": "Lacag bixinta",
+  "continue": "Sii wad",
+  "back": "Dib u noqo",
+  "confirm": "Xaqiiji",
+  "checkout": "Baadhid",
+  "cancel": "Jooji",
+  "mobile_banking": "Mobile Banking",
+  "success": "Guul",
+  "your_purchase_was_successful": "Iibkaagu waa lagu guulaystay",
+  "your_purchase_failed": "Iibkaagu wuu fashilmay!",
+  "failed": "Fashilmay"
 }

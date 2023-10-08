@@ -142,5 +142,18 @@
   "title": "ርእሲ",
   "body": "ሰውነት",
   "rating_": "ደረጃ ምሃብ፤ ",
-  "add_review": "ክለሳ ወስኸሉ።"
+  "add_review": "ክለሳ ወስኸሉ።",
+  "delivery": "ምብፃሕ",
+  "summary": "መጠቃለሊ",
+  "payment": "ክፍሊት",
+  "continue": "ቀፃሊ",
+  "back": "ዝባን",
+  "confirm": "ኣረጋግፅ",
+  "checkout": "ምውጻእ ገንዘብ",
+  "cancel": "ሰርዝ",
+  "mobile_banking": "የሞባይል ባንኪንግ",
+  "success": "ዓወት",
+  "your_purchase_was_successful": "ዕድጊኻ ዕዉት ነይሩ።",
+  "your_purchase_failed": "ዕድጊትካ ፈሺሉ!",
+  "failed": "ወዲቑ"
 }

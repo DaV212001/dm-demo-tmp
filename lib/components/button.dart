@@ -1,4 +1,5 @@
 import 'package:e_commerce/utils/app_colors.dart';
+import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
 
 class Button extends StatelessWidget {
@@ -9,20 +10,16 @@ class Button extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(top: 30),
-      child: Material(
-        elevation: 5,
-        borderRadius: BorderRadius.circular(5),
-        color:AppColors.primary,
-        child: MaterialButton(
-          minWidth: 250,
-          padding: const EdgeInsets.fromLTRB(20.0, 15.0, 20.0, 15.0),
-          onPressed: press, // add this here
-          child: Text(text,
-              textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 17)
-                  .copyWith(color: Colors.white, fontWeight: FontWeight.bold)),
+    return ElevatedButton(
+      style: ElevatedButton.styleFrom(
+          backgroundColor: AppColors.primary,
+          fixedSize: Size(ScreenUtils.isTablet(context) ? 200 : 180,
+              ScreenUtils.isTablet(context) ? 50 : 35)),
+      onPressed: press,
+      child: Text(
+        text,
+        style: TextStyle(
+          fontSize: ScreenUtils.isTablet(context) ? 22 : 18,
         ),
       ),
     );

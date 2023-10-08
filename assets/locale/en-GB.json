@@ -142,5 +142,18 @@
   "title": "Mata-duree",
   "body": "Qaama",
   "rating_": "Sadarkaa: 1.1. ",
-  "add_review": "Gamaaggama itti dabalaa"
+  "add_review": "Gamaaggama itti dabalaa",
+  "delivery": "Qaqqabsiisuu",
+  "summary": "Cuunfaa",
+  "payment": "Kaffaltii",
+  "continue": "Itti fufuu",
+  "back": "Dugda",
+  "confirm": "Mirkaneessuu",
+  "checkout": "Checkout",
+  "cancel": "Haquu",
+  "mobile_banking": "Baankii Moobaayilaa",
+  "success": "Milkaa'ina",
+  "your_purchase_was_successful": "Bittaa keessan milkaa'eera",
+  "your_purchase_failed": "Bittaa Keessan Fashalaa'e!",
+  "failed": "Kufe"
 }

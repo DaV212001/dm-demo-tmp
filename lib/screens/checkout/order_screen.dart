@@ -1,107 +1,171 @@
-import 'package:e_commerce/components/bottom_cost_bar.dart';
+import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/components/checkout/addresses_radio_button.dart';
-import 'package:e_commerce/components/checkout/cart_item_list.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
-import 'package:e_commerce/models/cart.dart';
+import 'package:e_commerce/models/address.dart';
 import 'package:e_commerce/screens/address/add_edit_address_screen.dart';
-import 'package:e_commerce/screens/checkout/payment_mode_screen.dart';
+import 'package:e_commerce/screens/checkout/stepper_three.dart';
+import 'package:e_commerce/screens/checkout/stepper_two.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
-class OrderPage extends StatefulWidget {
-  const OrderPage({super.key});
+class StepperSteps extends StatefulWidget {
+  const StepperSteps({super.key});
 
   @override
-  State<OrderPage> createState() => _OrderPageState();
+  State<StepperSteps> createState() => _StepperStepsState();
 }
 
-class _OrderPageState extends State<OrderPage> {
+// state: activePhase <= 1 ? StepState.editing : StepState.complete,
+class _StepperStepsState extends State<StepperSteps> {
+  Address? addressSelected;
   bool isAddressSelected = false;
-  TextStyle styleTitle = TextStyle(
-    fontSize: 17,
-    fontWeight: FontWeight.bold,
-  );
-  TextStyle styleOther = TextStyle(color: AppColors.primary, fontSize: 14);
+  int activePhase = 0;
+  List<Step> stepperList() => [
+    Step(
+      isActive: activePhase >= 0,
+      title: Text('delivery'.tr()),
+      content: Column(
+        children: [
+          RadioAddressButton(
+            onAddressSelected: (value) {
+              setState(() {
+                print(value);
+                isAddressSelected = value;
+              });
+            },
+            addressSelected: (value) {
+              setState(() {
+                addressSelected = value;
+              });
+            },
+          ),
+          shipping()
+        ],
+      )
+    ),
+    Step(
+        isActive: activePhase >= 1,
+        title: Text('summary'.tr()),
+        content: StepperTwo(addressSelected: addressSelected)),
+    Step(
+      title: Text('payment'.tr()),
+      isActive: activePhase >= 2,
+      content: StepperThree(activePhase: (value) {
+        setState(() {
+          activePhase = 1;
+        });
+      }),
+    )
+  ];
+  void customOnStepContinue() {
+    if (activePhase < (stepperList().length - 1)) {
+      if (activePhase == 0) {
+        if (isAddressSelected) {
+          activePhase++;
+        } else {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('please_select_an_address'.tr())),
+          );
+        }
+      } else {
+        activePhase++;
+      }
+    }
+    setState(() {});
+  }
+
+  void customOnStepBack() {
+    activePhase--;
+    setState(() {});
+  }
 
   @override
   Widget build(BuildContext context) {
+    Widget customControlsBuilder(context, details) {
+      return (activePhase == 0
+          ? Button(
+        text: 'continue'.tr(),
+        press: customOnStepContinue,
+      )
+          : activePhase == 1
+          ? Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Button(
+              text: 'back'.tr(),
+              press: customOnStepBack,
+            ),
+            Button(
+              text: 'confirm'.tr(),
+              press: customOnStepContinue,
+            )
+          ])
+          : SizedBox());
+    }
+
     return Scaffold(
       appBar: MainAppBar(
         title: 'checkout'.tr(),
-        hasMainIcons: false,
-        hasSearchField: false,
       ),
-      body: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 17),
-          child: ListView(
-            children: [
-              Text(
-                'order_list'.tr(),
-                style: styleTitle,
-              ),
-              for (var item in Cart.items)
-                CheckoutCartItems(
-                  item_name: item.name,
-                  item_quantity: item.quantity.toString(),
-                  item_price: item.price.toString(),
-                ),
-              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                Text('shipping_fee'.tr(), style: styleTitle),
-                CircularProgressIndicator(strokeAlign: 0.4)
-                // await for the api and integrate the Loading indicator
-              ]),
-              customDivider(),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text('order_total'.tr()),
-                  Text('etb'.tr(args: [Cart.getTotalPrice.toString()]),
-                      style: styleOther)
-                ],
-              ),
-              SizedBox(height: 30),
-              shipping(),
-              customDivider(),
-              RadioAddressButton(onAddressSelected: (value) {
-                setState(() {
-                  print(value);
-                  isAddressSelected = value;
-                });
-              })
-            ],
-          )),
-      bottomNavigationBar: BottomCostBar(
-        buttonLabel: "continue".tr(),
-        deliveryText: "delivery_charges".tr(),
-        cost: Cart.getTotalPrice.toString(),
-        onClick: () {
-          if (isAddressSelected) {
-            Navigator.push(
-                context,
-                MaterialPageRoute(
-                    builder: (context) => const PaymentModeScreen()));
-          } else {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text('please_select_an_address'.tr())),
-            );
+      body: Stepper(
+        onStepTapped: (index) {
+          setState(() {
+            activePhase = index;
+          });
+        },
+        stepIconBuilder: (stepIndex, stepState) {
+          switch (stepIndex) {
+            case 0:
+              return Container(
+                  child: activePhase < 1
+                      ? Icon(
+                    Icons.local_shipping,
+                    grade: 1.1,
+                    color: AppColors.primary,
+                  )
+                      : Icon(
+                    Icons.check_circle,
+                    grade: 1.1,
+                    color: AppColors.primary,
+                  ));
+            case 1:
+              return Container(
+                  child: activePhase < 2
+                      ? Icon(
+                    Icons.list,
+                    grade: 1.1,
+                    color: AppColors.primary,
+                  )
+                      : Icon(
+                    Icons.check_circle,
+                    grade: 1.1,
+                    color: AppColors.primary,
+                  ));
+            case 2:
+              return Container(
+                  child: activePhase < 3
+                      ? Icon(
+                    Icons.payment,
+                    grade: 1.1,
+                    color: AppColors.primary,
+                  )
+                      : Icon(
+                    Icons.check_circle,
+                    grade: 1.1,
+                    color: AppColors.primary,
+                  ));
+            default:
+              return null;
           }
         },
+        elevation: 2,
+        type: StepperType.horizontal,
+        steps: stepperList(),
+        currentStep: activePhase,
+        controlsBuilder: customControlsBuilder,
+        connectorColor: MaterialStatePropertyAll(Colors.white),
       ),
-    );
-  }
-
-  Widget customDivider() {
-    return const Column(
-      children: [
-        SizedBox(height: 5),
-        Divider(
-          color: Colors.black,
-          height: 2,
-          thickness: 1,
-        ),
-        SizedBox(height: 5),
-      ],
     );
   }
 

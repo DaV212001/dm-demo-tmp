@@ -142,5 +142,18 @@
   "title": "Title",
   "body": "Body",
   "rating_": "Rating: ",
-  "add_review": "Add review"
+  "add_review": "Add review",
+  "delivery": "Delivery",
+  "summary": "Summary",
+  "payment": "Payment",
+  "continue": "Continue",
+  "back": "Back",
+  "confirm": "Confirm",
+  "checkout": "Checkout",
+  "cancel": "Cancel",
+  "mobile_banking": "Mobile Banking",
+  "success": "Success",
+  "your_purchase_was_successful": "Your purchase was successful",
+  "your_purchase_failed": "Your Purchase Failed",
+  "failed": "Failed"
 }

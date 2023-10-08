@@ -13,7 +13,6 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-
 class CartScreen extends StatefulWidget {
   const CartScreen({super.key});
 
@@ -71,7 +70,23 @@ class _CartScreenState extends State<CartScreen> {
                     ],
                   ),
                 ),
-                body: buildBody(),
+                body: ListView.builder(
+                  itemCount: Cart.items.length,
+                  itemBuilder: (context, index) {
+                    return Padding(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 5, vertical: 5),
+                      child: CartCard(
+                        itemIndex: index,
+                        refresh: (int x) {
+                          setState(() {
+                            _future = getCartItems();
+                          });
+                        },
+                      ),
+                    );
+                  },
+                ),
                 bottomNavigationBar: Visibility(
                     visible: Cart.items.isNotEmpty,
                     child: BottomCostBar(
@@ -86,12 +101,11 @@ class _CartScreenState extends State<CartScreen> {
                       onClick: () async {
                         bool loggedIn = await UserService.userIsLoggedIn();
                         if (loggedIn) {
-                          Navigator.push(
+                          await Navigator.push(
                               context,
                               MaterialPageRoute(
-                                  builder: (context) => const OrderPage()));
-                        }
-                        else {
+                                  builder: (context) => StepperSteps()));
+                        } else {
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
                               content: Text("login_before_checking_out".tr()),
@@ -111,37 +125,13 @@ class _CartScreenState extends State<CartScreen> {
             return Loading();
           }
           return Center(child: ErrorCard(
-            errorType: snapshot.error.toString(),
             refresh: () {
               setState(() {
                 getCartItems();
                 _future = getCartItems();
               });
-            },
+            }, errorType: '',
           ));
         });
-  }
-
-  Widget buildBody(){
-    if (Cart.items.length == 0){
-      return Center(child: ErrorCard(errorType: "empty_cart"));
-    }
-    return ListView.builder(
-      itemCount: Cart.items.length,
-      itemBuilder: (context, index) {
-        return Padding(
-          padding: const EdgeInsets.symmetric(
-              horizontal: 5, vertical: 5),
-          child: CartCard(
-            itemIndex: index,
-            refresh: (int x) {
-              setState(() {
-                _future = getCartItems();
-              });
-            },
-          ),
-        );
-      },
-    );
   }
 }

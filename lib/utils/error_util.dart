@@ -111,6 +111,7 @@ class ErrorUtil {
         throw Exception("no_internet");
       }
     } catch(error){
+      print(error);
       rethrow;
     }
 

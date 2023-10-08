@@ -142,5 +142,17 @@
   "title": "ርዕስ",
   "body": "አካል",
   "rating_": "ደረጃ፡ ",
-  "add_review": "ግምገማ ጨምር"
+  "add_review": "ግምገማ ጨምር",
+  "delivery": "ማድረስ",
+  "summary": "ማጠቃለያ",
+  "payment": "ክፍያ",
+  "continue": "ቀጥል",
+  "back": "ተመለስ",
+  "confirm": "አረጋግጥ",
+  "checkout": "ጨርሰህ ውጣ",
+  "cancel": "ሰርዝ",
+  "success": "ስኬት",
+  "your_purchase_was_successful": "ግዢዎ የተሳካ ነበር።",
+  "your_purchase_failed": "ግዢዎ አልተሳካም!",
+  "failed": "አልተሳካም።"
 }
