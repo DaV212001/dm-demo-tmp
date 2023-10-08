@@ -5,7 +5,7 @@ import 'package:e_commerce/utils/app_colors.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
-import '../failed_purchase.dart';
+import 'failed_purchase.dart';
 
 class PaymentFieldScreen extends StatefulWidget {
   final String payment_mode;

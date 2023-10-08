@@ -19,7 +19,7 @@ class _SuccessfulPurchaseState extends State<SuccessfulPurchase> {
     super.initState();
 
     // Start a timer to navigate to the next screen after 5 seconds.
-    timer = Timer(Duration(seconds: 5), () {
+    timer = Timer(Duration(seconds: 3), () {
       Navigator.pushReplacementNamed(context, '/main');
     });
   }

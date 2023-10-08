@@ -1,8 +1,8 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
-import '../../components/main_app_bar.dart';
-import '../../utils/app_colors.dart';
+import '../../../components/main_app_bar.dart';
+import '../../../utils/app_colors.dart';
 class FailedPurchase extends StatefulWidget {
   const FailedPurchase({super.key});
 

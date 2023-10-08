@@ -25,23 +25,26 @@ class _StepperStepsState extends State<StepperSteps> {
     Step(
       isActive: activePhase >= 0,
       title: Text('delivery'.tr()),
-      content: Column(
-        children: [
-          RadioAddressButton(
-            onAddressSelected: (value) {
-              setState(() {
-                print(value);
-                isAddressSelected = value;
-              });
-            },
-            addressSelected: (value) {
-              setState(() {
-                addressSelected = value;
-              });
-            },
-          ),
-          shipping()
-        ],
+      content: Center(
+        child: Column(
+          children: [
+            RadioAddressButton(
+              onAddressSelected: (value) {
+                setState(() {
+                  print(value);
+                  isAddressSelected = value;
+                });
+              },
+              addressSelected: (value) {
+                setState(() {
+                  addressSelected = value;
+                });
+              },
+            ),
+            Divider(thickness: 1, height: 1,color: Colors.grey,),
+            shipping()
+          ],
+        ),
       )
     ),
     Step(
