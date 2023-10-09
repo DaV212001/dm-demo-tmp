@@ -87,7 +87,6 @@ class ItemService {
       print("started fetching item by Id");
       final response =
           await http.get(Uri.parse('https://dummyjson.com/products/$id'));
-
       if (response.statusCode == 200) {
         print("got 200 response");
         dynamic jsonData = json.decode(response.body);
