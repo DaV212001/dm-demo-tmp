@@ -22,7 +22,8 @@ class Item {
   List<Review>? reviews;
   List<Item>? similarProducts;
 
-  Item({required this.id,
+  Item({
+    required this.id,
     required this.name,
     required this.thumbnailUrl,
     required this.price,
@@ -51,14 +52,18 @@ class Item {
   }
 
   factory Item.fromJson(Map<String, dynamic> json) {
+    double rating = json["rating"] != null ? json["rating"].toDouble() : 2;
     return Item(
-        id: json['id'],
-        name: json['name'],
-        quantity: json['quantity'],
-        price: json['price'],
-        thumbnailUrl: json['thumbnailUrl'],
-        rating: json['rating']
-    );
+        id: json["id"],
+        name: json["name"][Language.getLocaleCode()] ?? json['name']["en"],
+        price: json["price"].toDouble(),
+        discountPrice: json["discount_price"].toDouble() ?? null,
+        description: json["description"][Language.getLocaleCode()] ??
+            json['description']["en"],
+        rating: rating,
+        quantity: json["quantity"] ?? 0,
+        thumbnailUrl: json["image"] ??
+            "https://commercepal.s3.af-south-1.amazonaws.com/WebThumbnail/Images/parent_1654505707041_831.png");
   }
 
   factory Item.fromJsonSimilar(Map<String, dynamic> json) {
@@ -69,13 +74,13 @@ class Item {
         price: json['price'] ?? 0,
         thumbnailUrl: json['image'] ??
             "https://commercepal.s3.af-south-1.amazonaws.com/WebThumbnail/Images/parent_1654505707041_831.png",
-        rating: json['rating'].toDouble()
-    );
+        rating: json['rating'].toDouble());
   }
 
   factory Item.fullFromJson(Map<String, dynamic> json) {
     var itemData = json['data'];
-    final firstItemVariationJson = ItemVariation.fromJson(itemData['item_variation'][0]);
+    final firstItemVariationJson =
+        ItemVariation.fromJson(itemData['item_variation'][0]);
     List<Extra> extras = [
       Extra(
         icon: Icons.insert_drive_file_outlined,
@@ -108,12 +113,13 @@ class Item {
 
     return Item(
       id: itemData['id'],
-      name: itemData['name'][Language.getLocaleCode()] ?? itemData['name']["en"],
+      name:
+          itemData['name'][Language.getLocaleCode()] ?? itemData['name']["en"],
       quantity: itemData['quantity'] ?? 0,
       thumbnailUrl: itemData['thumbnailUrl'],
       rating: itemData['rating'].toDouble(),
       description: itemData['description'][Language.getLocaleCode()] ??
-          json['description']["en"],
+          itemData['description']["en"],
       noOfRating: itemData['noOfRating'],
       price: firstItemVariationJson.price,
       discountPrice: firstItemVariationJson.discountPrice,
@@ -124,8 +130,8 @@ class Item {
           .toList(),
       extras: itemData['extras'] != null
           ? (itemData['extras'] as List)
-          .map((extra) => Extra.fromJson(extra))
-          .toList()
+              .map((extra) => Extra.fromJson(extra))
+              .toList()
           : extras,
       reviews: (itemData['customer_reviews'] as List)
           .map((review) => Review.fromJson(review))

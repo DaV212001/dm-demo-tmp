@@ -1,3 +1,4 @@
+
 import 'package:e_commerce/models/error_data.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
@@ -69,6 +70,7 @@ class ErrorUtil {
   );
 
   static ErrorData getErrorType(String type) {
+    print(type);
     type = removeExceptionPrefix(type);
     switch (type) {
       case "500":
