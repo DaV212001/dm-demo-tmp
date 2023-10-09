@@ -50,7 +50,7 @@ class _DigitalMerkatoState extends State<DigitalMerkato> {
         create: (_) => ModelTheme(),
         child: Consumer<ModelTheme>(
         builder: (context, ModelTheme themeNotifier, child) {
-          themeNotifier.isDark = true; // using to check dark theme
+          // themeNotifier.isDark = false; // using to check dark theme
           return MaterialApp(
           localizationsDelegates: [
             GlobalMaterialLocalizations.delegate,

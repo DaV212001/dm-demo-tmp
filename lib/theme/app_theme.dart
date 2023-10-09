@@ -10,31 +10,35 @@ class AppTheme {
     colorScheme: ColorScheme.light(
       primary: denim,
       secondary: antiFlashWhite,
+      secondaryContainer: cadetGray,
       background: prussianBlue,
       primaryContainer: prussianBlue2,
+      tertiary: gunmetal
     ),
     bottomNavigationBarTheme:
     BottomNavigationBarThemeData(backgroundColor: Colors.white),
     textTheme: TextTheme(
-      headlineSmall: TextStyle(
-        color: gunmetal,
-        fontWeight: FontWeight.w400,
-        fontSize: 13,
-      ),
+      headlineSmall: TextStyle(),
       headlineMedium: TextStyle(
-          color: gunmetal,
-          fontSize: 18,
-          fontWeight: FontWeight.w600
+          fontSize: 14,
+          fontWeight: FontWeight.w500
       ),
-      headlineLarge: TextStyle(
-        color: denim,
-        fontWeight: FontWeight.bold,
-        fontSize: 20,
-      ),
+      headlineLarge: TextStyle(),
       bodySmall: TextStyle(
-        color: cadetGray,
         fontSize: 13,
+        fontWeight: FontWeight.w400
       ),
+      bodyMedium: TextStyle(
+          fontSize: 16,
+          fontWeight: FontWeight.w500
+      ),
+      bodyLarge: TextStyle(),
+      titleSmall: TextStyle(),
+      titleMedium: TextStyle(
+          fontSize: 14,
+          fontWeight: FontWeight.w500
+      ),
+      titleLarge: TextStyle()
     ),
   );
 
@@ -46,6 +50,7 @@ class AppTheme {
 
   static const Color denim = Color(0xFF285EAC);
   static const Color antiFlashWhite = Color(0xFFEEEEEE);
+  static const Color platinum = Color(0xE7EEEEEE);
   static const Color gray = Color(0xFF757575);
   static const Color gunmetal = Color(0xFF1F2937);
   static const Color gold = Color(0xFFFED600);
@@ -65,4 +70,9 @@ class AppTheme {
       fontWeight: FontWeight.normal,
       fontSize: 15);
 
+  static BorderRadius topBorderRadius = BorderRadius.only(
+      topLeft: Radius.circular(5),
+      topRight: Radius.circular(5));
+
+  static BorderRadius allBorderRadius = BorderRadius.all(Radius.circular(5));
 }
