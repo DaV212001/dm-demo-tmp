@@ -20,10 +20,10 @@ class _SubSubcategoryScreenState extends State<SubSubcategoryScreen> {
   final PagingController<int, Item> _pagingController =
       PagingController(firstPageKey: 1);
 
-  Future<List<Item>> fetchData(int pageKey) async {
+  Future<List<Item>> fetchData(int id, int pageKey) async {
     try {
       final service = ItemService();
-      final data = await service.fetchItemsForSubSubcategory(pageKey);
+      final data = await service.fetchItemsForSubSubcategory(id, pageKey);
       return data;
     } catch (error) {
       print('Error: $error');
@@ -34,7 +34,7 @@ class _SubSubcategoryScreenState extends State<SubSubcategoryScreen> {
   @override
   void initState() {
     _pagingController.addPageRequestListener((pageKey) {
-      fetchData(pageKey).then((data) {
+      fetchData(widget.subSubcategory.id, pageKey).then((data) {
         _pagingController.appendPage(data, pageKey + 1);
       }).catchError((error) {
         _pagingController.error = error;

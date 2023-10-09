@@ -1,27 +1,21 @@
 import 'dart:convert';
+
 import 'package:e_commerce/models/item.dart';
 import 'package:e_commerce/models/review.dart';
 import 'package:e_commerce/utils/error_util.dart';
 import 'package:http/http.dart' as http;
 
 class ItemService {
-  Future<List<Item>> fetchItemsForSubSubcategory(int pageKey) async {
+  Future<List<Item>> fetchItemsForSubSubcategory(int id, int pageKey) async {
     try {
       await ErrorUtil.checkConnection();
-      final response =
-          await http.get(Uri.parse('https://dummyjson.com/products/'));
-
+      final response = await http.get(Uri.parse(
+          'https://api.digitalmerkato.co/api/sub_sub_category/$id?page=$pageKey&populate=true'));
       if (response.statusCode == 200) {
-        final Map<String, dynamic> jsonData = json.decode(response.body);
-        final List<dynamic> products = jsonData["products"];
+        Map<String, dynamic> jsonData = json.decode(response.body);
+        final List<dynamic> products = jsonData["data"]["products"];
         final List<Item> listOfItems = products.map((item) {
-          return Item(
-            id: item["id"],
-            name: item["title"],
-            price: item["price"].toDouble(),
-            rating: item["rating"].toDouble(),
-            thumbnailUrl: item["thumbnail"],
-          );
+          return Item.fromJson(item);
         }).toList();
         return listOfItems;
       } else {
@@ -816,323 +810,260 @@ class ItemService {
         "updated_at": null,
         "created_at": null
       },
-      "products": [
-        {
-          "id": 2,
-          "image": null,
-          "sub_sub_category_id": 1,
-          "created_at": "2023-10-02T13:54:48.000000Z",
-          "updated_at": "2023-10-02T13:54:48.000000Z",
-          "name": {
-            "en": "Asus ROG",
-            "am": null,
-            "tr": null,
-            "or": null,
-            "sm": null
+      "products": {
+        "current_page": 1,
+        "data": [
+          {
+            "id": 2,
+            "image": null,
+            "sub_sub_category_id": 1,
+            "created_at": "2023-10-02T13:54:48.000000Z",
+            "updated_at": "2023-10-02T13:54:48.000000Z",
+            "name": {
+              "en": "Asus ROG",
+              "am": null,
+              "tr": null,
+              "or": null,
+              "sm": null
+            },
+            "description": {
+              "en": "Product Description",
+              "am": null,
+              "tr": null,
+              "or": null,
+              "sm": null
+            },
+            "price": 1069,
+            "discount_price": 913,
+            "rating": 3
           },
-          "description": {
-            "en": "Product Description",
-            "am": null,
-            "tr": null,
-            "or": null,
-            "sm": null
-          }
-        },
-        {
-          "id": 3,
-          "image": null,
-          "sub_sub_category_id": 1,
-          "created_at": "2023-10-02T13:54:48.000000Z",
-          "updated_at": "2023-10-02T13:54:48.000000Z",
-          "name": {
-            "en": "Alienware m15",
-            "am": null,
-            "tr": null,
-            "or": null,
-            "sm": null
+          {
+            "id": 3,
+            "image": null,
+            "sub_sub_category_id": 1,
+            "created_at": "2023-10-02T13:54:48.000000Z",
+            "updated_at": "2023-10-02T13:54:48.000000Z",
+            "name": {
+              "en": "Alienware m15",
+              "am": null,
+              "tr": null,
+              "or": null,
+              "sm": null
+            },
+            "description": {
+              "en": "Product Description",
+              "am": null,
+              "tr": null,
+              "or": null,
+              "sm": null
+            },
+            "price": 1113,
+            "discount_price": 991,
+            "rating": 5
           },
-          "description": {
-            "en": "Product Description",
-            "am": null,
-            "tr": null,
-            "or": null,
-            "sm": null
-          }
-        },
-        {
-          "id": 4,
-          "image": null,
-          "sub_sub_category_id": 1,
-          "created_at": "2023-10-02T13:54:48.000000Z",
-          "updated_at": "2023-10-02T13:54:48.000000Z",
-          "name": {
-            "en": "MSI Stealth",
-            "am": null,
-            "tr": null,
-            "or": null,
-            "sm": null
+          {
+            "id": 4,
+            "image": null,
+            "sub_sub_category_id": 1,
+            "created_at": "2023-10-02T13:54:48.000000Z",
+            "updated_at": "2023-10-02T13:54:48.000000Z",
+            "name": {
+              "en": "MSI Stealth",
+              "am": null,
+              "tr": null,
+              "or": null,
+              "sm": null
+            },
+            "description": {
+              "en": "Product Description",
+              "am": null,
+              "tr": null,
+              "or": null,
+              "sm": null
+            },
+            "price": 1348,
+            "discount_price": 928,
+            "rating": 3
           },
-          "description": {
-            "en": "Product Description",
-            "am": null,
-            "tr": null,
-            "or": null,
-            "sm": null
-          }
-        },
-        {
-          "id": 5,
-          "image": null,
-          "sub_sub_category_id": 1,
-          "created_at": "2023-10-02T13:54:48.000000Z",
-          "updated_at": "2023-10-02T13:54:48.000000Z",
-          "name": {
-            "en": "HP Omen",
-            "am": null,
-            "tr": null,
-            "or": null,
-            "sm": null
+          {
+            "id": 5,
+            "image": null,
+            "sub_sub_category_id": 1,
+            "created_at": "2023-10-02T13:54:48.000000Z",
+            "updated_at": "2023-10-02T13:54:48.000000Z",
+            "name": {
+              "en": "HP Omen",
+              "am": null,
+              "tr": null,
+              "or": null,
+              "sm": null
+            },
+            "description": {
+              "en": "Product Description",
+              "am": null,
+              "tr": null,
+              "or": null,
+              "sm": null
+            },
+            "price": 1242,
+            "discount_price": 982,
+            "rating": 3
           },
-          "description": {
-            "en": "Product Description",
-            "am": null,
-            "tr": null,
-            "or": null,
-            "sm": null
-          }
-        },
-        {
-          "id": 6,
-          "image": null,
-          "sub_sub_category_id": 1,
-          "created_at": "2023-10-02T13:54:48.000000Z",
-          "updated_at": "2023-10-02T13:54:48.000000Z",
-          "name": {
-            "en": "Razer Blade",
-            "am": null,
-            "tr": null,
-            "or": null,
-            "sm": null
+          {
+            "id": 6,
+            "image": null,
+            "sub_sub_category_id": 1,
+            "created_at": "2023-10-02T13:54:48.000000Z",
+            "updated_at": "2023-10-02T13:54:48.000000Z",
+            "name": {
+              "en": "Razer Blade",
+              "am": null,
+              "tr": null,
+              "or": null,
+              "sm": null
+            },
+            "description": {
+              "en": "Product Description",
+              "am": null,
+              "tr": null,
+              "or": null,
+              "sm": null
+            },
+            "price": 1113,
+            "discount_price": 948,
+            "rating": 3
           },
-          "description": {
-            "en": "Product Description",
-            "am": null,
-            "tr": null,
-            "or": null,
-            "sm": null
-          }
-        },
-        {
-          "id": 7,
-          "image": null,
-          "sub_sub_category_id": 1,
-          "created_at": "2023-10-02T13:54:48.000000Z",
-          "updated_at": "2023-10-02T13:54:48.000000Z",
-          "name": {
-            "en": "Lenovo Legion",
-            "am": null,
-            "tr": null,
-            "or": null,
-            "sm": null
+          {
+            "id": 7,
+            "image": null,
+            "sub_sub_category_id": 1,
+            "created_at": "2023-10-02T13:54:48.000000Z",
+            "updated_at": "2023-10-02T13:54:48.000000Z",
+            "name": {
+              "en": "Lenovo Legion",
+              "am": null,
+              "tr": null,
+              "or": null,
+              "sm": null
+            },
+            "description": {
+              "en": "Product Description",
+              "am": null,
+              "tr": null,
+              "or": null,
+              "sm": null
+            },
+            "price": 1277,
+            "discount_price": 916,
+            "rating": 3
           },
-          "description": {
-            "en": "Product Description",
-            "am": null,
-            "tr": null,
-            "or": null,
-            "sm": null
-          }
-        },
-        {
-          "id": 8,
-          "image": null,
-          "sub_sub_category_id": 1,
-          "created_at": "2023-10-02T13:54:48.000000Z",
-          "updated_at": "2023-10-02T13:54:48.000000Z",
-          "name": {
-            "en": "Dell G5",
-            "am": null,
-            "tr": null,
-            "or": null,
-            "sm": null
+          {
+            "id": 8,
+            "image": null,
+            "sub_sub_category_id": 1,
+            "created_at": "2023-10-02T13:54:48.000000Z",
+            "updated_at": "2023-10-02T13:54:48.000000Z",
+            "name": {
+              "en": "Dell G5",
+              "am": null,
+              "tr": null,
+              "or": null,
+              "sm": null
+            },
+            "description": {
+              "en": "Product Description",
+              "am": null,
+              "tr": null,
+              "or": null,
+              "sm": null
+            },
+            "price": 1062,
+            "discount_price": 972,
+            "rating": 3
           },
-          "description": {
-            "en": "Product Description",
-            "am": null,
-            "tr": null,
-            "or": null,
-            "sm": null
-          }
-        },
-        {
-          "id": 9,
-          "image": null,
-          "sub_sub_category_id": 1,
-          "created_at": "2023-10-02T13:54:48.000000Z",
-          "updated_at": "2023-10-02T13:54:48.000000Z",
-          "name": {
-            "en": "Gigabyte Aorus",
-            "am": null,
-            "tr": null,
-            "or": null,
-            "sm": null
+          {
+            "id": 9,
+            "image": null,
+            "sub_sub_category_id": 1,
+            "created_at": "2023-10-02T13:54:48.000000Z",
+            "updated_at": "2023-10-02T13:54:48.000000Z",
+            "name": {
+              "en": "Gigabyte Aorus",
+              "am": null,
+              "tr": null,
+              "or": null,
+              "sm": null
+            },
+            "description": {
+              "en": "Product Description",
+              "am": null,
+              "tr": null,
+              "or": null,
+              "sm": null
+            },
+            "price": 1215,
+            "discount_price": 942,
+            "rating": 3
           },
-          "description": {
-            "en": "Product Description",
-            "am": null,
-            "tr": null,
-            "or": null,
-            "sm": null
-          }
-        },
-        {
-          "id": 10,
-          "image": null,
-          "sub_sub_category_id": 1,
-          "created_at": "2023-10-02T13:54:48.000000Z",
-          "updated_at": "2023-10-02T13:54:48.000000Z",
-          "name": {
-            "en": "ASUS TUF",
-            "am": null,
-            "tr": null,
-            "or": null,
-            "sm": null
+          {
+            "id": 10,
+            "image": null,
+            "sub_sub_category_id": 1,
+            "created_at": "2023-10-02T13:54:48.000000Z",
+            "updated_at": "2023-10-02T13:54:48.000000Z",
+            "name": {
+              "en": "ASUS TUF",
+              "am": null,
+              "tr": null,
+              "or": null,
+              "sm": null
+            },
+            "description": {
+              "en": "Product Description",
+              "am": null,
+              "tr": null,
+              "or": null,
+              "sm": null
+            },
+            "price": 1217,
+            "discount_price": 923,
+            "rating": 3
           },
-          "description": {
-            "en": "Product Description",
-            "am": null,
-            "tr": null,
-            "or": null,
-            "sm": null
+          {
+            "id": 11,
+            "image": null,
+            "sub_sub_category_id": 1,
+            "created_at": "2023-10-02T13:54:48.000000Z",
+            "updated_at": "2023-10-02T13:54:48.000000Z",
+            "name": {
+              "en": "Acer Nitro",
+              "am": null,
+              "tr": null,
+              "or": null,
+              "sm": null
+            },
+            "description": {
+              "en": "Product Description",
+              "am": null,
+              "tr": null,
+              "or": null,
+              "sm": null
+            },
+            "price": 1353,
+            "discount_price": 922,
+            "rating": 3
           }
-        },
-        {
-          "id": 11,
-          "image": null,
-          "sub_sub_category_id": 1,
-          "created_at": "2023-10-02T13:54:48.000000Z",
-          "updated_at": "2023-10-02T13:54:48.000000Z",
-          "name": {
-            "en": "Acer Nitro",
-            "am": null,
-            "tr": null,
-            "or": null,
-            "sm": null
-          },
-          "description": {
-            "en": "Product Description",
-            "am": null,
-            "tr": null,
-            "or": null,
-            "sm": null
-          }
-        },
-        {
-          "id": 12,
-          "image": null,
-          "sub_sub_category_id": 1,
-          "created_at": "2023-10-02T13:54:48.000000Z",
-          "updated_at": "2023-10-02T13:54:48.000000Z",
-          "name": {
-            "en": "MSI GF65",
-            "am": null,
-            "tr": null,
-            "or": null,
-            "sm": null
-          },
-          "description": {
-            "en": "Product Description",
-            "am": null,
-            "tr": null,
-            "or": null,
-            "sm": null
-          }
-        },
-        {
-          "id": 13,
-          "image": null,
-          "sub_sub_category_id": 1,
-          "created_at": "2023-10-02T13:54:48.000000Z",
-          "updated_at": "2023-10-02T13:54:48.000000Z",
-          "name": {
-            "en": "Lenovo Ideapad",
-            "am": null,
-            "tr": null,
-            "or": null,
-            "sm": null
-          },
-          "description": {
-            "en": "Product Description",
-            "am": null,
-            "tr": null,
-            "or": null,
-            "sm": null
-          }
-        },
-        {
-          "id": 14,
-          "image": null,
-          "sub_sub_category_id": 1,
-          "created_at": "2023-10-02T13:54:48.000000Z",
-          "updated_at": "2023-10-02T13:54:48.000000Z",
-          "name": {
-            "en": "HP Pavilion",
-            "am": null,
-            "tr": null,
-            "or": null,
-            "sm": null
-          },
-          "description": {
-            "en": "Product Description",
-            "am": null,
-            "tr": null,
-            "or": null,
-            "sm": null
-          }
-        },
-        {
-          "id": 15,
-          "image": null,
-          "sub_sub_category_id": 1,
-          "created_at": "2023-10-02T13:54:48.000000Z",
-          "updated_at": "2023-10-02T13:54:48.000000Z",
-          "name": {
-            "en": "Dell Inspiron",
-            "am": null,
-            "tr": null,
-            "or": null,
-            "sm": null
-          },
-          "description": {
-            "en": "Product Description",
-            "am": null,
-            "tr": null,
-            "or": null,
-            "sm": null
-          }
-        },
-        {
-          "id": 1,
-          "image": null,
-          "sub_sub_category_id": 1,
-          "created_at": null,
-          "updated_at": null,
-          "name": {
-            "en": "Acer Predator",
-            "am": null,
-            "tr": null,
-            "or": null,
-            "sm": null
-          },
-          "description": {
-            "en": null,
-            "am": null,
-            "tr": null,
-            "or": null,
-            "sm": null
-          }
-        }
-      ],
+        ],
+        "first_page_url":
+            "https://api.digitalmerkato.co/api/sub_sub_category/1?page=1",
+        "from": 1,
+        "next_page_url":
+            "https://api.digitalmerkato.co/api/sub_sub_category/1?page=2",
+        "path": "https://api.digitalmerkato.co/api/sub_sub_category/1",
+        "per_page": "10",
+        "prev_page_url": null,
+        "to": 10
+      },
       "updated_at": null,
       "created_at": null
     }
