@@ -4,6 +4,7 @@ import 'package:e_commerce/models/review.dart';
 import 'package:e_commerce/utils/app_colors.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:intl/intl.dart';
 
 class ReviewCard extends StatelessWidget {
@@ -34,12 +35,14 @@ class ReviewCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
               CircleAvatar(
-                backgroundColor: AppColors.greyDarker,
-                radius: ScreenUtils.isTablet(context) ? 25 : 15,
+                backgroundColor: AppColors.card,
+                radius: ScreenUtils.isTablet(context) ? 25 : 18,
                 child: ClipOval(
-                  child: CachedImage(
+                  child: review.user.profilePicture != null ? CachedImage(
                     url: review.user.profilePicture!,
                     fit: BoxFit.cover,
+                  ): SvgPicture.asset(
+                    "assets/images/person.svg",
                   ),
                 ),
               ),

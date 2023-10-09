@@ -17,6 +17,7 @@ class Category {
         this.createdAt, this.updatedAt});
 
   static List<Category> convertJsonToCategories(Map<String, dynamic> jsonData) {
+    //Later move data up to service
     List<Category> categories = [];
     if (jsonData.containsKey('data')) {
       var categoryData = jsonData['data'];

@@ -24,6 +24,7 @@ class Assets {
   static const String imagesMERKATOWEB09 = 'assets/images/MERKATO_WEB_09.jpg';
   static const String imagesMERKATOWEB10 = 'assets/images/MERKATO_WEB_10.jpg';
   static const String imagesMERKATOWEB11 = 'assets/images/MERKATO_WEB_11.jpg';
+  static const String imagesPerson = 'assets/images/person.svg';
   static const String imagesProfileBackground = 'assets/images/profile_background.jpg';
   static const String imagesUpdate = 'assets/images/update.svg';
   static const String localeAm = 'assets/locale/am.json';
