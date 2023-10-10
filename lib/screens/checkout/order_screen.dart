@@ -81,7 +81,7 @@ class _OrderPageState extends State<OrderPage> {
             Navigator.push(
                 context,
                 MaterialPageRoute(
-                    builder: (context) => const PaymentModeScreen()));
+                    builder: (context) => PaymentModeScreen()));
           } else {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(content: Text('please_select_an_address'.tr())),

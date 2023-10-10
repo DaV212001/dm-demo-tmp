@@ -147,5 +147,17 @@
   "best_deals": "ምርጥ ቅናሾች",
   "change_theme": "ጭብጥ ቀይር",
   "light_theme": "የብርሃን ጭብጥ",
-  "dark_theme": "ጨለማ ጭብጥ"
+  "dark_theme": "ጨለማ ጭብጥ",
+  "delivery": "ማድረስ",
+  "summary": "ማጠቃለያ",
+  "payment": "ክፍያ",
+  "continue": "ቀጥል",
+  "back": "ተመለስ",
+  "confirm": "አረጋግጥ",
+  "checkout": "ጨርሰህ ውጣ",
+  "cancel": "ሰርዝ",
+  "success": "ስኬት",
+  "your_purchase_was_successful": "ግዢዎ የተሳካ ነበር።",
+  "your_purchase_failed": "ግዢዎ አልተሳካም!",
+  "failed": "አልተሳካም።"
 }

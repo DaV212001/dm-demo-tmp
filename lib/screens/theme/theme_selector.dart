@@ -1,3 +1,4 @@
+import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/theme/model_theme.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -31,7 +32,7 @@ class _ThemeSelectorState extends State<ThemeSelector> {
             padding: const EdgeInsets.only(left: 20, right: 20, top: 30),
             child: Column(
                 mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   for (var thisTheme in themes)
                     Container(
@@ -78,6 +79,13 @@ class _ThemeSelectorState extends State<ThemeSelector> {
                         },
                       ),
                     ),
+                  SizedBox(height: 10,),
+                  Button(
+                    text: 'continue'.tr(),
+                    press: () {
+                      Navigator.pop(context);
+                    },
+                  )
                 ]),
           ));
     });

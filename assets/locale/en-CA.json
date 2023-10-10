@@ -96,7 +96,6 @@
   "shipping_billing": "Raridda",
   "add_address": "Kudar Ciwaanka",
   "payment_mode": "Habka lacag bixinta",
-  "mobile_banking": "Mobile Banking",
   "cash": "Lacag caddaan ah",
   "loan": "Amaah",
   "error": "Khalad",
@@ -147,5 +146,16 @@
   "best_deals": "Heshiisyada ugu Fiican",
   "change_theme": "Beddel mawduuca",
   "light_theme": "Mawduuca Fudud",
-  "dark_theme": "Mawduuca Madow"
+  "dark_theme": "Mawduuca Madow",
+  "delivery": "gaarsiin",
+  "summary": "Soo koobid",
+  "payment": "Lacag bixinta",
+  "back": "Dib u noqo",
+  "confirm": "Xaqiiji",
+  "cancel": "Jooji",
+  "mobile_banking": "Mobile Banking",
+  "success": "Guul",
+  "your_purchase_was_successful": "Iibkaagu waa lagu guulaystay",
+  "your_purchase_failed": "Iibkaagu wuu fashilmay!",
+  "failed": "Fashilmay"
 }

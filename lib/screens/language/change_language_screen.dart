@@ -1,3 +1,4 @@
+import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/models/language.dart';
 import 'package:e_commerce/screens/main_layout_screen.dart';
@@ -59,7 +60,7 @@ class _LanguageSelectorState extends State<LanguageSelector> {
             padding: const EdgeInsets.only(left: 20, right: 20, top: 30),
             child: Column(
                 mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   for (var language in Language.languages)
                     Container(
@@ -101,6 +102,10 @@ class _LanguageSelectorState extends State<LanguageSelector> {
                         onChanged: changeLanguage,
                       ),
                     ),
+                  SizedBox(height: 10,),
+                  Button(text: 'continue'.tr(), press: () {
+                    popAndRefreshApp();
+                  },)
                 ]),
           )),
     );

@@ -1,9 +1,13 @@
-import 'package:e_commerce/components/main_app_bar.dart';
-import 'package:e_commerce/screens/checkout/payment_method_screen.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
+import '../../components/checkout/circular_payment_card.dart';
+
 class PaymentModeScreen extends StatefulWidget {
-  const PaymentModeScreen({super.key});
+  late Function(String)? paymentName;
+  late Function(String)? paymentInstructions;
+  late Function(bool)? selectedScreen;
+  PaymentModeScreen({super.key, this.paymentName, this.paymentInstructions,this.selectedScreen});
 
   @override
   State<PaymentModeScreen> createState() => _PaymentModeScreenState();
@@ -41,7 +45,7 @@ class _PaymentModeScreenState extends State<PaymentModeScreen> {
       "payment_instruction":"- Cash instruction one\n\n"
                               "- Cash instruction two\n\n"
                                 "- Cash instruction three"
-    }
+    },
     ];
 
   final List<Map<String, dynamic>> loan = [
@@ -68,38 +72,58 @@ class _PaymentModeScreenState extends State<PaymentModeScreen> {
                               "- Dashen Bank instruction three"
     }
     ];
+
+  TextStyle _style = TextStyle(
+    fontSize: 15,
+    fontWeight: FontWeight.bold,
+  );
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: MainAppBar(
-        title: 'Payment mode',
-        hasMainIcons: false,
-        hasSearchField: false,
+    return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+      Text("loan".tr(),style: _style,),
+          SizedBox(height: 5),
+      Row(
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        children: [
+          for (var method in loan)
+            CircularPaymentCard(
+              payment_name: method["payment_name"],
+              image_url: method["image_url"],
+              press: () {
+                setState(() {
+                  widget.selectedScreen!(false);
+                  widget.paymentName!(method["payment_name"]);
+                  widget.paymentInstructions!(method["payment_instruction"]);
+                });
+              },
+            )
+        ],
       ),
-      body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12.0),
-        child: ListView(
-            scrollDirection: Axis.vertical,
-            children: [
-              SizedBox(height: 15,),
-              PaymentMethodScreen(
-                payment_type: mobileBanking,
-                payment_name: "Mobile Banking"
-              ),
-              customDivider(),
-              PaymentMethodScreen(
-                  payment_type: cash,
-                  payment_name: 'Cash'
-              ),
-              customDivider(),
-              PaymentMethodScreen(
-                  payment_type: loan,
-                  payment_name: 'Loan'
-              ),
-            ],
-          ),
-      )
-    );
+          customDivider(),
+      Text('mobile_banking'.tr(), style: _style,),
+      SizedBox(height: 5),
+      Row(
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        children: [
+          for (var method in mobileBanking)
+            CircularPaymentCard(
+              payment_name: method["payment_name"],
+              image_url: method["image_url"],
+              press: () {
+                setState(() {
+                  widget.selectedScreen!(false);
+                  widget.paymentName!(method["payment_name"]);
+                  widget.paymentInstructions!(method["payment_instruction"]);
+                });
+
+              },
+            )
+        ],
+      ),
+          customDivider(),
+    ]);
   }
   Widget customDivider(){
     return const Column(

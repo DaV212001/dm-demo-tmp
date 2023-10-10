@@ -147,5 +147,15 @@
   "best_deals": "Best Deals",
   "change_theme": "Change Theme",
   "light_theme": "Light Theme",
-  "dark_theme": "Dark Theme"
+  "dark_theme": "Dark Theme",
+  "delivery": "Delivery",
+  "summary": "Summary",
+  "payment": "Payment",
+  "back": "Back",
+  "confirm": "Confirm",
+  "cancel": "Cancel",
+  "success": "Success",
+  "your_purchase_was_successful": "Your purchase was successful",
+  "your_purchase_failed": "Your Purchase Failed",
+  "failed": "Failed"
 }
