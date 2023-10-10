@@ -51,7 +51,6 @@ class _PostLoginUserScreenState extends State<PostLoginUserScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        backgroundColor: const Color(0xFFffffff),
         body: FutureBuilder<User>(
           future: user,
           builder: (context, snapshot) {
@@ -78,7 +77,7 @@ class _PostLoginUserScreenState extends State<PostLoginUserScreen> {
     return Center(
         child: ListView(scrollDirection: Axis.vertical, children: [
           UserScreenHeader(user: user,),
-          const SizedBox(width: 8),
+          const SizedBox(height: 10),
           const RouteList(),
           Padding(
             padding: const EdgeInsets.only(

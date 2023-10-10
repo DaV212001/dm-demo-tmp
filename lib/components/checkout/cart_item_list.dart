@@ -1,7 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
-import '../../utils/app_colors.dart';
 
 class CheckoutCartItems extends StatefulWidget {
   final String item_name;
@@ -14,13 +13,13 @@ class CheckoutCartItems extends StatefulWidget {
 }
 
 class _CheckoutCartItemsState extends State<CheckoutCartItems> {
-  TextStyle _style = TextStyle(
-    fontSize: 13,
-    fontWeight: FontWeight.w500,
-    color: AppColors.greyDarker
-  );
   @override
   Widget build(BuildContext context) {
+    TextStyle _style = TextStyle(
+        fontSize: 13,
+        fontWeight: FontWeight.w500,
+        color: Theme.of(context).unselectedWidgetColor
+    );
     return  Padding(
       padding: const EdgeInsets.only(top:8.0),
       child: Flex(

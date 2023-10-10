@@ -7,7 +7,6 @@ import 'package:e_commerce/screens/main_layout_screen.dart';
 import 'package:e_commerce/screens/notification/notification_screen.dart';
 import 'package:e_commerce/screens/search/search_screen.dart';
 import 'package:e_commerce/services/notification_service.dart';
-import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class MainAppBar extends StatefulWidget implements PreferredSizeWidget {
@@ -30,9 +29,8 @@ class MainAppBar extends StatefulWidget implements PreferredSizeWidget {
       this.hasSearchField = true,
       this.onSearchQueryChange,
       this.focusNode,
-        this.color,
-      this.specialBackButton
-      })
+      this.color,
+      this.specialBackButton})
       : super(key: key);
 
   @override
@@ -58,7 +56,7 @@ class _MainAppBarState extends State<MainAppBar> {
       NotificationService service = NotificationService();
       int newNotificationNum = await service.getNumberOfUnreadNotification();
       Cart.updateItemCount();
-      if(cartNum == Cart.num && notificationNum == newNotificationNum){
+      if (cartNum == Cart.num && notificationNum == newNotificationNum) {
         return;
       }
       setState(() {
@@ -82,44 +80,43 @@ class _MainAppBarState extends State<MainAppBar> {
 
   @override
   Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
     return AppBar(
       iconTheme: const IconThemeData(
         color: Colors.black,
       ),
       backgroundColor: widget.color ?? Colors.transparent,
       elevation: 0,
-      title: buildTitle(),
-      leading: buildLeading(context),
-      actions: buildActionsList(),
+      title: buildTitle(theme),
+      leading: buildLeading(context, theme),
+      actions: buildActionsList(theme),
       automaticallyImplyLeading: widget.specialAction == null,
     );
   }
 
-  Widget? buildLeading(BuildContext context) {
+  Widget? buildLeading(BuildContext context, ThemeData theme) {
     if (widget.hasBackButton) {
       return BackButton(
         onPressed: () {
-          if(widget.specialBackButton == null){
+          if (widget.specialBackButton == null) {
             Navigator.of(context).pop();
           } else {
             widget.specialBackButton!();
           }
         },
-        color: AppColors.primary,
+        color: theme.primaryColor,
       );
     }
     return null;
   }
 
-  Widget? buildTitle() {
+  Widget? buildTitle(ThemeData theme) {
     if (widget.title != "") {
-      return Text(
-        widget.title,
-        style: const TextStyle(
-            color: AppColors.primary,
-            fontSize: 20,
-            fontWeight: FontWeight.bold),
-      );
+      return Text(widget.title,
+          style: TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.bold,
+              color: theme.primaryColor));
     } else if (widget.hasSearchField && widget.onSearchQueryChange == null) {
       //every page with a search bar
       return GestureDetector(
@@ -141,17 +138,17 @@ class _MainAppBarState extends State<MainAppBar> {
     return null;
   }
 
-  List<Widget>? buildActionsList() {
+  List<Widget>? buildActionsList(ThemeData theme) {
     if (widget.specialAction == null && widget.hasMainIcons) {
       return [
         AppBarIcon(
           icon: Icon(
             Icons.notifications_none_outlined,
-            color: Colors.black,
+            color: theme.colorScheme.tertiary,
             size: 35,
           ),
           number: notificationNum,
-          onPress: (){
+          onPress: () {
             Navigator.push(
               context,
               MaterialPageRoute(
@@ -161,21 +158,20 @@ class _MainAppBarState extends State<MainAppBar> {
           },
         ),
         AppBarIcon(
-          icon: const Icon(
+          icon: Icon(
             Icons.shopping_cart_outlined,
-            color: Colors.black,
+            color: theme.colorScheme.tertiary,
             size: 35,
           ),
           number: cartNum,
-          onPress: (){
+          onPress: () {
             Navigator.pushAndRemoveUntil(
               context,
               MaterialPageRoute(
                   builder: (context) => const MainLayoutScreen(
-                    selectedIndex: 2,
-                  )),
-                  (route) =>
-              false,
+                        selectedIndex: 2,
+                      )),
+              (route) => false,
             );
           },
         ),

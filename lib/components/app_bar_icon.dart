@@ -1,4 +1,3 @@
-import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class AppBarIcon extends StatelessWidget {
@@ -14,6 +13,7 @@ class AppBarIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
     return Stack(
       children: [
         IconButton(onPressed: onPress, icon: icon),
@@ -24,14 +24,14 @@ class AppBarIcon extends StatelessWidget {
             right: 0,
             child: Container(
               padding: const EdgeInsets.all(5),
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: AppColors.primary,
+                color: theme.primaryColor
               ),
               child: Text(
                 number.toString(),
-                style: const TextStyle(
-                    color: Colors.white,
+                style: TextStyle(
+                    color: theme.cardColor,
                     fontWeight: FontWeight.bold,
                     fontSize: 13),
               ),

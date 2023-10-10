@@ -5,7 +5,6 @@ import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/models/cart.dart';
 import 'package:e_commerce/screens/address/add_edit_address_screen.dart';
 import 'package:e_commerce/screens/checkout/payment_mode_screen.dart';
-import 'package:e_commerce/utils/app_colors.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
@@ -18,14 +17,16 @@ class OrderPage extends StatefulWidget {
 
 class _OrderPageState extends State<OrderPage> {
   bool isAddressSelected = false;
-  TextStyle styleTitle = TextStyle(
-    fontSize: 17,
-    fontWeight: FontWeight.bold,
-  );
-  TextStyle styleOther = TextStyle(color: AppColors.primary, fontSize: 14);
 
   @override
   Widget build(BuildContext context) {
+    ThemeData theme = Theme.of(context);
+    TextStyle styleTitle = TextStyle(
+      fontSize: 17,
+      fontWeight: FontWeight.bold,
+    );
+    TextStyle styleOther =
+        TextStyle(color: theme.colorScheme.primary, fontSize: 14);
     return Scaffold(
       appBar: MainAppBar(
         title: 'checkout'.tr(),
@@ -61,7 +62,7 @@ class _OrderPageState extends State<OrderPage> {
                 ],
               ),
               SizedBox(height: 30),
-              shipping(),
+              shipping(theme),
               customDivider(),
               RadioAddressButton(onAddressSelected: (value) {
                 setState(() {
@@ -105,7 +106,7 @@ class _OrderPageState extends State<OrderPage> {
     );
   }
 
-  Widget shipping() {
+  Widget shipping(ThemeData theme) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -118,7 +119,8 @@ class _OrderPageState extends State<OrderPage> {
         ),
         TextButton(
             child: Text("add_address".tr(),
-                style: TextStyle(color: AppColors.primary, fontSize: 14)),
+                style:
+                    TextStyle(color: theme.colorScheme.primary, fontSize: 14)),
             onPressed: () {
               Navigator.push(
                   context,

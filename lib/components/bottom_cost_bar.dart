@@ -1,4 +1,3 @@
-import 'package:e_commerce/utils/app_colors.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -24,10 +23,11 @@ class BottomCostBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    ThemeData theme = Theme.of(context);
     return BottomAppBar(
       child: Container(
-        decoration: const BoxDecoration(
-          color: AppColors.lightPrimary,
+        decoration: BoxDecoration(
+          color: theme.colorScheme.primaryContainer,
         ),
         height: 80,
         child: Padding(
@@ -47,6 +47,7 @@ class BottomCostBar extends StatelessWidget {
       );
     }
 
+    ThemeData theme = Theme.of(context);
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -60,12 +61,13 @@ class BottomCostBar extends StatelessWidget {
                   'total'.tr(),
                   style: TextStyle(
                       fontSize: ScreenUtils.isTablet(context) ? 20 : 18,
-                      color: AppColors.greyDarker,
+                      color: theme.unselectedWidgetColor,
                       fontWeight: FontWeight.bold),
                 ),
                 Text(
                   cost,
                   style: TextStyle(
+                      color: theme.colorScheme.tertiary,
                       fontSize: ScreenUtils.isTablet(context) ? 20 : 18,
                       fontWeight: FontWeight.bold),
                 ),
@@ -75,20 +77,21 @@ class BottomCostBar extends StatelessWidget {
               deliveryText,
               style: TextStyle(
                   fontSize: ScreenUtils.isTablet(context) ? 20 : 14,
-                  color: AppColors.grey,
+                  color: theme.colorScheme.secondaryContainer,
                   fontWeight: FontWeight.bold),
             ),
           ],
         ),
         ElevatedButton(
           style: ElevatedButton.styleFrom(
-              backgroundColor: AppColors.primary,
+              backgroundColor: theme.colorScheme.primary,
               fixedSize: Size(ScreenUtils.isTablet(context) ? 200 : 130,
                   ScreenUtils.isTablet(context) ? 50 : 35)),
           onPressed: onClick,
           child: Text(
             buttonLabel,
             style: TextStyle(
+              color: theme.colorScheme.secondary,
               fontSize: ScreenUtils.isTablet(context) ? 22 : 18,
             ),
           ),

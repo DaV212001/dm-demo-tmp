@@ -41,8 +41,9 @@ class _ItemCardState extends State<ItemCard> {
         child: Container(
           margin: EdgeInsets.symmetric(vertical: 5, horizontal: 5),
           decoration: BoxDecoration(
-              color: theme.cardColor,
-              borderRadius: AppTheme.allBorderRadius,),
+            color: theme.cardColor,
+            borderRadius: AppTheme.allBorderRadius,
+          ),
           child: Column(
             mainAxisSize: MainAxisSize.max,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -77,14 +78,18 @@ class _ItemCardState extends State<ItemCard> {
             Text(
               widget.item.name,
               textAlign: TextAlign.start,
-              style: theme.textTheme.titleMedium
-                  ?.copyWith(color: theme.colorScheme.tertiary),
+              style: TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.w500,
+                  color: theme.colorScheme.tertiary),
             ),
             StarRating(rating: widget.item.rating),
             Text(
               "etb".tr(args: [widget.item.price.toStringAsFixed(2)]),
-              style: theme.textTheme.bodySmall
-                  ?.copyWith(color: theme.colorScheme.primary),
+              style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.w400,
+                  color: theme.colorScheme.primary),
             ),
             SizedBox(
               width: double.infinity,
@@ -101,8 +106,10 @@ class _ItemCardState extends State<ItemCard> {
                 ),
                 child: Text(
                   'add_to_cart'.tr(),
-                  style: theme.textTheme.bodyMedium
-                      ?.copyWith(color: theme.colorScheme.secondary),
+                  style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w500,
+                      color: theme.colorScheme.secondary),
                 ),
               ),
             ),

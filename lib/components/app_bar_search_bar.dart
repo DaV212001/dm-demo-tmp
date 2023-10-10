@@ -1,4 +1,3 @@
-import 'package:e_commerce/utils/app_colors.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
@@ -22,6 +21,7 @@ class _AppBarSearchBarState extends State<AppBarSearchBar> {
 
   @override
   Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
     return SizedBox(
       width: 400,
       height: 45,
@@ -33,27 +33,30 @@ class _AppBarSearchBarState extends State<AppBarSearchBar> {
         textAlignVertical: TextAlignVertical.center,
         decoration: InputDecoration(
           hintText: "search".tr(),
+          hintStyle: TextStyle(
+            color: theme.colorScheme.secondaryContainer
+          ),
           border: OutlineInputBorder(
             borderRadius: BorderRadius.all(Radius.circular(10)),
             borderSide: BorderSide(
-              color: AppColors.grey,
+              color: theme.colorScheme.secondaryContainer,
               width: 1.5,
             ),
           ),
           prefixIcon: Icon(
             Icons.search,
-            color: AppColors.grey,
+              color: theme.colorScheme.secondaryContainer
           ),
           enabledBorder: OutlineInputBorder(
             borderSide: BorderSide(
-              color: AppColors.grey,
+              color: theme.colorScheme.secondaryContainer,
               width: 1.5,
             ),
             borderRadius: BorderRadius.all(Radius.circular(10)),
           ),
           focusedBorder: OutlineInputBorder(
             borderSide: BorderSide(
-              color: AppColors.grey,
+              color: theme.colorScheme.primary,
               width: 1.5,
             ),
             borderRadius: BorderRadius.all(Radius.circular(10)),

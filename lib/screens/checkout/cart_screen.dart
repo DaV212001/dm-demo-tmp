@@ -8,7 +8,6 @@ import 'package:e_commerce/models/item.dart';
 import 'package:e_commerce/screens/auth/login_screen.dart';
 import 'package:e_commerce/screens/checkout/order_screen.dart';
 import 'package:e_commerce/services/user_service.dart';
-import 'package:e_commerce/utils/app_colors.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -42,6 +41,7 @@ class _CartScreenState extends State<CartScreen> {
 
   @override
   Widget build(BuildContext context) {
+    ThemeData theme = Theme.of(context);
     return FutureBuilder(
         future: _future,
         builder: (context, snapshot) {
@@ -57,14 +57,14 @@ class _CartScreenState extends State<CartScreen> {
                       Text(
                         "shopping_cart".tr(),
                         style: TextStyle(
-                          color: AppColors.greyDarker,
+                          color: theme.colorScheme.secondaryContainer,
                           fontSize: 18,
                         ),
                       ),
                       Text(
                         Cart.num.toString() + "item_s".tr(),
-                        style: const TextStyle(
-                          color: AppColors.grey,
+                        style: TextStyle(
+                          color: theme.unselectedWidgetColor,
                           fontSize: 14,
                         ),
                       )

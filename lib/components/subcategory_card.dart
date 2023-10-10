@@ -3,7 +3,7 @@ import 'package:e_commerce/models/sub_subcategory.dart';
 import 'package:e_commerce/models/subcategory.dart';
 import 'package:e_commerce/screens/category/sub_subcategory_screen.dart';
 import 'package:e_commerce/screens/category/subcategory_screen.dart';
-import 'package:e_commerce/utils/app_colors.dart';
+import 'package:e_commerce/theme/app_theme.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
 
@@ -29,6 +29,7 @@ class SubcategoryCard extends StatelessWidget {
       title = subSubcategory!.name;
       image = subSubcategory!.image;
     }
+    final ThemeData theme = Theme.of(context);
     return GestureDetector(
       onTap: () {
         Navigator.push(
@@ -40,11 +41,11 @@ class SubcategoryCard extends StatelessWidget {
             ));
       },
       child: Container(
-        padding: EdgeInsets.symmetric(
-            vertical: 5, horizontal: ScreenUtils.isTablet(context) ? 15 : 7),
-        decoration: const BoxDecoration(
-          borderRadius: BorderRadius.all(Radius.circular(10)),
-          color: AppColors.card,
+        margin: EdgeInsets.all(3),
+        padding: EdgeInsets.only(left: 5, right: 5, bottom: 5),
+        decoration: BoxDecoration(
+          borderRadius: AppTheme.allBorderRadius,
+          color: theme.cardColor,
         ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -56,15 +57,16 @@ class SubcategoryCard extends StatelessWidget {
                 width: double.infinity,
                 child: CachedImage(
                   url: image,
-                  fit: BoxFit.fill,
+                  fit: BoxFit.contain,
                 )),
             Text(
               title,
               textAlign: TextAlign.center,
               style: TextStyle(
-                  fontSize: ScreenUtils.isTablet(context) ? 20 : 12,
-                  color: AppColors.text,
-                  fontWeight: FontWeight.w500),
+                  fontSize: 14,
+                  fontWeight: FontWeight.w500,
+                  color: theme.colorScheme.tertiary
+              ),
             ),
           ],
         ),

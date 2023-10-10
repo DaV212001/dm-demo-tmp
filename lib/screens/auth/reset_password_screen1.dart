@@ -21,7 +21,6 @@ class _ResetPasswordScreen1State extends State<ResetPasswordScreen1> {
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: MainAppBar(title: "reset_password".tr(), hasMainIcons: false),
-        backgroundColor: const Color(0xFFffffff),
         body: ListView(
           scrollDirection: Axis.vertical,
           children: [

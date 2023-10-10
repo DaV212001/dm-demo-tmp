@@ -2,7 +2,6 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../../models/address.dart';
-import '../../utils/app_colors.dart';
 import '../../screens/address/add_edit_address_screen.dart';
 
 class RadioAddressButton extends StatefulWidget {
@@ -43,7 +42,7 @@ class _RadioAddressButtonState extends State<RadioAddressButton> {
                         children: [
                           Text(address.country, style: TextStyle(
                               fontSize: 16,
-                              color: AppColors.primary
+                              color: Theme.of(context).colorScheme.primary
                           ),),
                           Text(address.city, style: _style),
                           Text(address.subCity, style: _style),

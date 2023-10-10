@@ -1,9 +1,8 @@
+import 'package:e_commerce/components/address/address_card.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/models/address.dart';
 import 'package:e_commerce/models/user.dart';
 import 'package:e_commerce/screens/address/add_edit_address_screen.dart';
-import 'package:e_commerce/components/address/address_card.dart';
-import 'package:e_commerce/utils/app_colors.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -49,7 +48,7 @@ class _AddressScreenState extends State<AddressScreen> {
     final double desiredItemHeight = ScreenUtils.isTablet(context) ? 140 : 150;
     final int crossAxisCount = (screenWidth / desiredItemWidth).floor();
     final double childAspectRatio = desiredItemWidth / desiredItemHeight;
-
+    final ThemeData theme = Theme.of(context);
     return Scaffold(
         appBar: MainAppBar(
           title: "your_addresses".tr(),
@@ -62,9 +61,9 @@ class _AddressScreenState extends State<AddressScreen> {
                       builder: (context) => AddEditAddressScreen(user: user),
                     ));
               },
-              icon: const Icon(
+              icon: Icon(
                 Icons.add,
-                color: AppColors.primary,
+                color: theme.primaryColor,
               ),
             )
           ],

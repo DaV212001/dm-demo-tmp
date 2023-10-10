@@ -1,13 +1,12 @@
 import 'dart:async';
 
+import 'package:e_commerce/components/category/category_side_bar_card.dart';
 import 'package:e_commerce/components/category/subcategory_circular_card.dart';
 import 'package:e_commerce/components/error_card.dart';
 import 'package:e_commerce/components/loading.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/models/category.dart';
-import 'package:e_commerce/components/category/category_side_bar_card.dart';
 import 'package:e_commerce/services/category_service.dart';
-import 'package:e_commerce/utils/app_colors.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
 
@@ -54,13 +53,13 @@ class _CategoryScreenState extends State<CategoryScreen> {
             if (snapshot.hasError) {
               return Center(
                   child: ErrorCard(
-                    errorType: snapshot.error.toString(),
-                    refresh: () {
-                      setState(() {
-                        categories = fetchData();
-                      });
-                    },
-                  ));
+                errorType: snapshot.error.toString(),
+                refresh: () {
+                  setState(() {
+                    categories = fetchData();
+                  });
+                },
+              ));
             }
             return buildCategoryScreen(snapshot.data!);
           },
@@ -77,12 +76,13 @@ class _CategoryScreenState extends State<CategoryScreen> {
     final int crossAxisCount = (screenWidth / desiredItemWidth).floor();
     const double childAspectRatio = desiredItemWidth / desiredItemHeight;
 
+    ThemeData theme = Theme.of(context);
     return Row(
       children: [
         Container(
           width: 120,
           height: double.infinity,
-          decoration: const BoxDecoration(color: AppColors.card),
+          decoration: BoxDecoration(color: theme.cardColor),
           child: ListView.builder(
               scrollDirection: Axis.vertical,
               itemCount: categories.length,
@@ -114,8 +114,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
               ),
               itemBuilder: (context, j) {
                 return SubcategoryCircularCard(
-                  subcategory: categories[selectedIndex].subcategories[j]
-                );
+                    subcategory: categories[selectedIndex].subcategories[j]);
               }),
         )
       ],

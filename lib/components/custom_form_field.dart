@@ -1,4 +1,3 @@
-import 'package:e_commerce/utils/app_colors.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
@@ -34,7 +33,7 @@ class CustomFormField extends StatelessWidget {
         focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10),
             borderSide:
-            const BorderSide(width: 1, color: AppColors.primary)
+            BorderSide(width: 1, color: Theme.of(context).colorScheme.primary)
         ),
       ),
       validator: (value) {

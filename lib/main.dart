@@ -3,7 +3,6 @@ import 'package:e_commerce/screens/main_layout_screen.dart';
 import 'package:e_commerce/screens/splash/splash_screen.dart';
 import 'package:e_commerce/theme/app_theme.dart';
 import 'package:e_commerce/theme/model_theme.dart';
-import 'package:e_commerce/utils/app_colors.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:fast_cached_network_image/fast_cached_network_image.dart';
 import 'package:flutter/material.dart';
@@ -14,7 +13,7 @@ import 'package:provider/provider.dart';
 void main() async {
   //this changes the status bar color
   SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
-    statusBarColor: AppColors.primary,
+    statusBarColor: AppTheme.denim,
   ));
   WidgetsFlutterBinding.ensureInitialized();
   await FastCachedImageConfig.init(clearCacheAfter: const Duration(days: 15));
@@ -50,7 +49,7 @@ class _DigitalMerkatoState extends State<DigitalMerkato> {
         create: (_) => ModelTheme(),
         child: Consumer<ModelTheme>(
         builder: (context, ModelTheme themeNotifier, child) {
-          // themeNotifier.isDark = false; // using to check dark theme
+          // themeNotifier.isDark = true; // using to check dark theme
           return MaterialApp(
           localizationsDelegates: [
             GlobalMaterialLocalizations.delegate,

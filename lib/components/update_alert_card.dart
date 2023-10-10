@@ -1,4 +1,3 @@
-import 'package:e_commerce/utils/app_colors.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -10,6 +9,7 @@ class UpdateCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
     return Container(
       height: 450,
       width: 400,
@@ -29,12 +29,13 @@ class UpdateCard extends StatelessWidget {
             textAlign: TextAlign.start,
             style: TextStyle(
               fontSize: 20,
-              color: AppColors.primary,
+              color: theme.colorScheme.primary,
             ),
           ),
           Text(
             "update_body".tr(),
             style: TextStyle(
+              color: theme.colorScheme.tertiary,
               fontWeight: FontWeight.normal,
               fontSize: 15,
             ),
@@ -51,12 +52,12 @@ class UpdateCard extends StatelessWidget {
                     //Later go to app store or play store
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.primary,
+                    backgroundColor: theme.colorScheme.primary,
                   ),
                   child: Text(
                     'update'.tr(),
                     style: TextStyle(
-                        color: AppColors.antiFlashWhite,
+                        color: theme.colorScheme.secondary,
                         fontWeight: FontWeight.w400,
                         fontSize: ScreenUtils.isTablet(context) ? 20 : 15),
                   ),
@@ -70,7 +71,7 @@ class UpdateCard extends StatelessWidget {
                     },
                     child: Text(
                       "update_later".tr(),
-                      style: TextStyle(color: AppColors.secondary),
+                      style: TextStyle(color: theme.colorScheme.inversePrimary),
                     )),
               ),
             ],

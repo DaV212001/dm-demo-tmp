@@ -1,7 +1,6 @@
 import 'package:e_commerce/components/cached_image.dart';
 import 'package:e_commerce/models/notification_data.dart';
 import 'package:e_commerce/services/notification_service.dart';
-import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class NotificationCard extends StatefulWidget {
@@ -21,9 +20,12 @@ class _NotificationCardState extends State<NotificationCard> {
 
   @override
   Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
     return Container(
       decoration: BoxDecoration(
-          color: widget.data.isRead ? Colors.white : AppColors.lightSecondary),
+          color: widget.data.isRead
+              ? theme.scaffoldBackgroundColor
+              : theme.colorScheme.inverseSurface),
       child: Padding(
         padding: const EdgeInsets.all(15),
         child: Row(
@@ -43,7 +45,7 @@ class _NotificationCardState extends State<NotificationCard> {
               width: 8,
             ),
             CircleAvatar(
-              backgroundColor: AppColors.greyDarker,
+              backgroundColor: theme.colorScheme.secondaryContainer,
               child: ClipOval(
                   child:
                       CachedImage(url: widget.data.image, fit: BoxFit.contain)),

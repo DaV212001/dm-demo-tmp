@@ -4,7 +4,6 @@ import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/models/review.dart';
 import 'package:e_commerce/models/user.dart';
 import 'package:e_commerce/services/item_service.dart';
-import 'package:e_commerce/utils/app_colors.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -28,6 +27,7 @@ class _AddReviewState extends State<AddReview> {
 
   @override
   Widget build(BuildContext context) {
+    ThemeData theme = Theme.of(context);
     return Scaffold(
         appBar: MainAppBar(
           title: "add_review".tr(),
@@ -55,7 +55,7 @@ class _AddReviewState extends State<AddReview> {
                           style: TextStyle(
                               fontSize: 16,
                               fontWeight: FontWeight.bold,
-                              color: AppColors.primary),
+                              color: theme.colorScheme.primary),
                         ),
                         RatingBar.builder(
                           initialRating: 3,
@@ -66,7 +66,7 @@ class _AddReviewState extends State<AddReview> {
                           itemSize: ScreenUtils.isTablet(context) ? 30 : 25.0,
                           itemBuilder: (context, _) => Icon(
                             Icons.star,
-                            color: AppColors.secondary,
+                            color: theme.colorScheme.inversePrimary,
                           ),
                           onRatingUpdate: (rating) {
                             print(rating);

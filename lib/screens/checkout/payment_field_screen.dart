@@ -1,7 +1,6 @@
 import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/components/phone_form_field.dart';
-import 'package:e_commerce/utils/app_colors.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
@@ -18,6 +17,7 @@ class _PaymentFieldScreenState extends State<PaymentFieldScreen> {
   final phoneNumberController = TextEditingController();
   @override
   Widget build(BuildContext context) {
+    ThemeData theme = Theme.of(context);
     return Scaffold(
       appBar: MainAppBar(
         title: 'checkout'.tr(),
@@ -32,18 +32,18 @@ class _PaymentFieldScreenState extends State<PaymentFieldScreen> {
             Container(
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(2),
-                  border: const Border(
+                  border: Border(
                       right: BorderSide(
-                          color: AppColors.primary,
+                          color: theme.colorScheme.primary,
                           width: 2),
                       left: BorderSide(
-                          color: AppColors.primary,
+                          color: theme.colorScheme.primary,
                           width: 2),
                       bottom: BorderSide(
-                          color: AppColors.primary,
+                          color: theme.colorScheme.primary,
                           width: 2),
                       top: BorderSide(
-                          color: AppColors.primary,
+                          color: theme.colorScheme.primary,
                           width: 2)),
                 ),
                 child: Padding(

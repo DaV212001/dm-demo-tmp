@@ -3,10 +3,9 @@ import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:flutter/material.dart';
 
 import '../../../models/order.dart';
-import '../../../utils/app_colors.dart';
 
 class OrderDescription extends StatefulWidget {
-  Order? order;
+  final Order? order;
   OrderDescription({super.key, required this.order});
 
   @override
@@ -62,9 +61,10 @@ class _OrderDescriptionState extends State<OrderDescription> {
         "trailing": widget.order!.address.other
       }
     ];
+    ThemeData theme = Theme.of(context);
     return Scaffold(
       appBar: MainAppBar(
-        color: AppColors.lightPrimary,
+        color: theme.colorScheme.primaryContainer,
         title: "My Order", //TODO Localisation
         hasBackButton: true,
       ),
@@ -76,7 +76,7 @@ class _OrderDescriptionState extends State<OrderDescription> {
                 children: [
                 Expanded(child: Container(
                 decoration: BoxDecoration(
-                color: AppColors.lightPrimary,
+                color: theme.colorScheme.primaryContainer,
                 borderRadius: BorderRadius.only(
                 bottomLeft: Radius.circular(40),
                 bottomRight: Radius.circular(40)

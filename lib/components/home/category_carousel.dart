@@ -21,12 +21,12 @@ class _CategoryCarouselState extends State<CategoryCarousel> {
       children: [
         Header(title: widget.category.name),
         SizedBox(
-          height: ScreenUtils.isTablet(context) ? 200 : 150,
+          height: ScreenUtils.isTablet(context) ? 200 : 160,
           width: double.infinity,
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
             itemCount: widget.category.subcategories.length,
-            itemExtent: ScreenUtils.isTablet(context) ? 210 : 165,
+            itemExtent: ScreenUtils.isTablet(context) ? 210 : 180,
             itemBuilder: (BuildContext context, int index) {
               return Container(
                   margin: const EdgeInsets.symmetric(horizontal: 5),

@@ -5,7 +5,6 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../../../models/language.dart';
-import '../../../utils/app_colors.dart';
 import '../../auth/update_profile_screen.dart';
 import '../../language/change_language_screen.dart';
 
@@ -19,6 +18,7 @@ class RouteList extends StatefulWidget {
 class _RouteListState extends State<RouteList> {
   @override
   Widget build(BuildContext context) {
+    ThemeData theme = Theme.of(context);
     String selectedLanguage = Language.getSelectedLanguage(context).name;
     final List<Map<String, dynamic>> itemList = [
       {
@@ -30,7 +30,7 @@ class _RouteListState extends State<RouteList> {
             MaterialPageRoute(builder: (context) => const UpdateProfileScreen()),
           );
         },
-        "trailing": Icon(Icons.chevron_right_outlined, color: AppColors.primary)
+        "trailing": Icon(Icons.chevron_right_outlined, color: theme.colorScheme.primary)
       },
       {
         "title": "change_password".tr(),
@@ -41,7 +41,7 @@ class _RouteListState extends State<RouteList> {
             MaterialPageRoute(builder: (context) => const ChangePassword()),
           );
         },
-        "trailing": Icon(Icons.chevron_right_outlined, color: AppColors.primary)
+        "trailing": Icon(Icons.chevron_right_outlined, color: theme.colorScheme.primary)
       },
       {
         "title": "change_language".tr(),
@@ -61,7 +61,7 @@ class _RouteListState extends State<RouteList> {
             context,
             MaterialPageRoute(builder: (context) => const OrderScreen()));
         },
-        "trailing": Icon(Icons.chevron_right_outlined, color: AppColors.primary)
+        "trailing": Icon(Icons.chevron_right_outlined, color: theme.colorScheme.primary)
       },
       {
         "title": "addresses".tr(),
@@ -72,34 +72,33 @@ class _RouteListState extends State<RouteList> {
             MaterialPageRoute(builder: (context) => const AddressScreen()),
           );
         },
-        "trailing": Icon(Icons.chevron_right_outlined, color: AppColors.primary)
+        "trailing": Icon(Icons.chevron_right_outlined, color: theme.colorScheme.primary)
       },
       {
         "title": "privacy_policy".tr(),
         "leadingIcon": Icons.privacy_tip,
         "onTap": () {},
-        "trailing": Icon(Icons.chevron_right_outlined, color: AppColors.primary)
+        "trailing": Icon(Icons.chevron_right_outlined, color: theme.colorScheme.primary)
       },
       {
         "title": "about".tr(),
         "leadingIcon": Icons.info_rounded,
         "onTap": () {},
-        "trailing": Icon(Icons.chevron_right_outlined, color: AppColors.primary)
+        "trailing": Icon(Icons.chevron_right_outlined, color: theme.colorScheme.primary)
       },
       {
         "title": "delete_account".tr(),
         "leadingIcon": Icons.delete,
         "onTap": () {},
-        "trailing": Icon(Icons.chevron_right_outlined, color: AppColors.primary)
+        "trailing": Icon(Icons.chevron_right_outlined, color: theme.colorScheme.primary)
       },
     ];
-
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12.0),
       child: Container(
         decoration: BoxDecoration(
-            color: AppColors.lightPrimary,
-            borderRadius: BorderRadius.circular(20)
+            color: theme.colorScheme.primaryContainer,
+            borderRadius: BorderRadius.circular(15)
         ),
         child: ListView.builder(
           shrinkWrap: true,
@@ -111,7 +110,7 @@ class _RouteListState extends State<RouteList> {
               children: [
                 ListTile(
                   onTap: item["onTap"],
-                  leading: Icon(item["leadingIcon"], color: AppColors.primary),
+                  leading: Icon(item["leadingIcon"], color: theme.primaryColor),
                   title: Text(item["title"]),
                   trailing: item["trailing"]
                 ),
