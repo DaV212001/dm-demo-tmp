@@ -1,6 +1,5 @@
 
 import 'package:e_commerce/components/update_alert_card.dart';
-import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -61,7 +60,7 @@ class UpdateManager {
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(20.0),
             ),
-            backgroundColor: AppColors.card,
+            backgroundColor: Theme.of(context).cardColor,
             child: UpdateCard(isRequired: requiredUpdate,),
           ),
         );

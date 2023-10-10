@@ -2,7 +2,6 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:e_commerce/models/ads.dart';
 import 'package:e_commerce/screens/checkout/cart_screen.dart';
 import 'package:e_commerce/components/home/add_carousel_component.dart';
-import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class AdsCarousel extends StatefulWidget {
@@ -45,6 +44,7 @@ class _AdsCarouselState extends State<AdsCarousel> {
 
   @override
   Widget build(BuildContext context) {
+    ThemeData theme = Theme.of(context);
     return Column(children: [
       Stack(
         children: [
@@ -71,7 +71,7 @@ class _AdsCarouselState extends State<AdsCarousel> {
                                       const CartScreen()));
                         },
                         icon: const Icon(Icons.shopping_cart),
-                        color: AppColors.primary,
+                        color: theme.colorScheme.primary,
                       )
                     )
                 ),
@@ -92,7 +92,7 @@ class _AdsCarouselState extends State<AdsCarousel> {
                                     CartScreen()));
                       },
                       icon: const Icon(Icons.shopping_cart),
-                      color: AppColors.primary,
+                      color: theme.colorScheme.primary,
                     )
                   ),
 
@@ -115,7 +115,7 @@ class _AdsCarouselState extends State<AdsCarousel> {
                                       CartScreen()));
                         },
                         icon: const Icon(Icons.shopping_cart),
-                        color: AppColors.primary,
+                        color: theme.colorScheme.primary,
                       )
                     ))
               ],
@@ -157,8 +157,8 @@ class _AdsCarouselState extends State<AdsCarousel> {
                             decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(10),
                                 color: currentIndex == entry.key
-                                    ? AppColors.secondary
-                                    : AppColors.card),
+                                    ? theme.colorScheme.inversePrimary
+                                    : theme.cardColor),
                           ),
                         );
                       }).toList(),

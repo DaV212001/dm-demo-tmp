@@ -1,4 +1,3 @@
-import 'package:e_commerce/utils/app_colors.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
 
@@ -17,6 +16,7 @@ class Header extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    ThemeData theme = Theme.of(context);
     return Container(
       margin: const EdgeInsets.only(top: 15, bottom: 10),
       padding: EdgeInsets.symmetric(
@@ -28,20 +28,19 @@ class Header extends StatelessWidget {
           Text(
             title,
             style: TextStyle(
-                fontWeight: FontWeight.w600,
-                fontSize: ScreenUtils.isTablet(context) ? 23 : 15),
+                fontSize: 17,
+                fontWeight: FontWeight.bold,
+                color: theme.colorScheme.tertiary),
           ),
           Visibility(
               visible: showMore,
               child: TextButton(
                 onPressed: smLink,
-                child: Text(
-                  showMoreText ?? "",
-                  style: TextStyle(
-                      fontWeight: FontWeight.w500,
-                      fontSize: ScreenUtils.isTablet(context) ? 20 : 12,
-                      color: AppColors.primary),
-                ),
+                child: Text(showMoreText ?? "",
+                    style: TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.w500,
+                        color: theme.colorScheme.primary)),
               )),
         ],
       ),

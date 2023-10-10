@@ -1,6 +1,5 @@
 import 'package:e_commerce/models/cart.dart';
 import 'package:e_commerce/models/item.dart';
-import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class CartCard extends StatefulWidget {
@@ -22,6 +21,7 @@ class _CartCardState extends State<CartCard> {
   Widget build(BuildContext context) {
     Item item = Cart.getItemAtIndex(widget.itemIndex);
     int cartIndex = widget.itemIndex;
+    final ThemeData theme = Theme.of(context);
     return Card(
       elevation: 2,
       child: Stack(children: [
@@ -52,10 +52,10 @@ class _CartCardState extends State<CartCard> {
                       width: 235,
                       child: Text(
                         item.name,
-                        style: const TextStyle(
+                        style: TextStyle(
                             fontSize: 15,
                             fontWeight: FontWeight.w500,
-                            color: AppColors.primary),
+                            color: theme.colorScheme.primary),
                       ),
                     ),
                     Visibility(
@@ -101,7 +101,7 @@ class _CartCardState extends State<CartCard> {
                                   Cart.incrementItemAtIndex(cartIndex);
                                   widget.refresh(0);
                                 },
-                                color: AppColors.primary),
+                                color: theme.colorScheme.primary),
                           ],
                         )
                       ],
@@ -116,9 +116,9 @@ class _CartCardState extends State<CartCard> {
           top: 0,
           right: 0,
           child: IconButton(
-            icon: const Icon(
+            icon: Icon(
               Icons.delete,
-              color: AppColors.danger,
+              color: theme.colorScheme.error,
             ),
             onPressed: () {
               Cart.removeItemAtIndex(cartIndex);

@@ -2,7 +2,6 @@ import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/components/notification/notification_card.dart';
 import 'package:e_commerce/models/notification_data.dart';
 import 'package:e_commerce/services/notification_service.dart';
-import 'package:e_commerce/utils/app_colors.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
@@ -44,27 +43,34 @@ class _NotificationScreenState extends State<NotificationScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
     return Scaffold(
         appBar: MainAppBar(
           title: "notifications".tr(),
           hasSearchField: false,
           hasMainIcons: false,
           specialAction: [
-            TextButton(onPressed: (){
-                markAllNotificationAsRead();
-                _pagingController.refresh();
-            }, child: Text("mark_all_as_read".tr(), style: TextStyle(color: AppColors.primary),))
+            TextButton(
+                onPressed: () {
+                  markAllNotificationAsRead();
+                  _pagingController.refresh();
+                },
+                child: Text(
+                  "mark_all_as_read".tr(),
+                  style: TextStyle(color: theme.buttonTheme.colorScheme?.primary),
+                ))
           ],
         ),
         body: PagedListView(
           pagingController: _pagingController,
           builderDelegate: PagedChildBuilderDelegate<NotificationData>(
               itemBuilder: (context, notification, index) =>
-                  buildSlidableCards(notification, index)),
+                  buildSlidableCards(notification, index, theme)),
         ));
   }
 
-  Widget buildSlidableCards(NotificationData notification, int index) {
+  Widget buildSlidableCards(
+      NotificationData notification, int index, ThemeData theme) {
     return Slidable(
       child: NotificationCard(
         data: notification,
@@ -81,8 +87,8 @@ class _NotificationScreenState extends State<NotificationScreen> {
                       markNotificationAsRead(notification.id);
                     });
                   },
-                  backgroundColor: AppColors.primary,
-                  foregroundColor: Colors.white,
+                  backgroundColor: theme.primaryColor,
+                  foregroundColor: theme.colorScheme.secondary,
                   icon: Icons.mark_email_read_outlined,
                   label: 'read'.tr(),
                 ),
@@ -93,8 +99,8 @@ class _NotificationScreenState extends State<NotificationScreen> {
                 removeNotification(notification.id);
               });
             },
-            backgroundColor: AppColors.danger,
-            foregroundColor: Colors.white,
+            backgroundColor: theme.colorScheme.error,
+            foregroundColor: theme.colorScheme.secondary,
             icon: Icons.delete,
             label: 'delete'.tr(),
           ),

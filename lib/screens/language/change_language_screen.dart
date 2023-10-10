@@ -1,7 +1,6 @@
 import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/models/language.dart';
 import 'package:e_commerce/screens/main_layout_screen.dart';
-import 'package:e_commerce/utils/app_colors.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
@@ -42,6 +41,7 @@ class _LanguageSelectorState extends State<LanguageSelector> {
   @override
   Widget build(BuildContext context) {
     selectedLanguage = Language.getSelectedLanguage(context);
+    ThemeData theme = Theme.of(context);
     return WillPopScope(
       onWillPop: () async {
         popAndRefreshApp();
@@ -68,14 +68,14 @@ class _LanguageSelectorState extends State<LanguageSelector> {
                         borderRadius: BorderRadius.circular(12),
                         border: Border.all(
                             color: language == selectedLanguage
-                                ? AppColors.secondary
-                                : AppColors.primary,
+                                ? theme.colorScheme.inversePrimary
+                                : theme.colorScheme.primary,
                             width: 2),
                       ),
                       child: RadioListTile<Language>(
                         selected: true,
                         dense: true,
-                        activeColor: AppColors.secondary,
+                        activeColor: theme.colorScheme.inversePrimary,
                         controlAffinity: ListTileControlAffinity.trailing,
                         title: Flex(
                           direction: Axis.horizontal,
@@ -89,7 +89,7 @@ class _LanguageSelectorState extends State<LanguageSelector> {
                                     language.name,
                                     style: TextStyle(
                                         fontSize: 16,
-                                        color: AppColors.greyDarker),
+                                        color: theme.unselectedWidgetColor),
                                   )
                                 ],
                               ),

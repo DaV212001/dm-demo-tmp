@@ -1,5 +1,4 @@
 import 'package:e_commerce/components/star_rating.dart';
-import 'package:e_commerce/utils/app_colors.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
 
@@ -18,8 +17,9 @@ class ItemInfo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
     return Container(
-      height:  ScreenUtils.isTablet(context) ? 125 :100,
+      height: ScreenUtils.isTablet(context) ? 125 : 100,
       margin: const EdgeInsets.only(bottom: 10),
       padding: EdgeInsets.symmetric(
           horizontal: ScreenUtils.isTablet(context) ? 20 : 10),
@@ -30,22 +30,26 @@ class ItemInfo extends StatelessWidget {
           Text(
             title,
             style: TextStyle(
+                color: theme.colorScheme.tertiary,
                 fontWeight: FontWeight.w600,
                 fontSize: ScreenUtils.isTablet(context) ? 23 : 17),
           ),
           Text(
             description,
             style: TextStyle(
+                color: theme.colorScheme.tertiary,
                 fontSize: ScreenUtils.isTablet(context) ? 21 : 15),
           ),
           Row(
             children: [
               StarRating(rating: rating),
-              const SizedBox(width: 10,),
+              const SizedBox(
+                width: 10,
+              ),
               Text(
                 noOfRating.toString(),
                 style: TextStyle(
-                    color: AppColors.grey,
+                    color: theme.colorScheme.secondaryContainer,
                     fontSize: ScreenUtils.isTablet(context) ? 21 : 15),
               ),
             ],

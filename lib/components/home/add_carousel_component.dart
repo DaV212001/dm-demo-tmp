@@ -1,4 +1,3 @@
-import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class AdCarouselComponent extends StatefulWidget {
@@ -14,6 +13,7 @@ class AdCarouselComponent extends StatefulWidget {
 class _AdCarouselComponentState extends State<AdCarouselComponent> {
   @override
   Widget build(BuildContext context) {
+    ThemeData theme = Theme.of(context);
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisAlignment: MainAxisAlignment.start,
@@ -26,9 +26,9 @@ class _AdCarouselComponentState extends State<AdCarouselComponent> {
               children: [
                 Text(
                   widget.label,
-                  style: const TextStyle(
+                  style: TextStyle(
                       fontSize: 25,
-                      color: Colors.black,
+                      color: theme.colorScheme.tertiary,
                       fontWeight: FontWeight.bold),
                 ),
                 Text(
@@ -42,18 +42,18 @@ class _AdCarouselComponentState extends State<AdCarouselComponent> {
                 Container(
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(2),
-                      border: const Border(
+                      border: Border(
                           right: BorderSide(
-                              color: AppColors.primary,
+                              color: theme.colorScheme.primary,
                               width: 2),
                           left: BorderSide(
-                              color: AppColors.primary,
+                              color: theme.colorScheme.primary,
                               width: 2),
                           bottom: BorderSide(
-                              color: AppColors.primary,
+                              color: theme.colorScheme.primary,
                               width: 2),
                           top: BorderSide(
-                              color: AppColors.primary,
+                              color: theme.colorScheme.primary,
                               width: 2)),
                     ),
                     child: widget.icon)

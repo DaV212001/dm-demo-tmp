@@ -1,6 +1,5 @@
 import 'package:e_commerce/components/cached_image.dart';
 import 'package:e_commerce/models/category.dart';
-import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class CategorySideBarCard extends StatelessWidget {
@@ -16,12 +15,13 @@ class CategorySideBarCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
     return Flexible(
       child: Material(
         color: Colors.transparent,
         child: InkWell(
           onTap: onTap,
-          splashColor: AppColors.grey,
+          splashColor: theme.colorScheme.secondaryContainer,
           child: Column(children: [
             CachedImage(
               url: category.image,
@@ -32,8 +32,9 @@ class CategorySideBarCard extends StatelessWidget {
               textAlign: TextAlign.center,
             ),
             Divider(
-              color:
-                  isSelected ? AppColors.primary : AppColors.secondary,
+              color: isSelected
+                  ? theme.primaryColor
+                  : theme.colorScheme.inversePrimary,
               thickness: 2,
             )
           ]),

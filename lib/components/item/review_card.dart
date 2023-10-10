@@ -1,7 +1,6 @@
 import 'package:e_commerce/components/cached_image.dart';
 import 'package:e_commerce/components/star_rating.dart';
 import 'package:e_commerce/models/review.dart';
-import 'package:e_commerce/utils/app_colors.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
@@ -14,6 +13,7 @@ class ReviewCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    ThemeData theme = Theme.of(context);
     return Container(
       margin: const EdgeInsets.only(bottom: 10),
       padding: EdgeInsets.symmetric(
@@ -35,25 +35,26 @@ class ReviewCard extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
               CircleAvatar(
-                backgroundColor: AppColors.card,
+                backgroundColor: theme.cardColor,
                 radius: ScreenUtils.isTablet(context) ? 25 : 18,
                 child: ClipOval(
-                  child: review.user.profilePicture != null ? CachedImage(
-                    url: review.user.profilePicture!,
-                    fit: BoxFit.cover,
-                  ): SvgPicture.asset(
-                    "assets/images/person.svg",
-                  ),
+                  child: review.user.profilePicture != null
+                      ? CachedImage(
+                          url: review.user.profilePicture!,
+                          fit: BoxFit.cover,
+                        )
+                      : SvgPicture.asset(
+                          "assets/images/person.svg",
+                        ),
                 ),
               ),
-
               const SizedBox(
                 width: 5,
               ),
               Text(
                 "${review.user.firstName} ${review.user.lastName}",
                 style: TextStyle(
-                    color: AppColors.grey,
+                    color: theme.colorScheme.secondaryContainer,
                     fontSize: ScreenUtils.isTablet(context) ? 18 : 15),
               ),
               const SizedBox(
@@ -73,7 +74,7 @@ class ReviewCard extends StatelessWidget {
           Text(
             DateFormat('yyyy-MM-dd HH:mm').format(review.time),
             style: TextStyle(
-                color: AppColors.grey,
+                color: theme.colorScheme.secondaryContainer,
                 fontSize: ScreenUtils.isTablet(context) ? 16 : 13),
           ),
           const SizedBox(

@@ -11,8 +11,8 @@ class SimilarItemsCarousel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final double desiredItemWidth = ScreenUtils.isTablet(context) ? 275 : 220;
-    final double desiredItemHeight = ScreenUtils.isTablet(context) ? 300 : 250;
+    final double desiredItemWidth = ScreenUtils.isTablet(context) ? 275 : 200;
+    final double desiredItemHeight = ScreenUtils.isTablet(context) ? 300 : 240;
     return Column(
       children: [
         Header(title: "similar_products".tr()),

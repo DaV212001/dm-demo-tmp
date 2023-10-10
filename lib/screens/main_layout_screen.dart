@@ -5,7 +5,6 @@ import 'package:e_commerce/screens/home/home_screen.dart';
 import 'package:e_commerce/screens/user/post_login_user_screen.dart';
 import 'package:e_commerce/screens/user/pre_login_user_screen.dart';
 import 'package:e_commerce/services/user_service.dart';
-import 'package:e_commerce/utils/app_colors.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
@@ -45,30 +44,36 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
       const CartScreen(), //Cart Page
       isLoggedIn ? PostLoginUserScreen() : PreLoginUserScreen()
     ];
+    final ThemeData theme = Theme.of(context);
     return Scaffold(
       body: SafeArea(child: screens[_currentIndex]),
       bottomNavigationBar: BottomNavigationBar(
+        backgroundColor: theme.scaffoldBackgroundColor,
         elevation: 10,
         currentIndex: _currentIndex,
         showSelectedLabels: true,
         selectedFontSize: 15,
-        selectedItemColor: AppColors.primary,
-        unselectedLabelStyle: const TextStyle(color: AppColors.greyDarker),
-        unselectedIconTheme: const IconThemeData(color: AppColors.greyDarker),
+        selectedItemColor: theme.colorScheme.primary,
+        unselectedLabelStyle: TextStyle(color: theme.unselectedWidgetColor),
+        unselectedIconTheme: IconThemeData(color: theme.unselectedWidgetColor),
         items: [
           BottomNavigationBarItem(
+            backgroundColor: theme.scaffoldBackgroundColor,
             icon: Icon(Icons.home_outlined),
             label: 'home'.tr(),
           ),
           BottomNavigationBarItem(
+            backgroundColor: theme.scaffoldBackgroundColor,
             icon: Icon(Icons.category_outlined),
             label: 'category'.tr(),
           ),
           BottomNavigationBarItem(
+            backgroundColor: theme.scaffoldBackgroundColor,
             icon: Icon(Icons.shopping_cart_outlined),
             label: 'cart'.tr(),
           ),
           BottomNavigationBarItem(
+            backgroundColor: theme.scaffoldBackgroundColor,
             icon: Icon(Icons.person_outline),
             label: 'profile'.tr(),
           )

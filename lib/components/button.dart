@@ -1,4 +1,3 @@
-import 'package:e_commerce/utils/app_colors.dart';
 import 'package:flutter/material.dart';
 
 class Button extends StatelessWidget {
@@ -9,20 +8,22 @@ class Button extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    ThemeData theme = Theme.of(context);
     return Padding(
       padding: const EdgeInsets.only(top: 30),
       child: Material(
         elevation: 5,
         borderRadius: BorderRadius.circular(5),
-        color:AppColors.primary,
+        color: theme.buttonTheme.colorScheme?.primary,
         child: MaterialButton(
           minWidth: 250,
           padding: const EdgeInsets.fromLTRB(20.0, 15.0, 20.0, 15.0),
           onPressed: press, // add this here
           child: Text(text,
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 17)
-                  .copyWith(color: Colors.white, fontWeight: FontWeight.bold)),
+              style: const TextStyle(fontSize: 17).copyWith(
+                  color: theme.buttonTheme.colorScheme?.secondary,
+                  fontWeight: FontWeight.bold)),
         ),
       ),
     );

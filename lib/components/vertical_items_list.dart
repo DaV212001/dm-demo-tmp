@@ -13,7 +13,7 @@ class VerticalItemsList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final double desiredItemWidth = ScreenUtils.isTablet(context) ? 250 : 150;
-    final double desiredItemHeight = ScreenUtils.isTablet(context) ? 300 : 200;
+    final double desiredItemHeight = ScreenUtils.isTablet(context) ? 300 : 180;
     final double screenWidth = ScreenUtils.width(context);
 
     final int crossAxisCount = (screenWidth / desiredItemWidth).floor();

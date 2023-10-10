@@ -1,5 +1,4 @@
 import 'package:e_commerce/models/address.dart';
-import 'package:e_commerce/utils/app_colors.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
@@ -14,11 +13,12 @@ class AddressCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     address.other ??= "";
+    final ThemeData theme = Theme.of(context);
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 10),
       padding: const EdgeInsets.only(top: 10, right: 10, left: 10),
-      decoration: const BoxDecoration(
-        color: AppColors.card,
+      decoration: BoxDecoration(
+        color: theme.cardColor,
         borderRadius: BorderRadius.all(Radius.circular(10)),
       ),
       child: Column(
@@ -31,13 +31,13 @@ class AddressCard extends StatelessWidget {
           ),
           Text(
             "${address.subCity}, ${address.woreda}",
-            style: const TextStyle(color: AppColors.grey, fontSize: 13),
+            style: TextStyle(color: theme.colorScheme.secondaryContainer, fontSize: 13),
           ),
           Visibility(
             visible: address.other != "",
             child: Text(
               address.other!,
-              style: const TextStyle(color: AppColors.grey, fontSize: 13),
+              style: TextStyle(color: theme.colorScheme.secondaryContainer, fontSize: 13),
             ),
           ),
           const Divider(),
@@ -52,7 +52,7 @@ class AddressCard extends StatelessWidget {
                   child: Text(
                     "edit".tr(),
                     style: TextStyle(
-                      color: AppColors.primary,
+                      color: theme.primaryColor,
                       fontWeight: FontWeight.normal,
                       fontSize: 15,
                     ),
@@ -67,7 +67,7 @@ class AddressCard extends StatelessWidget {
                   child: Text(
                     "remove".tr(),
                     style: TextStyle(
-                        color: AppColors.danger,
+                        color: theme.colorScheme.error,
                         fontWeight: FontWeight.normal,
                         fontSize: 15),
                   ),

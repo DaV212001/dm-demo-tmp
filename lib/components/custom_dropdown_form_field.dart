@@ -1,5 +1,4 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
-import 'package:e_commerce/utils/app_colors.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
@@ -19,6 +18,7 @@ class CustomDropdownFormField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    ThemeData theme = Theme.of(context);
     return DropdownButtonFormField2<String>(
       isExpanded: true,
       decoration: InputDecoration(
@@ -27,11 +27,11 @@ class CustomDropdownFormField extends StatelessWidget {
           border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10),
           ),
-          focusColor: AppColors.primary,
+          focusColor: theme.colorScheme.primary,
           focusedBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(10),
               borderSide:
-                  const BorderSide(width: 1, color: AppColors.primary)
+              BorderSide(width: 1, color: theme.colorScheme.primary)
           ),
       ),
       hint: Text(

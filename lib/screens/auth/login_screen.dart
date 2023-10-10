@@ -5,7 +5,6 @@ import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/screens/auth/reset_password_screen0.dart';
 import 'package:e_commerce/screens/auth/signup_screen0.dart';
 import 'package:e_commerce/services/user_service.dart';
-import 'package:e_commerce/utils/app_colors.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
@@ -44,7 +43,7 @@ class _LoginScreenState extends State<LoginScreen> {
     } catch (e) {
       print(e);
       ScaffoldMessenger.of(context).showSnackBar(
-         SnackBar(content: Text("login_failed".tr())),
+        SnackBar(content: Text("login_failed".tr())),
       );
     }
     return response;
@@ -52,8 +51,12 @@ class _LoginScreenState extends State<LoginScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
     return Scaffold(
-        appBar: MainAppBar(title: "login".tr(), hasMainIcons: false,),
+        appBar: MainAppBar(
+          title: "login".tr(),
+          hasMainIcons: false,
+        ),
         body: SingleChildScrollView(
           child: Container(
               padding: const EdgeInsets.only(
@@ -95,7 +98,8 @@ class _LoginScreenState extends State<LoginScreen> {
                           },
                           child: Text(
                             'forgot_password'.tr(),
-                            style: TextStyle(color: AppColors.grey),
+                            style: TextStyle(
+                                color: theme.colorScheme.secondaryContainer),
                           ),
                         ),
                       ],
@@ -115,7 +119,9 @@ class _LoginScreenState extends State<LoginScreen> {
                           String? email = await shared.getString('email');
                           print("Login Screen Email ${email}");
                           Navigator.pushNamedAndRemoveUntil(
-                            context, '/main', (route) => false,
+                            context,
+                            '/main',
+                            (route) => false,
                           );
                         }
                       },
@@ -130,7 +136,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       },
                       child: Text(
                         'create_account'.tr(),
-                        style: TextStyle(color: AppColors.primary),
+                        style: TextStyle(color: theme.primaryColor),
                       ),
                     )
                   ],
