@@ -144,5 +144,8 @@
   "body": "Body",
   "rating_": "Rating: ",
   "add_review": "Add review",
-  "best_deals": "Best Deals"
+  "best_deals": "Best Deals",
+  "change_theme": "Change Theme",
+  "light_theme": "Light Theme",
+  "dark_theme": "Dark Theme"
 }

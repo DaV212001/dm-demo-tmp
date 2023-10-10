@@ -47,7 +47,6 @@ class _CartScreenState extends State<CartScreen> {
         builder: (context, snapshot) {
           if (snapshot.hasData) {
             return Scaffold(
-                backgroundColor: Colors.white,
                 appBar: AppBar(
                   backgroundColor: Colors.transparent,
                   elevation: 0,

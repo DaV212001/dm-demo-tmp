@@ -144,5 +144,8 @@
   "body": "አካል",
   "rating_": "ደረጃ፡ ",
   "add_review": "ግምገማ ጨምር",
-  "best_deals": "ምርጥ ቅናሾች"
+  "best_deals": "ምርጥ ቅናሾች",
+  "change_theme": "ጭብጥ ቀይር",
+  "light_theme": "የብርሃን ጭብጥ",
+  "dark_theme": "ጨለማ ጭብጥ"
 }

@@ -29,7 +29,6 @@ void main() async {
           Locale('am'),
           Locale('en','GB'),
         ],
-        startLocale: Locale('en'),
         path: 'assets/locale',
         fallbackLocale: Locale('en'),
         child: DigitalMerkato()),

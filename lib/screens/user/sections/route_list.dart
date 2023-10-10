@@ -1,6 +1,7 @@
 import 'package:e_commerce/screens/address/address_screen.dart';
 import 'package:e_commerce/screens/auth/change_password_screen.dart';
 import 'package:e_commerce/screens/order/order_screen.dart';
+import 'package:e_commerce/screens/theme/theme_selector.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
@@ -56,6 +57,21 @@ class _RouteListState extends State<RouteList> {
           );
         },
         "trailing": Text(selectedLanguage)
+      },
+      {
+        "title": "change_theme".tr(),
+        "leadingIcon": theme.brightness == Brightness.dark
+            ? Icons.dark_mode_outlined
+            : Icons.light_mode_outlined,
+        "onTap": () {
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => ThemeSelector()),
+          );
+        },
+        "trailing": Text(theme.brightness == Brightness.dark
+            ? "dark_theme".tr()
+            : "light_theme".tr())
       },
       {
         "title": "my_orders".tr(),
