@@ -57,7 +57,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                 },
                 child: Text(
                   "mark_all_as_read".tr(),
-                  style: TextStyle(color: theme.primaryColor),
+                  style: TextStyle(color: theme.buttonTheme.colorScheme?.primary),
                 ))
           ],
         ),

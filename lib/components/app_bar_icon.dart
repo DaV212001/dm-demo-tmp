@@ -26,12 +26,12 @@ class AppBarIcon extends StatelessWidget {
               padding: const EdgeInsets.all(5),
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: theme.primaryColor
+                color: theme.buttonTheme.colorScheme?.primary
               ),
               child: Text(
                 number.toString(),
                 style: TextStyle(
-                    color: theme.cardColor,
+                    color: theme.buttonTheme.colorScheme?.secondary,
                     fontWeight: FontWeight.bold,
                     fontSize: 13),
               ),

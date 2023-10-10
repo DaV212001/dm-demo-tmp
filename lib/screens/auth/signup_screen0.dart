@@ -33,7 +33,7 @@ class _SignupScreen0State extends State<SignupScreen0> {
         body: SingleChildScrollView(
           child: SafeArea(
             child: Container(
-              padding: const EdgeInsets.only(left: 40, right: 40, top: 30),
+              padding: const EdgeInsets.only(left: 20, right: 20, top: 30),
               child: Form(
                 key: formKey,
                 child: Column(

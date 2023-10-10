@@ -27,7 +27,7 @@ class BottomCostBar extends StatelessWidget {
     return BottomAppBar(
       child: Container(
         decoration: BoxDecoration(
-          color: theme.colorScheme.primaryContainer,
+          color: theme.buttonTheme.colorScheme?.primaryContainer,
         ),
         height: 80,
         child: Padding(
@@ -84,14 +84,14 @@ class BottomCostBar extends StatelessWidget {
         ),
         ElevatedButton(
           style: ElevatedButton.styleFrom(
-              backgroundColor: theme.colorScheme.primary,
+              backgroundColor: theme.buttonTheme.colorScheme?.primary,
               fixedSize: Size(ScreenUtils.isTablet(context) ? 200 : 130,
                   ScreenUtils.isTablet(context) ? 50 : 35)),
           onPressed: onClick,
           child: Text(
             buttonLabel,
             style: TextStyle(
-              color: theme.colorScheme.secondary,
+              color: theme.buttonTheme.colorScheme?.secondary,
               fontSize: ScreenUtils.isTablet(context) ? 22 : 18,
             ),
           ),

@@ -1,5 +1,6 @@
 import 'package:e_commerce/models/item_type.dart';
 import 'package:e_commerce/models/item_variation.dart';
+import 'package:e_commerce/theme/app_theme.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
 
@@ -26,8 +27,8 @@ class VariationCard extends StatelessWidget {
           border: Border.all(
             width: 1.0,
             color: isSelected
-                ? theme.colorScheme.inversePrimary
-                : theme.colorScheme.primary,
+                ? AppTheme.gold
+                : AppTheme.denim,
           ),
           color: theme.scaffoldBackgroundColor,
         ),

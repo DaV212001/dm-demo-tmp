@@ -89,7 +89,7 @@ class _ItemCardState extends State<ItemCard> {
               style: TextStyle(
                   fontSize: 13,
                   fontWeight: FontWeight.w400,
-                  color: theme.colorScheme.primary),
+                  color: theme.buttonTheme.colorScheme?.primary),
             ),
             SizedBox(
               width: double.infinity,
@@ -102,14 +102,14 @@ class _ItemCardState extends State<ItemCard> {
                   });
                 },
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: theme.primaryColor,
+                    backgroundColor: theme.buttonTheme.colorScheme?.primary
                 ),
                 child: Text(
                   'add_to_cart'.tr(),
                   style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w500,
-                      color: theme.colorScheme.secondary),
+                      color: theme.buttonTheme.colorScheme?.secondary),
                 ),
               ),
             ),

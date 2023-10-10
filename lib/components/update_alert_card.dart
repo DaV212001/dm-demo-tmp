@@ -1,3 +1,4 @@
+import 'package:e_commerce/theme/app_theme.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -29,7 +30,7 @@ class UpdateCard extends StatelessWidget {
             textAlign: TextAlign.start,
             style: TextStyle(
               fontSize: 20,
-              color: theme.colorScheme.primary,
+              color: theme.canvasColor,
             ),
           ),
           Text(
@@ -52,12 +53,12 @@ class UpdateCard extends StatelessWidget {
                     //Later go to app store or play store
                   },
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: theme.colorScheme.primary,
+                    backgroundColor: theme.buttonTheme.colorScheme?.primary,
                   ),
                   child: Text(
                     'update'.tr(),
                     style: TextStyle(
-                        color: theme.colorScheme.secondary,
+                        color: AppTheme.white,
                         fontWeight: FontWeight.w400,
                         fontSize: ScreenUtils.isTablet(context) ? 20 : 15),
                   ),
@@ -71,7 +72,7 @@ class UpdateCard extends StatelessWidget {
                     },
                     child: Text(
                       "update_later".tr(),
-                      style: TextStyle(color: theme.colorScheme.inversePrimary),
+                      style: TextStyle(color: theme.canvasColor),
                     )),
               ),
             ],

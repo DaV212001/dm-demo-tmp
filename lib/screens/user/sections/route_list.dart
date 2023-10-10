@@ -27,21 +27,24 @@ class _RouteListState extends State<RouteList> {
         "onTap": () {
           Navigator.push(
             context,
-            MaterialPageRoute(builder: (context) => const UpdateProfileScreen()),
+            MaterialPageRoute(
+                builder: (context) => const UpdateProfileScreen()),
           );
         },
-        "trailing": Icon(Icons.chevron_right_outlined, color: theme.colorScheme.primary)
+        "trailing":
+            Icon(Icons.chevron_right_outlined, color: theme.colorScheme.primary)
       },
       {
         "title": "change_password".tr(),
         "leadingIcon": Icons.password,
         "onTap": () {
-          Navigator.pushReplacement(
+          Navigator.push(
             context,
             MaterialPageRoute(builder: (context) => const ChangePassword()),
           );
         },
-        "trailing": Icon(Icons.chevron_right_outlined, color: theme.colorScheme.primary)
+        "trailing":
+            Icon(Icons.chevron_right_outlined, color: theme.colorScheme.primary)
       },
       {
         "title": "change_language".tr(),
@@ -57,11 +60,12 @@ class _RouteListState extends State<RouteList> {
       {
         "title": "my_orders".tr(),
         "leadingIcon": Icons.list_alt,
-        "onTap": () {Navigator.push(
-            context,
-            MaterialPageRoute(builder: (context) => const OrderScreen()));
+        "onTap": () {
+          Navigator.push(context,
+              MaterialPageRoute(builder: (context) => const OrderScreen()));
         },
-        "trailing": Icon(Icons.chevron_right_outlined, color: theme.colorScheme.primary)
+        "trailing":
+            Icon(Icons.chevron_right_outlined, color: theme.colorScheme.primary)
       },
       {
         "title": "addresses".tr(),
@@ -72,34 +76,37 @@ class _RouteListState extends State<RouteList> {
             MaterialPageRoute(builder: (context) => const AddressScreen()),
           );
         },
-        "trailing": Icon(Icons.chevron_right_outlined, color: theme.colorScheme.primary)
+        "trailing":
+            Icon(Icons.chevron_right_outlined, color: theme.colorScheme.primary)
       },
       {
         "title": "privacy_policy".tr(),
         "leadingIcon": Icons.privacy_tip,
         "onTap": () {},
-        "trailing": Icon(Icons.chevron_right_outlined, color: theme.colorScheme.primary)
+        "trailing":
+            Icon(Icons.chevron_right_outlined, color: theme.colorScheme.primary)
       },
       {
         "title": "about".tr(),
         "leadingIcon": Icons.info_rounded,
         "onTap": () {},
-        "trailing": Icon(Icons.chevron_right_outlined, color: theme.colorScheme.primary)
+        "trailing":
+            Icon(Icons.chevron_right_outlined, color: theme.colorScheme.primary)
       },
       {
         "title": "delete_account".tr(),
         "leadingIcon": Icons.delete,
         "onTap": () {},
-        "trailing": Icon(Icons.chevron_right_outlined, color: theme.colorScheme.primary)
+        "trailing":
+            Icon(Icons.chevron_right_outlined, color: theme.colorScheme.primary)
       },
     ];
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 12.0),
       child: Container(
         decoration: BoxDecoration(
-            color: theme.colorScheme.primaryContainer,
-            borderRadius: BorderRadius.circular(15)
-        ),
+            color: theme.buttonTheme.colorScheme?.primaryContainer,
+            borderRadius: BorderRadius.circular(15)),
         child: ListView.builder(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
@@ -109,17 +116,19 @@ class _RouteListState extends State<RouteList> {
             return Column(
               children: [
                 ListTile(
-                  onTap: item["onTap"],
-                  leading: Icon(item["leadingIcon"], color: theme.primaryColor),
-                  title: Text(item["title"]),
-                  trailing: item["trailing"]
-                ),
+                    onTap: item["onTap"],
+                    leading:
+                        Icon(item["leadingIcon"], color: theme.primaryColor),
+                    title: Text(item["title"]),
+                    trailing: item["trailing"]),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 12.0),
-                  child: index!=itemList.length-1?Divider(
-                    thickness: 3,
-                    height: 3,
-                  ):SizedBox(),
+                  child: index != itemList.length - 1
+                      ? Divider(
+                          thickness: 3,
+                          height: 3,
+                        )
+                      : SizedBox(),
                 )
               ],
             );
@@ -129,4 +138,3 @@ class _RouteListState extends State<RouteList> {
     );
   }
 }
-

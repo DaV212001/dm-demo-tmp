@@ -48,6 +48,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
     return Scaffold(
       body: SafeArea(child: screens[_currentIndex]),
       bottomNavigationBar: BottomNavigationBar(
+        backgroundColor: theme.scaffoldBackgroundColor,
         elevation: 10,
         currentIndex: _currentIndex,
         showSelectedLabels: true,
@@ -57,18 +58,22 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
         unselectedIconTheme: IconThemeData(color: theme.unselectedWidgetColor),
         items: [
           BottomNavigationBarItem(
+            backgroundColor: theme.scaffoldBackgroundColor,
             icon: Icon(Icons.home_outlined),
             label: 'home'.tr(),
           ),
           BottomNavigationBarItem(
+            backgroundColor: theme.scaffoldBackgroundColor,
             icon: Icon(Icons.category_outlined),
             label: 'category'.tr(),
           ),
           BottomNavigationBarItem(
+            backgroundColor: theme.scaffoldBackgroundColor,
             icon: Icon(Icons.shopping_cart_outlined),
             label: 'cart'.tr(),
           ),
           BottomNavigationBarItem(
+            backgroundColor: theme.scaffoldBackgroundColor,
             icon: Icon(Icons.person_outline),
             label: 'profile'.tr(),
           )

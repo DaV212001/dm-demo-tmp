@@ -7,27 +7,11 @@ class AppTheme {
     unselectedWidgetColor: gray,
     cardColor: antiFlashWhite,
     scaffoldBackgroundColor: white,
+    buttonTheme: ButtonThemeData(
+        colorScheme: ColorScheme.light(
+            primary: denim, secondary: white, primaryContainer: denim_O20)),
+    canvasColor: gold,
     colorScheme: ColorScheme.light(
-      primary: denim,
-      primaryContainer: denim_O20,
-      secondary: antiFlashWhite,
-      secondaryContainer: cadetGray,
-      tertiary: gunmetal,
-      error: tomato,
-      inversePrimary: gold,
-      inverseSurface: gold_O40
-    ),
-    bottomNavigationBarTheme:
-    BottomNavigationBarThemeData(backgroundColor: white),
-  );
-
-  static ThemeData darkTheme = ThemeData(
-    brightness: Brightness.dark,
-    primaryColor: denim,
-    unselectedWidgetColor: gray,
-    cardColor: antiFlashWhite,
-    scaffoldBackgroundColor: white,
-    colorScheme: ColorScheme.dark(
         primary: denim,
         primaryContainer: denim_O20,
         secondary: antiFlashWhite,
@@ -35,23 +19,43 @@ class AppTheme {
         tertiary: gunmetal,
         error: tomato,
         inversePrimary: gold,
-        inverseSurface: gold_O40
-    ),
+        inverseSurface: gold_O40),
     bottomNavigationBarTheme:
-    BottomNavigationBarThemeData(backgroundColor: white),
+        BottomNavigationBarThemeData(backgroundColor: white),
   );
 
-
+  static ThemeData darkTheme = ThemeData(
+    brightness: Brightness.dark,
+    primaryColor: gold,
+    unselectedWidgetColor: gray,
+    cardColor: prussianBlue2,
+    scaffoldBackgroundColor: prussianBlue,
+    buttonTheme: ButtonThemeData(
+        colorScheme: ColorScheme.dark(
+            primary: denim, secondary: white, primaryContainer: denim_O20)),
+    canvasColor: gold,
+    colorScheme: ColorScheme.dark(
+        primary: gold,
+        primaryContainer: gold_O40,
+        secondary: antiFlashWhite,
+        secondaryContainer: cadetGray,
+        tertiary: antiFlashWhite,
+        error: tomato,
+        inversePrimary: denim,
+        inverseSurface: denim_O20),
+    bottomNavigationBarTheme:
+        BottomNavigationBarThemeData(backgroundColor: prussianBlue),
+  );
 
   static const Color denim = Color(0xFF285EAC);
   static const Color antiFlashWhite = Color(0xFFEEEEEE);
   static const Color platinum = Color(0xE7EEEEEE);
-  static const Color gray = Color(0xFF757575);//gray darker
+  static const Color gray = Color(0xFF757575); //gray darker
   static const Color gunmetal = Color(0xFF1F2937);
   static const Color gold = Color(0xFFFED600);
   static const Color prussianBlue = Color(0xFF27374D);
   static const Color prussianBlue2 = Color(0xFF1E293B);
-  static const Color cadetGray = Color(0xFF9E9E9E);//gray
+  static const Color cadetGray = Color(0xFF9E9E9E); //gray
   static const Color denim_O20 = Color(0x33285EAC);
   static const Color gold_O40 = Color(0x66FED600);
   static const Color tyrianPurple_40 = Color(0x2659002E);
@@ -59,16 +63,11 @@ class AppTheme {
   static const Color white = Color(0xFFFFFFFF);
   static const Color black = Color(0xFF000000);
 
-
-
-  static TextStyle addressCardButton(Color color) => TextStyle(
-      color: color,
-      fontWeight: FontWeight.normal,
-      fontSize: 15);
+  static TextStyle addressCardButton(Color color) =>
+      TextStyle(color: color, fontWeight: FontWeight.normal, fontSize: 15);
 
   static BorderRadius topBorderRadius = BorderRadius.only(
-      topLeft: Radius.circular(5),
-      topRight: Radius.circular(5));
+      topLeft: Radius.circular(5), topRight: Radius.circular(5));
 
   static BorderRadius allBorderRadius = BorderRadius.all(Radius.circular(5));
 }

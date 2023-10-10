@@ -17,7 +17,7 @@ class StarRating extends StatelessWidget {
           child: Icon(
             Icons.star,
             color: index < roundedRating
-                ? theme.colorScheme.inversePrimary
+                ? theme.canvasColor
                 : theme.unselectedWidgetColor,
             size: ScreenUtils.isTablet(context) ? 20 : 15.0,
           ),

@@ -23,12 +23,13 @@ void main() async {
     EasyLocalization(
         supportedLocales: [
           // needed to use these locales because om,ti and, sm where not supported
+          Locale('en'),
           Locale('en', 'AU'),
           Locale('en', 'CA'),
           Locale('am'),
           Locale('en','GB'),
-          Locale('en'),
         ],
+        startLocale: Locale('en'),
         path: 'assets/locale',
         fallbackLocale: Locale('en'),
         child: DigitalMerkato()),

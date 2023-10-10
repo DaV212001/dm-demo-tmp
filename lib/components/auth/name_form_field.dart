@@ -18,7 +18,7 @@ class NameFormField extends StatelessWidget {
         keyboardType: TextInputType.name,
         controller: controller,
         decoration: InputDecoration(
-          labelText: nameType + "name".tr(),
+          labelText: "name".tr(args: [nameType]),
           border: const OutlineInputBorder(),
           prefixIcon:  const Icon(Icons.person),
         ),
