@@ -52,9 +52,12 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
         elevation: 10,
         currentIndex: _currentIndex,
         showSelectedLabels: true,
+        // showUnselectedLabels: true,
         selectedFontSize: 15,
         selectedItemColor: theme.colorScheme.primary,
-        unselectedLabelStyle: TextStyle(color: theme.unselectedWidgetColor),
+        // unselectedLabelStyle: TextStyle(
+        //     color: theme.unselectedWidgetColor,
+        // ),
         unselectedIconTheme: IconThemeData(color: theme.unselectedWidgetColor),
         items: [
           BottomNavigationBarItem(

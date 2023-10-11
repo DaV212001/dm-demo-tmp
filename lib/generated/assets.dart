@@ -3,6 +3,7 @@ class Assets {
   Assets._();
 
   static const String assetsImagesMERKATOWEB09 = 'assets/images/MERKATO_WEB_09.jpg';
+  static const String assetsImagesPerson = 'assets/images/person.svg';
   static const String assetsLauncher = 'assets/launcher.png';
   static const String assetsMerkatoGif = 'assets/merkato_gif.gif';
   static const String eCommerceMobileAssetsMerkatoGif = 'assets/merkato_gif.gif';
@@ -18,7 +19,25 @@ class Assets {
   static const String errorsTooManyRequests = 'assets/images/errors/too_many_requests.svg';
   static const String errorsUnauthorized = 'assets/images/errors/unauthorized.svg';
   static const String errorsUnknown = 'assets/images/errors/unknown.svg';
-  static const String fontsFontPlaceholder = 'assets/fonts/font_placeholder';
+  static const String fontsRubikBold = 'assets/fonts/Rubik-Bold.ttf';
+  static const String fontsRubikExtraBold = 'assets/fonts/Rubik-ExtraBold.ttf';
+  static const String fontsRubikItalic = 'assets/fonts/Rubik-Italic.ttf';
+  static const String fontsRubikLight = 'assets/fonts/Rubik-Light.ttf';
+  static const String fontsRubikMedium = 'assets/fonts/Rubik-Medium.ttf';
+  static const String fontsRubikRegular = 'assets/fonts/Rubik-Regular.ttf';
+  static const String fontsRubikSemiBold = 'assets/fonts/Rubik-SemiBold.ttf';
+  static const String iconsAddress = 'assets/images/icons/address.svg';
+  static const String iconsCart = 'assets/images/icons/cart.svg';
+  static const String iconsCategory = 'assets/images/icons/category.svg';
+  static const String iconsDark = 'assets/images/icons/dark.svg';
+  static const String iconsDarkLight = 'assets/images/icons/dark_light.svg';
+  static const String iconsEditProfile = 'assets/images/icons/edit_profile.svg';
+  static const String iconsHome = 'assets/images/icons/home.svg';
+  static const String iconsLanguage = 'assets/images/icons/language.svg';
+  static const String iconsLight = 'assets/images/icons/light.svg';
+  static const String iconsNotification = 'assets/images/icons/notification.svg';
+  static const String iconsOrders = 'assets/images/icons/orders.svg';
+  static const String iconsProfile = 'assets/images/icons/profile.svg';
   static const String imagesLaptop = 'assets/images/laptop.png';
   static const String imagesLogo = 'assets/images/logo.svg';
   static const String imagesMERKATOWEB09 = 'assets/images/MERKATO_WEB_09.jpg';

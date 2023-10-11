@@ -128,11 +128,13 @@ class Item {
       itemVariations: (itemData['item_variation'] as List)
           .map((variation) => ItemVariation.fromJson(variation))
           .toList(),
-      extras: itemData['extras'] != null
-          ? (itemData['extras'] as List)
-              .map((extra) => Extra.fromJson(extra))
-              .toList()
-          : extras,
+      extras:
+      // itemData['extras'] != null
+      //     ? (itemData['extras'] as List)
+      //         .map((extra) => Extra.fromJson(extra))
+      //         .toList()
+      //     :
+      extras,
       reviews: (itemData['customer_reviews'] as List)
           .map((review) => Review.fromJson(review))
           .toList(),

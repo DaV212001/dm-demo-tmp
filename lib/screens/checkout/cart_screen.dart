@@ -133,9 +133,9 @@ class _CartScreenState extends State<CartScreen> {
           if (snapshot.connectionState == ConnectionState.waiting) {
             return Loading();
           }
-          if(snapshot.hasError){
-            throw snapshot.error!;//TODO REMOVE THIS ONCE FINISHED DEBUTING
-          }
+          // if(snapshot.hasError){
+          //   throw snapshot.error!;//TODO REMOVE THIS ONCE FINISHED DEBUTING
+          // }
           return Center(child: ErrorCard(
             refresh: () {
               setState(() {

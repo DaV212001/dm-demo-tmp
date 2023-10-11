@@ -1,3 +1,5 @@
+import 'package:e_commerce/components/svg_icon.dart';
+import 'package:e_commerce/generated/assets.dart';
 import 'package:e_commerce/screens/address/address_screen.dart';
 import 'package:e_commerce/screens/auth/change_password_screen.dart';
 import 'package:e_commerce/screens/order/order_screen.dart';
@@ -24,7 +26,7 @@ class _RouteListState extends State<RouteList> {
     final List<Map<String, dynamic>> itemList = [
       {
         "title": "change_profile".tr(),
-        "leadingIcon": Icons.account_circle_sharp,
+        "leadingIcon": Icons.account_circle_outlined,
         "onTap": () {
           Navigator.push(
             context,
@@ -32,8 +34,13 @@ class _RouteListState extends State<RouteList> {
                 builder: (context) => const UpdateProfileScreen()),
           );
         },
-        "trailing":
-            Icon(Icons.chevron_right_outlined, color: theme.colorScheme.primary)
+        "trailing": Icon(Icons.chevron_right_outlined,
+            color: theme.colorScheme.primary),
+        "special_icon": SvgIcon(
+          image: Assets.iconsEditProfile,
+          color: theme.colorScheme.primary,
+          size: 25,
+        )
       },
       {
         "title": "change_password".tr(),
@@ -49,14 +56,19 @@ class _RouteListState extends State<RouteList> {
       },
       {
         "title": "change_language".tr(),
-        "leadingIcon": Icons.account_balance_sharp,
+        "leadingIcon": Icons.language,
         "onTap": () {
           Navigator.push(
             context,
             MaterialPageRoute(builder: (context) => LanguageSelector()),
           );
         },
-        "trailing": Text(selectedLanguage)
+        "trailing": Text(selectedLanguage),
+        "special_icon": SvgIcon(
+          image: Assets.iconsLanguage,
+          color: theme.colorScheme.primary,
+          size: 25,
+        )
       },
       {
         "title": "change_theme".tr(),
@@ -71,21 +83,31 @@ class _RouteListState extends State<RouteList> {
         },
         "trailing": Text(theme.brightness == Brightness.dark
             ? "dark_theme".tr()
-            : "light_theme".tr())
+            : "light_theme".tr()),
+        "special_icon": SvgIcon(
+          image: Assets.iconsDarkLight,
+          color: theme.colorScheme.primary,
+          size: 25,
+        )
       },
       {
         "title": "my_orders".tr(),
-        "leadingIcon": Icons.list_alt,
+        "leadingIcon": Icons.checklist,
         "onTap": () {
           Navigator.push(context,
               MaterialPageRoute(builder: (context) => const OrderScreen()));
         },
         "trailing":
-            Icon(Icons.chevron_right_outlined, color: theme.colorScheme.primary)
+            Icon(Icons.chevron_right_outlined, color: theme.colorScheme.primary),
+        "special_icon": SvgIcon(
+          image: Assets.iconsOrders,
+          color: theme.colorScheme.primary,
+          size: 25,
+        )
       },
       {
         "title": "addresses".tr(),
-        "leadingIcon": Icons.location_city,
+        "leadingIcon": Icons.location_on_outlined,
         "onTap": () {
           Navigator.push(
             context,
@@ -93,25 +115,30 @@ class _RouteListState extends State<RouteList> {
           );
         },
         "trailing":
-            Icon(Icons.chevron_right_outlined, color: theme.colorScheme.primary)
+            Icon(Icons.chevron_right_outlined, color: theme.colorScheme.primary),
+        "special_icon": SvgIcon(
+          image: Assets.iconsAddress,
+          color: theme.colorScheme.primary,
+          size: 25,
+        )
       },
       {
         "title": "privacy_policy".tr(),
-        "leadingIcon": Icons.privacy_tip,
+        "leadingIcon": Icons.privacy_tip_outlined,
         "onTap": () {},
         "trailing":
             Icon(Icons.chevron_right_outlined, color: theme.colorScheme.primary)
       },
       {
         "title": "about".tr(),
-        "leadingIcon": Icons.info_rounded,
+        "leadingIcon": Icons.info_outline_rounded,
         "onTap": () {},
         "trailing":
             Icon(Icons.chevron_right_outlined, color: theme.colorScheme.primary)
       },
       {
         "title": "delete_account".tr(),
-        "leadingIcon": Icons.delete,
+        "leadingIcon": Icons.delete_outline,
         "onTap": () {},
         "trailing":
             Icon(Icons.chevron_right_outlined, color: theme.colorScheme.primary)
@@ -129,23 +156,23 @@ class _RouteListState extends State<RouteList> {
           itemCount: itemList.length,
           itemBuilder: (context, index) {
             final item = itemList[index];
+            final specialIcon = item["special_icon"];
             return Column(
               children: [
                 ListTile(
-                    onTap: item["onTap"],
-                    leading:
-                        Icon(item["leadingIcon"], color: theme.primaryColor),
-                    title: Text(item["title"]),
-                    trailing: item["trailing"]),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 12.0),
-                  child: index != itemList.length - 1
-                      ? Divider(
-                          thickness: 3,
-                          height: 3,
-                        )
-                      : SizedBox(),
-                )
+                  onTap: item["onTap"],
+                  leading: specialIcon != null
+                      ? SizedBox(width: 30, height: 30, child: specialIcon)
+                      : Icon(item["leadingIcon"], color: theme.primaryColor),
+                  title: Text(item["title"]),
+                  trailing: item["trailing"],
+                ),
+                index != itemList.length - 1
+                    ? Divider(
+                        thickness: 1,
+                        height: 1,
+                      )
+                    : SizedBox()
               ],
             );
           },

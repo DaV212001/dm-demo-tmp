@@ -28,6 +28,7 @@ class Header extends StatelessWidget {
           Text(
             title,
             style: TextStyle(
+                letterSpacing: 0.75,
                 fontSize: 17,
                 fontWeight: FontWeight.bold,
                 color: theme.colorScheme.tertiary),
