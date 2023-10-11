@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:e_commerce/components/app_bar_icon.dart';
 import 'package:e_commerce/components/app_bar_search_bar.dart';
+import 'package:e_commerce/components/svg_icon.dart';
+import 'package:e_commerce/generated/assets.dart';
 import 'package:e_commerce/models/cart.dart';
 import 'package:e_commerce/screens/main_layout_screen.dart';
 import 'package:e_commerce/screens/notification/notification_screen.dart';
@@ -142,8 +144,8 @@ class _MainAppBarState extends State<MainAppBar> {
     if (widget.specialAction == null && widget.hasMainIcons) {
       return [
         AppBarIcon(
-          icon: Icon(
-            Icons.notifications_none_outlined,
+          icon: SvgIcon(
+            image: Assets.iconsNotification,
             color: theme.colorScheme.tertiary,
             size: 35,
           ),
@@ -158,8 +160,8 @@ class _MainAppBarState extends State<MainAppBar> {
           },
         ),
         AppBarIcon(
-          icon: Icon(
-            Icons.shopping_cart_outlined,
+          icon: SvgIcon(
+            image: Assets.iconsCart,
             color: theme.colorScheme.tertiary,
             size: 35,
           ),

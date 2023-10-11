@@ -58,6 +58,7 @@ dependencies:
   flutter_slidable: ^3.0.0
   flutter_rating_bar: ^4.0.1
   provider: ^6.0.5
+  line_icons: ^2.0.3
 
 dev_dependencies:
   flutter_test:
@@ -129,3 +130,4 @@ flutter:
     - assets/locale/
     - assets/images/errors/
     - assets/images/person.svg
+    - assets/images/icons/

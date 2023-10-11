@@ -1,7 +1,8 @@
+import 'package:e_commerce/components/svg_icon.dart';
 import 'package:flutter/material.dart';
 
 class AppBarIcon extends StatelessWidget {
-  final Icon icon;
+  final SvgIcon icon;
   final int number;
   final Function() onPress;
 
@@ -16,7 +17,9 @@ class AppBarIcon extends StatelessWidget {
     final ThemeData theme = Theme.of(context);
     return Stack(
       children: [
-        IconButton(onPressed: onPress, icon: icon),
+        Padding(
+            padding: EdgeInsets.symmetric(vertical: 3),
+            child: IconButton(onPressed: onPress, icon: icon)),
         Visibility(
           visible: number != 0,
           child: Positioned(
