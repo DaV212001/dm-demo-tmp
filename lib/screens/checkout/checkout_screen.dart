@@ -106,7 +106,6 @@ class _StepperStepsState extends State<StepperSteps> {
           ])
           : SizedBox());
     }
-
     return Scaffold(
       appBar: MainAppBar(
         title: 'checkout'.tr(),

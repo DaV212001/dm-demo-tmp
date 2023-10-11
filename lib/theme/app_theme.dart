@@ -7,6 +7,7 @@ class AppTheme {
     unselectedWidgetColor: gray,
     cardColor: antiFlashWhite,
     scaffoldBackgroundColor: white,
+    fontFamily: "Rubik",
     buttonTheme: ButtonThemeData(
         colorScheme: ColorScheme.light(
             primary: denim, secondary: white, primaryContainer: denim_O20)),
@@ -30,6 +31,7 @@ class AppTheme {
     unselectedWidgetColor: gray,
     cardColor: prussianBlue2,
     scaffoldBackgroundColor: prussianBlue,
+    fontFamily: "Rubik",
     buttonTheme: ButtonThemeData(
         colorScheme: ColorScheme.dark(
             primary: denim, secondary: white, primaryContainer: denim_O20)),
