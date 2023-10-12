@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:e_commerce/models/user.dart';
+import 'package:e_commerce/utils/error_util.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -22,6 +23,7 @@ class UserService {
   }
 
   Future<User> fetchLoggedInUser() async {
+    ErrorUtil.checkConnection();
     final SharedPreferences shared = await SharedPreferences.getInstance();
     var access_token = shared.getString(
         'access_token'); //Later store in secure storage
