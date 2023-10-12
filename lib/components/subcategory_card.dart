@@ -6,6 +6,7 @@ import 'package:e_commerce/screens/category/subcategory_screen.dart';
 import 'package:e_commerce/theme/app_theme.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
 
 class SubcategoryCard extends StatelessWidget {
   final bool isSubCategory;
@@ -32,13 +33,14 @@ class SubcategoryCard extends StatelessWidget {
     final ThemeData theme = Theme.of(context);
     return GestureDetector(
       onTap: () {
-        Navigator.push(
-            context,
-            MaterialPageRoute(
-              builder: (context) => isSubCategory
-                  ? SubcategoryScreen(subcategory: subcategory!)
-                  : SubSubcategoryScreen(subSubcategory: subSubcategory!),
-            ));
+        pushNewScreen(
+          context,
+          screen: isSubCategory
+              ? SubcategoryScreen(subcategory: subcategory!)
+              : SubSubcategoryScreen(subSubcategory: subSubcategory!),
+          withNavBar: false,
+          pageTransitionAnimation: PageTransitionAnimation.cupertino,
+        );
       },
       child: Container(
         margin: EdgeInsets.all(3),

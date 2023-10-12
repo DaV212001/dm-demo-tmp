@@ -43,6 +43,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
     return Scaffold(
         appBar: const MainAppBar(
           hasBackButton: false,
+          hasCartIcon: false,
         ),
         body: FutureBuilder<List<Category>>(
           future: categories,

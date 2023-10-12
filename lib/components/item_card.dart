@@ -7,6 +7,7 @@ import 'package:e_commerce/theme/app_theme.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
 
 class ItemCard extends StatefulWidget {
   final Item item;
@@ -32,11 +33,12 @@ class _ItemCardState extends State<ItemCard> {
     return Ink(
       child: InkWell(
         onTap: () {
-          Navigator.push(
-              context,
-              MaterialPageRoute(
-                builder: (context) => ItemScreen(item: widget.item),
-              ));
+          pushNewScreen(
+            context,
+            screen: ItemScreen(item: widget.item),
+            withNavBar: false,
+            pageTransitionAnimation: PageTransitionAnimation.cupertino,
+          );
         },
         child: Container(
           margin: EdgeInsets.symmetric(vertical: 5, horizontal: 5),

@@ -18,7 +18,7 @@ class Header extends StatelessWidget {
   Widget build(BuildContext context) {
     ThemeData theme = Theme.of(context);
     return Container(
-      margin: const EdgeInsets.only(top: 15, bottom: 10),
+      margin: const EdgeInsets.only(top: 10, bottom: 3),
       padding: EdgeInsets.symmetric(
           horizontal: ScreenUtils.isTablet(context) ? 20 : 10),
       child: Row(
