@@ -6,6 +6,7 @@ import 'package:e_commerce/screens/order/order_screen.dart';
 import 'package:e_commerce/screens/theme/theme_selector.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
 
 import '../../../models/language.dart';
 import '../../auth/update_profile_screen.dart';
@@ -28,10 +29,11 @@ class _RouteListState extends State<RouteList> {
         "title": "change_profile".tr(),
         "leadingIcon": Icons.account_circle_outlined,
         "onTap": () {
-          Navigator.push(
+          pushNewScreen(
             context,
-            MaterialPageRoute(
-                builder: (context) => const UpdateProfileScreen()),
+            screen: UpdateProfileScreen(),
+            withNavBar: false,
+            pageTransitionAnimation: PageTransitionAnimation.cupertino,
           );
         },
         "trailing": Icon(Icons.chevron_right_outlined,
@@ -46,9 +48,11 @@ class _RouteListState extends State<RouteList> {
         "title": "change_password".tr(),
         "leadingIcon": Icons.password,
         "onTap": () {
-          Navigator.push(
+          pushNewScreen(
             context,
-            MaterialPageRoute(builder: (context) => const ChangePassword()),
+            screen: ChangePassword(),
+            withNavBar: false,
+            pageTransitionAnimation: PageTransitionAnimation.cupertino,
           );
         },
         "trailing":
@@ -58,9 +62,11 @@ class _RouteListState extends State<RouteList> {
         "title": "change_language".tr(),
         "leadingIcon": Icons.language,
         "onTap": () {
-          Navigator.push(
+          pushNewScreen(
             context,
-            MaterialPageRoute(builder: (context) => LanguageSelector()),
+            screen: LanguageSelector(),
+            withNavBar: false,
+            pageTransitionAnimation: PageTransitionAnimation.cupertino,
           );
         },
         "trailing": Text(selectedLanguage),
@@ -76,9 +82,11 @@ class _RouteListState extends State<RouteList> {
             ? Icons.dark_mode_outlined
             : Icons.light_mode_outlined,
         "onTap": () {
-          Navigator.push(
+          pushNewScreen(
             context,
-            MaterialPageRoute(builder: (context) => ThemeSelector()),
+            screen: ThemeSelector(),
+            withNavBar: false,
+            pageTransitionAnimation: PageTransitionAnimation.cupertino,
           );
         },
         "trailing": Text(theme.brightness == Brightness.dark
@@ -94,8 +102,12 @@ class _RouteListState extends State<RouteList> {
         "title": "my_orders".tr(),
         "leadingIcon": Icons.checklist,
         "onTap": () {
-          Navigator.push(context,
-              MaterialPageRoute(builder: (context) => const OrderScreen()));
+          pushNewScreen(
+            context,
+            screen: const OrderScreen(),
+            withNavBar: false,
+            pageTransitionAnimation: PageTransitionAnimation.cupertino,
+          );
         },
         "trailing":
             Icon(Icons.chevron_right_outlined, color: theme.colorScheme.primary),
@@ -109,9 +121,11 @@ class _RouteListState extends State<RouteList> {
         "title": "addresses".tr(),
         "leadingIcon": Icons.location_on_outlined,
         "onTap": () {
-          Navigator.push(
+          pushNewScreen(
             context,
-            MaterialPageRoute(builder: (context) => const AddressScreen()),
+            screen: const AddressScreen(),
+            withNavBar: false,
+            pageTransitionAnimation: PageTransitionAnimation.cupertino,
           );
         },
         "trailing":
@@ -162,7 +176,7 @@ class _RouteListState extends State<RouteList> {
                 ListTile(
                   onTap: item["onTap"],
                   leading: specialIcon != null
-                      ? SizedBox(width: 30, height: 30, child: specialIcon)
+                      ? specialIcon
                       : Icon(item["leadingIcon"], color: theme.primaryColor),
                   title: Text(item["title"]),
                   trailing: item["trailing"],

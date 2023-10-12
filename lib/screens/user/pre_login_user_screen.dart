@@ -2,6 +2,7 @@ import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/screens/auth/login_screen.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
 
 class PreLoginUserScreen extends StatefulWidget {
   const PreLoginUserScreen({super.key});
@@ -13,24 +14,33 @@ class PreLoginUserScreen extends StatefulWidget {
 class _PreLoginUserScreenState extends State<PreLoginUserScreen> {
   @override
   Widget build(BuildContext context) {
-    return Center(
-       child: Column(
-         mainAxisAlignment: MainAxisAlignment.center,
-         crossAxisAlignment: CrossAxisAlignment.center,
-         children: [
-           const Icon(
-             Icons.perm_identity_outlined,
-             size: 24.0,
-           ),
-           Text("why_login".tr()),
-           Button(press: (){
-             Navigator.push(
-               context,
-               MaterialPageRoute(builder: (context) => const LoginScreen()),
-             );
-           },text: 'login'.tr(),),
-         ],
-       ),
+    return Scaffold(
+      body: Center(
+         child: Column(
+           mainAxisAlignment: MainAxisAlignment.center,
+           crossAxisAlignment: CrossAxisAlignment.center,
+           children: [
+             const Icon(
+               Icons.perm_identity_outlined,
+               size: 24.0,
+             ),
+             Text(
+                 "why_login".tr(),
+               style: TextStyle(
+                 fontWeight: FontWeight.w500
+               ),
+             ),
+             Button(press: (){
+               pushNewScreen(
+                 context,
+                 screen: const LoginScreen(),
+                 withNavBar: false,
+                 pageTransitionAnimation: PageTransitionAnimation.cupertino,
+               );
+             },text: 'login'.tr(),),
+           ],
+         ),
+      ),
     );
   }
 }

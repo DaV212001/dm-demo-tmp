@@ -2,7 +2,7 @@ import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/components/error_card.dart';
 import 'package:e_commerce/components/loading.dart';
 import 'package:e_commerce/models/user.dart';
-import 'package:e_commerce/screens/main_layout_screen.dart';
+import 'package:e_commerce/screens/user/pre_login_user_screen.dart';
 import 'package:e_commerce/screens/user/sections/route_list.dart';
 import 'package:e_commerce/screens/user/sections/user_screen_header.dart';
 import 'package:e_commerce/services/user_service.dart';
@@ -52,53 +52,53 @@ class _PostLoginUserScreenState extends State<PostLoginUserScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
         body: FutureBuilder<User>(
-          future: user,
-          builder: (context, snapshot) {
-            if (snapshot.connectionState == ConnectionState.waiting) {
-              return Loading();
-            }
-            if (snapshot.hasError) {
-              return Center(
-                  child: ErrorCard(
-                    errorType: snapshot.error.toString(),
-                    refresh: () {
-                      setState(() {
-                        user = fetchUser();
-                      });
-                    },
-                  ));
-            }
-            return buildUserScreen(snapshot.data!);
-          },
-        ));
+      future: user,
+      builder: (context, snapshot) {
+        if (snapshot.connectionState == ConnectionState.waiting) {
+          return Loading();
+        }
+        if (snapshot.hasError) {
+          return Center(
+              child: ErrorCard(
+            errorType: snapshot.error.toString(),
+            refresh: () {
+              setState(() {
+                user = fetchUser();
+              });
+            },
+          ));
+        }
+        return buildUserScreen(snapshot.data!);
+      },
+    ));
   }
 
   Widget buildUserScreen(User user) {
     return Center(
         child: ListView(scrollDirection: Axis.vertical, children: [
-          UserScreenHeader(user: user,),
-          const SizedBox(height: 10),
-          const RouteList(),
-          Padding(
-            padding: const EdgeInsets.only(
-                left: 12.0, right: 12.0, bottom: 10),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Button(
-                  press: () async {
-                    UserService.logout();
-                    Navigator.pushReplacement(
-                        context,
-                        MaterialPageRoute(
-                            builder: (context) =>
-                            const MainLayoutScreen()));
-                  },
-                  text: 'logout'.tr(),
-                )
-              ],
-            ),
-          )
-        ]));
+      UserScreenHeader(
+        user: user,
+      ),
+      const SizedBox(height: 10),
+      const RouteList(),
+      Padding(
+        padding: const EdgeInsets.only(left: 12.0, right: 12.0, bottom: 10),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Button(
+              press: () async {
+                UserService.logout();
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(builder: (context) => PreLoginUserScreen()),
+                );
+              },
+              text: 'logout'.tr(),
+            )
+          ],
+        ),
+      )
+    ]));
   }
 }

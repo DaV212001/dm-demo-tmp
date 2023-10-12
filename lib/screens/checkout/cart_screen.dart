@@ -41,109 +41,114 @@ class _CartScreenState extends State<CartScreen> {
   @override
   Widget build(BuildContext context) {
     ThemeData theme = Theme.of(context);
-    return FutureBuilder(
-        future: _future,
-        builder: (context, snapshot) {
-          if (snapshot.hasData) {
-            if(Cart.items == 0) {
-              return Center(child: ErrorCard(
-                refresh: () {
-                  setState(() {
-                    getCartItems();
-                    _future = getCartItems();
-                  });
-                }, errorType: 'empty_cart',
-              ));
-            }
-            return Scaffold(
-                appBar: AppBar(
-                  backgroundColor: Colors.transparent,
-                  elevation: 0,
-                  title: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        "shopping_cart".tr(),
-                        style: TextStyle(
-                          color: theme.colorScheme.secondaryContainer,
-                          fontSize: 18,
+    return Scaffold(
+      appBar: AppBar(
+        leadingWidth: 0,
+        leading: SizedBox.shrink(),
+        backgroundColor: theme.scaffoldBackgroundColor,
+        elevation: 0,
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              "shopping_cart".tr(),
+              style: TextStyle(
+                color: theme.colorScheme.secondaryContainer,
+                fontSize: 18,
+              ),
+            ),
+            Text(
+              Cart.num.toString() + "item_s".tr(),
+              style: TextStyle(
+                color: theme.unselectedWidgetColor,
+                fontSize: 14,
+              ),
+            )
+          ],
+        ),
+
+      ),
+      body: FutureBuilder(
+          future: _future,
+          builder: (context, snapshot) {
+            if (snapshot.hasData) {
+              if(Cart.items == 0) {
+                return Center(child: ErrorCard(
+                  refresh: () {
+                    setState(() {
+                      getCartItems();
+                      _future = getCartItems();
+                    });
+                  }, errorType: 'empty_cart',
+                ));
+              }
+              return Scaffold(
+                  body: ListView.builder(
+                    itemCount: Cart.items.length,
+                    itemBuilder: (context, index) {
+                      return Padding(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 5, vertical: 5),
+                        child: CartCard(
+                          itemIndex: index,
+                          refresh: (int x) {
+                            setState(() {
+                              _future = getCartItems();
+                            });
+                          },
                         ),
-                      ),
-                      Text(
-                        Cart.num.toString() + "item_s".tr(),
-                        style: TextStyle(
-                          color: theme.unselectedWidgetColor,
-                          fontSize: 14,
-                        ),
-                      )
-                    ],
+                      );
+                    },
                   ),
-                ),
-                body: ListView.builder(
-                  itemCount: Cart.items.length,
-                  itemBuilder: (context, index) {
-                    return Padding(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 5, vertical: 5),
-                      child: CartCard(
-                        itemIndex: index,
-                        refresh: (int x) {
+                  bottomNavigationBar: Visibility(
+                      visible: Cart.items.isNotEmpty,
+                      child: BottomCostBar(
+                        buttonLabel: "checkout".tr(),
+                        deliveryText: "delivery_charges".tr(),
+                        cost: Cart.getTotalPrice.toString(),
+                        refresh: (void x) {
                           setState(() {
                             _future = getCartItems();
                           });
                         },
-                      ),
-                    );
-                  },
-                ),
-                bottomNavigationBar: Visibility(
-                    visible: Cart.items.isNotEmpty,
-                    child: BottomCostBar(
-                      buttonLabel: "checkout".tr(),
-                      deliveryText: "delivery_charges".tr(),
-                      cost: Cart.getTotalPrice.toString(),
-                      refresh: (void x) {
-                        setState(() {
-                          _future = getCartItems();
-                        });
-                      },
-                      onClick: () async {
-                        bool loggedIn = await UserService.userIsLoggedIn();
-                        if (loggedIn) {
-                          await Navigator.push(
+                        onClick: () async {
+                          bool loggedIn = await UserService.userIsLoggedIn();
+                          if (loggedIn) {
+                            await Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) => StepperSteps()));
+                          } else {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text("login_before_checking_out".tr()),
+                              ),
+                            );
+                            Navigator.push(
                               context,
                               MaterialPageRoute(
-                                  builder: (context) => StepperSteps()));
-                        } else {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            SnackBar(
-                              content: Text("login_before_checking_out".tr()),
-                            ),
-                          );
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => const LoginScreen(),
-                            ),
-                          );
-                        }
-                      },
-                    )));
-          }
-          if (snapshot.connectionState == ConnectionState.waiting) {
-            return Loading();
-          }
-          // if(snapshot.hasError){
-          //   throw snapshot.error!;//TODO REMOVE THIS ONCE FINISHED DEBUTING
-          // }
-          return Center(child: ErrorCard(
-            refresh: () {
-              setState(() {
-                getCartItems();
-                _future = getCartItems();
-              });
-            }, errorType: '',
-          ));
-        });
+                                builder: (context) => const LoginScreen(),
+                              ),
+                            );
+                          }
+                        },
+                      )));
+            }
+            if (snapshot.connectionState == ConnectionState.waiting) {
+              return Loading();
+            }
+            // if(snapshot.hasError){
+            //   throw snapshot.error!;//TODO REMOVE THIS ONCE FINISHED DEBUTING
+            // }
+            return Center(child: ErrorCard(
+              refresh: () {
+                setState(() {
+                  getCartItems();
+                  _future = getCartItems();
+                });
+              }, errorType: '',
+            ));
+          }),
+    );
   }
 }

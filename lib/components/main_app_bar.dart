@@ -5,17 +5,19 @@ import 'package:e_commerce/components/app_bar_search_bar.dart';
 import 'package:e_commerce/components/svg_icon.dart';
 import 'package:e_commerce/generated/assets.dart';
 import 'package:e_commerce/models/cart.dart';
-import 'package:e_commerce/screens/main_layout_screen.dart';
+import 'package:e_commerce/screens/checkout/cart_screen.dart';
 import 'package:e_commerce/screens/notification/notification_screen.dart';
 import 'package:e_commerce/screens/search/search_screen.dart';
 import 'package:e_commerce/services/notification_service.dart';
 import 'package:flutter/material.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
 
 class MainAppBar extends StatefulWidget implements PreferredSizeWidget {
   final String title;
   final bool hasBackButton;
   final bool hasSearchField;
   final bool hasMainIcons;
+  final bool hasCartIcon;
   final List<Widget>? specialAction;
   final ValueChanged<String>? onSearchQueryChange;
   final FocusNode? focusNode;
@@ -29,6 +31,7 @@ class MainAppBar extends StatefulWidget implements PreferredSizeWidget {
       this.hasMainIcons = true,
       this.hasBackButton = true,
       this.hasSearchField = true,
+      this.hasCartIcon = true,
       this.onSearchQueryChange,
       this.focusNode,
       this.color,
@@ -126,8 +129,12 @@ class _MainAppBarState extends State<MainAppBar> {
           enabled: false,
         ),
         onTap: () {
-          Navigator.push(context,
-              MaterialPageRoute(builder: (context) => const SearchScreen()));
+          pushNewScreen(
+            context,
+            screen: SearchScreen(),
+            withNavBar: false,
+            pageTransitionAnimation: PageTransitionAnimation.cupertino,
+          );
         },
       );
     } else if (widget.onSearchQueryChange != null) {
@@ -151,31 +158,32 @@ class _MainAppBarState extends State<MainAppBar> {
           ),
           number: notificationNum,
           onPress: () {
-            Navigator.push(
+            pushNewScreen(
               context,
-              MaterialPageRoute(
-                builder: (context) => const NotificationScreen(),
-              ),
+              screen: NotificationScreen(),
+              withNavBar: false,
+              pageTransitionAnimation: PageTransitionAnimation.cupertino,
             );
           },
         ),
-        AppBarIcon(
-          icon: SvgIcon(
-            image: Assets.iconsCart,
-            color: theme.colorScheme.tertiary,
-            size: 35,
+        Visibility(
+          visible: widget.hasCartIcon,
+          child: AppBarIcon(
+            icon: SvgIcon(
+              image: Assets.iconsCart,
+              color: theme.colorScheme.tertiary,
+              size: 35,
+            ),
+            number: cartNum,
+            onPress: () {
+              pushNewScreen(
+                context,
+                screen: CartScreen(),
+                withNavBar: false,
+                pageTransitionAnimation: PageTransitionAnimation.cupertino,
+              );
+            },
           ),
-          number: cartNum,
-          onPress: () {
-            Navigator.pushAndRemoveUntil(
-              context,
-              MaterialPageRoute(
-                  builder: (context) => const MainLayoutScreen(
-                        selectedIndex: 2,
-                      )),
-              (route) => false,
-            );
-          },
         ),
         const SizedBox(width: 10),
       ];

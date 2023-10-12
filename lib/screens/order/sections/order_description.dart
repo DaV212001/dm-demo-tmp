@@ -65,8 +65,8 @@ class _OrderDescriptionState extends State<OrderDescription> {
     return Scaffold(
       appBar: MainAppBar(
         color: theme.colorScheme.primaryContainer,
-        title: "My Order", //TODO Localisation
-        hasBackButton: true,
+        title: "My Order",// TODO Localisation
+        hasMainIcons: false,
       ),
       body: SingleChildScrollView(
            scrollDirection: Axis.vertical,
