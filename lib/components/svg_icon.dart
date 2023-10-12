@@ -9,16 +9,18 @@ class SvgIcon extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: ColorFiltered(
-        colorFilter: ColorFilter.mode(
-          color,
-          BlendMode.srcIn,
-        ),
-        child: SvgPicture.asset(
-          image,
-          height: size,
-          width: size,
+    return SizedBox(
+      height: size,
+      width: size,
+      child: Center(
+        child: ColorFiltered(
+          colorFilter: ColorFilter.mode(
+            color,
+            BlendMode.srcIn,
+          ),
+          child: SvgPicture.asset(
+            image,
+          ),
         ),
       ),
     );

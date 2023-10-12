@@ -176,7 +176,7 @@ class _RouteListState extends State<RouteList> {
                 ListTile(
                   onTap: item["onTap"],
                   leading: specialIcon != null
-                      ? SizedBox(width: 30, height: 30, child: specialIcon)
+                      ? specialIcon
                       : Icon(item["leadingIcon"], color: theme.primaryColor),
                   title: Text(item["title"]),
                   trailing: item["trailing"],

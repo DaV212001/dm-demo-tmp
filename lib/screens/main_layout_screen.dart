@@ -1,3 +1,5 @@
+import 'package:e_commerce/components/svg_icon.dart';
+import 'package:e_commerce/generated/assets.dart';
 import 'package:e_commerce/models/cart.dart';
 import 'package:e_commerce/screens/category/category_screen.dart';
 import 'package:e_commerce/screens/checkout/cart_screen.dart';
@@ -6,7 +8,6 @@ import 'package:e_commerce/screens/user/post_login_user_screen.dart';
 import 'package:e_commerce/screens/user/pre_login_user_screen.dart';
 import 'package:e_commerce/services/user_service.dart';
 import 'package:easy_localization/easy_localization.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
 
@@ -76,28 +77,56 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
     Color inactiveColor = Theme.of(context).unselectedWidgetColor;
     return [
       PersistentBottomNavBarItem(
-          icon: Icon(CupertinoIcons.home),
+          icon: SvgIcon(
+            image: Assets.iconsHome,
+            color: activeColor,
+          ),
+          inactiveIcon: SvgIcon(
+            image: Assets.iconsHome,
+            color: inactiveColor,
+          ),
           title: ('home'.tr()),
           activeColorPrimary: activeColor,
           inactiveColorPrimary: inactiveColor,
           routeAndNavigatorSettings:
               RouteAndNavigatorSettings(initialRoute: '/home')),
       PersistentBottomNavBarItem(
-          icon: Icon(Icons.category_outlined),
+          icon: SvgIcon(
+            image: Assets.iconsCategory,
+            color: activeColor,
+          ),
+          inactiveIcon: SvgIcon(
+            image: Assets.iconsCategory,
+            color: inactiveColor,
+          ),
           title: ('category'.tr()),
           activeColorPrimary: activeColor,
           inactiveColorPrimary: inactiveColor,
           routeAndNavigatorSettings:
               RouteAndNavigatorSettings(initialRoute: '/category')),
       PersistentBottomNavBarItem(
-          icon: Icon(CupertinoIcons.cart),
+          icon: SvgIcon(
+            image: Assets.iconsCart,
+            color: activeColor,
+          ),
+          inactiveIcon: SvgIcon(
+            image: Assets.iconsCart,
+            color: inactiveColor,
+          ),
           title: ('cart'.tr()),
           activeColorPrimary: activeColor,
           inactiveColorPrimary: inactiveColor,
           routeAndNavigatorSettings:
               RouteAndNavigatorSettings(initialRoute: '/cart')),
       PersistentBottomNavBarItem(
-          icon: Icon(CupertinoIcons.profile_circled),
+          icon: SvgIcon(
+            image: Assets.iconsProfile,
+            color: activeColor,
+          ),
+          inactiveIcon: SvgIcon(
+            image: Assets.iconsProfile,
+            color: inactiveColor,
+          ),
           title: ('profile'.tr()),
           activeColorPrimary: activeColor,
           inactiveColorPrimary: inactiveColor,
