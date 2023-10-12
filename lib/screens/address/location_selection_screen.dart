@@ -1,12 +1,17 @@
 import 'dart:async';
 
+import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
+import 'package:e_commerce/models/address.dart';
+import 'package:e_commerce/screens/address/save_location_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:location/location.dart';
 
 class LocationSelectionScreen extends StatefulWidget {
-  const LocationSelectionScreen({super.key});
+  final Address? address;
+
+  const LocationSelectionScreen({super.key, this.address});
 
   @override
   State<LocationSelectionScreen> createState() =>
@@ -14,7 +19,7 @@ class LocationSelectionScreen extends StatefulWidget {
 }
 
 class _LocationSelectionScreenState extends State<LocationSelectionScreen> {
-  static final LatLng _kMapCenter =
+  static late final LatLng _kMapCenter =
       LatLng(9.020815310608812, 38.753078374068046);
 
   static final CameraPosition _kInitialPosition =
@@ -27,25 +32,38 @@ class _LocationSelectionScreenState extends State<LocationSelectionScreen> {
 
   LatLng markerPosition = _kMapCenter;
 
+  late CameraPosition? _kInitialPositionEditing = null;
+
+  @override
+  void initState() {
+    if (widget.address != null) {
+      _kInitialPositionEditing = CameraPosition(
+          target: widget.address!.latLng!, zoom: 11.0, tilt: 0, bearing: 0);
+    }
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
-    ThemeData theme = Theme.of(context);
     return Scaffold(
       appBar: MainAppBar(
         title: "Address",
         hasMainIcons: false,
       ),
       body: SafeArea(
-          child: SizedBox(
-        width: double.infinity,
-        child: GoogleMap(
-          initialCameraPosition: _kInitialPosition,
+          child: Stack(children: [
+        GoogleMap(
+          initialCameraPosition: _kInitialPositionEditing ?? _kInitialPosition,
           myLocationEnabled: true,
           myLocationButtonEnabled: true,
           markers: _createMarker(),
           onMapCreated: (GoogleMapController controller) {
             mapController.complete(controller);
-            _currentLocation();
+            if (widget.address == null) {
+              _currentLocation();
+            } else {
+              _editingLocation();
+            }
           },
           onCameraMove: (CameraPosition position) {
             setState(() {
@@ -53,7 +71,23 @@ class _LocationSelectionScreenState extends State<LocationSelectionScreen> {
             });
           },
         ),
-      )),
+        Align(
+            alignment: Alignment.bottomCenter,
+            child: Button(
+                text: "Select Location",
+                press: () {
+                  print(markerPosition.toString());
+                  Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => SaveLocationScreen(
+                            address: widget.address ??
+                                Address(
+                                    latLng: markerPosition,
+                                    type: Address.MAP_LOCATION)),
+                      ));
+                }))
+      ])),
     );
   }
 
@@ -80,17 +114,33 @@ class _LocationSelectionScreenState extends State<LocationSelectionScreen> {
       }
     }
 
-      _locationData = await location.getLocation();
-    if(_locationData.latitude == null || _locationData.longitude == null)
-    ScaffoldMessenger.of(context).showSnackBar(
+    _locationData = await location.getLocation();
+    if (_locationData.latitude == null || _locationData.longitude == null)
+      ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Unable to get current location')),
-    );
+      );
 
     mapController.future.then((controller) {
       controller.animateCamera(CameraUpdate.newCameraPosition(
         CameraPosition(
           bearing: 0,
           target: LatLng(_locationData.latitude!, _locationData.longitude!),
+          zoom: 17.0,
+        ),
+      ));
+    });
+
+    setState(() {
+      isLocating = false;
+    });
+  }
+
+  void _editingLocation() async {
+    mapController.future.then((controller) {
+      controller.animateCamera(CameraUpdate.newCameraPosition(
+        CameraPosition(
+          bearing: 0,
+          target: widget.address!.latLng!,
           zoom: 17.0,
         ),
       ));
@@ -109,5 +159,4 @@ class _LocationSelectionScreenState extends State<LocationSelectionScreen> {
       ),
     };
   }
-
 }

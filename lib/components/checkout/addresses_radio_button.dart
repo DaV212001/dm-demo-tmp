@@ -1,3 +1,4 @@
+import 'package:e_commerce/screens/address/location_selection_screen.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
@@ -9,9 +10,7 @@ class RadioAddressButton extends StatefulWidget {
   late Function(Address)? addressSelected;
 
   RadioAddressButton(
-      {Key? key,
-        required this.onAddressSelected,
-        this.addressSelected})
+      {Key? key, required this.onAddressSelected, this.addressSelected})
       : super(key: key);
 
   @override
@@ -23,79 +22,116 @@ class _RadioAddressButtonState extends State<RadioAddressButton> {
   bool isSelected = false;
   List<Address> addresses = [
     Address(
+        type: Address.TEXT_ADDRESS,
         country: 'Ethiopia',
         city: 'Addis Ababa',
         subCity: 'Bole',
         woreda: '123 Main Street'),
     Address(
+        type: Address.TEXT_ADDRESS,
         country: 'Kenya',
         city: 'Nairobi',
         subCity: 'Westlands',
         woreda: '456 Elm Street')
   ];
+
   @override
   Widget build(BuildContext context) {
 
-    TextStyle _style = TextStyle(fontSize: 14, color: Colors.black);
     return Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          for (var address in addresses)
-            RadioListTile<Address>(
-              title: Flex(
-                direction: Axis.horizontal,
-                children: [
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: [
-                        Text(
-                          address.country,
-                          style:
-                          TextStyle(fontSize: 16, color: Theme.of(context).primaryColor),
-                        ),
-                        Text(address.city, style: _style),
-                        Text(address.subCity, style: _style),
-                        Text(address.woreda, style: _style),
-                      ],
-                    ),
-                  ),
-                  TextButton(
-                    child: Text('edit'.tr()),
-                    onPressed: () {
-                      Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                              builder: (context) =>
-                                  AddEditAddressScreen(address: address)));
-                      print("Edit");
-                      print("edit ${address.country}");
-                      print(address.city);
-                      print(address.subCity);
-                      print(address.woreda);
-                    },
-                  )
-                ],
-              ),
-              value: address,
-              groupValue: _radioValue,
-              onChanged: (value) {
-                setState(() {
-                  _radioValue = value;
-                  widget.addressSelected!(_radioValue!);
-                  widget.onAddressSelected(true);
+        children: addresses.map((address) {
+            return buildTile(address);
+          }).toList(),
+    );
+  }
 
-                  //TODO send the address to the api
-                  print(value);
-                  print(address.country);
-                  print(address.city);
-                  print(address.subCity);
-                  print(address.woreda);
-                });
-              },
+  Widget buildTile(Address address) {
+    TextStyle _style = TextStyle(fontSize: 14, color: Colors.black);
+    List<Widget> children;
+    if(address.type == Address.TEXT_ADDRESS){
+      children = [
+        Text(
+          address.country!,
+          style: TextStyle(
+              fontSize: 16,
+              color: Theme
+                  .of(context)
+                  .primaryColor),
+        ),
+        Text(address.city!, style: _style),
+        Text(address.subCity!, style: _style),
+        Text(address.woreda!, style: _style),
+      ];
+    }
+    else {
+      children = [
+        Text(
+          address.name!,
+          style: TextStyle(
+              fontSize: 16,
+              color: Theme
+                  .of(context)
+                  .primaryColor),
+        ),
+        Text(address.description!, style: _style),
+      ];
+    }
+
+    return RadioListTile<Address>(
+      title: Flex(
+        direction: Axis.horizontal,
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: children,
             ),
-        ]);
+          ),
+          TextButton(
+            child: Text('edit'.tr()),
+            onPressed: () {
+              if(address.type == Address.TEXT_ADDRESS){
+                Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) =>
+                            AddEditAddressScreen(address: address)));
+              } else {
+                Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) =>
+                            LocationSelectionScreen(address: address)));
+              }
+
+              print("Edit");
+              print("edit ${address.country}");
+              print(address.city);
+              print(address.subCity);
+              print(address.woreda);
+            },
+          )
+        ],
+      ),
+      value: address,
+      groupValue: _radioValue,
+      onChanged: (value) {
+        setState(() {
+          _radioValue = value;
+          widget.addressSelected!(_radioValue!);
+          widget.onAddressSelected(true);
+
+          //TODO send the address to the api
+          print(value);
+          print(address.country);
+          print(address.city);
+          print(address.subCity);
+          print(address.woreda);
+        });
+      },
+    );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:e_commerce/models/language.dart';
+import 'package:e_commerce/screens/address/location_selection_screen.dart';
 import 'package:e_commerce/screens/main_layout_screen.dart';
 import 'package:e_commerce/screens/splash/splash_screen.dart';
 import 'package:e_commerce/theme/app_theme.dart';
@@ -27,7 +28,7 @@ void main() async {
           Locale('en', 'AU'),
           Locale('en', 'CA'),
           Locale('am'),
-          Locale('en','GB'),
+          Locale('en', 'GB'),
         ],
         path: 'assets/locale',
         fallbackLocale: Locale('en'),
@@ -46,28 +47,29 @@ class _DigitalMerkatoState extends State<DigitalMerkato> {
     Language.selectedLanguage = Language.getSelectedLanguage(context);
 
     return ChangeNotifierProvider(
-        create: (_) => ModelTheme(),
-        child: Consumer<ModelTheme>(
-        builder: (context, ModelTheme themeNotifier, child) {
-          // themeNotifier.isDark = true; // using to check dark theme
-          return MaterialApp(
-          localizationsDelegates: [
-            GlobalMaterialLocalizations.delegate,
-            GlobalCupertinoLocalizations.delegate,
-            GlobalWidgetsLocalizations.delegate,
-            ...context.localizationDelegates,
-          ],
-          supportedLocales: context.supportedLocales,
-          locale: context.locale,
-          themeMode: themeNotifier.isDark ? ThemeMode.dark : ThemeMode.light,
-          theme: AppTheme.lightTheme,
-          darkTheme: AppTheme.darkTheme,
-          initialRoute: '/',
-          routes: {
-            '/': (context) => const SplashScreen(),
-            '/main': (context) => const MainLayoutScreen()
-          });
-        }),
+      create: (_) => ModelTheme(),
+      child: Consumer<ModelTheme>(
+          builder: (context, ModelTheme themeNotifier, child) {
+        // themeNotifier.isDark = true; // using to check dark theme
+        return MaterialApp(
+            localizationsDelegates: [
+              GlobalMaterialLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              ...context.localizationDelegates,
+            ],
+            supportedLocales: context.supportedLocales,
+            locale: context.locale,
+            themeMode: themeNotifier.isDark ? ThemeMode.dark : ThemeMode.light,
+            theme: AppTheme.lightTheme,
+            darkTheme: AppTheme.darkTheme,
+            initialRoute: '/',
+            routes: {
+              '/': (context) => const SplashScreen(),
+              '/main': (context) => const MainLayoutScreen(),
+              '/address': (context) => const LocationSelectionScreen()
+            });
+      }),
     );
   }
 }

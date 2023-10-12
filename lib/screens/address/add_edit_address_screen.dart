@@ -50,12 +50,13 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
       title = "edit".tr();
       selectedCity = widget.address?.city;
       selectedCountry = widget.address?.country;
-      subCityController.text = widget.address!.subCity;
-      woredaController.text = widget.address!.woreda;
+      subCityController.text = widget.address!.subCity!;
+      woredaController.text = widget.address!.woreda!;
       if (widget.address?.other != null) {
         otherController.text = widget.address!.other!;
       }
     }
+    ThemeData theme = Theme.of(context);
     return Scaffold(
         appBar: MainAppBar(
           title: "_address".tr(args: [title]),
@@ -76,15 +77,6 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    IconButton(
-                        onPressed: () {
-                          Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) => LocationSelectionScreen(),
-                              ));
-                        },
-                        icon: Icon(Icons.location_on_outlined)),
                     CustomDropdownFormField(
                       labelText: "country".tr(),
                       value: selectedCountry,
@@ -122,10 +114,34 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
                       name: "other".tr(),
                       required: false,
                     ),
+                    TextButton(onPressed: (){
+                      Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => LocationSelectionScreen(),
+                          ));
+                    }, child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(
+                          Icons.location_on_outlined,
+                          color: theme.colorScheme.primary,
+                        ),
+                        Text(
+                          "Use location instead.",
+                          style: TextStyle(
+                            fontWeight: FontWeight.w400,
+                            fontSize: 14,
+                            color: theme.colorScheme.primary
+                          ),
+                        )
+                      ],
+                    ),),
                     Button(
                       press: () async {
                         if (formKey.currentState!.validate()) {
                           final address = Address(
+                              type: Address.TEXT_ADDRESS,
                               country: selectedCountry!,
                               city: selectedCity!,
                               subCity: subCityController.text,
