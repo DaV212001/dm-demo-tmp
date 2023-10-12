@@ -68,6 +68,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget buildHomePage(List<Item> bestDealItems, List<Category> categories) {
     return Scaffold(
       appBar: const MainAppBar(
+        hasCartIcon: false,
         hasBackButton: false,
       ),
       body: SingleChildScrollView(
