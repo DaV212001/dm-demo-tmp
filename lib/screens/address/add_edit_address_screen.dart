@@ -1,9 +1,10 @@
-import 'package:e_commerce/components/custom_form_field.dart';
 import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/components/custom_dropdown_form_field.dart';
+import 'package:e_commerce/components/custom_form_field.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/models/address.dart';
 import 'package:e_commerce/models/user.dart';
+import 'package:e_commerce/screens/address/location_selection_screen.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -75,6 +76,15 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
+                    IconButton(
+                        onPressed: () {
+                          Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => LocationSelectionScreen(),
+                              ));
+                        },
+                        icon: Icon(Icons.location_on_outlined)),
                     CustomDropdownFormField(
                       labelText: "country".tr(),
                       value: selectedCountry,
