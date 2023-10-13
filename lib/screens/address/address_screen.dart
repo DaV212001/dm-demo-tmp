@@ -8,6 +8,7 @@ import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
 
 class AddressScreen extends StatefulWidget {
   const AddressScreen({super.key});
@@ -78,11 +79,13 @@ class _AddressScreenState extends State<AddressScreen> {
           specialAction: [
             IconButton(
               onPressed: () {
-                Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => AddEditAddressScreen(user: user),
-                    ));
+                pushNewScreenWithRouteSettings(
+                  context,
+                  settings: RouteSettings(name: '/add_edit_address'),
+                  screen: AddEditAddressScreen(),
+                  withNavBar: false,
+                  pageTransitionAnimation: PageTransitionAnimation.cupertino,
+                );
               },
               icon: Icon(
                 Icons.add,
@@ -103,7 +106,7 @@ class _AddressScreenState extends State<AddressScreen> {
               child: AddressCard(
                 address: user.addresses![index],
                 onTapEdit: () {
-                  if(user.addresses![index].type == Address.TEXT_ADDRESS){
+                  if (user.addresses![index].type == Address.TEXT_ADDRESS) {
                     Navigator.push(
                         context,
                         MaterialPageRoute(
@@ -111,12 +114,15 @@ class _AddressScreenState extends State<AddressScreen> {
                               user: user, address: user.addresses![index]),
                         ));
                   } else {
-                    Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => LocationSelectionScreen(
-                              address: user.addresses![index]),
-                        ));
+                    pushNewScreenWithRouteSettings(
+                      context,
+                      settings: RouteSettings(name: '/location_selector'),
+                      screen: LocationSelectionScreen(
+                          address: user.addresses![index]),
+                      withNavBar: false,
+                      pageTransitionAnimation:
+                          PageTransitionAnimation.cupertino,
+                    );
                   }
                 },
                 onTapRemove: () {

@@ -51,43 +51,54 @@ class _LocationSelectionScreenState extends State<LocationSelectionScreen> {
         hasMainIcons: false,
       ),
       body: SafeArea(
-          child: Stack(children: [
-        GoogleMap(
-          initialCameraPosition: _kInitialPositionEditing ?? _kInitialPosition,
-          myLocationEnabled: true,
-          myLocationButtonEnabled: true,
-          markers: _createMarker(),
-          onMapCreated: (GoogleMapController controller) {
-            mapController.complete(controller);
-            if (widget.address == null) {
-              _currentLocation();
-            } else {
-              _editingLocation();
-            }
-          },
-          onCameraMove: (CameraPosition position) {
-            setState(() {
-              markerPosition = position.target;
-            });
-          },
-        ),
-        Align(
-            alignment: Alignment.bottomCenter,
-            child: Button(
+          child: Container(
+        child: Stack(children: [
+          GoogleMap(
+            initialCameraPosition:
+                _kInitialPositionEditing ?? _kInitialPosition,
+            myLocationEnabled: true,
+            myLocationButtonEnabled: true,
+            markers: _createMarker(),
+            onMapCreated: (GoogleMapController controller) {
+              mapController.complete(controller);
+              if (widget.address == null) {
+                _currentLocation();
+              } else {
+                if (mounted) {
+                  _editingLocation();
+                }
+              }
+            },
+            onCameraMove: (CameraPosition position) {
+              setState(() {
+                markerPosition = position.target;
+              });
+            },
+          ),
+          Align(
+              alignment: Alignment.bottomCenter,
+              child: Button(
                 text: "Select Location",
+                enabled: !isLocating,
                 press: () {
                   print(markerPosition.toString());
                   Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => SaveLocationScreen(
-                            address: widget.address ??
-                                Address(
-                                    latLng: markerPosition,
-                                    type: Address.MAP_LOCATION)),
-                      ));
-                }))
-      ])),
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => SaveLocationScreen(
+                        address: widget.address ??
+                            Address(
+                              latLng: markerPosition,
+                              type: Address.MAP_LOCATION,
+                            ),
+                      ),
+                      settings: RouteSettings(name: '/save_location_screen'),
+                    ),
+                  );
+                },
+              ))
+        ]),
+      )),
     );
   }
 
@@ -129,26 +140,30 @@ class _LocationSelectionScreenState extends State<LocationSelectionScreen> {
         ),
       ));
     });
-
     setState(() {
       isLocating = false;
     });
   }
 
   void _editingLocation() async {
-    mapController.future.then((controller) {
-      controller.animateCamera(CameraUpdate.newCameraPosition(
-        CameraPosition(
-          bearing: 0,
-          target: widget.address!.latLng!,
-          zoom: 17.0,
-        ),
-      ));
-    });
-
-    setState(() {
-      isLocating = false;
-    });
+    try {
+      print("hereeeeeeeeeeeeeeeeeeeeee =====================");
+      mapController.future.then((controller) {
+        controller.animateCamera(CameraUpdate.newCameraPosition(
+          CameraPosition(
+            bearing: 0,
+            target: widget.address!.latLng!,
+            zoom: 17.0,
+          ),
+        ));
+      });
+      print("hereeeeeeeeeeeeeeeeeeeeee +===========+++++++++++++++++++++++");
+      setState(() {
+        isLocating = false;
+      });
+    } catch (error) {
+      print(error);
+    }
   }
 
   Set<Marker> _createMarker() {
@@ -158,5 +173,13 @@ class _LocationSelectionScreenState extends State<LocationSelectionScreen> {
         position: markerPosition,
       ),
     };
+  }
+
+  @override
+  void dispose() {
+    mapController.future.then((controller) {
+      controller.dispose();
+    });
+    super.dispose();
   }
 }

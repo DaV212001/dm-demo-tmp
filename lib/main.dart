@@ -1,5 +1,4 @@
 import 'package:e_commerce/models/language.dart';
-import 'package:e_commerce/screens/address/location_selection_screen.dart';
 import 'package:e_commerce/screens/main_layout_screen.dart';
 import 'package:e_commerce/screens/splash/splash_screen.dart';
 import 'package:e_commerce/theme/app_theme.dart';
@@ -9,6 +8,7 @@ import 'package:fast_cached_network_image/fast_cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:google_maps_flutter_android/google_maps_flutter_android.dart';
 import 'package:provider/provider.dart';
 
 void main() async {
@@ -19,6 +19,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await FastCachedImageConfig.init(clearCacheAfter: const Duration(days: 15));
   await EasyLocalization.ensureInitialized();
+  await GoogleMapsFlutterAndroid().initializeWithRenderer(AndroidMapRenderer.latest);
 
   runApp(
     EasyLocalization(
@@ -45,7 +46,6 @@ class _DigitalMerkatoState extends State<DigitalMerkato> {
   @override
   Widget build(BuildContext context) {
     Language.selectedLanguage = Language.getSelectedLanguage(context);
-
     return ChangeNotifierProvider(
       create: (_) => ModelTheme(),
       child: Consumer<ModelTheme>(
@@ -67,7 +67,6 @@ class _DigitalMerkatoState extends State<DigitalMerkato> {
             routes: {
               '/': (context) => const SplashScreen(),
               '/main': (context) => const MainLayoutScreen(),
-              '/address': (context) => const LocationSelectionScreen()
             });
       }),
     );

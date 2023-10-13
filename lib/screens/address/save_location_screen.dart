@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/components/custom_form_field.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
@@ -9,7 +10,8 @@ import 'package:flutter/material.dart';
 class SaveLocationScreen extends StatefulWidget {
   final Address address;
 
-  const SaveLocationScreen({super.key, required this.address});
+  const SaveLocationScreen(
+      {super.key, required this.address});
 
   @override
   State<SaveLocationScreen> createState() => _SaveLocationScreenState();
@@ -67,6 +69,7 @@ class _SaveLocationScreenState extends State<SaveLocationScreen> {
                       press: () async {
                         if (formKey.currentState!.validate()) {
                           saveLocation();
+                          _delayedPop(context);
                         }
                       },
                       text: "_address".tr(args: [title]),
@@ -80,10 +83,14 @@ class _SaveLocationScreenState extends State<SaveLocationScreen> {
   }
 
   void saveLocation() {
-    // Navigator.popUntil(context, (route) {
-    //   final isAddress = route.settings.name == '/address';
-    //   final isOrder = route.settings.name == '/order';
-    //   return isAddress || isOrder;
-    // });
+
+  }
+
+  Future<void> _delayedPop(BuildContext context) async {
+    Navigator.of(context).popUntil((route) {
+      final isAddress = route.settings.name == '/address';
+      final isCheckout = route.settings.name == '/checkout';
+      return isAddress || isCheckout;
+    });
   }
 }

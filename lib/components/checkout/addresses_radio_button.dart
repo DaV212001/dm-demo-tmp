@@ -1,23 +1,24 @@
 import 'package:e_commerce/screens/address/location_selection_screen.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
 
 import '../../models/address.dart';
 import '../../screens/address/add_edit_address_screen.dart';
 
-class RadioAddressButton extends StatefulWidget {
+class AddressRadioButton extends StatefulWidget {
   final Function(bool) onAddressSelected;
   late Function(Address)? addressSelected;
 
-  RadioAddressButton(
+  AddressRadioButton(
       {Key? key, required this.onAddressSelected, this.addressSelected})
       : super(key: key);
 
   @override
-  State<RadioAddressButton> createState() => _RadioAddressButtonState();
+  State<AddressRadioButton> createState() => _AddressRadioButtonState();
 }
 
-class _RadioAddressButtonState extends State<RadioAddressButton> {
+class _AddressRadioButtonState extends State<AddressRadioButton> {
   Address? _radioValue;
   bool isSelected = false;
   List<Address> addresses = [
@@ -37,43 +38,33 @@ class _RadioAddressButtonState extends State<RadioAddressButton> {
 
   @override
   Widget build(BuildContext context) {
-
     return Column(
-        mainAxisAlignment: MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: addresses.map((address) {
-            return buildTile(address);
-          }).toList(),
+      mainAxisAlignment: MainAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: addresses.map((address) {
+        return buildTile(address);
+      }).toList(),
     );
   }
 
   Widget buildTile(Address address) {
     TextStyle _style = TextStyle(fontSize: 14, color: Colors.black);
     List<Widget> children;
-    if(address.type == Address.TEXT_ADDRESS){
+    if (address.type == Address.TEXT_ADDRESS) {
       children = [
         Text(
           address.country!,
-          style: TextStyle(
-              fontSize: 16,
-              color: Theme
-                  .of(context)
-                  .primaryColor),
+          style: TextStyle(fontSize: 16, color: Theme.of(context).primaryColor),
         ),
         Text(address.city!, style: _style),
         Text(address.subCity!, style: _style),
         Text(address.woreda!, style: _style),
       ];
-    }
-    else {
+    } else {
       children = [
         Text(
           address.name!,
-          style: TextStyle(
-              fontSize: 16,
-              color: Theme
-                  .of(context)
-                  .primaryColor),
+          style: TextStyle(fontSize: 16, color: Theme.of(context).primaryColor),
         ),
         Text(address.description!, style: _style),
       ];
@@ -93,18 +84,24 @@ class _RadioAddressButtonState extends State<RadioAddressButton> {
           TextButton(
             child: Text('edit'.tr()),
             onPressed: () {
-              if(address.type == Address.TEXT_ADDRESS){
-                Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) =>
-                            AddEditAddressScreen(address: address)));
+              if (address.type == Address.TEXT_ADDRESS) {
+                pushNewScreenWithRouteSettings(
+                  context,
+                  settings: RouteSettings(name: '/add_edit_address'),
+                  screen: AddEditAddressScreen(
+                    address: address,
+                  ),
+                  withNavBar: false,
+                  pageTransitionAnimation: PageTransitionAnimation.cupertino,
+                );
               } else {
-                Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) =>
-                            LocationSelectionScreen(address: address)));
+                pushNewScreenWithRouteSettings(
+                  context,
+                  settings: RouteSettings(name: '/location_selector'),
+                  screen: LocationSelectionScreen(address: address),
+                  withNavBar: false,
+                  pageTransitionAnimation: PageTransitionAnimation.cupertino,
+                );
               }
 
               print("Edit");

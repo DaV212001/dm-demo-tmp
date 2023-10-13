@@ -114,29 +114,37 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
                       name: "other".tr(),
                       required: false,
                     ),
-                    TextButton(onPressed: (){
-                      Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => LocationSelectionScreen(),
-                          ));
-                    }, child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(
-                          Icons.location_on_outlined,
-                          color: theme.colorScheme.primary,
+                    Visibility(
+                      visible: widget.address == null,
+                      child: TextButton(
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => LocationSelectionScreen(),
+                              settings:
+                                  RouteSettings(name: '/location_selector'),
+                            ),
+                          );
+                        },
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              Icons.location_on_outlined,
+                              color: theme.colorScheme.primary,
+                            ),
+                            Text(
+                              "Use location instead.",
+                              style: TextStyle(
+                                  fontWeight: FontWeight.w400,
+                                  fontSize: 14,
+                                  color: theme.colorScheme.primary),
+                            )
+                          ],
                         ),
-                        Text(
-                          "Use location instead.",
-                          style: TextStyle(
-                            fontWeight: FontWeight.w400,
-                            fontSize: 14,
-                            color: theme.colorScheme.primary
-                          ),
-                        )
-                      ],
-                    ),),
+                      ),
+                    ),
                     Button(
                       press: () async {
                         if (formKey.currentState!.validate()) {
@@ -149,6 +157,7 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
                               other: otherController.text);
                           widget.user?.addEditAddress(address);
                           print(widget.user?.toJson());
+                          Navigator.pop(context);
                         }
                       },
                       text: "_address".tr(args: [title]),

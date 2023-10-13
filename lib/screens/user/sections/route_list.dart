@@ -121,8 +121,9 @@ class _RouteListState extends State<RouteList> {
         "title": "addresses".tr(),
         "leadingIcon": Icons.location_on_outlined,
         "onTap": () {
-          pushNewScreen(
+          pushNewScreenWithRouteSettings(
             context,
+            settings: RouteSettings(name: '/address'),
             screen: const AddressScreen(),
             withNavBar: false,
             pageTransitionAnimation: PageTransitionAnimation.cupertino,

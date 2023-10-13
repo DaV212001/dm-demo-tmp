@@ -10,6 +10,7 @@ import 'package:e_commerce/screens/checkout/checkout_screen.dart';
 import 'package:e_commerce/services/user_service.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class CartScreen extends StatefulWidget {
@@ -114,10 +115,13 @@ class _CartScreenState extends State<CartScreen> {
                         onClick: () async {
                           bool loggedIn = await UserService.userIsLoggedIn();
                           if (loggedIn) {
-                            await Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                    builder: (context) => StepperSteps()));
+                            pushNewScreenWithRouteSettings(
+                              context,
+                              settings: RouteSettings(name: '/checkout'),
+                              screen: CheckoutScreen(),
+                              withNavBar: false,
+                              pageTransitionAnimation: PageTransitionAnimation.cupertino,
+                            );
                           } else {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
