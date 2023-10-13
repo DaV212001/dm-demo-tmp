@@ -54,6 +54,7 @@ class ErrorCard extends StatelessWidget {
       return SizedBox.shrink();
     }
     return Button(
+      awaitResponse: false,
       text: text,
       press: refresh!,
     );

@@ -5,9 +5,6 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 class UserService {
-  // User sendUser = User();
-  // late Map userMap;
-  // late List userLists;
 
   Future<http.Response> registerUser(User user) async {
     var response = await http.post(

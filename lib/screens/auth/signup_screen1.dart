@@ -15,7 +15,7 @@ class SignupScreen1 extends StatefulWidget {
 
   const SignupScreen1(
       {super.key,
-      required this.user});
+        required this.user});
 
   @override
   State<SignupScreen1> createState() => _SignupScreen1State();
@@ -25,6 +25,11 @@ class _SignupScreen1State extends State<SignupScreen1> {
   String stringResponse = '';
   Map mapResponse = {};
   Map dateResponse = {};
+  bool correct = false;
+  late Timer _timer;
+  int _start = 60;
+  bool resend = false;
+  bool awaitResponse = false;
 
   Future apiCall() async {
     //TODO find a better way to send code
@@ -39,17 +44,14 @@ class _SignupScreen1State extends State<SignupScreen1> {
     }
   }
 
-  bool correct = false;
-  late Timer _timer;
-  int _start = 60;
-  bool resend = false;
+
 
   void startTimer() {
     _start = 60;
     const oneSec = Duration(seconds: 1);
     _timer = Timer.periodic(
       oneSec,
-      (Timer timer) {
+          (Timer timer) {
         if (_start == 0) {
           setState(() {
             resend = true;
@@ -64,7 +66,6 @@ class _SignupScreen1State extends State<SignupScreen1> {
       },
     );
   }
-
   Future<http.Response?> _registration() async {
     try {
       widget.user.password = passwordController.text;
@@ -75,12 +76,18 @@ class _SignupScreen1State extends State<SignupScreen1> {
           SnackBar(content: Text("registration_successful".tr())),
         );
       } else {
+        setState(() {
+          awaitResponse = false;
+        });
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text("registration_failed".tr())),
         );
       }
     } catch (e) {
       print(e);
+      setState(() {
+        awaitResponse = false;
+      });
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text("registration_failed".tr())),
       );
@@ -154,6 +161,7 @@ class _SignupScreen1State extends State<SignupScreen1> {
 
   Widget buildResendButtonOrCountdown() {
     Button submitButton = Button(
+      awaitResponse: false,
       press: () {
         if (formKey.currentState!.validate()) {
           String sentCode = dateResponse['first_name'].toString();
@@ -171,6 +179,7 @@ class _SignupScreen1State extends State<SignupScreen1> {
       return Column(
         children: [
           Button(
+            awaitResponse: false,
             press: () {
               apiCall();
               setState(() {
@@ -203,34 +212,38 @@ class _SignupScreen1State extends State<SignupScreen1> {
       return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-        PasswordFormField(controller: passwordController, label: "password".tr()),
-        const SizedBox(height: 20),
-        PasswordFormField(controller: confirmPasswordController, label: "confirm_password".tr()),
-        const SizedBox(height: 20),
-        Button(
-          press: () async {
-            if(confirmPasswordController.text.length==0){//Todo this logic is implemented everywhere make DRY
-              ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(content:  Text("confirm_your_password_error".tr())),
-              );
-            }
-            if(passwordController.text != confirmPasswordController.text){
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text("confirmation_is_different_error".tr())),
-              );
-            }
-            if (formKey.currentState!.validate() &&
-                passwordController.text == confirmPasswordController.text) {
-              await _registration();
-              PostLoginUserScreen();
-              Navigator.pushNamedAndRemoveUntil(
-                context, '/main', (route) => false,
-              );
-            }
-          },
-          text: 'done'.tr(),
-        )
-      ]);
+            PasswordFormField(controller: passwordController, label: "password".tr()),
+            const SizedBox(height: 20),
+            PasswordFormField(controller: confirmPasswordController, label: "confirm_password".tr()),
+            const SizedBox(height: 20),
+            Button(
+              awaitResponse: awaitResponse,
+              press: () async {
+                if(confirmPasswordController.text.length==0){//Todo this logic is implemented everywhere make DRY
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content:  Text("confirm_your_password_error".tr())),
+                  );
+                }
+                if(passwordController.text != confirmPasswordController.text){
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text("confirmation_is_different_error".tr())),
+                  );
+                }
+                if (formKey.currentState!.validate() &&
+                    passwordController.text == confirmPasswordController.text) {
+                  setState(() {
+                    awaitResponse = true;
+                  });
+                  await _registration();
+                  PostLoginUserScreen();
+                  Navigator.pushNamedAndRemoveUntil(
+                    context, '/main', (route) => false,
+                  );
+                }
+              },
+              text: 'done'.tr(),
+            )
+          ]);
     } else {
       return const SizedBox.shrink();
     }

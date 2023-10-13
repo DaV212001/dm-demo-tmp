@@ -38,7 +38,7 @@ class _SignupScreen0State extends State<SignupScreen0> {
                 key: formKey,
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     Row(
                       children: [
@@ -59,7 +59,9 @@ class _SignupScreen0State extends State<SignupScreen0> {
                     ),
                     const SizedBox(height: 20),
                     PhoneFormField(controller: phoneNumberController),
+                    SizedBox(height: 20),
                     Button(
+                      awaitResponse: false,
                       press: () async {
                         if (formKey.currentState!.validate()) {
                           User user = User(

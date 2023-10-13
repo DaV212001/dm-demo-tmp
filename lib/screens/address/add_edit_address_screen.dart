@@ -113,6 +113,7 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
                       required: false,
                     ),
                     Button(
+                      awaitResponse: false,
                       press: () async {
                         if (formKey.currentState!.validate()) {
                           final address = Address(

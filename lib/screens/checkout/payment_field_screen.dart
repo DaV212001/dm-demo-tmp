@@ -63,6 +63,7 @@ class _PaymentFieldScreenState extends State<PaymentFieldScreen> {
         PhoneFormField(controller: phoneNumberController),
         Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
           Button(
+              awaitResponse: false,
               text: 'cancel'.tr(),
               press: () {
                 setState(() {
@@ -70,6 +71,7 @@ class _PaymentFieldScreenState extends State<PaymentFieldScreen> {
                 });
               }),
           Button(
+              awaitResponse: false,
               text: 'submit'.tr(),
               press: () async {
                 switch (widget.payment_mode) {

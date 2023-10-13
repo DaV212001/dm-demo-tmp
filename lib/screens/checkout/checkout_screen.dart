@@ -88,6 +88,7 @@ class _StepperStepsState extends State<StepperSteps> {
     Widget customControlsBuilder(context, details) {
       return (activePhase == 0
           ? Button(
+        awaitResponse: false,
         text: 'continue'.tr(),
         press: customOnStepContinue,
       )
@@ -96,10 +97,12 @@ class _StepperStepsState extends State<StepperSteps> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Button(
+              awaitResponse: false,
               text: 'back'.tr(),
               press: customOnStepBack,
             ),
             Button(
+              awaitResponse: false,
               text: 'confirm'.tr(),
               press: customOnStepContinue,
             )

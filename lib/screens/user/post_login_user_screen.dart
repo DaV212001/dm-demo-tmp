@@ -17,19 +17,9 @@ class PostLoginUserScreen extends StatefulWidget {
 }
 
 class _PostLoginUserScreenState extends State<PostLoginUserScreen> {
-  // // *****************  This code will be executed when the real api is done do not delete it*****************
-//   void getData() async{
-//     var res = await http.get(Uri.parse("https://reqres.in/api/users/2/") );
-//     var r = json.decode(res.body);
-//     setState(() {
-//       user = User.fromJson(r);
-//       circular = false;
-//     });
-//     print(r);
-// }   // *****************  This code will be executed when the real api is done do not delete it*****************
-//TODO: THIS DATA SHOULD BE FETCHED IN USER SERVICE
 
   late Future<User> user;
+  bool awaitResponse = false;
 
   Future<User> fetchUser() async {
     try {
@@ -81,13 +71,18 @@ class _PostLoginUserScreenState extends State<PostLoginUserScreen> {
       ),
       const SizedBox(height: 10),
       const RouteList(),
+          const SizedBox(height: 10),
       Padding(
         padding: const EdgeInsets.only(left: 12.0, right: 12.0, bottom: 10),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Button(
+              awaitResponse: awaitResponse,
               press: () async {
+                setState(() {
+                  awaitResponse = true;
+                });
                 UserService.logout();
                 Navigator.pushReplacement(
                   context,

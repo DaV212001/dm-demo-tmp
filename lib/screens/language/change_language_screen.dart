@@ -86,6 +86,7 @@ class _LanguageSelectorState extends State<LanguageSelector> {
                   height: 10,
                 ),
                 Button(
+                  awaitResponse: false,
                   text: 'continue'.tr(),
                   press: () {
                     Navigator.pop(context);

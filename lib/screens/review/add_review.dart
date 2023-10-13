@@ -93,6 +93,7 @@ class _AddReviewState extends State<AddReview> {
                     ),
                     gap(context),
                     Button(
+                        awaitResponse: false,
                         press: () async {
                           if (formKey.currentState!.validate()) {
                             final review = Review(

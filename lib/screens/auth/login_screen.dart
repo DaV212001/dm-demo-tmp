@@ -22,6 +22,8 @@ class _LoginScreenState extends State<LoginScreen> {
   final passwordController = TextEditingController();
   final formKey = GlobalKey<FormState>(); //key for form
   bool passwordToggle = true;
+  bool awaitResponse = false;
+
 
   Future<http.Response> login(String emailOrPhone, String password) async {
     var response;
@@ -36,12 +38,18 @@ class _LoginScreenState extends State<LoginScreen> {
         );
       } else {
         // The login failed.
+        setState(() {
+          awaitResponse = false;
+        });
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text("login_failed".tr())),
         );
       }
     } catch (e) {
       print(e);
+      setState(() {
+        awaitResponse = false;
+      });
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text("login_failed".tr())),
       );
@@ -106,8 +114,12 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     const SizedBox(height: 10),
                     Button(
+                      awaitResponse: awaitResponse,
                       press: () async {
                         if (formKey.currentState!.validate()) {
+                          setState(() {
+                            awaitResponse = true;
+                          });
                           String email_or_phone = emailOrPhoneController.text;
                           String password = passwordController.text;
                           final SharedPreferences shared =

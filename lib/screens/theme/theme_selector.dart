@@ -81,6 +81,7 @@ class _ThemeSelectorState extends State<ThemeSelector> {
                     ),
                   SizedBox(height: 10,),
                   Button(
+                    awaitResponse: false,
                     text: 'continue'.tr(),
                     press: () {
                       Navigator.pop(context);

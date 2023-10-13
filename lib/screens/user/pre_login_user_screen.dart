@@ -22,15 +22,19 @@ class _PreLoginUserScreenState extends State<PreLoginUserScreen> {
            children: [
              const Icon(
                Icons.perm_identity_outlined,
-               size: 24.0,
+               size: 100.0,
              ),
+             SizedBox(height: 10),
              Text(
                  "why_login".tr(),
                style: TextStyle(
                  fontWeight: FontWeight.w500
                ),
              ),
-             Button(press: (){
+             SizedBox(height: 10),
+             Button(
+               awaitResponse: false,
+               press: (){
                pushNewScreen(
                  context,
                  screen: const LoginScreen(),

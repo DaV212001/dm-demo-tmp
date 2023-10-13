@@ -15,6 +15,7 @@ class ResetPasswordScreen0 extends StatefulWidget {
 class _ResetPasswordScreen0State extends State<ResetPasswordScreen0> {
   final emailController = TextEditingController();
   final codeController = TextEditingController();
+  bool awaitResponse = false;
 
   final formKey = GlobalKey<FormState>();
 
@@ -34,75 +35,64 @@ class _ResetPasswordScreen0State extends State<ResetPasswordScreen0> {
                   key: formKey,
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      const Icon(
-                        Icons.perm_identity_outlined,
-                        size: 124.0,
-                      ),
-                      Text('login_to_continue'.tr()),
-                      const SizedBox(height: 10),
                       EmailOrPhoneNumberFormField(controller: emailController),
                       const SizedBox(height: 10),
                       Container(
-                        child: correct == true
+                        child: correct
                             ? Column(
-                                children: [
-                                  TextFormField(
-                                      keyboardType: TextInputType.emailAddress,
-                                      controller: codeController,
-                                      decoration: InputDecoration(
-                                        labelText: "code".tr(),
-                                        border: OutlineInputBorder(),
-                                        prefixIcon: Icon(Icons.numbers),
-                                      ),
-                                      validator: (value) {
-                                        if (value!.isEmpty) {
-                                          return "code_is_required".tr();
-                                        }
-                                        return null;
-                                      })
-                                ],
-                              )
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children:[
+                            Text("enter_otp_code".tr()),
+                            TextFormField(
+                                keyboardType: TextInputType.emailAddress,
+                                controller: codeController,
+                                decoration: InputDecoration(
+                                  labelText: "code".tr(),
+                                  border: OutlineInputBorder(),
+                                  prefixIcon: Icon(Icons.numbers),
+                                ),
+                                validator: (value) {
+                                  if (value!.isEmpty) {
+                                    return "code_is_required".tr();
+                                  }
+                                  return null;
+                                })
+                          ]
+                        )
                             : null,
                       ),
                       const SizedBox(height: 10),
                       Container(
-                        child: correct == false
-                            ? Column(
-                                children: [
-                                  Button(
-                                      press: () {
-                                        if (formKey.currentState!.validate()) {
-                                          print('success');
-                                          print(codeController.text);
-                                          if (correct) {
-                                            correct == true;
-                                          }
-                                          // resetting code
-                                        }
-                                      },
-                                      text:  "submit_email".tr())
-                                ],
-                              )
-                            : Column(
-                                children: [
-                                  Button(
-                                      press: () {
-                                        if (formKey.currentState!.validate()) {
-                                          print('success');
+                        child: correct
+                            ?  Button(
+                            awaitResponse: false,
+                            press: () {
+                              if (formKey.currentState!.validate()) {
+                                print('Code success');
 
-                                          // resetting code
-                                          Navigator.push(
-                                              context,
-                                              MaterialPageRoute(
-                                                  builder: (context) =>
-                                                      const ResetPasswordScreen1()));
-                                        }
-                                      },
-                                      text: 'submit_code'.tr())
-                                ],
-                              ),
+                                // resetting code
+                                Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                        builder: (context) =>
+                                        const ResetPasswordScreen1()));
+                              }
+                            },
+                            text: 'submit_code'.tr())
+                            :  Button(
+                            awaitResponse: false,
+                            press: () {
+                              if (formKey.currentState!.validate()) {
+                                print('Email success');
+
+                                setState(() {
+                                  correct = true;
+                                });
+                              }
+                            },
+                            text:  "submit_email".tr()),
                       )
                     ],
                   ),
