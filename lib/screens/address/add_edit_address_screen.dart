@@ -1,9 +1,10 @@
-import 'package:e_commerce/components/custom_form_field.dart';
 import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/components/custom_dropdown_form_field.dart';
+import 'package:e_commerce/components/custom_form_field.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/models/address.dart';
 import 'package:e_commerce/models/user.dart';
+import 'package:e_commerce/screens/address/location_selection_screen.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -49,12 +50,13 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
       title = "edit".tr();
       selectedCity = widget.address?.city;
       selectedCountry = widget.address?.country;
-      subCityController.text = widget.address!.subCity;
-      woredaController.text = widget.address!.woreda;
+      subCityController.text = widget.address!.subCity!;
+      woredaController.text = widget.address!.woreda!;
       if (widget.address?.other != null) {
         otherController.text = widget.address!.other!;
       }
     }
+    ThemeData theme = Theme.of(context);
     return Scaffold(
         appBar: MainAppBar(
           title: "_address".tr(args: [title]),
@@ -112,10 +114,42 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
                       name: "other".tr(),
                       required: false,
                     ),
+                    Visibility(
+                      visible: widget.address == null,
+                      child: TextButton(
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => LocationSelectionScreen(),
+                              settings:
+                                  RouteSettings(name: '/location_selector'),
+                            ),
+                          );
+                        },
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              Icons.location_on_outlined,
+                              color: theme.colorScheme.primary,
+                            ),
+                            Text(
+                              "Use location instead.",
+                              style: TextStyle(
+                                  fontWeight: FontWeight.w400,
+                                  fontSize: 14,
+                                  color: theme.colorScheme.primary),
+                            )
+                          ],
+                        ),
+                      ),
+                    ),
                     Button(
                       press: () async {
                         if (formKey.currentState!.validate()) {
                           final address = Address(
+                              type: Address.TEXT_ADDRESS,
                               country: selectedCountry!,
                               city: selectedCity!,
                               subCity: subCityController.text,
@@ -123,6 +157,7 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
                               other: otherController.text);
                           widget.user?.addEditAddress(address);
                           print(widget.user?.toJson());
+                          Navigator.pop(context);
                         }
                       },
                       text: "_address".tr(args: [title]),

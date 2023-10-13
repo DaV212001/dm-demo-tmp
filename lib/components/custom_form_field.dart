@@ -7,6 +7,7 @@ class CustomFormField extends StatelessWidget {
   final bool required;
   final int maxLines;
   final int minLines;
+  final String? hint;
 
   const CustomFormField({
     required this.controller,
@@ -14,6 +15,7 @@ class CustomFormField extends StatelessWidget {
     this.required = true,
     this.maxLines = 1,
     this.minLines = 1,
+    this.hint,
     Key? key,
   }) : super(key: key);
 
@@ -26,14 +28,18 @@ class CustomFormField extends StatelessWidget {
       controller: controller,
       textAlignVertical: TextAlignVertical.top,
       decoration: InputDecoration(
+        hintText: hint,
         labelText: name,
-          border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(10),
-          ),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10),
+        ),
         focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10),
             borderSide:
-            BorderSide(width: 1, color: Theme.of(context).colorScheme.primary)
+            BorderSide(width: 1, color: Theme
+                .of(context)
+                .colorScheme
+                .primary)
         ),
       ),
       validator: (value) {

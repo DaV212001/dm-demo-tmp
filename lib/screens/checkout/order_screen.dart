@@ -64,7 +64,7 @@ class _OrderPageState extends State<OrderPage> {
               SizedBox(height: 30),
               shipping(theme),
               customDivider(),
-              RadioAddressButton(onAddressSelected: (value) {
+              AddressRadioButton(onAddressSelected: (value) {
                 setState(() {
                   print(value);
                   isAddressSelected = value;
@@ -78,10 +78,8 @@ class _OrderPageState extends State<OrderPage> {
         cost: Cart.getTotalPrice.toString(),
         onClick: () {
           if (isAddressSelected) {
-            Navigator.push(
-                context,
-                MaterialPageRoute(
-                    builder: (context) => PaymentModeScreen()));
+            Navigator.push(context,
+                MaterialPageRoute(builder: (context) => PaymentModeScreen()));
           } else {
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(content: Text('please_select_an_address'.tr())),

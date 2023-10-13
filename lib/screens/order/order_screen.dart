@@ -24,6 +24,7 @@ class _OrderScreenState extends State<OrderScreen> {
         date: "9-3-2023",
         quantity: 1,
         address: Address(
+            type: Address.TEXT_ADDRESS,
             country: "Ethiopia",
             city: "Addis Ababa",
             subCity: "N/S/L/K/K",
@@ -38,6 +39,7 @@ class _OrderScreenState extends State<OrderScreen> {
         date: "4-3-2023",
         quantity: 2,
         address: Address(
+            type: Address.TEXT_ADDRESS,
             country: "Ethiopia",
             city: "Addis Ababa",
             subCity: "N/S/L/K/K",
@@ -52,6 +54,7 @@ class _OrderScreenState extends State<OrderScreen> {
         date: "12-1-2023",
         quantity: 4,
         address: Address(
+            type: Address.TEXT_ADDRESS,
             country: "Ethiopia",
             city: "Addis Ababa",
             subCity: "B/K/K",
@@ -66,6 +69,7 @@ class _OrderScreenState extends State<OrderScreen> {
         date: "9-2-2023",
         quantity: 7,
         address: Address(
+            type: Address.TEXT_ADDRESS,
             country: "Ethiopia",
             city: "Addis Ababa",
             subCity: "N/S/L/K/K",

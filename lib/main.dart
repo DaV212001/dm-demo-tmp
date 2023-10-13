@@ -8,6 +8,7 @@ import 'package:fast_cached_network_image/fast_cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:google_maps_flutter_android/google_maps_flutter_android.dart';
 import 'package:provider/provider.dart';
 
 void main() async {
@@ -18,6 +19,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await FastCachedImageConfig.init(clearCacheAfter: const Duration(days: 15));
   await EasyLocalization.ensureInitialized();
+  await GoogleMapsFlutterAndroid().initializeWithRenderer(AndroidMapRenderer.latest);
 
   runApp(
     EasyLocalization(
@@ -27,7 +29,7 @@ void main() async {
           Locale('en', 'AU'),
           Locale('en', 'CA'),
           Locale('am'),
-          Locale('en','GB'),
+          Locale('en', 'GB'),
         ],
         path: 'assets/locale',
         fallbackLocale: Locale('en'),
@@ -44,30 +46,29 @@ class _DigitalMerkatoState extends State<DigitalMerkato> {
   @override
   Widget build(BuildContext context) {
     Language.selectedLanguage = Language.getSelectedLanguage(context);
-
     return ChangeNotifierProvider(
-        create: (_) => ModelTheme(),
-        child: Consumer<ModelTheme>(
-        builder: (context, ModelTheme themeNotifier, child) {
-          // themeNotifier.isDark = true; // using to check dark theme
-          return MaterialApp(
-          localizationsDelegates: [
-            GlobalMaterialLocalizations.delegate,
-            GlobalCupertinoLocalizations.delegate,
-            GlobalWidgetsLocalizations.delegate,
-            ...context.localizationDelegates,
-          ],
-          supportedLocales: context.supportedLocales,
-          locale: context.locale,
-          themeMode: themeNotifier.isDark ? ThemeMode.dark : ThemeMode.light,
-          theme: AppTheme.lightTheme,
-          darkTheme: AppTheme.darkTheme,
-          initialRoute: '/',
-          routes: {
-            '/': (context) => const SplashScreen(),
-            '/main': (context) => const MainLayoutScreen()
-          });
-        }),
+      create: (_) => ModelTheme(),
+      child: Consumer<ModelTheme>(
+          builder: (context, ModelTheme themeNotifier, child) {
+        // themeNotifier.isDark = true; // using to check dark theme
+        return MaterialApp(
+            localizationsDelegates: [
+              GlobalMaterialLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              ...context.localizationDelegates,
+            ],
+            supportedLocales: context.supportedLocales,
+            locale: context.locale,
+            themeMode: themeNotifier.isDark ? ThemeMode.dark : ThemeMode.light,
+            theme: AppTheme.lightTheme,
+            darkTheme: AppTheme.darkTheme,
+            initialRoute: '/',
+            routes: {
+              '/': (context) => const SplashScreen(),
+              '/main': (context) => const MainLayoutScreen(),
+            });
+      }),
     );
   }
 }
