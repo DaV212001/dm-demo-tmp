@@ -87,9 +87,9 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                     press: () async {
                       if (formKey.currentState!.validate()) {
                         awaitResponse = true;
-                        //Send the form to the second sign up page for authentication and password generation.
-                        final response = await updateUserAccount(
-                            firstNameController.text, lastNameController.text);
+
+                        final response =
+                        await updateUserAccount(firstNameController.text, lastNameController.text);
 
                         if (response.statusCode == 200) {
                           // The update was successful.

@@ -22,9 +22,11 @@ class _PostLoginUserScreenState extends State<PostLoginUserScreen> {
   bool awaitResponse = false;
 
   Future<User> fetchUser() async {
+    print("Fetching user data");
     try {
       final userService = UserService();
       final userData = await userService.fetchLoggedInUser();
+      print("Fetched user data");
       return userData;
     } catch (error) {
       print('Error: $error');

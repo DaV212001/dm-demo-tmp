@@ -72,7 +72,7 @@ class _SignupScreen1State extends State<SignupScreen1> {
       UserService service = UserService();
       var response = await service.registerUser(widget.user);
       if (response.statusCode == 200) {
-        ScaffoldMessenger.of(context).showSnackBar(
+       await ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text("registration_successful".tr())),
         );
       } else {
