@@ -22,7 +22,7 @@ class UserService {
     return response;
   }
 
-  Future<User> fetchLoggedInUser() async {
+  static Future<User> fetchLoggedInUser() async {
     ErrorUtil.checkConnection();
     final SharedPreferences shared = await SharedPreferences.getInstance();
     var access_token = shared.getString(

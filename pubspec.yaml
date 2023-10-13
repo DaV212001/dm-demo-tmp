@@ -64,6 +64,7 @@ dependencies:
   location: ^5.0.3
   google_maps_flutter_android: ^2.5.1
   google_maps_flutter_platform_interface: ^2.4.1
+  permission_handler: ^11.0.1
 
 dev_dependencies:
   flutter_test:

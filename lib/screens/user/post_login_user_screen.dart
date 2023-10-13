@@ -33,8 +33,7 @@ class _PostLoginUserScreenState extends State<PostLoginUserScreen> {
 
   Future<User> fetchUser() async {
     try {
-      final userService = UserService();
-      final userData = await userService.fetchLoggedInUser();
+      final userData = await UserService.fetchLoggedInUser();
       return userData;
     } catch (error) {
       print('Error: $error');
@@ -52,53 +51,54 @@ class _PostLoginUserScreenState extends State<PostLoginUserScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
         body: FutureBuilder<User>(
-      future: user,
-      builder: (context, snapshot) {
-        if (snapshot.connectionState == ConnectionState.waiting) {
-          return Loading();
-        }
-        if (snapshot.hasError) {
-          return Center(
-              child: ErrorCard(
-            errorType: snapshot.error.toString(),
-            refresh: () {
-              setState(() {
-                user = fetchUser();
-              });
-            },
-          ));
-        }
-        return buildUserScreen(snapshot.data!);
-      },
-    ));
+          future: user,
+          builder: (context, snapshot) {
+            if (snapshot.connectionState == ConnectionState.waiting) {
+              return Loading();
+            }
+            if (snapshot.hasError) {
+              return Center(
+                  child: ErrorCard(
+                    errorType: snapshot.error.toString(),
+                    refresh: () {
+                      setState(() {
+                        user = fetchUser();
+                      });
+                    },
+                  ));
+            }
+            return buildUserScreen(snapshot.data!);
+          },
+        ));
   }
 
   Widget buildUserScreen(User user) {
     return Center(
         child: ListView(scrollDirection: Axis.vertical, children: [
-      UserScreenHeader(
-        user: user,
-      ),
-      const SizedBox(height: 10),
-      const RouteList(),
-      Padding(
-        padding: const EdgeInsets.only(left: 12.0, right: 12.0, bottom: 10),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Button(
-              press: () async {
-                UserService.logout();
-                Navigator.pushReplacement(
-                  context,
-                  MaterialPageRoute(builder: (context) => PreLoginUserScreen()),
-                );
-              },
-              text: 'logout'.tr(),
-            )
-          ],
-        ),
-      )
-    ]));
+          UserScreenHeader(
+            user: user,
+          ),
+          const SizedBox(height: 10),
+          RouteList(user: user),
+          Padding(
+            padding: const EdgeInsets.only(left: 12.0, right: 12.0, bottom: 10),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Button(
+                  press: () async {
+                    UserService.logout();
+                    Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(
+                          builder: (context) => PreLoginUserScreen()),
+                    );
+                  },
+                  text: 'logout'.tr(),
+                )
+              ],
+            ),
+          )
+        ]));
   }
 }

@@ -23,8 +23,7 @@ class Reviews extends StatelessWidget {
           showMoreText: "add_review".tr(),
           smLink: () async {
             if (await UserService.userIsLoggedIn()) {
-              UserService service = UserService();
-              User user = await service.fetchLoggedInUser();
+              User user = await UserService.fetchLoggedInUser();
               Navigator.push(
                 context,
                 MaterialPageRoute(

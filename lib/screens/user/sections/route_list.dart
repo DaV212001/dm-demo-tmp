@@ -1,19 +1,21 @@
 import 'package:e_commerce/components/svg_icon.dart';
 import 'package:e_commerce/generated/assets.dart';
+import 'package:e_commerce/models/language.dart';
+import 'package:e_commerce/models/user.dart';
 import 'package:e_commerce/screens/address/address_screen.dart';
 import 'package:e_commerce/screens/auth/change_password_screen.dart';
+import 'package:e_commerce/screens/auth/update_profile_screen.dart';
+import 'package:e_commerce/screens/language/change_language_screen.dart';
 import 'package:e_commerce/screens/order/order_screen.dart';
 import 'package:e_commerce/screens/theme/theme_selector.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
 
-import '../../../models/language.dart';
-import '../../auth/update_profile_screen.dart';
-import '../../language/change_language_screen.dart';
 
 class RouteList extends StatefulWidget {
-  const RouteList({super.key});
+  final User user;
+  const RouteList({super.key, required this.user});
 
   @override
   State<RouteList> createState() => _RouteListState();
@@ -31,7 +33,7 @@ class _RouteListState extends State<RouteList> {
         "onTap": () {
           pushNewScreen(
             context,
-            screen: UpdateProfileScreen(),
+            screen: UpdateProfileScreen(user: widget.user,),
             withNavBar: false,
             pageTransitionAnimation: PageTransitionAnimation.cupertino,
           );
