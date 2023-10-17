@@ -19,7 +19,6 @@ class ItemInfo extends StatelessWidget {
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
     return Container(
-      height: ScreenUtils.isTablet(context) ? 125 : 100,
       margin: const EdgeInsets.only(bottom: 10),
       padding: EdgeInsets.symmetric(
           horizontal: ScreenUtils.isTablet(context) ? 20 : 10),

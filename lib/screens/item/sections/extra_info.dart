@@ -9,20 +9,17 @@ class OtherInfo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) { //Later make it so that the static data is here
-    return Padding(
-      padding: const EdgeInsets.only(top: 30),
-      child: ListView.builder(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          itemCount: extras.length,
-          itemBuilder: (BuildContext context, int index) {
-            return DropdownCard(
-              title: extras[index].title,
-              description: extras[index].description,
-              body: extras[index].body,
-              icon: extras[index].icon,
-            );
-          }),
-    );
+    return ListView.builder(
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        itemCount: extras.length,
+        itemBuilder: (BuildContext context, int index) {
+          return DropdownCard(
+            title: extras[index].title,
+            description: extras[index].description,
+            body: extras[index].body,
+            icon: extras[index].icon,
+          );
+        });
   }
 }

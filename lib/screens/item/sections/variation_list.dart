@@ -43,7 +43,7 @@ class _VariationListState extends State<VariationList> {
         Header(title: "product_variation".tr(), showMore: false),
         SizedBox(
           width: double.infinity,
-          height: desiredItemHeight * 2 + mainAxisSpacing * 4,
+          height: desiredItemHeight * 2,
           child: GridView.builder(
               scrollDirection: Axis.horizontal,
               shrinkWrap: true,
