@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 
 class ItemInfo extends StatelessWidget {
   final String title;
-  final String description;
+  final String? description;
   final double rating;
   final int noOfRating;
 
@@ -34,12 +34,12 @@ class ItemInfo extends StatelessWidget {
                 fontWeight: FontWeight.w600,
                 fontSize: ScreenUtils.isTablet(context) ? 23 : 17),
           ),
-          Text(
-            description,
+          description != null ? Text(
+            description!,
             style: TextStyle(
                 color: theme.colorScheme.tertiary,
                 fontSize: ScreenUtils.isTablet(context) ? 21 : 15),
-          ),
+          ) : SizedBox.shrink(),
           Row(
             children: [
               StarRating(rating: rating),

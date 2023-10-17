@@ -96,6 +96,7 @@ class _AddReviewState extends State<AddReview> {
                         press: () async {
                           if (formKey.currentState!.validate()) {
                             final review = Review(
+                                id: -1,
                                 title: titleController.text,
                                 body: bodyController.text,
                                 user: widget.user,

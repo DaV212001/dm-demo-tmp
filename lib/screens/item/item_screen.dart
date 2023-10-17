@@ -36,6 +36,7 @@ class _ItemScreenState extends State<ItemScreen> {
       rethrow;
     }
   }
+
   @override
   void initState() {
     super.initState();
@@ -55,13 +56,13 @@ class _ItemScreenState extends State<ItemScreen> {
           if (snapshot.hasError) {
             return Center(
                 child: ErrorCard(
-                  errorType: snapshot.error.toString(),
-                  refresh: () {
-                    setState(() {
-                      item = fetchData();
-                    });
-                  },
-                ));
+              errorType: snapshot.error.toString(),
+              refresh: () {
+                setState(() {
+                  item = fetchData();
+                });
+              },
+            ));
           }
           return buildItemScreenBody(snapshot.data!);
         },
@@ -69,12 +70,13 @@ class _ItemScreenState extends State<ItemScreen> {
     );
   }
 
-
   int selectedAvailableIndex = 0;
 
   void updateSelectedData(int newData) {
     setState(() {
       selectedAvailableIndex = newData;
+      widget.item.imagesUrl =
+          widget.item.itemVariations?[selectedAvailableIndex].images;
     });
   }
 
@@ -85,7 +87,7 @@ class _ItemScreenState extends State<ItemScreen> {
           children: [
             ItemInfo(
               title: item.name,
-              description: item.description!,
+              description: item.description,
               rating: item.rating,
               noOfRating: item.noOfRating!,
             ),

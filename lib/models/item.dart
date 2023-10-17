@@ -3,19 +3,19 @@ import 'package:e_commerce/models/item_type.dart';
 import 'package:e_commerce/models/item_variation.dart';
 import 'package:e_commerce/models/language.dart';
 import 'package:e_commerce/models/review.dart';
-import 'package:flutter/material.dart';
+import 'package:e_commerce/utils/filled_data.dart';
 
 class Item {
   int id;
   String name;
   String thumbnailUrl;
   int quantity;
-  double price; //Later to be removed
+  double price;
   double rating;
   double? discountPrice;
   String? description;
   int? noOfRating;
-  List<String>? imagesUrl; //Later to be removed
+  List<String>? imagesUrl;
   ItemType? itemType;
   List<ItemVariation>? itemVariations;
   List<Extra>? extras;
@@ -52,7 +52,7 @@ class Item {
   }
 
   factory Item.fromJson(Map<String, dynamic> json) {
-    double rating = json["rating"] != null ? json["rating"].toDouble() : 2;//Todo remove
+    double rating = json["rating"] != null ? json["rating"].toDouble() : 2;
     return Item(
         id: json["id"],
         name: json["name"][Language.getLocaleCode()] ?? json['name']["en"],
@@ -61,19 +61,17 @@ class Item {
         description: json["description"][Language.getLocaleCode()] ??
             json['description']["en"],
         rating: rating,
-        quantity: json["quantity"] ?? 0,
-        thumbnailUrl: json["image"] ??
-            "https://commercepal.s3.af-south-1.amazonaws.com/WebThumbnail/Images/parent_1654505707041_831.png");
+        quantity: json["quantity"] ?? FilledData.quantity,
+        thumbnailUrl: json["image"] ?? FilledData.image);
   }
 
   factory Item.fromJsonSimilar(Map<String, dynamic> json) {
     return Item(
         id: json['id'],
         name: json['name'][Language.getLocaleCode()] ?? json['name']["en"],
-        quantity: json['quantity'] ?? 0,
-        price: json['price'] ?? 0,
-        thumbnailUrl: json['image'] ??
-            "https://commercepal.s3.af-south-1.amazonaws.com/WebThumbnail/Images/parent_1654505707041_831.png",
+        quantity: json['quantity'] ?? FilledData.quantity,
+        price: json['price'].toDouble() ?? FilledData.price,
+        thumbnailUrl: json['image'] ?? FilledData.image,
         rating: json['rating'].toDouble());
   }
 
@@ -81,63 +79,29 @@ class Item {
     var itemData = json['data'];
     final firstItemVariationJson =
         ItemVariation.fromJson(itemData['item_variation'][0]);
-    List<Extra> extras = [
-      Extra(
-        icon: Icons.insert_drive_file_outlined,
-        title: "Specifications",
-        description: "Brand, Express Delivery, Model",
-        body: """
-                - Size : 
-                - Brand : 
-                - Colors:""",
-      ),
-      Extra(
-        icon: Icons.local_shipping_outlined,
-        title: "Delivery Option",
-        description: "Paid Delivery for BR25",
-        body: "",
-      ),
-      Extra(
-        icon: Icons.shield_outlined,
-        title: "Services",
-        description: "Warranty Available and 7-day returns",
-        body: "",
-      ),
-      Extra(
-        icon: Icons.payment,
-        title: "Payment Option",
-        description: "Credit Card, Mobile Money, Loans, Cash",
-        body: "",
-      ),
-    ];
-
+    final List<dynamic> reviews = itemData['customer_reviews']["data"] as List;
+    print("item var images ======="+ firstItemVariationJson.images.toString());
     return Item(
       id: itemData['id'],
       name:
           itemData['name'][Language.getLocaleCode()] ?? itemData['name']["en"],
-      quantity: itemData['quantity'] ?? 0,
-      thumbnailUrl: itemData['thumbnailUrl'],
+      quantity: itemData['quantity'] ?? FilledData.quantity,
+      thumbnailUrl: itemData['thumbnailUrl'] ?? FilledData.image,
       rating: itemData['rating'].toDouble(),
       description: itemData['description'][Language.getLocaleCode()] ??
           itemData['description']["en"],
-      noOfRating: itemData['noOfRating'],
+      noOfRating: itemData['noOfRating'] ?? FilledData.noOfReview,
       price: firstItemVariationJson.price,
       discountPrice: firstItemVariationJson.discountPrice,
-      imagesUrl: firstItemVariationJson.images,
+      imagesUrl: firstItemVariationJson.images.isNotEmpty ? firstItemVariationJson.images : FilledData.images,
       itemType: ItemType.fromJson(itemData['item_type']),
       itemVariations: (itemData['item_variation'] as List)
           .map((variation) => ItemVariation.fromJson(variation))
           .toList(),
-      extras:
-      // itemData['extras'] != null
-      //     ? (itemData['extras'] as List)
-      //         .map((extra) => Extra.fromJson(extra))
-      //         .toList()
-      //     :
-      extras,
-      reviews: (itemData['customer_reviews'] as List)
+      extras: FilledData.extras,
+      reviews: reviews.isNotEmpty ? (reviews)
           .map((review) => Review.fromJson(review))
-          .toList(),
+          .toList() : FilledData.reviews,
       similarProducts: (itemData['similar_products'] as List)
           .map((product) => Item.fromJsonSimilar(product))
           .toList(),

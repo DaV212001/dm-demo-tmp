@@ -1,4 +1,5 @@
 import 'package:e_commerce/models/measurement.dart';
+import 'package:e_commerce/utils/filled_data.dart';
 
 class ItemVariation {
   int id;
@@ -6,27 +7,28 @@ class ItemVariation {
   double price;
   double discountPrice;
   int quantity;
-  List<String>? images;
+  List<String> images;
 
-  ItemVariation({
-    required this.id,
-    required this.measurements,
-    required this.price,
-    required this.quantity,
-    this.images,
-    required this.discountPrice
-  });
+  ItemVariation(
+      {required this.id,
+      required this.measurements,
+      required this.price,
+      required this.quantity,
+      required this.images,
+      required this.discountPrice});
 
   factory ItemVariation.fromJson(Map<String, dynamic> json) {
     return ItemVariation(
       id: json['id'],
+      images: json['images'] != []
+        ? List<String>.from(json['images'])
+        : FilledData.images,
       measurements: (json['measurements'] as List)
           .map((measurementJson) => Measurement.fromJson(measurementJson))
           .toList(),
       price: json['price'].toDouble(),
       discountPrice: json['discount_price'].toDouble(),
-      quantity: json['quantity'],
-      images: List<String>.from(json['images']),
+      quantity: json['quantity'] ?? FilledData.quantity,
     );
   }
 

@@ -1,6 +1,8 @@
 import 'package:e_commerce/models/user.dart';
+import 'package:e_commerce/utils/filled_data.dart';
 
 class Review {
+  int id;
   String title;
   User user;
   int rating;
@@ -8,19 +10,22 @@ class Review {
   String body;
 
   Review(
-      {required this.title,
+      {required this.id,
+      required this.title,
       required this.user,
       required this.rating,
       required this.time,
       required this.body});
 
   factory Review.fromJson(Map<String, dynamic> json) {
+    print(json);
     return Review(
+      id: json["id"],
       title: json['title'],
       user: User.fromReviewJson(json['user']),
       rating: json['rating'],
-      time: DateTime.parse(json['created_at'] ?? "2023-09-29T16:53:08.000000Z"),
-      body: json['body'],
+      time: DateTime.parse(json['created_at'] ?? FilledData.date),
+      body: json['body'] ?? FilledData.reviewBody,
     );
   }
 }
