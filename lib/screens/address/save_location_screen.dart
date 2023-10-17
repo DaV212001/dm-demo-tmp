@@ -56,7 +56,7 @@ class _SaveLocationScreenState extends State<SaveLocationScreen> {
                       name: "Location name",
                     ),
                     SizedBox(
-                      height: ScreenUtils.isTablet(context) ? 20 : 10,
+                      height: ScreenUtils.isTablet(context) ? 20 : 20,
                     ),
                     CustomFormField(
                       controller: descriptionController,
@@ -64,6 +64,14 @@ class _SaveLocationScreenState extends State<SaveLocationScreen> {
                       hint: "Description(Optional)",
                       required: false,
                       maxLines: 2,
+                    ),
+                    SizedBox(
+                      height: ScreenUtils.isTablet(context) ? 20 : 10,
+                    ),
+                    Text(
+                        "Longitude: ${widget.address.latLng?.longitude}\n\nLatitude: ${widget.address.latLng?.latitude}"),
+                    SizedBox(
+                      height: ScreenUtils.isTablet(context) ? 20 : 25,
                     ),
                     Button(
                       press: () async {
@@ -82,9 +90,7 @@ class _SaveLocationScreenState extends State<SaveLocationScreen> {
         ));
   }
 
-  void saveLocation() {
-
-  }
+  void saveLocation() {}
 
   Future<void> _delayedPop(BuildContext context) async {
     Navigator.of(context).popUntil((route) {

@@ -81,7 +81,7 @@ class _LocationSelectionScreenState extends State<LocationSelectionScreen> {
                 text: "Select Location",
                 enabled: !isLocating,
                 press: () {
-                  print(markerPosition.toString());
+                  widget.address?.latLng = markerPosition;
                   Navigator.push(
                     context,
                     MaterialPageRoute(
