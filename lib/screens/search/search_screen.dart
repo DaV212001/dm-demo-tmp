@@ -2,6 +2,7 @@ import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/components/vertical_items_list.dart';
 import 'package:e_commerce/models/item.dart';
 import 'package:e_commerce/services/item_service.dart';
+import 'package:easy_debounce/easy_debounce.dart';
 import 'package:flutter/material.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 
@@ -30,6 +31,7 @@ class _SearchScreenState extends State<SearchScreen> {
     super.initState();
     _searchFieldFocusNode = FocusNode();
     _searchFieldFocusNode.requestFocus();
+    EasyDebounce.fire('search_debounce');
   }
 
   Future<List<Item>> fetchData(String query, int pageKey) async {
@@ -55,15 +57,23 @@ class _SearchScreenState extends State<SearchScreen> {
   }
 
   void onChange(String query) {
-    if (currentQuery != query) {
-      _pagingController.refresh();
-      currentQuery = query;
-    }
+    EasyDebounce.debounce(
+      'search_debounce',
+      Duration(milliseconds: 500),
+          () {
+        if (currentQuery != query && query != "") {
+          currentQuery = query;
+          _pagingController.refresh();
+        }
+      },
+    );
   }
+
 
   @override
   void dispose() {
     _searchFieldFocusNode.dispose();
+    EasyDebounce.cancel('search_debounce');
     super.dispose();
   }
 }

@@ -30,46 +30,13 @@ class ItemService {
     try {
       await ErrorUtil.checkConnection();
       final response =
-          await http.get(Uri.parse('https://dummyjson.com/products/?limit=16'));
+          await http.get(Uri.parse('https://api.digitalmerkato.co/api/top_deals'));
 
       if (response.statusCode == 200) {
         final Map<String, dynamic> jsonData = json.decode(response.body);
-        final List<dynamic> products = jsonData["products"];
+        final List<dynamic> products = jsonData["data"];
         final List<Item> listOfItems = products.map((item) {
-          return Item(
-            id: item["id"],
-            name: item["title"],
-            price: item["price"].toDouble(),
-            rating: item["rating"].toDouble(),
-            thumbnailUrl: item["thumbnail"],
-          );
-        }).toList();
-        return listOfItems;
-      } else {
-        throw Exception(response.statusCode.toString());
-      }
-    } catch (error) {
-      rethrow;
-    }
-  }
-
-  Future<List<Item>> fetchSimilarItems() async {
-    try {
-      await ErrorUtil.checkConnection();
-      final response =
-          await http.get(Uri.parse('https://dummyjson.com/products/?limit=5'));
-
-      if (response.statusCode == 200) {
-        final Map<String, dynamic> jsonData = json.decode(response.body);
-        final List<dynamic> products = jsonData["products"];
-        final List<Item> listOfItems = products.map((item) {
-          return Item(
-            id: item["id"],
-            name: item["title"],
-            thumbnailUrl: item["thumbnail"],
-            price: item["price"].toDouble(),
-            rating: item["rating"].toDouble(),
-          );
+          return Item.fromJson(item);
         }).toList();
         return listOfItems;
       } else {
@@ -102,22 +69,16 @@ class ItemService {
   }
 
   Future<List<Item>> fetchItemBySearch(String query, int pageKey) async {
+
     try {
       await ErrorUtil.checkConnection();
       final response = await http
-          .get(Uri.parse('https://dummyjson.com/products/search?q=$query'));
-      print("data fetched");
+          .get(Uri.parse('https://api.digitalmerkato.co/api/search?search=$query'));
       if (response.statusCode == 200) {
         final Map<String, dynamic> jsonData = json.decode(response.body);
-        final List<dynamic> products = jsonData["products"];
+        final List<dynamic> products = jsonData["data"];
         final List<Item> listOfItems = products.map((item) {
-          return Item(
-            id: item["id"],
-            name: item["title"],
-            thumbnailUrl: item["thumbnail"],
-            price: item["price"].toDouble(),
-            rating: item["rating"].toDouble(),
-          );
+          return Item.fromJson(item);
         }).toList();
         return listOfItems;
       } else {

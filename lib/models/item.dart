@@ -52,7 +52,7 @@ class Item {
   }
 
   factory Item.fromJson(Map<String, dynamic> json) {
-    double rating = json["rating"] != null ? json["rating"].toDouble() : 2;
+    double rating = json["rating"] != null ? json["rating"].toDouble() : 2;//Todo remove
     return Item(
         id: json["id"],
         name: json["name"][Language.getLocaleCode()] ?? json['name']["en"],
