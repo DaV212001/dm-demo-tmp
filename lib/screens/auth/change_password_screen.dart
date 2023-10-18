@@ -1,6 +1,7 @@
 import 'package:e_commerce/components/auth/password_form_field.dart';
 import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
+import 'package:e_commerce/services/authorization_service.dart';
 import 'package:e_commerce/services/user_service.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -17,6 +18,7 @@ class _ChangePasswordState extends State<ChangePassword> {
   final newPasswordController = TextEditingController();
   final confirmNewPasswordController = TextEditingController();
   final formKey = GlobalKey<FormState>(); //key for form
+  bool awaitResponse = false;
   Future changePassword(String password, String new_password) async {
     var response;
     try {
@@ -28,20 +30,25 @@ class _ChangePasswordState extends State<ChangePassword> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text("password_change_successful".tr())),
         );
-        UserService.logout();
+        AuthService.logout();
         Navigator.pushNamedAndRemoveUntil(
           context,
           '/main',
           (route) => false,
         );
       } else {
-        // The login failed.
+        setState(() {
+          awaitResponse = false;
+        });
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(content: Text("password_change_failed".tr())),
         );
       }
     } catch (e) {
       print(e);
+      setState(() {
+        awaitResponse = false;
+      });
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text("password_change_error_url".tr())),
       );
@@ -67,7 +74,7 @@ class _ChangePasswordState extends State<ChangePassword> {
                 key: formKey,
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     PasswordFormField(
                       controller: formerPasswordController,
@@ -85,6 +92,7 @@ class _ChangePasswordState extends State<ChangePassword> {
                     ),
                     const SizedBox(height: 10),
                     Button(
+                      awaitResponse: awaitResponse,
                       press: () async {
                         if (confirmNewPasswordController.text.length == 0) {
                           ScaffoldMessenger.of(context).showSnackBar(
@@ -104,6 +112,9 @@ class _ChangePasswordState extends State<ChangePassword> {
                         if (formKey.currentState!.validate() &&
                             newPasswordController.text ==
                                 confirmNewPasswordController.text) {
+                          setState(() {
+                            awaitResponse = true;
+                          });
                           await changePassword(formerPasswordController.text,
                               newPasswordController.text);
                         }

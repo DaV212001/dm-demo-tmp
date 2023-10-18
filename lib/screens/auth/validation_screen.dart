@@ -1,7 +1,7 @@
-import 'package:e_commerce/components/phone_form_field.dart';
+import 'package:e_commerce/components/auth/email_from_field.dart';
 import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
-import 'package:e_commerce/components/auth/email_from_field.dart';
+import 'package:e_commerce/components/phone_form_field.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
@@ -22,7 +22,8 @@ class _ValidationScreenState extends State<ValidationScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: MainAppBar(
-            title: "validate_your".tr(args: [widget.label]), hasMainIcons: false),
+            title: "validate_your".tr(args: [widget.label]),
+            hasMainIcons: false),
         body: SingleChildScrollView(
           child: Container(
               padding: const EdgeInsets.only(
@@ -34,7 +35,7 @@ class _ValidationScreenState extends State<ValidationScreen> {
                 key: formKey,
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     const SizedBox(height: 10),
                     Visibility(

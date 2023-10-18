@@ -4,6 +4,7 @@ import 'package:e_commerce/components/header.dart';
 import 'package:e_commerce/models/user.dart';
 import 'package:e_commerce/screens/auth/login_screen.dart';
 import 'package:e_commerce/screens/review/add_review.dart';
+import 'package:e_commerce/services/authorization_service.dart';
 import 'package:e_commerce/services/user_service.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -22,7 +23,7 @@ class Reviews extends StatelessWidget {
           showMore: true,
           showMoreText: "add_review".tr(),
           smLink: () async {
-            if (await UserService.userIsLoggedIn()) {
+            if (await AuthService.isUserLoggedIn()) {
               UserService service = UserService();
               User user = await service.fetchLoggedInUser();
               Navigator.push(

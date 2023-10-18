@@ -7,7 +7,7 @@ import 'package:e_commerce/models/cart.dart';
 import 'package:e_commerce/models/item.dart';
 import 'package:e_commerce/screens/auth/login_screen.dart';
 import 'package:e_commerce/screens/checkout/checkout_screen.dart';
-import 'package:e_commerce/services/user_service.dart';
+import 'package:e_commerce/services/authorization_service.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
@@ -113,7 +113,7 @@ class _CartScreenState extends State<CartScreen> {
                           });
                         },
                         onClick: () async {
-                          bool loggedIn = await UserService.userIsLoggedIn();
+                          bool loggedIn = await AuthService.isUserLoggedIn();
                           if (loggedIn) {
                             pushNewScreenWithRouteSettings(
                               context,

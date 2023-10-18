@@ -9,7 +9,7 @@ import 'failed_purchase.dart';
 class PaymentFieldScreen extends StatefulWidget {
   final String payment_mode;
   final String payment_instruction;
-  late Function(bool)? selectedScreen;
+  final Function(bool)? selectedScreen;
 
   PaymentFieldScreen(
       {super.key,

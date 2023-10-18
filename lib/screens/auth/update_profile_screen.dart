@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:e_commerce/components/auth/name_form_field.dart';
 import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
@@ -18,13 +19,13 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
   final firstNameController = TextEditingController();
   final lastNameController = TextEditingController();
   final formKey = GlobalKey<FormState>();
+  bool awaitResponse = false;
 
   Future<http.Response> updateUserAccount(
       String first_name, String last_name) async {
     //TODO: MOVE TO USER SERVICE
     // Set the API endpoint
-    final Uri url =
-    Uri.https("api.digitalmerkato.co", "/api/update_account");
+    final Uri url = Uri.https("api.digitalmerkato.co", "/api/update_account");
     // Get the access token from shared preferences
     final SharedPreferences shared = await SharedPreferences.getInstance();
     var access_token = shared.getString('access_token');
@@ -33,7 +34,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
     final body = {
       'first_name': first_name,
       'last_name': last_name,
-      'profile_picture': "profile_picture"
+      'profile_picture': null
     };
 
     // Add the access token to the request headers
@@ -55,52 +56,58 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: const MainAppBar(
-          title: "Update Profile",
-          hasMainIcons: false,
-          hasSearchField: false,
+      appBar: const MainAppBar(
+        title: "Update Profile",
+        hasMainIcons: false,
+        hasSearchField: false,
+      ),
+      body: Container(
+        padding: const EdgeInsets.only(
+          left: 40,
+          right: 40,
+          top: 50,
         ),
-        body: Form(
+        child: Form(
           key: formKey,
-          child: Padding(
-            padding: const EdgeInsets.only(
-              left: 40,
-              right: 40,
-              top: 50,
-            ),
-            child: ListView(
-              scrollDirection: Axis.vertical,
-              children: [
-                NameFormField(
-                  controller: firstNameController,
-                  nameType: "first".tr(),
-                ),
-                const SizedBox(height: 10),
-                NameFormField(
-                  controller: lastNameController,
-                  nameType: "last".tr(),
-                ),
-                Button(
-                  press: () async {
-                    if (formKey.currentState!.validate()) {
-                      //Send the form to the second sign up page for authentication and password generation.
-                      final response = await updateUserAccount(
-                          firstNameController.text, lastNameController.text);
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              NameFormField(
+                controller: firstNameController,
+                nameType: "first".tr(),
+              ),
+              const SizedBox(height: 10),
+              NameFormField(
+                controller: lastNameController,
+                nameType: "last".tr(),
+              ),
+              Button(
+                awaitResponse: awaitResponse,
+                press: () async {
+                  if (formKey.currentState!.validate()) {
+                    awaitResponse = true;
 
-                      if (response.statusCode == 200) {
-                        // The update was successful.
-                        print("The update was successful.");
-                      } else {
-                        // The update failed.
-                        print("The update failed.");
-                      }
+                    final response = await updateUserAccount(
+                        firstNameController.text, lastNameController.text);
+
+                    if (response.statusCode == 200) {
+                      // The update was successful.
+                      print("The update was successful.");
+                      awaitResponse = true;
+                    } else {
+                      // The update failed.
+                      print("The update failed.");
+                      awaitResponse = true;
                     }
-                  },
-                  text: 'submit'.tr(),
-                )
-              ],
-            ),
+                  }
+                },
+                text: 'submit'.tr(),
+              )
+            ],
           ),
-        ));
+        ),
+      ),
+    );
   }
 }

@@ -1,7 +1,7 @@
 import 'package:e_commerce/components/auth/name_form_field.dart';
-import 'package:e_commerce/components/phone_form_field.dart';
 import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
+import 'package:e_commerce/components/phone_form_field.dart';
 import 'package:e_commerce/models/user.dart';
 import 'package:e_commerce/screens/auth/signup_screen1.dart';
 import 'package:e_commerce/services/user_service.dart';
@@ -38,7 +38,7 @@ class _SignupScreen0State extends State<SignupScreen0> {
                 key: formKey,
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     Row(
                       children: [
@@ -59,6 +59,7 @@ class _SignupScreen0State extends State<SignupScreen0> {
                     ),
                     const SizedBox(height: 20),
                     PhoneFormField(controller: phoneNumberController),
+                    SizedBox(height: 20),
                     Button(
                       press: () async {
                         if (formKey.currentState!.validate()) {

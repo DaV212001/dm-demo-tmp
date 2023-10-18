@@ -21,7 +21,6 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   Address? addressSelected;
   bool isAddressSelected = false;
   int activePhase = 0;
-
   List<Step> stepperList() => [
         Step(
             isActive: activePhase >= 0,
@@ -94,25 +93,24 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     Widget customControlsBuilder(context, details) {
       return (activePhase == 0
           ? Button(
-              text: 'continue'.tr(),
+        text: 'continue'.tr(),
+        press: customOnStepContinue,
+      )
+          : activePhase == 1
+          ? Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Button(
+              text: 'back'.tr(),
+              press: customOnStepBack,
+            ),
+            Button(
+              text: 'confirm'.tr(),
               press: customOnStepContinue,
             )
-          : activePhase == 1
-              ? Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                      Button(
-                        text: 'back'.tr(),
-                        press: customOnStepBack,
-                      ),
-                      Button(
-                        text: 'confirm'.tr(),
-                        press: customOnStepContinue,
-                      )
-                    ])
-              : SizedBox());
+          ])
+          : SizedBox());
     }
-
     return Scaffold(
       appBar: MainAppBar(
         title: 'checkout'.tr(),
@@ -123,7 +121,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
             setState(() {
               activePhase = index;
             });
-          } else {
+          }else{
             ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(content: Text('please_select_an_address'.tr())),
             );
@@ -135,41 +133,41 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               return Container(
                   child: activePhase < 1
                       ? Icon(
-                          Icons.local_shipping,
-                          grade: 1.1,
-                          color: theme.primaryColor,
-                        )
+                    Icons.local_shipping,
+                    grade: 1.1,
+                    color: theme.primaryColor,
+                  )
                       : Icon(
-                          Icons.check_circle,
-                          grade: 1.1,
-                          color: theme.primaryColor,
-                        ));
+                    Icons.check_circle,
+                    grade: 1.1,
+                    color: theme.primaryColor,
+                  ));
             case 1:
               return Container(
                   child: activePhase < 2
                       ? Icon(
-                          Icons.list,
-                          grade: 1.1,
-                          color: theme.primaryColor,
-                        )
+                    Icons.list,
+                    grade: 1.1,
+                    color: theme.primaryColor,
+                  )
                       : Icon(
-                          Icons.check_circle,
-                          grade: 1.1,
-                          color: theme.primaryColor,
-                        ));
+                    Icons.check_circle,
+                    grade: 1.1,
+                    color: theme.primaryColor,
+                  ));
             case 2:
               return Container(
                   child: activePhase < 3
                       ? Icon(
-                          Icons.payment,
-                          grade: 1.1,
-                          color: theme.primaryColor,
-                        )
+                    Icons.payment,
+                    grade: 1.1,
+                    color: theme.primaryColor,
+                  )
                       : Icon(
-                          Icons.check_circle,
-                          grade: 1.1,
-                          color: theme.primaryColor,
-                        ));
+                    Icons.check_circle,
+                    grade: 1.1,
+                    color: theme.primaryColor,
+                  ));
             default:
               return null;
           }
@@ -184,7 +182,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     );
   }
 
-  Widget shipping() {
+  Widget shipping(){
     ThemeData theme = Theme.of(context);
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,

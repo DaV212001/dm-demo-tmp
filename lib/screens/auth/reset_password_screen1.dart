@@ -30,13 +30,16 @@ class _ResetPasswordScreen1State extends State<ResetPasswordScreen1> {
                   key: formKey,
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       const SizedBox(height: 10),
                       PasswordFormField(
-                        controller: passwordController,
-                        label: "password".tr(),
-                      ),
+                          controller: passwordController,
+                          label: "password".tr()),
+                      const SizedBox(height: 10),
+                      PasswordFormField(
+                          controller: confirmPasswordController,
+                          label: "confirm_password".tr()),
                       const SizedBox(height: 10),
                       Button(
                         press: () {

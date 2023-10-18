@@ -6,7 +6,7 @@ import 'package:e_commerce/screens/checkout/cart_screen.dart';
 import 'package:e_commerce/screens/home/home_screen.dart';
 import 'package:e_commerce/screens/user/post_login_user_screen.dart';
 import 'package:e_commerce/screens/user/pre_login_user_screen.dart';
-import 'package:e_commerce/services/user_service.dart';
+import 'package:e_commerce/services/authorization_service.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
@@ -23,7 +23,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
   bool isLoggedIn = false;
 
   void getUserStatus() async {
-    bool status = await UserService.userIsLoggedIn();
+    bool status = await AuthService.isUserLoggedIn();
     print("Logged in status = $status");
     setState(() {
       isLoggedIn = status;

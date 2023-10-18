@@ -23,7 +23,8 @@ class _AddReviewState extends State<AddReview> {
   final formKey = GlobalKey<FormState>();
   final titleController = TextEditingController();
   final bodyController = TextEditingController();
-  int ratingController = 1;
+  int ratingController = 3;
+  bool awaitResponse = false;
 
   @override
   Widget build(BuildContext context) {
@@ -93,29 +94,8 @@ class _AddReviewState extends State<AddReview> {
                     ),
                     gap(context),
                     Button(
-                        press: () async {
-                          if (formKey.currentState!.validate()) {
-                            final review = Review(
-                                id: -1,
-                                title: titleController.text,
-                                body: bodyController.text,
-                                user: widget.user,
-                                rating: ratingController,
-                                time: DateTime.now());
-                            ItemService service = ItemService();
-                            String msg = "add_review_successful".tr();
-                            try {
-                              await service.addReview(review, widget.itemId);
-                              Navigator.pop(context);
-                            } catch(e){
-                              msg = "add_review_failed".tr();
-                            }
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                  content: Text(msg)),
-                            );
-                          }
-                        },
+                    awaitResponse: awaitResponse,
+                        press: addReview,
                         text: "add_review".tr()),
                   ],
                 ),
@@ -123,6 +103,37 @@ class _AddReviewState extends State<AddReview> {
             ),
           ),
         ));
+  }
+
+  void addReview() async {
+    if (formKey.currentState!.validate()) {
+      setState(() {
+        awaitResponse = true;
+      });
+      final review = Review(
+          id: -1,
+          title: titleController.text,
+          body: bodyController.text,
+          user: widget.user,
+          rating: ratingController,
+          time: DateTime.now());
+      ItemService service = ItemService();
+      String msg = "add_review_successful".tr();
+      try {
+        await service.addReview(review, widget.itemId);
+        Navigator.pop(context);
+      } catch(e){
+        print(e);
+        msg = "add_review_failed".tr();
+      }
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+            content: Text(msg)),
+      );
+      setState(() {
+        awaitResponse = false;
+      });
+    }
   }
 
   Widget gap(BuildContext context) {

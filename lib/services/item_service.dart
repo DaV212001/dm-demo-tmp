@@ -1,10 +1,9 @@
 import 'dart:convert';
-
 import 'package:e_commerce/models/item.dart';
 import 'package:e_commerce/models/review.dart';
+import 'package:e_commerce/services/authorization_service.dart';
 import 'package:e_commerce/utils/error_util.dart';
 import 'package:http/http.dart' as http;
-import 'package:shared_preferences/shared_preferences.dart';
 
 class ItemService {
   Future<List<Item>> fetchItemsForSubSubcategory(int id, int pageKey) async {
@@ -89,8 +88,7 @@ class ItemService {
   Future<bool> addReview(Review review, int itemId) async {
     try {
       await ErrorUtil.checkConnection();
-      final sharedPreferences = await SharedPreferences.getInstance();
-      String? access_token = sharedPreferences.getString('access_token');
+      final access_token = await AuthService.getAuthorizationToken();
 
       String requestBody = jsonEncode({
         "product_id": itemId,
@@ -98,7 +96,6 @@ class ItemService {
         "title": review.title,
         "body": review.body,
       });
-
       final response = await http.post(
         Uri.parse('https://api.digitalmerkato.co/api/create_review_rate'),
         headers: {
@@ -107,7 +104,6 @@ class ItemService {
         },
         body: requestBody,
       );
-
       if (response.statusCode == 200) {
         return true;
       } else {
