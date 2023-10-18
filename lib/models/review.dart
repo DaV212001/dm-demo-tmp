@@ -2,6 +2,7 @@ import 'package:e_commerce/models/user.dart';
 import 'package:e_commerce/utils/filled_data.dart';
 
 class Review {
+  int? productId;
   int id;
   String title;
   User user;
@@ -18,7 +19,6 @@ class Review {
       required this.body});
 
   factory Review.fromJson(Map<String, dynamic> json) {
-    print(json);
     return Review(
       id: json["id"],
       title: json['title'],

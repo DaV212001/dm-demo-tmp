@@ -24,6 +24,7 @@
   "continue": "Itti fufuu",
   "checkout": "Checkout",
   "login_before_checking_out": "Osoo hin ba'iin dura seena",
+  "login_before_adding_review": "Gamaaggama dabaluu dura seena",
   "delivery_estimate": "Tilmaama Geejjibaa: {}",
   "unavailable_message": "Omishni yeroo ammaa hin jiru.\n",
   "login_to_continue": "Itti fufuuf seena",
@@ -156,5 +157,7 @@
   "success": "Milkaa'ina",
   "your_purchase_was_successful": "Bittaa keessan milkaa'eera",
   "your_purchase_failed": "Bittaa Keessan Fashalaa'e!",
-  "failed": "Kufe"
+  "failed": "Kufe",
+  "add_review_successful": "Gamaaggama milkaa'inaan dabalame",
+  "add_review_failed": "Gamaaggamni dabalataa hin milkoofne"
 }

@@ -24,6 +24,7 @@
   "continue": "ቀጥል",
   "checkout": "ጨርሰህ ውጣ",
   "login_before_checking_out": "ከመፈተሽዎ በፊት ይግቡ",
+  "login_before_adding_review": "ግምገማ ከማከልዎ በፊት ይግቡ",
   "delivery_estimate": "የማስረከቢያ ግምት፡ {}",
   "unavailable_message": "ምርት በአሁኑ ጊዜ አይገኝም።\n",
   "login_to_continue": "ለመቀጠል ይግቡ",
@@ -151,13 +152,13 @@
   "delivery": "ማድረስ",
   "summary": "ማጠቃለያ",
   "payment": "ክፍያ",
-  "continue": "ቀጥል",
   "back": "ተመለስ",
   "confirm": "አረጋግጥ",
-  "checkout": "ጨርሰህ ውጣ",
   "cancel": "ሰርዝ",
   "success": "ስኬት",
   "your_purchase_was_successful": "ግዢዎ የተሳካ ነበር።",
   "your_purchase_failed": "ግዢዎ አልተሳካም!",
-  "failed": "አልተሳካም።"
+  "failed": "አልተሳካም።",
+  "add_review_successful": "ግምገማ በተሳካ ሁኔታ ታክሏል።",
+  "add_review_failed": "የታከለ ግምገማ አልተሳካም።"
 }

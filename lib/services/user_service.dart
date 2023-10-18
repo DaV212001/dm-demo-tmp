@@ -13,11 +13,8 @@ class UserService {
   Future<http.Response> registerUser(User user) async {
     var response = await http.post(
         Uri.https("api.digitalmerkato.co", "/api/register"),
-        headers: {
-          "Content-type": "application/json"
-        },
-        body: json.encode(user.toJson())
-    );
+        headers: {"Content-type": "application/json"},
+        body: json.encode(user.toJson()));
     print("new====res.body====${response.body}====res.body====new");
     return response;
   }
@@ -25,8 +22,8 @@ class UserService {
   Future<User> fetchLoggedInUser() async {
     ErrorUtil.checkConnection();
     final SharedPreferences shared = await SharedPreferences.getInstance();
-    var access_token = shared.getString(
-        'access_token'); //Later store in secure storage
+    var access_token =
+        shared.getString('access_token'); //Later store in secure storage
     final response = await http.get(
       Uri.parse("https://api.digitalmerkato.co/api/account"),
       headers: {
@@ -70,38 +67,31 @@ class UserService {
     await shared.clear();
   }
 
-  Future<http.Response> change_Password(String password,
-      String new_password) async {
-    final Uri url = Uri.parse(
-        "https://api.digitalmerkato.co/api/change_password");
+  Future<http.Response> change_Password(
+      String password, String new_password) async {
+    final Uri url =
+        Uri.parse("https://api.digitalmerkato.co/api/change_password");
     final SharedPreferences shared = await SharedPreferences.getInstance();
-    var access_token = shared.getString(
-        'access_token'); //Later store in secure storage
-    final body = {
-      "password": password,
-      "new_password": new_password
-    };
-    final response = await http.patch(
-        url,
+    var access_token =
+        shared.getString('access_token'); //Later store in secure storage
+    final body = {"password": password, "new_password": new_password};
+    final response = await http.patch(url,
         headers: {
           'Content-Type': 'application/json',
           'Authorization': 'Bearer $access_token'
-        }
-        , body: jsonEncode(body));
+        },
+        body: jsonEncode(body));
     print("response = ${response.statusCode}");
     return response;
   }
 
   static Future<bool> userIsLoggedIn() async {
-    final sharedPreferences =
-    await SharedPreferences.getInstance();
+    final sharedPreferences = await SharedPreferences.getInstance();
     String? access_token = sharedPreferences.getString('access_token');
     print("token ============================= $access_token");
     return access_token != null;
   }
 
-  void updateAddresses(User user) {
 
-  }
-
+  void updateAddresses(User user) {}
 }

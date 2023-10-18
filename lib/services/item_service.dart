@@ -4,6 +4,7 @@ import 'package:e_commerce/models/item.dart';
 import 'package:e_commerce/models/review.dart';
 import 'package:e_commerce/utils/error_util.dart';
 import 'package:http/http.dart' as http;
+import 'package:shared_preferences/shared_preferences.dart';
 
 class ItemService {
   Future<List<Item>> fetchItemsForSubSubcategory(int id, int pageKey) async {
@@ -29,8 +30,8 @@ class ItemService {
   Future<List<Item>> fetchItemsWithBestDeals() async {
     try {
       await ErrorUtil.checkConnection();
-      final response =
-          await http.get(Uri.parse('https://api.digitalmerkato.co/api/top_deals'));
+      final response = await http
+          .get(Uri.parse('https://api.digitalmerkato.co/api/top_deals'));
 
       if (response.statusCode == 200) {
         final Map<String, dynamic> jsonData = json.decode(response.body);
@@ -50,8 +51,8 @@ class ItemService {
   Future<Item> fetchItemById(int id) async {
     try {
       await ErrorUtil.checkConnection();
-      final response =
-          await http.get(Uri.parse('https://api.digitalmerkato.co/api/product/$id?populate=true'));
+      final response = await http.get(Uri.parse(
+          'https://api.digitalmerkato.co/api/product/$id?populate=true'));
       if (response.statusCode == 200) {
         dynamic jsonData = json.decode(response.body);
         final Item itemData = Item.fullFromJson(jsonData);
@@ -67,8 +68,8 @@ class ItemService {
   Future<List<Item>> fetchItemBySearch(String query, int pageKey) async {
     try {
       await ErrorUtil.checkConnection();
-      final response = await http
-          .get(Uri.parse('https://api.digitalmerkato.co/api/search?search=$query'));
+      final response = await http.get(
+          Uri.parse('https://api.digitalmerkato.co/api/search?search=$query'));
       if (response.statusCode == 200) {
         final Map<String, dynamic> jsonData = json.decode(response.body);
         final List<dynamic> products = jsonData["data"];
@@ -84,13 +85,31 @@ class ItemService {
     }
   }
 
-  Future<void> addReview(Review review, int itemId) async {
+
+  Future<bool> addReview(Review review, int itemId) async {
     try {
       await ErrorUtil.checkConnection();
-      final response =
-          await http.get(Uri.parse('https://dummyjson.com/products/search?q='));
+      final sharedPreferences = await SharedPreferences.getInstance();
+      String? access_token = sharedPreferences.getString('access_token');
+
+      String requestBody = jsonEncode({
+        "product_id": itemId,
+        "rating": review.rating,
+        "title": review.title,
+        "body": review.body,
+      });
+
+      final response = await http.post(
+        Uri.parse('https://api.digitalmerkato.co/api/create_review_rate'),
+        headers: {
+          "Content-type": "application/json",
+          'Authorization': 'Bearer $access_token',
+        },
+        body: requestBody,
+      );
+
       if (response.statusCode == 200) {
-        print("review added");
+        return true;
       } else {
         throw Exception(response.statusCode.toString());
       }
@@ -98,5 +117,4 @@ class ItemService {
       rethrow;
     }
   }
-
 }

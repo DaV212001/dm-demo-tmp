@@ -103,7 +103,17 @@ class _AddReviewState extends State<AddReview> {
                                 rating: ratingController,
                                 time: DateTime.now());
                             ItemService service = ItemService();
-                            service.addReview(review, widget.itemId);
+                            String msg = "add_review_successful".tr();
+                            try {
+                              await service.addReview(review, widget.itemId);
+                              Navigator.pop(context);
+                            } catch(e){
+                              msg = "add_review_failed".tr();
+                            }
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                  content: Text(msg)),
+                            );
                           }
                         },
                         text: "add_review".tr()),

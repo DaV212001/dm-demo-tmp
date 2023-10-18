@@ -24,6 +24,7 @@
   "continue": "Sii wad",
   "checkout": "Baadhid",
   "login_before_checking_out": "Soo gal ka hor intaadan hubin",
+  "login_before_adding_review": "Soo gal ka hor intaadan ku darin dulmar",
   "delivery_estimate": "Qiyaasta gaarsiinta: {}",
   "unavailable_message": "Alaabta hadda lama heli karo\n",
   "login_to_continue": "Soo gal si aad u sii wadato",
@@ -157,5 +158,7 @@
   "success": "Guul",
   "your_purchase_was_successful": "Iibkaagu waa lagu guulaystay",
   "your_purchase_failed": "Iibkaagu wuu fashilmay!",
-  "failed": "Fashilmay"
+  "failed": "Fashilmay",
+  "add_review_successful": "Dib u eegis lagu daray si guul leh",
+  "add_review_failed": "Dib u eegis lagu daray ayaa fashilantay"
 }

@@ -34,7 +34,7 @@ class Reviews extends StatelessWidget {
             } else {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
-                  content: Text("login_before_checking_out".tr()),
+                  content: Text("login_before_adding_review".tr()),
                 ),
               );
               Navigator.push(

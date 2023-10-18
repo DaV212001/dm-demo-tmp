@@ -57,7 +57,7 @@ class Item {
         id: json["id"],
         name: json["name"][Language.getLocaleCode()] ?? json['name']["en"],
         price: json["price"].toDouble(),
-        discountPrice: json["discount_price"].toDouble() ?? null,
+        discountPrice: json["discount_price"].toDouble(),
         description: json["description"][Language.getLocaleCode()] ??
             json['description']["en"],
         rating: rating,
@@ -70,7 +70,8 @@ class Item {
         id: json['id'],
         name: json['name'][Language.getLocaleCode()] ?? json['name']["en"],
         quantity: json['quantity'] ?? FilledData.quantity,
-        price: json['price'].toDouble() ?? FilledData.price,
+        price: json['price'].toDouble(),
+        discountPrice: json["discount_price"].toDouble(),
         thumbnailUrl: json['image'] ?? FilledData.image,
         rating: json['rating'].toDouble());
   }
@@ -80,7 +81,6 @@ class Item {
     final firstItemVariationJson =
         ItemVariation.fromJson(itemData['item_variation'][0]);
     final List<dynamic> reviews = itemData['customer_reviews']["data"] as List;
-    print("item var images ======="+ firstItemVariationJson.images.toString());
     return Item(
       id: itemData['id'],
       name:

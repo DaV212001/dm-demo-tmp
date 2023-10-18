@@ -24,6 +24,7 @@
   "continue": "ቀፃሊ",
   "checkout": "ምውጻእ ገንዘብ",
   "login_before_checking_out": "ቅድሚ ምውጻእካ እቶ",
+  "login_before_adding_review": "ቅድሚ ሪቪው ምውሳኽካ እቶ",
   "delivery_estimate": "ግምት ኣወሃህባ: {}",
   "unavailable_message": "ፍርያት ኣብዚ እዋን እዚ ኣይርከብን።\n",
   "login_to_continue": "ንኽትቅጽል እቶ",
@@ -157,5 +158,7 @@
   "success": "ዓወት",
   "your_purchase_was_successful": "ዕድጊኻ ዕዉት ነይሩ።",
   "your_purchase_failed": "ዕድጊትካ ፈሺሉ!",
-  "failed": "ወዲቑ"
+  "failed": "ወዲቑ",
+  "add_review_successful": "ብዓወት ክለሳ ተወሰኸ",
+  "add_review_failed": "ዝተወሰኸ ክለሳ ኣይተዓወተን"
 }
