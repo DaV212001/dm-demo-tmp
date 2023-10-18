@@ -8,6 +8,7 @@ import 'package:e_commerce/services/authorization_service.dart';
 import 'package:e_commerce/services/user_service.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
 
 class Reviews extends StatelessWidget {
   final int itemId;
@@ -26,11 +27,12 @@ class Reviews extends StatelessWidget {
             if (await AuthService.isUserLoggedIn()) {
               UserService service = UserService();
               User user = await service.fetchLoggedInUser();
-              Navigator.push(
+              pushNewScreenWithRouteSettings(
                 context,
-                MaterialPageRoute(
-                  builder: (context) => AddReview(itemId: itemId, user: user),
-                ),
+                screen: AddReview(itemId: itemId, user: user),
+                withNavBar: false,
+                settings: RouteSettings(name: '/add_review'),
+                pageTransitionAnimation: PageTransitionAnimation.cupertino,
               );
             } else {
               ScaffoldMessenger.of(context).showSnackBar(

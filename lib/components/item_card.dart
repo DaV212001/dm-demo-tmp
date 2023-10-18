@@ -33,10 +33,11 @@ class _ItemCardState extends State<ItemCard> {
     return Ink(
       child: InkWell(
         onTap: () {
-          pushNewScreen(
+          pushNewScreenWithRouteSettings(
             context,
             screen: ItemScreen(item: widget.item),
             withNavBar: false,
+            settings: RouteSettings(name: '/item_screen'),
             pageTransitionAnimation: PageTransitionAnimation.cupertino,
           );
         },

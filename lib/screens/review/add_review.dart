@@ -121,7 +121,9 @@ class _AddReviewState extends State<AddReview> {
       String msg = "add_review_successful".tr();
       try {
         await service.addReview(review, widget.itemId);
-        Navigator.pop(context);
+        Navigator.of(context).popUntil((route) {
+          return route.settings.name == '/item_screen';
+        });
       } catch(e){
         print(e);
         msg = "add_review_failed".tr();
