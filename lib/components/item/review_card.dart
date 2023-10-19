@@ -1,5 +1,6 @@
 import 'package:e_commerce/components/cached_image.dart';
 import 'package:e_commerce/components/star_rating.dart';
+import 'package:e_commerce/generated/assets.dart';
 import 'package:e_commerce/models/review.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
@@ -44,7 +45,7 @@ class ReviewCard extends StatelessWidget {
                           fit: BoxFit.cover,
                         )
                       : SvgPicture.asset(
-                          "assets/images/person.svg",
+                         Assets.imagesPerson,
                         ),
                 ),
               ),

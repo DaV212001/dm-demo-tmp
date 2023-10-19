@@ -1,6 +1,7 @@
 import 'package:e_commerce/components/order/order_card.dart';
+import 'package:e_commerce/generated/assets.dart';
 import 'package:e_commerce/models/address.dart';
-import 'package:e_commerce/screens/order/sections/order_description.dart';
+import 'package:e_commerce/screens/order/order_description_screen.dart';
 import 'package:flutter/material.dart';
 import '../../components/main_app_bar.dart';
 import '../../models/order.dart';
@@ -17,11 +18,10 @@ class _OrderScreenState extends State<OrderScreen> {
   //TODO integrate using Order data model class once the api done
   List<Order> orders = [
     Order(
-        pictureUrl: "",
-        delivered: true,
+        picture: Assets.imagesLaptop,
         itemName: "Iphone X",
         price: 15000,
-        date: "9-3-2023",
+        date:  DateTime(2023, 12, 9),
         quantity: 1,
         address: Address(
             type: Address.TEXT_ADDRESS,
@@ -30,13 +30,13 @@ class _OrderScreenState extends State<OrderScreen> {
             subCity: "N/S/L/K/K",
             woreda: "02",
             id: 1,
-            other: "Mexico")),
+            other: "Mexico"),
+        status: Order.StatusShipped),
     Order(
-        pictureUrl: "",
-        delivered: false,
+        picture: Assets.imagesLaptop,
         itemName: "Shoe",
         price: 1000,
-        date: "4-3-2023",
+        date:  DateTime(2023, 3, 22),
         quantity: 2,
         address: Address(
             type: Address.TEXT_ADDRESS,
@@ -47,11 +47,10 @@ class _OrderScreenState extends State<OrderScreen> {
             id: 1,
             other: "Lebu")),
     Order(
-        pictureUrl: "",
-        delivered: false,
+        picture: Assets.imagesLaptop,
         itemName: "T-shirt",
         price: 5000,
-        date: "12-1-2023",
+        date:  DateTime(2023, 2, 2),
         quantity: 4,
         address: Address(
             type: Address.TEXT_ADDRESS,
@@ -60,13 +59,13 @@ class _OrderScreenState extends State<OrderScreen> {
             subCity: "B/K/K",
             woreda: "01",
             id: 1,
-            other: "Bole")),
+            other: "Bole"),
+        status: Order.StatusDelivered),
     Order(
-        pictureUrl: "",
-        delivered: true,
+        picture: Assets.imagesLaptop,
         itemName: "Women's Top",
         price: 4000,
-        date: "9-2-2023",
+        date:  DateTime(2023, 9, 2),
         quantity: 7,
         address: Address(
             type: Address.TEXT_ADDRESS,
@@ -75,11 +74,13 @@ class _OrderScreenState extends State<OrderScreen> {
             subCity: "N/S/L/K/K",
             woreda: "05",
             id: 1,
-            other: "Lafto"))
+            other: "Lafto"),
+    status: Order.StatusDelivered
+    )
   ];
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) {//Later add error screen like empty cart
     final double screenWidth = ScreenUtils.width(context);
     final double desiredItemWidth =
         ScreenUtils.isTablet(context) ? 380 : screenWidth - 20;
@@ -97,20 +98,16 @@ class _OrderScreenState extends State<OrderScreen> {
             crossAxisCount: crossAxisCount,
             childAspectRatio: childAspectRatio,
           ),
-          itemCount: orders.length ?? 0,
+          itemCount: orders.length,
           itemBuilder: (context, index) {
             return OrderCard(
-                date: orders[index].date,
-                pictureUrl: "assets/images/laptop.png",
-                itemName: orders[index].itemName,
-                price: orders[index].price.toString(),
-                delivered: orders[index].delivered,
+                order: orders[index],
                 onPress: () {
                   Navigator.push(
                       context,
                       MaterialPageRoute(
                           builder: (context) =>
-                              OrderDescription(order: orders[index])));
+                              OrderDescriptionScreen(order: orders[index])));
                 });
           },
         ));

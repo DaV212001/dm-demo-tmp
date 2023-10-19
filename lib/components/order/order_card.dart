@@ -1,21 +1,16 @@
+import 'package:e_commerce/models/order.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class OrderCard extends StatefulWidget {
-  final String pictureUrl;
-  final String itemName;
-  final String price;
-  final String date;
-  final bool delivered;
+  final Order order;
   final VoidCallback onPress;
 
-  OrderCard(
-      {super.key,
-      required this.pictureUrl,
-      required this.date,
-      required this.itemName,
-      required this.onPress,
-      required this.price,
-      required this.delivered});
+  OrderCard({
+    super.key,
+    required this.order,
+    required this.onPress,
+  });
 
   @override
   State<OrderCard> createState() => _OrderCardState();
@@ -31,15 +26,16 @@ class _OrderCardState extends State<OrderCard> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: EdgeInsets.only(left: 10),
-            child: Text(widget.date),
+            padding: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+            child:
+                Text(DateFormat('yyyy-MM-dd HH:mm').format(widget.order.date)),
           ),
           Card(
             elevation: 3,
             child: InkWell(
               onTap: widget.onPress,
               child: Container(
-                padding: EdgeInsets.only(left: 10, right: 10),
+                padding: EdgeInsets.all(10),
                 child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.center,
@@ -50,35 +46,18 @@ class _OrderCardState extends State<OrderCard> {
                         mainAxisAlignment: MainAxisAlignment.start,
                         children: [
                           Text(
-                            widget.itemName,
+                            widget.order.itemName,
                             style: TextStyle(
                                 fontSize: 14, fontWeight: FontWeight.bold),
                           ),
                           SizedBox(height: 5),
                           Text(
-                            "ETB${widget.price}",
+                            "ETB${widget.order.price}",
                             style: TextStyle(
                                 fontSize: 12, color: theme.colorScheme.primary),
                           ),
                           SizedBox(height: 10),
-                          Visibility(
-                            visible: widget.delivered,
-                            child: Container(
-                              padding: EdgeInsets.all(5),
-                              child: Text("Delivered",
-                                  style: TextStyle(color: Colors.white)),
-                              decoration: BoxDecoration(
-                                  color: theme.colorScheme.primary,
-                                  borderRadius: BorderRadius.circular(10)),
-                            ),
-                            replacement: Container(
-                              padding: EdgeInsets.all(5),
-                              child: Text("In Travel"),
-                              decoration: BoxDecoration(
-                                  color: theme.cardColor,
-                                  borderRadius: BorderRadius.circular(5)),
-                            ),
-                          )
+                          status(context)
                         ],
                       )),
                       Center(
@@ -86,7 +65,7 @@ class _OrderCardState extends State<OrderCard> {
                             decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(5)),
                             child: Image.asset(
-                              widget.pictureUrl,
+                              widget.order.picture,
                               fit: BoxFit.fill,
                               height: 100,
                               width: 110,
@@ -99,5 +78,39 @@ class _OrderCardState extends State<OrderCard> {
         ],
       ),
     );
+  }
+
+  Widget status(BuildContext context) {
+    ThemeData theme = Theme.of(context);
+    if (widget.order.status == Order.StatusDelivered) {
+      return Container(
+        padding: EdgeInsets.all(5),
+        child: Text("Delivered", style: TextStyle(color: Colors.white)),
+        decoration: BoxDecoration(
+            color: theme.colorScheme.primary,
+            borderRadius: BorderRadius.circular(10)),
+      );
+    } else if (widget.order.status == Order.StatusShipped) {
+      return Container(
+        padding: EdgeInsets.all(5),
+        child: Text("In Travel"),
+        decoration: BoxDecoration(
+            color: theme.cardColor, borderRadius: BorderRadius.circular(5)),
+      );
+    } else if (widget.order.status == Order.StatusProcessing) {
+      return Container(
+        padding: EdgeInsets.all(5),
+        child: Text("In Warehouse"),
+        decoration: BoxDecoration(
+            color: theme.cardColor, borderRadius: BorderRadius.circular(5)),
+      );
+    } else {
+      return Container(
+        padding: EdgeInsets.all(5),
+        child: Text("Unknown"),
+        decoration: BoxDecoration(
+            color: theme.cardColor, borderRadius: BorderRadius.circular(5)),
+      );
+    }
   }
 }
