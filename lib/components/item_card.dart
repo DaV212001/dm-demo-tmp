@@ -54,12 +54,12 @@ class _ItemCardState extends State<ItemCard> {
             children: [
               Container(
                   width: double.infinity,
-                  height: ScreenUtils.isTablet(context) ? 120 : 105,
+                  height: ScreenUtils.isTablet(context) ? 120 : 110,
                   child: ClipRRect(
                     borderRadius: AppTheme.topBorderRadius,
                     child: CachedImage(
                       url: widget.item.thumbnailUrl,
-                      fit: BoxFit.contain,
+                      fit: BoxFit.fill,
                     ),
                   )),
               buildDetails(context, theme)
@@ -71,6 +71,7 @@ class _ItemCardState extends State<ItemCard> {
   }
 
   Widget buildDetails(BuildContext context, ThemeData theme) {
+    bool discounted = widget.item.discountPrice < widget.item.price;
     return Expanded(
       child: Container(
         padding: const EdgeInsets.only(bottom: 5, left: 5, right: 5),
@@ -78,6 +79,14 @@ class _ItemCardState extends State<ItemCard> {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
+            Text(
+              "Min Order " + widget.item.minimumOrder.toString(),
+              textAlign: TextAlign.start,
+              style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w400,
+                  color: theme.colorScheme.secondaryContainer),
+            ),
             Text(
               widget.item.name,
               textAlign: TextAlign.start,
@@ -87,12 +96,33 @@ class _ItemCardState extends State<ItemCard> {
                   color: theme.colorScheme.tertiary),
             ),
             StarRating(rating: widget.item.rating),
-            Text(
-              "etb".tr(args: [widget.item.price.toStringAsFixed(2)]),
-              style: TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w400,
-                  color: theme.buttonTheme.colorScheme?.primary),
+            Row(
+              children: [
+                if (discounted)
+                  Text(
+                    "etb".tr(
+                        args: [widget.item.discountPrice.toStringAsFixed(2)]),
+                    style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w400,
+                        color: theme.buttonTheme.colorScheme?.primary),
+                  ),
+                if (discounted)
+                  SizedBox(
+                    width: 10,
+                  ),
+                Text(
+                  "etb".tr(args: [widget.item.price.toStringAsFixed(2)]),
+                  style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w400,
+                      decoration:
+                          discounted ? TextDecoration.lineThrough : null,
+                      color: discounted
+                          ? theme.colorScheme.secondaryContainer
+                          : theme.buttonTheme.colorScheme?.primary),
+                ),
+              ],
             ),
             SizedBox(
               width: double.infinity,
@@ -105,8 +135,7 @@ class _ItemCardState extends State<ItemCard> {
                   });
                 },
                 style: ElevatedButton.styleFrom(
-                    backgroundColor: theme.buttonTheme.colorScheme?.primary
-                ),
+                    backgroundColor: theme.buttonTheme.colorScheme?.primary),
                 child: Text(
                   'add_to_cart'.tr(),
                   style: TextStyle(

@@ -84,4 +84,6 @@ class FilledData {
 
   static String tokenWithOrders ="24|9yEuc0allJCaq8HakdBu8mI0YHZdnArn55Ehb2G29e74bab2";
 
+  static int minOrder= 1;
+
 }
