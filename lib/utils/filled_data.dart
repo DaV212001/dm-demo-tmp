@@ -80,4 +80,8 @@ class FilledData {
 
   static String reviewBody = "I love the design and performance. It's a great product!";
 
+  static String orderName = "Laptop";
+
+  static String tokenWithOrders ="24|9yEuc0allJCaq8HakdBu8mI0YHZdnArn55Ehb2G29e74bab2";
+
 }

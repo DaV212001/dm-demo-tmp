@@ -1,5 +1,7 @@
 import 'dart:convert';
+import 'package:e_commerce/models/order.dart';
 import 'package:e_commerce/models/user.dart';
+import 'package:e_commerce/utils/filled_data.dart';
 import 'package:http/http.dart' as http;
 import 'authorization_service.dart';
 
@@ -102,6 +104,28 @@ class UserService {
 
   void updateAddresses(User user) {
 
+  }
+
+  Future<List<Order>> fetchOrders(int pageKey) async{
+    // final access_token = await AuthService.getAuthorizationToken();
+    final response = await http.get(
+      Uri.parse("https://api.digitalmerkato.co/api/get_orders?page=$pageKey"),
+      headers: {
+        "Content-type": "application/json",
+        'Authorization': 'Bearer ${FilledData.tokenWithOrders}',//Later update when create order is made
+      },
+    );
+    if (response.statusCode == 200) {
+      final jsonData = json.decode(response.body);
+      // print("User Date Retrieved ${jsonData['data']}");
+      final List<dynamic> orders = jsonData["data"]["data"];
+      final List<Order> listOfOrders = orders.map((order) {
+        return Order.fromJson(order);
+      }).toList();
+      return listOfOrders;
+    } else {
+      throw Exception(response.statusCode.toString());
+    }
   }
 
 }

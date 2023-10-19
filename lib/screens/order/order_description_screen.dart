@@ -1,5 +1,6 @@
 import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/generated/assets.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../../models/order.dart';
@@ -35,7 +36,7 @@ class _OrderDescriptionScreenState extends State<OrderDescriptionScreen> {
       {
         "title": "Ordered date",
         "leadingIcon": Icons.calendar_month,
-        "trailing": widget.order.date
+        "trailing": DateFormat('yyyy-MM-dd HH:mm').format(widget.order.date)
       },
       {
         "title": "Delivery",
@@ -47,9 +48,9 @@ class _OrderDescriptionScreenState extends State<OrderDescriptionScreen> {
         "leadingIcon": Icons.location_on,
         "trailing": widget.order.address.country
       },
-      {"title": "", "trailing": widget.order.address.city},
-      {"title": "", "trailing": widget.order.address.subCity},
-      {"title": "", "trailing": widget.order.address.other}
+      {"title": "", "trailing": widget.order.address.city ?? ""},
+      {"title": "", "trailing": widget.order.address.subCity?? ""},
+      {"title": "", "trailing": widget.order.address.other?? ""}
     ];
     ThemeData theme = Theme.of(context);
     return Scaffold(
@@ -58,7 +59,7 @@ class _OrderDescriptionScreenState extends State<OrderDescriptionScreen> {
           title: "My Order", // TODO Localisation
           hasMainIcons: false,
         ),
-        body: SingleChildScrollView(
+        body: SingleChildScrollView(//TODO fix the end of slider effect
             scrollDirection: Axis.vertical,
             child: Column(children: [
               Row(

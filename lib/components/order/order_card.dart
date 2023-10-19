@@ -1,15 +1,16 @@
+import 'package:e_commerce/components/cached_image.dart';
 import 'package:e_commerce/models/order.dart';
+import 'package:e_commerce/screens/order/order_description_screen.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
 
 class OrderCard extends StatefulWidget {
   final Order order;
-  final VoidCallback onPress;
 
   OrderCard({
     super.key,
     required this.order,
-    required this.onPress,
   });
 
   @override
@@ -33,7 +34,12 @@ class _OrderCardState extends State<OrderCard> {
           Card(
             elevation: 3,
             child: InkWell(
-              onTap: widget.onPress,
+              onTap: () {
+                pushNewScreen(
+                    context,
+                    screen: OrderDescriptionScreen(order: widget.order)
+                );
+              },
               child: Container(
                 padding: EdgeInsets.all(10),
                 child: Row(
@@ -64,11 +70,13 @@ class _OrderCardState extends State<OrderCard> {
                         child: Container(
                             decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(5)),
-                            child: Image.asset(
-                              widget.order.picture,
-                              fit: BoxFit.fill,
+                            child: SizedBox(
                               height: 100,
                               width: 110,
+                              child: CachedImage(
+                                url: widget.order.picture,
+                                fit: BoxFit.fill,
+                              ),
                             )),
                       )
                     ]),
