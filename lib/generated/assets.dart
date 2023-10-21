@@ -31,6 +31,7 @@ class Assets {
   static const String iconsCategory = 'assets/images/icons/category.svg';
   static const String iconsDark = 'assets/images/icons/dark.svg';
   static const String iconsDarkLight = 'assets/images/icons/dark_light.svg';
+  static const String iconsEdit = 'assets/images/icons/edit.svg';
   static const String iconsEditProfile = 'assets/images/icons/edit_profile.svg';
   static const String iconsHome = 'assets/images/icons/home.svg';
   static const String iconsLanguage = 'assets/images/icons/language.svg';

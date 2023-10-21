@@ -1,15 +1,23 @@
 import 'dart:convert';
-
+import 'dart:io';
+import 'package:e_commerce/components/auth/email_from_field.dart';
 import 'package:e_commerce/components/auth/name_form_field.dart';
 import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
+import 'package:e_commerce/components/phone_form_field.dart';
+import 'package:e_commerce/components/profile_widget.dart';
+import 'package:e_commerce/models/user.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+import 'package:image_picker/image_picker.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class UpdateProfileScreen extends StatefulWidget {
-  const UpdateProfileScreen({super.key});
+  final User user;
+
+  const UpdateProfileScreen({super.key, required this.user});
 
   @override
   State<UpdateProfileScreen> createState() => _UpdateProfileScreenState();
@@ -18,8 +26,110 @@ class UpdateProfileScreen extends StatefulWidget {
 class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
   final firstNameController = TextEditingController();
   final lastNameController = TextEditingController();
+  final emailController = TextEditingController();
+  final phoneNumberController = TextEditingController();
   final formKey = GlobalKey<FormState>();
+  final picker = ImagePicker();
+  late var profilePicture;
+  bool isFile = false;
   bool awaitResponse = false;
+
+  @override
+  void initState() {
+    profilePicture = widget.user.profilePicture;
+    firstNameController.text = widget.user.firstName;
+    lastNameController.text = widget.user.lastName;
+    emailController.text = widget.user.email!;
+    phoneNumberController.text = widget.user.phone!;
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+        appBar: const MainAppBar(
+          title: "Update Profile",
+          hasMainIcons: false,
+          hasSearchField: false,
+        ),
+        body: Form(
+          key: formKey,
+          child: Padding(
+            padding: const EdgeInsets.only(
+              left: 20,
+              right: 20,
+            ),
+            child: ListView(
+              scrollDirection: Axis.vertical,
+              children: [
+                ProfileWidget(
+                  imagePath: profilePicture,
+                  hasEditButton: isFile || profilePicture != null,
+                  isFile: isFile,
+                  onClicked: showOptions,
+                ),
+                const SizedBox(height: 15),
+                Row(
+                  children: [
+                    NameFormField(
+                      controller: firstNameController,
+                      nameType: "first".tr(),
+                    ),
+                    const SizedBox(width: 10),
+                    NameFormField(
+                      controller: lastNameController,
+                      nameType: "last".tr(),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 20),
+                EmailFormField(
+                  controller: emailController,
+                ),
+                const SizedBox(height: 20),
+                PhoneFormField(controller: phoneNumberController),
+                const SizedBox(height: 10),
+                Button(
+                  awaitResponse: awaitResponse,
+                  press: () async {
+                    if (formKey.currentState!.validate()) {
+                      awaitResponse = true;
+
+                      final response = await updateUserAccount(
+                          firstNameController.text, lastNameController.text);
+
+                      if (response.statusCode == 200) {
+                        // The update was successful.
+                        print("The update was successful.");
+                        awaitResponse = true;
+                      } else {
+                        // The update failed.
+                        print("The update failed.");
+                        awaitResponse = true;
+                      }
+                    }
+                  },
+                  text: 'submit'.tr(),
+                )
+              ],
+            ),
+          ),
+        ));
+  }
+
+  Widget buildName(User user) => Column(
+        children: [
+          Text(
+            widget.user.firstName + " " + widget.user.lastName,
+            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 24),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            widget.user.email!,
+            style: TextStyle(color: Colors.grey),
+          )
+        ],
+      );
 
   Future<http.Response> updateUserAccount(
       String first_name, String last_name) async {
@@ -34,7 +144,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
     final body = {
       'first_name': first_name,
       'last_name': last_name,
-      'profile_picture': null
+      'profile_picture': "profile_picture"
     };
 
     // Add the access token to the request headers
@@ -53,60 +163,55 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
     return response;
   }
 
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: const MainAppBar(
-        title: "Update Profile",
-        hasMainIcons: false,
-        hasSearchField: false,
-      ),
-      body: Container(
-        padding: const EdgeInsets.only(
-          left: 40,
-          right: 40,
-          top: 50,
-        ),
-        child: Form(
-          key: formKey,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              NameFormField(
-                controller: firstNameController,
-                nameType: "first".tr(),
-              ),
-              const SizedBox(height: 10),
-              NameFormField(
-                controller: lastNameController,
-                nameType: "last".tr(),
-              ),
-              Button(
-                awaitResponse: awaitResponse,
-                press: () async {
-                  if (formKey.currentState!.validate()) {
-                    awaitResponse = true;
+  //Image Picker function to get image from gallery
+  Future getImageFromGallery() async {
+    final pickedFile = await picker.pickImage(source: ImageSource.gallery);
 
-                    final response = await updateUserAccount(
-                        firstNameController.text, lastNameController.text);
+    setState(() {
+      if (pickedFile != null) {
+        profilePicture = File(pickedFile.path);
+        isFile = true;
+      }
+    });
+  }
 
-                    if (response.statusCode == 200) {
-                      // The update was successful.
-                      print("The update was successful.");
-                      awaitResponse = true;
-                    } else {
-                      // The update failed.
-                      print("The update failed.");
-                      awaitResponse = true;
-                    }
-                  }
-                },
-                text: 'submit'.tr(),
-              )
-            ],
+  //Image Picker function to get image from camera
+  Future getImageFromCamera() async {
+    final pickedFile = await picker.pickImage(source: ImageSource.camera);
+
+    setState(() {
+      if (pickedFile != null) {
+        profilePicture = File(pickedFile.path);
+        isFile = true;
+      }
+    });
+  }
+
+  //Show options to get image from camera or gallery
+  Future showOptions() async {
+    showCupertinoModalPopup(
+      context: context,
+      builder: (context) => CupertinoActionSheet(
+        actions: [
+          CupertinoActionSheetAction(
+            child: Text('Photo Gallery'),
+            onPressed: () {
+              // close the options modal
+              Navigator.of(context).pop();
+              // get image from gallery
+              getImageFromGallery();
+            },
           ),
-        ),
+          CupertinoActionSheetAction(
+            child: Text('Camera'),
+            onPressed: () {
+              // close the options modal
+              Navigator.of(context).pop();
+              // get image from camera
+              getImageFromCamera();
+            },
+          ),
+        ],
       ),
     );
   }

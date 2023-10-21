@@ -1,62 +1,112 @@
+import 'dart:io';
+import 'package:e_commerce/components/profile_widget.dart';
 import 'package:e_commerce/models/user.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 
-class UserScreenHeader extends StatelessWidget {
+class UserScreenHeader extends StatefulWidget {
   final User user;
 
   UserScreenHeader({super.key, required this.user});
 
-  final double coverHeight = 210;
+  @override
+  State<UserScreenHeader> createState() => _UserScreenHeaderState();
+}
 
+class _UserScreenHeaderState extends State<UserScreenHeader> {
+  final double coverHeight = 210;
   final double imageHeight = 144;
+  final picker = ImagePicker();
+  late var profilePicture;
+  bool isFile = false;
+
+  @override
+  void initState() {
+    profilePicture = widget.user.profilePicture;
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
-    final bottom = coverHeight / 2;
-    final top = coverHeight - imageHeight / 2;
-    final String firstName = user.firstName![0].toUpperCase();
-    final String lastName = user.lastName![0].toUpperCase();
-    return Stack(
-        clipBehavior: Clip.none,
-        alignment: Alignment.center,
-        children: [
-          Container(
-            margin: EdgeInsets.only(bottom: bottom),
-            child: Container(
-                height: coverHeight,
-                decoration: BoxDecoration(
-                  image: DecorationImage(
-                      image: AssetImage("assets/images/profile_background.jpg"),
-                      fit: BoxFit.cover),
-                  color: theme.scaffoldBackgroundColor,
-                )),
-          ),
-          Positioned(
-            top: top,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Container(
-                    decoration: BoxDecoration(
-                        border: Border.all(
-                            width: 5,
-                            color: theme.colorScheme.secondaryContainer),
-                        borderRadius: BorderRadius.circular(100)),
-                    child: CircleAvatar(
-                        backgroundColor: theme.primaryColor,
-                        // backgroundImage: NetworkImage(user.profilePicture),
-                        // TODO profile picture will be added when the profile picture link on the api is fixed
-                        radius: imageHeight / 2,
-                        child: Text(firstName,
-                            style: TextStyle(color: theme.cardColor)))),
-                const SizedBox(width: 8),
-                Text("$firstName $lastName",
-                    style: TextStyle(color: theme.primaryColor, fontSize: 20))
-              ],
-            ),
-          )
-        ]);
+    String firstName = widget.user.firstName;
+    String lastName = widget.user.lastName;
+    String formattedName =
+        "${firstName[0].toUpperCase()}${firstName.substring(1).toLowerCase()} ${lastName[0].toUpperCase()}${lastName.substring(1).toLowerCase()}";
+
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        ProfileWidget(
+            imagePath: profilePicture,
+            hasEditButton: false,
+            isFile: isFile,
+            onClicked: showOptions,
+        ),
+        const SizedBox(height: 5),
+        Text("$formattedName",
+            style: TextStyle(color: theme.primaryColor, fontSize: 20)),
+        const SizedBox(height: 5),
+        Text("${widget.user.email}",
+            style: TextStyle(color: theme.colorScheme.tertiary, fontSize: 15)),
+        const SizedBox(height: 15),
+      ],
+    );
   }
+
+  //Image Picker function to get image from gallery
+  Future getImageFromGallery() async {
+    final pickedFile = await picker.pickImage(source: ImageSource.gallery);
+
+    setState(() {
+      if (pickedFile != null) {
+        profilePicture = File(pickedFile.path);
+        isFile = true;
+      }
+    });
+  }
+
+  //Image Picker function to get image from camera
+  Future getImageFromCamera() async {
+    final pickedFile = await picker.pickImage(source: ImageSource.camera);
+
+    setState(() {
+      if (pickedFile != null) {
+        profilePicture = File(pickedFile.path);
+        isFile = true;
+      }
+    });
+  }
+
+  //Show options to get image from camera or gallery
+  Future showOptions() async {
+    showCupertinoModalPopup(
+      context: context,
+      builder: (context) => CupertinoActionSheet(
+        actions: [
+          CupertinoActionSheetAction(
+            child: Text('Photo Gallery'),
+            onPressed: () {
+              // close the options modal
+              Navigator.of(context).pop();
+              // get image from gallery
+              getImageFromGallery();
+            },
+          ),
+          CupertinoActionSheetAction(
+            child: Text('Camera'),
+            onPressed: () {
+              // close the options modal
+              Navigator.of(context).pop();
+              // get image from camera
+              getImageFromCamera();
+            },
+          ),
+        ],
+      ),
+    );
+  }
+
 }
