@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:e_commerce/components/auth/email_from_field.dart';
 import 'package:e_commerce/components/auth/name_form_field.dart';
@@ -7,10 +8,11 @@ import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/components/phone_form_field.dart';
 import 'package:e_commerce/components/profile_widget.dart';
 import 'package:e_commerce/models/user.dart';
-import 'package:e_commerce/utils/image_picker_util.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+import 'package:image_picker/image_picker.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class UpdateProfileScreen extends StatefulWidget {
@@ -28,10 +30,14 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
   final emailController = TextEditingController();
   final phoneNumberController = TextEditingController();
   final formKey = GlobalKey<FormState>();
-  final imagePicker = ImagePickerUtil();
+  final picker = ImagePicker();
+  late var profilePicture;
+  bool isFile = false;
+
 
   @override
   void initState() {
+    profilePicture = widget.user.profilePicture;
     firstNameController.text = widget.user.firstName;
     lastNameController.text = widget.user.lastName;
     emailController.text = widget.user.email!;
@@ -58,10 +64,11 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
               scrollDirection: Axis.vertical,
               children: [
                 ProfileWidget(
-                    imagePath: widget.user.profilePicture,
-                    onClicked: () {
-                      imagePicker.showOptions(context);
-                    }),
+                  imagePath: profilePicture,
+                  hasEditButton: isFile || profilePicture != null,
+                  isFile: isFile,
+                  onClicked: showOptions,
+                ),
                 const SizedBox(height: 15),
                 Row(
                   children: [
@@ -149,5 +156,58 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
     );
 
     return response;
+  }
+
+  //Image Picker function to get image from gallery
+  Future getImageFromGallery() async {
+    final pickedFile = await picker.pickImage(source: ImageSource.gallery);
+
+    setState(() {
+      if (pickedFile != null) {
+        profilePicture = File(pickedFile.path);
+        isFile = true;
+      }
+    });
+  }
+
+  //Image Picker function to get image from camera
+  Future getImageFromCamera() async {
+    final pickedFile = await picker.pickImage(source: ImageSource.camera);
+
+    setState(() {
+      if (pickedFile != null) {
+        profilePicture = File(pickedFile.path);
+        isFile = true;
+      }
+    });
+  }
+
+  //Show options to get image from camera or gallery
+  Future showOptions() async {
+    showCupertinoModalPopup(
+      context: context,
+      builder: (context) => CupertinoActionSheet(
+        actions: [
+          CupertinoActionSheetAction(
+            child: Text('Photo Gallery'),
+            onPressed: () {
+              // close the options modal
+              Navigator.of(context).pop();
+              // get image from gallery
+              getImageFromGallery();
+            },
+          ),
+          CupertinoActionSheetAction(
+            child: Text('Camera'),
+            onPressed: () {
+              // close the options modal
+              Navigator.of(context).pop();
+              // get image from camera
+              getImageFromCamera();
+            },
+          ),
+        ],
+      ),
+    );
   }
 }

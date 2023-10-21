@@ -1,38 +1,112 @@
+import 'dart:io';
 import 'package:e_commerce/components/profile_widget.dart';
 import 'package:e_commerce/models/user.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 
-class UserScreenHeader extends StatelessWidget {
+class UserScreenHeader extends StatefulWidget {
   final User user;
 
   UserScreenHeader({super.key, required this.user});
 
-  final double coverHeight = 210;
+  @override
+  State<UserScreenHeader> createState() => _UserScreenHeaderState();
+}
 
+class _UserScreenHeaderState extends State<UserScreenHeader> {
+  final double coverHeight = 210;
   final double imageHeight = 144;
+  final picker = ImagePicker();
+  late var profilePicture;
+  bool isFile = false;
+
+  @override
+  void initState() {
+    profilePicture = widget.user.profilePicture;
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
-    String firstName = user.firstName;
-    String lastName = user.lastName;
-    String formattedName = "${firstName[0].toUpperCase()}${firstName.substring(
-        1).toLowerCase()} ${lastName[0].toUpperCase()}${lastName.substring(1)
-        .toLowerCase()}";
+    String firstName = widget.user.firstName;
+    String lastName = widget.user.lastName;
+    String formattedName =
+        "${firstName[0].toUpperCase()}${firstName.substring(1).toLowerCase()} ${lastName[0].toUpperCase()}${lastName.substring(1).toLowerCase()}";
 
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        ProfileWidget(imagePath: user.profilePicture, onClicked: () {}),
+        ProfileWidget(
+            imagePath: profilePicture,
+            hasEditButton: false,
+            isFile: isFile,
+            onClicked: showOptions,
+        ),
         const SizedBox(height: 5),
         Text("$formattedName",
             style: TextStyle(color: theme.primaryColor, fontSize: 20)),
         const SizedBox(height: 5),
-        Text("${user.email}",
+        Text("${widget.user.email}",
             style: TextStyle(color: theme.colorScheme.tertiary, fontSize: 15)),
         const SizedBox(height: 15),
       ],
     );
   }
+
+  //Image Picker function to get image from gallery
+  Future getImageFromGallery() async {
+    final pickedFile = await picker.pickImage(source: ImageSource.gallery);
+
+    setState(() {
+      if (pickedFile != null) {
+        profilePicture = File(pickedFile.path);
+        isFile = true;
+      }
+    });
+  }
+
+  //Image Picker function to get image from camera
+  Future getImageFromCamera() async {
+    final pickedFile = await picker.pickImage(source: ImageSource.camera);
+
+    setState(() {
+      if (pickedFile != null) {
+        profilePicture = File(pickedFile.path);
+        isFile = true;
+      }
+    });
+  }
+
+  //Show options to get image from camera or gallery
+  Future showOptions() async {
+    showCupertinoModalPopup(
+      context: context,
+      builder: (context) => CupertinoActionSheet(
+        actions: [
+          CupertinoActionSheetAction(
+            child: Text('Photo Gallery'),
+            onPressed: () {
+              // close the options modal
+              Navigator.of(context).pop();
+              // get image from gallery
+              getImageFromGallery();
+            },
+          ),
+          CupertinoActionSheetAction(
+            child: Text('Camera'),
+            onPressed: () {
+              // close the options modal
+              Navigator.of(context).pop();
+              // get image from camera
+              getImageFromCamera();
+            },
+          ),
+        ],
+      ),
+    );
+  }
+
 }

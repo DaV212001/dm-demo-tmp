@@ -3,14 +3,18 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 class ProfileWidget extends StatelessWidget {
-  final String? imagePath;
+  final dynamic imagePath;
   final VoidCallback onClicked;
+  final bool isFile;
+  final bool hasEditButton;
 
-  const ProfileWidget({
-    Key? key,
-    required this.imagePath,
-    required this.onClicked,
-  }) : super(key: key);
+  const ProfileWidget(
+      {Key? key,
+      required this.imagePath,
+      required this.onClicked,
+      required this.isFile,
+      required this.hasEditButton})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -21,11 +25,15 @@ class ProfileWidget extends StatelessWidget {
           child: Stack(
             children: [
               buildImage(theme.cardColor),
-              if (imagePath != null)
+              if (hasEditButton && imagePath != null)
                 Positioned(
                   bottom: 0,
                   right: 4,
-                  child: buildEditIcon(theme.primaryColor),
+                  child: Ink(
+                    child: InkWell(
+                        onTap: onClicked,
+                        child: buildEditIcon(theme.primaryColor)),
+                  ),
                 ),
             ],
           ),
@@ -42,17 +50,22 @@ class ProfileWidget extends StatelessWidget {
           width: 128,
           height: 128,
           child: InkWell(
-              child: imagePath != null
-                  ? CachedImage(
-                      url: imagePath!,
-                      fit: BoxFit.cover,
+              child: isFile
+                  ? Image.file(
+                      imagePath,
+                      fit: BoxFit.fill,
                     )
-                  : IconButton(
-                      onPressed: onClicked,
-                      icon: Icon(
-                        CupertinoIcons.camera,
-                        size: 50,
-                      ))),
+                  : imagePath != null
+                      ? CachedImage(
+                          url: imagePath!,
+                          fit: BoxFit.fill,
+                        )
+                      : IconButton(
+                          onPressed: onClicked,
+                          icon: Icon(
+                            CupertinoIcons.camera,
+                            size: 50,
+                          ))),
         ),
       ),
     );
