@@ -7,7 +7,6 @@ import 'package:e_commerce/screens/auth/change_password_screen.dart';
 import 'package:e_commerce/screens/auth/update_profile_screen.dart';
 import 'package:e_commerce/screens/language/change_language_screen.dart';
 import 'package:e_commerce/screens/order/order_screen.dart';
-import 'package:e_commerce/screens/theme/theme_selector.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
@@ -79,28 +78,6 @@ class _RouteListState extends State<RouteList> {
         )
       },
       {
-        "title": "change_theme".tr(),
-        "leadingIcon": theme.brightness == Brightness.dark
-            ? Icons.dark_mode_outlined
-            : Icons.light_mode_outlined,
-        "onTap": () {
-          pushNewScreen(
-            context,
-            screen: ThemeSelector(),
-            withNavBar: false,
-            pageTransitionAnimation: PageTransitionAnimation.cupertino,
-          );
-        },
-        "trailing": Text(theme.brightness == Brightness.dark
-            ? "dark_theme".tr()
-            : "light_theme".tr()),
-        "special_icon": SvgIcon(
-          image: Assets.iconsDarkLight,
-          color: theme.colorScheme.primary,
-          size: 25,
-        )
-      },
-      {
         "title": "my_orders".tr(),
         "leadingIcon": Icons.checklist,
         "onTap": () {
@@ -166,7 +143,7 @@ class _RouteListState extends State<RouteList> {
       child: Container(
         decoration: BoxDecoration(
             color: theme.buttonTheme.colorScheme?.primaryContainer,
-            borderRadius: BorderRadius.circular(15)),
+            borderRadius: BorderRadius.circular(10)),
         child: ListView.builder(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),

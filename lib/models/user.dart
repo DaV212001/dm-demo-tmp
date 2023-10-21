@@ -7,8 +7,8 @@ part 'user.g.dart';
 @JsonSerializable()
 class User {
   int? id;
-  String? firstName;
-  String? lastName;
+  String firstName;
+  String lastName;
   String? email;
   String? password;
   String? phone;
@@ -20,8 +20,9 @@ class User {
   List<Address>? addresses;
 
   User(
-      {this.firstName,
-      this.lastName,
+      {
+        required this.firstName,
+      required this.lastName,
       this.email,
       this.password,
       this.phone,

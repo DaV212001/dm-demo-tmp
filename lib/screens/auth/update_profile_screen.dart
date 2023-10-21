@@ -1,20 +1,17 @@
 import 'dart:convert';
 
+import 'package:e_commerce/components/auth/email_from_field.dart';
 import 'package:e_commerce/components/auth/name_form_field.dart';
 import 'package:e_commerce/components/button.dart';
-import 'package:e_commerce/components/cached_image.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
-import 'package:e_commerce/components/svg_icon.dart';
-import 'package:e_commerce/generated/assets.dart';
+import 'package:e_commerce/components/phone_form_field.dart';
+import 'package:e_commerce/components/profile_widget.dart';
 import 'package:e_commerce/models/user.dart';
 import 'package:e_commerce/utils/image_picker_util.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
-
-import '../../utils/screen_utils.dart';
 
 class UpdateProfileScreen extends StatefulWidget {
   final User user;
@@ -28,8 +25,19 @@ class UpdateProfileScreen extends StatefulWidget {
 class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
   final firstNameController = TextEditingController();
   final lastNameController = TextEditingController();
+  final emailController = TextEditingController();
+  final phoneNumberController = TextEditingController();
   final formKey = GlobalKey<FormState>();
   final imagePicker = ImagePickerUtil();
+
+  @override
+  void initState() {
+    firstNameController.text = widget.user.firstName;
+    lastNameController.text = widget.user.lastName;
+    emailController.text = widget.user.email!;
+    phoneNumberController.text = widget.user.phone!;
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -43,60 +51,41 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
           key: formKey,
           child: Padding(
             padding: const EdgeInsets.only(
-              left: 40,
-              right: 40,
-              top: 50,
+              left: 20,
+              right: 20,
             ),
             child: ListView(
               scrollDirection: Axis.vertical,
               children: [
-                Container(
-                  child: Stack(children: [
-                    CircleAvatar(
-                      backgroundColor: Theme.of(context).cardColor,
-                      radius: ScreenUtils.isTablet(context) ? 125 : 100,
-                      child: ClipOval(
-                        child: widget.user.profilePicture != null
-                            ? CachedImage(
-                                url: widget.user.profilePicture!,
-                                fit: BoxFit.fill,
-                              )
-                            : SvgPicture.asset(
-                                "assets/images/person.svg",
-                              ),
-                      ),
+                ProfileWidget(
+                    imagePath: widget.user.profilePicture,
+                    onClicked: () {
+                      imagePicker.showOptions(context);
+                    }),
+                const SizedBox(height: 15),
+                Row(
+                  children: [
+                    NameFormField(
+                      controller: firstNameController,
+                      nameType: "first".tr(),
                     ),
-                    Positioned(
-                        bottom: 0,
-                        right: 0,
-                        child: IconButton(
-                          onPressed: () {
-                            imagePicker.showOptions(context);
-                          },
-                          icon: SvgIcon(
-                            size: 100,
-                            image: Assets.iconsEdit,
-                            color: Theme.of(context).colorScheme.inversePrimary,
-                          ),
-                        ))
-                  ]),
+                    const SizedBox(width: 10),
+                    NameFormField(
+                      controller: lastNameController,
+                      nameType: "last".tr(),
+                    ),
+                  ],
                 ),
-                const SizedBox(
-                  width: 5,
+                const SizedBox(height: 20),
+                EmailFormField(
+                  controller: emailController,
                 ),
-                NameFormField(
-                  controller: firstNameController,
-                  nameType: "first".tr(),
-                ),
+                const SizedBox(height: 20),
+                PhoneFormField(controller: phoneNumberController),
                 const SizedBox(height: 10),
-                NameFormField(
-                  controller: lastNameController,
-                  nameType: "last".tr(),
-                ),
                 Button(
                   press: () async {
                     if (formKey.currentState!.validate()) {
-                      //Send the form to the second sign up page for authentication and password generation.
                       final response = await updateUserAccount(
                           firstNameController.text, lastNameController.text);
                       if (response.statusCode == 200) {
@@ -115,6 +104,20 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
           ),
         ));
   }
+
+  Widget buildName(User user) => Column(
+        children: [
+          Text(
+            widget.user.firstName + " " + widget.user.lastName,
+            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 24),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            widget.user.email!,
+            style: TextStyle(color: Colors.grey),
+          )
+        ],
+      );
 
   Future<http.Response> updateUserAccount(
       String first_name, String last_name) async {
