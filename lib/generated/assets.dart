@@ -41,6 +41,7 @@ class Assets {
   static const String iconsProfile = 'assets/images/icons/profile.svg';
   static const String imagesLaptop = 'assets/images/laptop.png';
   static const String imagesLogo = 'assets/images/logo.svg';
+  static const String imagesLogo2 = 'assets/images/logo2.png';
   static const String imagesMERKATOWEB09 = 'assets/images/MERKATO_WEB_09.jpg';
   static const String imagesMERKATOWEB10 = 'assets/images/MERKATO_WEB_10.jpg';
   static const String imagesMERKATOWEB11 = 'assets/images/MERKATO_WEB_11.jpg';

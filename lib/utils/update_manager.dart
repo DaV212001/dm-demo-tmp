@@ -1,4 +1,4 @@
-
+import 'dart:io' show Platform;
 import 'package:e_commerce/components/update_alert_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -14,13 +14,23 @@ class UpdateManager {
     try {
       PackageInfo packageInfo = await PackageInfo.fromPlatform();
       final updateInfoJson = {
-        'latest_version': "1.0.1",
-        'minimum_version': "1.0.0",
+        'latest_version_android': "1.0.1",
+        'minimum_version_android': "1.0.0",
+        "update_link_android": "",
+        'latest_version_ios': "1.0.1",
+        'minimum_version_ios': "1.0.0",
+        "update_link_ios": ""
       };
 
+      String platform = "";
+      if (Platform.isAndroid) {
+        platform = "android";
+      } else if (Platform.isIOS) {
+        platform = "ios";
+      }
       String installedVersion = packageInfo.version;
-      String latestVersion = updateInfoJson['latest_version'].toString();
-      String minimumVersion = updateInfoJson['minimum_version'].toString();
+      String latestVersion = updateInfoJson['latest_version_$platform'].toString();
+      String minimumVersion = updateInfoJson['minimum_version_$platform'].toString();
 
       if (installedVersion == latestVersion) {
         return statusNoUpdate;
