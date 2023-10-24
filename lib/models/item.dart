@@ -12,7 +12,8 @@ class Item {
   int quantity;
   double price;
   double rating;
-  double? discountPrice;
+  int minimumOrder;
+  double discountPrice;
   String? description;
   int? noOfRating;
   List<String>? imagesUrl;
@@ -28,7 +29,8 @@ class Item {
     required this.thumbnailUrl,
     required this.price,
     required this.rating,
-    this.discountPrice,
+    required this.minimumOrder,
+    required this.discountPrice,
     this.description,
     this.noOfRating,
     this.imagesUrl,
@@ -62,7 +64,9 @@ class Item {
             json['description']["en"],
         rating: rating,
         quantity: json["quantity"] ?? FilledData.quantity,
-        thumbnailUrl: json["image"] ?? FilledData.image);
+        thumbnailUrl: json["image"] ?? FilledData.image,
+        minimumOrder: json["min_order"] ?? FilledData.minOrder
+    );
   }
 
   factory Item.fromJsonSimilar(Map<String, dynamic> json) {
@@ -73,7 +77,8 @@ class Item {
         price: json['price'].toDouble(),
         discountPrice: json["discount_price"].toDouble(),
         thumbnailUrl: json['image'] ?? FilledData.image,
-        rating: json['rating'].toDouble());
+        rating: json['rating'].toDouble(),
+        minimumOrder: json["min_order"] ?? FilledData.minOrder);
   }
 
   factory Item.fullFromJson(Map<String, dynamic> json) {
@@ -87,6 +92,7 @@ class Item {
           itemData['name'][Language.getLocaleCode()] ?? itemData['name']["en"],
       quantity: itemData['quantity'] ?? FilledData.quantity,
       thumbnailUrl: itemData['thumbnailUrl'] ?? FilledData.image,
+      minimumOrder: json["min_order"] ?? FilledData.minOrder,
       rating: itemData['rating'].toDouble(),
       description: itemData['description'][Language.getLocaleCode()] ??
           itemData['description']["en"],
