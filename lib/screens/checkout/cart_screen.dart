@@ -106,7 +106,7 @@ class _CartScreenState extends State<CartScreen> {
                       child: BottomCostBar(
                         buttonLabel: "checkout".tr(),
                         deliveryText: "delivery_charges".tr(),
-                        cost: Cart.getTotalPrice.toString(),
+                        price: Cart.getTotalPrice,
                         refresh: (void x) {
                           setState(() {
                             _future = getCartItems();

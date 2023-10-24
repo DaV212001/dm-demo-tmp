@@ -75,7 +75,7 @@ class _OrderPageState extends State<OrderPage> {
       bottomNavigationBar: BottomCostBar(
         buttonLabel: "continue".tr(),
         deliveryText: "delivery_charges".tr(),
-        cost: Cart.getTotalPrice.toString(),
+        price: Cart.getTotalPrice,
         onClick: () {
           if (isAddressSelected) {
             Navigator.push(context,

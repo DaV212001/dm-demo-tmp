@@ -22,7 +22,7 @@ class VariationList extends StatefulWidget {
 }
 
 class _VariationListState extends State<VariationList> {
-  int? selectedButton;
+  late int selectedButton;
 
   @override
   void initState() {
@@ -58,6 +58,7 @@ class _VariationListState extends State<VariationList> {
                   onTap: () {
                     setState(() {
                       selectedButton = index;
+                      widget.onChanged(selectedButton);
                     });
                   },
                   child: VariationCard(

@@ -107,7 +107,8 @@ class _ItemScreenState extends State<ItemScreen> {
         ),
       ),
       bottomNavigationBar: BottomCostBar(
-        cost: item.price.toString(),
+        price: item.itemVariations![selectedAvailableIndex].price,
+        discountPrice: item.itemVariations![selectedAvailableIndex].discountPrice,
         buttonLabel: "add_to_cart".tr(),
         deliveryText: "delivery_estimate".tr(args: ["Date"]),
         errorText: "unavailable_message".tr(),

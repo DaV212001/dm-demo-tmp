@@ -21,13 +21,14 @@ class ItemVariation {
     return ItemVariation(
       id: json['id'],
       images: json['images'] != []
-        ? List<String>.from(json['images'])
-        : FilledData.images,
+          ? List<String>.from(json['images'])
+          : FilledData.images,
       measurements: (json['measurements'] as List)
           .map((measurementJson) => Measurement.fromJson(measurementJson))
           .toList(),
       price: json['price'].toDouble(),
-      discountPrice: json['discount_price'].toDouble(),
+      discountPrice:
+          json['discount_price'].toDouble() ?? json['price'].toDouble(),
       quantity: json['quantity'] ?? FilledData.quantity,
     );
   }
