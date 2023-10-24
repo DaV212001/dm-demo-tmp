@@ -1,8 +1,11 @@
+import 'dart:convert';
 import 'dart:io' show Platform;
 import 'package:e_commerce/components/update_alert_card.dart';
+import 'package:e_commerce/utils/filled_data.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:http/http.dart' as http;
 
 class UpdateManager {
   static final int statusNoUpdate = 0;
@@ -13,14 +16,23 @@ class UpdateManager {
   Future<int> checkForUpdate() async {
     try {
       PackageInfo packageInfo = await PackageInfo.fromPlatform();
+      final response = await http
+          .get(Uri.parse('https://api.digitalmerkato.co/api/check_app_versions'));
+
+      if (response.statusCode != 200) {
+        throw Exception(response.statusCode.toString());
+      }
+      final jsonData = json.decode(response.body)["data"];
       final updateInfoJson = {
-        'latest_version_android': "1.0.1",
-        'minimum_version_android': "1.0.0",
+        'latest_version_android': jsonData["latest_version_android"],
+        'minimum_version_android': jsonData["minimum_version_android"],
         "update_link_android": "",
-        'latest_version_ios': "1.0.1",
-        'minimum_version_ios': "1.0.0",
+        'latest_version_ios': jsonData["latest_version_ios"],
+        'minimum_version_ios': jsonData["minimum_version_ios"],
         "update_link_ios": ""
       };
+
+      print(updateInfoJson.toString());
 
       String platform = "";
       if (Platform.isAndroid) {
@@ -31,6 +43,7 @@ class UpdateManager {
       String installedVersion = packageInfo.version;
       String latestVersion = updateInfoJson['latest_version_$platform'].toString();
       String minimumVersion = updateInfoJson['minimum_version_$platform'].toString();
+      minimumVersion = FilledData.minVersion;
 
       if (installedVersion == latestVersion) {
         return statusNoUpdate;

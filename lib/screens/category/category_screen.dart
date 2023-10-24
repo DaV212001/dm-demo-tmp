@@ -9,6 +9,7 @@ import 'package:e_commerce/models/category.dart';
 import 'package:e_commerce/services/category_service.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
+import 'package:e_commerce/utils/update_manager.dart';
 
 class CategoryScreen extends StatefulWidget {
   final Category? category;
@@ -24,6 +25,8 @@ class _CategoryScreenState extends State<CategoryScreen> {
 
   Future<List<Category>> fetchData() async {
     try {
+      UpdateManager um = UpdateManager();
+      um.showUpdateDialog(context);
       final CategoryService service = CategoryService();
       final data = await service.fetchCategories();
       return data;

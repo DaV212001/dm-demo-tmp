@@ -86,4 +86,6 @@ class FilledData {
 
   static int minOrder= 1;
 
+  static String  minVersion = "1.0.0";
+
 }

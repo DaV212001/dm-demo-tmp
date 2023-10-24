@@ -25,12 +25,12 @@ class _HomeScreenState extends State<HomeScreen> {
   void initState() {
     super.initState();
     _future = fetchData();
-    UpdateManager um = UpdateManager();
-    um.showUpdateDialog(context);
   }
 
   Future<dynamic> fetchData() async {
     try {
+      UpdateManager um = UpdateManager();
+      um.showUpdateDialog(context);
       final itemService = ItemService();
       final categoryService = CategoryService();
       final itemData = await itemService.fetchItemsWithBestDeals();

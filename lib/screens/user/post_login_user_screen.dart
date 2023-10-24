@@ -10,6 +10,7 @@ import 'package:e_commerce/screens/user/sections/user_screen_header.dart';
 import 'package:e_commerce/services/authorization_service.dart';
 import 'package:e_commerce/services/user_service.dart';
 import 'package:e_commerce/theme/model_theme.dart';
+import 'package:e_commerce/utils/update_manager.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
@@ -28,6 +29,8 @@ class _PostLoginUserScreenState extends State<PostLoginUserScreen> {
   Future<User> fetchUser() async {
     print("Fetching user data");
     try {
+      UpdateManager um = UpdateManager();
+      um.showUpdateDialog(context);
       final userService = UserService();
       final userData = await userService.fetchLoggedInUser();
       print("Fetched user data");
