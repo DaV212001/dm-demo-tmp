@@ -2,6 +2,8 @@ import 'package:e_commerce/models/cart.dart';
 import 'package:e_commerce/models/item.dart';
 import 'package:flutter/material.dart';
 
+import '../../models/to_be_displayed.dart';
+
 class CartCard extends StatefulWidget {
   final int itemIndex;
   final ValueChanged<int> refresh;
@@ -19,7 +21,7 @@ class CartCard extends StatefulWidget {
 class _CartCardState extends State<CartCard> {
   @override
   Widget build(BuildContext context) {
-    Item item = Cart.getItemAtIndex(widget.itemIndex);
+    ToBeDisplayed item = Cart.getItemToBeDisplayedAtIndex(widget.itemIndex);
     int cartIndex = widget.itemIndex;
     final ThemeData theme = Theme.of(context);
     return Card(
@@ -35,7 +37,7 @@ class _CartCardState extends State<CartCard> {
                     topLeft: Radius.circular(5),
                     bottomLeft: Radius.circular(5)),
                 child: Image.network(
-                  item.thumbnailUrl,
+                  item.thumbnail,
                   fit: BoxFit.fill,
                   height: 100,
                   width: 110,
@@ -121,7 +123,7 @@ class _CartCardState extends State<CartCard> {
               color: theme.colorScheme.error,
             ),
             onPressed: () {
-              Cart.removeItemAtIndex(cartIndex);
+              Cart.removeItemToBeDisplayedAtIndex(cartIndex);
               widget.refresh(0);
             },
           ),

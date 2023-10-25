@@ -9,6 +9,8 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
 
+import '../services/item_service.dart';
+
 class ItemCard extends StatefulWidget {
   final Item item;
 
@@ -22,16 +24,56 @@ class ItemCard extends StatefulWidget {
 }
 
 class _ItemCardState extends State<ItemCard> {
+
+  late Future<Item> item;
+  final itemService = ItemService();
+  late Item items;
+  bool _isLoading = true;
+  Future<Item> fetchData() async {
+    print("fetchData");
+    try {
+      final itemService = ItemService();
+      final itemData = await itemService.fetchItemById(widget.item.id);
+      items = itemData;
+      print("itemData = $itemData");
+      setState(() {
+        _isLoading = false;
+      });
+      return items;
+    } catch (error) {
+      print('Error: $error');
+      rethrow;
+    }
+  }
+
   @override
   void initState() {
     super.initState();
+    fetchData();
+  }
+  Future<Item> returnThisItemVariation() async {
+    try {
+      final itemData = await itemService.fetchItemById(widget.item.id);
+      items = itemData;
+      print("itemData = $itemData");
+      print("items = $items");
+      return items;
+    } catch (error) {
+      print('Error: $error');
+      rethrow;
+    }
+
   }
 
   @override
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
     return Ink(
-      child: InkWell(
+      child: _isLoading ?
+          Center(
+            child: Image.asset("assets/merkato_gif.gif"),
+          )
+          :InkWell(
         onTap: () {
           pushNewScreenWithRouteSettings(
             context,
@@ -66,7 +108,7 @@ class _ItemCardState extends State<ItemCard> {
             ],
           ),
         ),
-      ),
+      )
     );
   }
 
@@ -128,11 +170,35 @@ class _ItemCardState extends State<ItemCard> {
               width: double.infinity,
               height: ScreenUtils.isTablet(context) ? 40 : 30,
               child: ElevatedButton(
-                onPressed: () {
-                  Cart.addItem(widget.item);
-                  setState(() {
-                    Cart.updateItemCount();
-                  });
+                onPressed: () async {
+                  print("Add from item card");
+
+
+                  print("Widget item id ${widget.item.id}");
+                  print("Fetched item id ${items.id}");
+                  print("itemVariation ${items.itemVariations![0]}");
+                  print("itemVariation ${items.itemVariations![0].id}");
+                  print(widget.item);
+                  Cart.addOrderItemVariation(items.itemVariations![0].id);
+
+                  Cart.addToBeDisplayed(
+                    0,
+                      widget.item.id,
+                      items.itemVariations![0].id,
+                      items.itemVariations![0].price,
+                    widget.item.name,
+                    widget.item.thumbnailUrl,
+                    widget.item.description ?? ''
+                  );
+                  print("Cart = ${Cart.orderItemVariations}");
+                  // Cart.fetchDataInCartScreen();
+                  // print(widget.item.itemVariations?[0]);
+                  // Cart.addItemVariation(widget.item.itemVariations![0]);
+                  // print("Cart = ${Cart.itemVariations}");
+                  // Cart.addItem(widget.item);
+                  // setState(() {
+                  //   Cart.updateItemCount();
+                  // });
                 },
                 style: ElevatedButton.styleFrom(
                     backgroundColor: theme.buttonTheme.colorScheme?.primary),

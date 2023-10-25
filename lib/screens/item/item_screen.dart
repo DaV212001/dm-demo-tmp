@@ -4,6 +4,7 @@ import 'package:e_commerce/components/loading.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/models/cart.dart';
 import 'package:e_commerce/models/item.dart';
+import 'package:e_commerce/screens/checkout/cart_screen.dart';
 import 'package:e_commerce/screens/item/sections/extra_info.dart';
 import 'package:e_commerce/screens/item/sections/image_carousel.dart';
 import 'package:e_commerce/screens/item/sections/item_info.dart';
@@ -27,9 +28,11 @@ class _ItemScreenState extends State<ItemScreen> {
   late Future<Item> item;
 
   Future<Item> fetchData() async {
+    print("fetchData");
     try {
       final itemService = ItemService();
       final itemData = await itemService.fetchItemById(widget.item.id);
+      print("itemData = $itemData");
       return itemData;
     } catch (error) {
       print('Error: $error');
@@ -114,7 +117,23 @@ class _ItemScreenState extends State<ItemScreen> {
         errorText: "unavailable_message".tr(),
         showErrorText: selectedAvailableIndex == -1,
         onClick: () {
-          Cart.addItem(item);
+          print("Add from item screen");
+          Cart.addOrderItemVariation(item.itemVariations![selectedAvailableIndex].id);
+          Cart.addToBeDisplayed(
+            selectedAvailableIndex,
+            item.id,
+            item.itemVariations![selectedAvailableIndex].id,
+            item.itemVariations![selectedAvailableIndex].price,
+            item.name,
+            item.thumbnailUrl,
+            item.description ?? ''
+          );
+          print("Cart = ${Cart.orderItemVariations}");
+          // Cart.fetchDataInCartScreen();
+          // Cart.addItem(item);
+          // print(item.itemVariations![selectedAvailableIndex]);
+          // Cart.addItemVariation(item.itemVariations![selectedAvailableIndex]);
+          // print("Cart = ${Cart.itemVariations}");
         },
       ),
     );

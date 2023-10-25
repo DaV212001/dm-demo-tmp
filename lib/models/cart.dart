@@ -1,12 +1,165 @@
 import 'dart:convert';
 
+import 'package:e_commerce/models/to_be_displayed.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
+import 'package:http/http.dart' as http;
 import 'item.dart';
+import 'item_variation.dart';
+class OrderItemVariation{
+  int? itemVariation_id;
+  int quantity;
+  int? location_id;
+  int? location_name;
+
+  OrderItemVariation({
+   required this.itemVariation_id,
+    this.quantity = 0,
+    this.location_id,
+    this.location_name
+});
+
+}
 
 class Cart {
+
+
   static List<Item> items = [];
+  static List<OrderItemVariation> orderItemVariations = [];
+  static List<ToBeDisplayed> toBeDisplayed = [];
+  static List<ItemVariation> itemVariations = [];
+  static var toBeDisplayedCount = 0;
   static var num = 0;
+  static void updateToBeDisplayedItemCount() {
+    toBeDisplayedCount = 0;
+    for (ToBeDisplayed toDisplay in toBeDisplayed) {
+      toBeDisplayedCount += toDisplay.quantity;
+    }
+  }
+  static ToBeDisplayed getItemToBeDisplayedAtIndex(int index) {
+    return toBeDisplayed[index];
+  }
+  static List<Item> item = [];
+  static List<ToBeDisplayed> decodeToBeDisplayed(String jsonString) {
+    final toBeDisplayed = json.decode(jsonString) as List<dynamic>;
+    return toBeDisplayed.map((items) => ToBeDisplayed.fromJson(items)).toList();
+  }
+  static void removeItemToBeDisplayedAtIndex(int index) {
+    toBeDisplayed.remove(toBeDisplayed[index]);
+    // updateItemCount();
+    updateToBeDisplayedSharedPreference();
+  }
+  static updateToBeDisplayedSharedPreference() async{
+    final sharedPreferences = await SharedPreferences.getInstance();
+    final jsonString0 = encodeToBeDisplayedItems(toBeDisplayed);
+    await sharedPreferences.setString('toDisplayedItems', jsonString0);
+  }
+  static String encodeToBeDisplayedItems(List<ToBeDisplayed> cartItems) {
+    return json
+        .encode(Cart.toBeDisplayed.map((cartItem) => cartItem.toJson()).toList());
+  }
+  static double get getToBeDisplayedTotalPrice {
+    double total = 0.0;
+    for (ToBeDisplayed toDisplay in toBeDisplayed) {
+      total += toDisplay.price * toDisplay.quantity;
+    }
+    return total;
+  }  static void addToBeDisplayed(
+      int selectedItemVariation,
+      int item_id,
+      int itemVariation_id,
+      double price,
+      String name,
+      String thumbnail,
+      String description
+      ) async{
+
+    ToBeDisplayed toDisplay = ToBeDisplayed(
+      price: price,
+      name: name,
+      item_id: item_id,
+      itemVariation_id: itemVariation_id,
+      selectedItemVariation: selectedItemVariation,
+      thumbnail: thumbnail,
+      description: description
+    );
+    print("addToBeDisplayed");
+    print("toBeDisplay = $toDisplay");
+    final sharedPreferences = await SharedPreferences.getInstance();
+    final jsonString = sharedPreferences.getString('toDisplayedItems') ?? '[]';
+    toBeDisplayed = decodeToBeDisplayed(jsonString);
+    int index = toBeDisplayed.indexWhere((itemInCart) => itemInCart.itemVariation_id == toDisplay.itemVariation_id);
+    // If the item already exists in the cart, increment its quantity.
+    if (index >= 0) {
+      toBeDisplayed[index].quantity++;
+      print("itemVariation Cart quantity = ${Cart.toBeDisplayed}");
+    } else {
+      // Add the item to the cart with a quantity of 1.
+      toDisplay.quantity = 1;
+      toBeDisplayed.add(toDisplay);
+      print("itemVariation Cart new = ${Cart.toBeDisplayed}");
+    }
+    updateToBeDisplayedSharedPreference();
+    // updateSharedPreference();
+  }
+
+
+  static void addOrderItemVariation(int itemVariation_id) async{
+    OrderItemVariation newOrderItemVariation =
+    OrderItemVariation(itemVariation_id: itemVariation_id);
+    print("addOrderItemVariation");
+    print("itemVariation_id = $itemVariation_id");
+    // final sharedPreferences = await SharedPreferences.getInstance();
+    // final jsonString = sharedPreferences.getString('cartItems') ?? '[]';
+    // items = decodeCartItems(jsonString);
+    int index =
+    orderItemVariations.indexWhere((orderItemVariation) =>
+    orderItemVariation.itemVariation_id == newOrderItemVariation.itemVariation_id);
+    // If the item already exists in the cart, increment its quantity.
+    if (index >= 0) {
+      orderItemVariations[index].quantity++;
+      print("orderItemVariations Cart quantity increase = ${Cart.orderItemVariations}");
+      for(int i=0;i<Cart.orderItemVariations.length;i++){
+        print("Cart.orderItemVariations ${Cart.orderItemVariations[i]}");
+        print("Cart.orderItemVariations ${Cart.orderItemVariations[i].itemVariation_id}");
+        print("Cart.orderItemVariations ${Cart.orderItemVariations[i].quantity}");
+        print("======================================================================");
+      }
+    } else {
+      // Add the item to the cart with a quantity of 1.
+      newOrderItemVariation.quantity = 1;
+      orderItemVariations.add(newOrderItemVariation);
+      print("orderItemVariations Cart new = ${Cart.orderItemVariations}");
+      for(int i=0;i<Cart.orderItemVariations.length;i++){
+        print("Cart.orderItemVariations ${Cart.orderItemVariations[i]}");
+        print("Cart.orderItemVariations ${Cart.orderItemVariations[i].itemVariation_id}");
+        print("Cart.orderItemVariations ${Cart.orderItemVariations[i].quantity}");
+        print("======================================================================");
+      }
+    }
+    // updateSharedPreference();
+  }
+
+
+
+  static void addItemVariation(ItemVariation itemVariation) async{
+    print("addItemVariation");
+    print("itemVariation = $itemVariation");
+    // final sharedPreferences = await SharedPreferences.getInstance();
+    // final jsonString = sharedPreferences.getString('cartItems') ?? '[]';
+    // items = decodeCartItems(jsonString);
+    int index = itemVariations.indexWhere((itemInCart) => itemInCart.id == itemVariation.id);
+    // If the item already exists in the cart, increment its quantity.
+    if (index >= 0) {
+      itemVariations[index].quantity++;
+      print("itemVariation Cart quantity = ${Cart.itemVariations}");
+    } else {
+      // Add the item to the cart with a quantity of 1.
+      itemVariation.quantity = 1;
+      itemVariations.add(itemVariation);
+      print("itemVariation Cart new = ${Cart.itemVariations}");
+    }
+    // updateSharedPreference();
+  }
 
   static void updateItemCount() {
     num = 0;
@@ -91,3 +244,30 @@ class Cart {
 
 }
 
+// static fetchDataInCartScreen() async {
+//   item.clear();
+//   print("Fetch");
+//   for(int i=0;i<Cart.orderItemVariations.length;i++){
+//     // print("Item Id = ${Cart.orderItemVariations[i].item_id}");
+//     // print("Item Variation Id = ${Cart.orderItemVariations[i].itemVariation_id}");
+//     // print("Fetch $i");
+//     try {
+//       final response = await http.get(Uri.parse(
+//           'https://api.digitalmerkato.co/api/product/${Cart.orderItemVariations[i].item_id}?populate=true'));
+//       if (response.statusCode == 200) {
+//         dynamic jsonData = json.decode(response.body);
+//         final Item itemData = Item.fullFromJson(jsonData);
+//         // print("itemData $itemData");
+//         item.add(itemData);
+//         // print("item $item");
+//       } else {
+//         throw Exception(response.statusCode.toString());
+//       }
+//     } catch (error) {
+//       rethrow;
+//     }
+//   }
+//
+//   // item.clear();
+//   // fetchData();
+// }
