@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 
 import '../../models/item_cart.dart';
+import '../../services/order_service.dart';
 
 class CartScreen extends StatefulWidget {
 
@@ -31,24 +32,25 @@ class _CartScreenState extends State<CartScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: ListView.builder(
-        itemCount: Cart.toBeDisplayed.length,
-        itemBuilder: (context, index) {
-       if(Cart.toBeDisplayed!=[]){
-         return Padding(
-           padding: const EdgeInsets.all(20.0),
-           child: Row(
-             children: [
-               Text(Cart.toBeDisplayed[index].name),
-               SizedBox(width: 10,),
-               Text(Cart.toBeDisplayed[index].price.toString()),
-               SizedBox(width: 10,),
-               Text(Cart.toBeDisplayed[index].quantity.toString())
-             ],
-           ),
-         );
-       }
-        },),
+      body:Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(30.0),
+            child: MaterialButton(
+                onPressed: () async{
+                  print("Send order");
+                  OrderService service = OrderService();
+                  print("Cart.orderItemVariations = ${Cart.orderItemVariations}");
+                  print("Sending Cart.orderItemVariations");
+                  var response = await service.sendOrder(
+                      Cart.orderItemVariations
+                  );
+                  print("statusCode = ${response.statusCode}");
+                },child: Text("Send")),
+          )
+        ],
+      )
+      ,
     );
   }
 

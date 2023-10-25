@@ -160,5 +160,7 @@
   "your_purchase_failed": "Your Purchase Failed",
   "failed": "Failed",
   "add_review_successful" : "Added review successfully",
-  "add_review_failed" : "Added review failed"
+  "add_review_failed" : "Added review failed",
+  "faq": "FAQ",
+  "terms_and_conditions": "Terms and conditions"
 }

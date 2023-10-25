@@ -4,6 +4,8 @@ import 'package:e_commerce/models/cart.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
+import '../../services/order_service.dart';
+
 class StepperTwo extends StatefulWidget {
   final Address? addressSelected;
   StepperTwo({super.key, this.addressSelected});
@@ -77,7 +79,17 @@ class _StepperTwoState extends State<StepperTwo> {
             Text('etb'.tr(args: [Cart.getTotalPrice.toString()]),
                 style: styleOtherBolder),
           ],
-        )
+        ),
+        MaterialButton(
+    onPressed: () async{
+      print("Send order");
+      OrderService service = OrderService();
+      print(Cart.orderItemVariations);
+      var response = await service.sendOrder(
+        Cart.orderItemVariations
+      );
+      print(response.statusCode);
+    },child: Text("Send"))
       ],
     );
   }

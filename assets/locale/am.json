@@ -160,5 +160,7 @@
   "your_purchase_failed": "ግዢዎ አልተሳካም!",
   "failed": "አልተሳካም።",
   "add_review_successful": "ግምገማ በተሳካ ሁኔታ ታክሏል።",
-  "add_review_failed": "የታከለ ግምገማ አልተሳካም።"
+  "add_review_failed": "የታከለ ግምገማ አልተሳካም።",
+  "faq": "ተደጋግሞ የሚነሱ ጥያቄዎች",
+  "terms_and_conditions": "አተገባበሩ መመሪያው"
 }

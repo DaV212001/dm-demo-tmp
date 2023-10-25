@@ -6,17 +6,25 @@ import 'package:http/http.dart' as http;
 import 'item.dart';
 import 'item_variation.dart';
 class OrderItemVariation{
-  int? itemVariation_id;
+  int? item_variation_id;
   int quantity;
   int? location_id;
-  int? location_name;
+  String? location;
 
   OrderItemVariation({
-   required this.itemVariation_id,
+   required this.item_variation_id,
     this.quantity = 0,
-    this.location_id,
-    this.location_name
+    this.location_id = 1,
+    this.location = "Harar"
 });
+  Map<String, dynamic> toJson() {
+    return {
+      'item_variation_id': item_variation_id,
+      'quantity': quantity,
+      'location_id': location_id,
+      'location': location
+    };
+  }
 
 }
 
@@ -25,6 +33,7 @@ class Cart {
 
   static List<Item> items = [];
   static List<OrderItemVariation> orderItemVariations = [];
+  static List<dynamic> sendOrder = [];
   static List<ToBeDisplayed> toBeDisplayed = [];
   static List<ItemVariation> itemVariations = [];
   static var toBeDisplayedCount = 0;
@@ -102,10 +111,10 @@ class Cart {
     // updateSharedPreference();
   }
 
-
   static void addOrderItemVariation(int itemVariation_id) async{
     OrderItemVariation newOrderItemVariation =
-    OrderItemVariation(itemVariation_id: itemVariation_id);
+    OrderItemVariation(item_variation_id: itemVariation_id);
+
     print("addOrderItemVariation");
     print("itemVariation_id = $itemVariation_id");
     // final sharedPreferences = await SharedPreferences.getInstance();
@@ -113,14 +122,15 @@ class Cart {
     // items = decodeCartItems(jsonString);
     int index =
     orderItemVariations.indexWhere((orderItemVariation) =>
-    orderItemVariation.itemVariation_id == newOrderItemVariation.itemVariation_id);
+    orderItemVariation.item_variation_id == newOrderItemVariation.item_variation_id);
+
     // If the item already exists in the cart, increment its quantity.
     if (index >= 0) {
       orderItemVariations[index].quantity++;
       print("orderItemVariations Cart quantity increase = ${Cart.orderItemVariations}");
       for(int i=0;i<Cart.orderItemVariations.length;i++){
         print("Cart.orderItemVariations ${Cart.orderItemVariations[i]}");
-        print("Cart.orderItemVariations ${Cart.orderItemVariations[i].itemVariation_id}");
+        print("Cart.orderItemVariations ${Cart.orderItemVariations[i].item_variation_id}");
         print("Cart.orderItemVariations ${Cart.orderItemVariations[i].quantity}");
         print("======================================================================");
       }
@@ -131,7 +141,7 @@ class Cart {
       print("orderItemVariations Cart new = ${Cart.orderItemVariations}");
       for(int i=0;i<Cart.orderItemVariations.length;i++){
         print("Cart.orderItemVariations ${Cart.orderItemVariations[i]}");
-        print("Cart.orderItemVariations ${Cart.orderItemVariations[i].itemVariation_id}");
+        print("Cart.orderItemVariations ${Cart.orderItemVariations[i].item_variation_id}");
         print("Cart.orderItemVariations ${Cart.orderItemVariations[i].quantity}");
         print("======================================================================");
       }
