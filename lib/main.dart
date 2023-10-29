@@ -59,7 +59,7 @@ class _DigitalMerkatoState extends State<DigitalMerkato> {
           builder: (context, ModelTheme themeNotifier, child) {
         // themeNotifier.isDark = true; // using to check dark theme
         return ScreenUtilInit(
-          designSize: const Size(412,883),
+          designSize: const Size(412,883), //Never change this value
           child: MaterialApp(
               localizationsDelegates: [
                 GlobalMaterialLocalizations.delegate,

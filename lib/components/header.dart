@@ -21,7 +21,7 @@ class Header extends StatelessWidget {
     ThemeData theme = Theme.of(context);
     return Container(
       margin: EdgeInsets.only(top: isTablet ? 5.h : 10.h, bottom: 3.h),
-      padding: EdgeInsets.symmetric(horizontal: isTablet ? 20.h : 10.h),
+      padding: EdgeInsets.symmetric(horizontal: isTablet ? 20.w : 10.w),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -40,7 +40,7 @@ class Header extends StatelessWidget {
                 onPressed: smLink,
                 child: Text(showMoreText ?? "",
                     style: TextStyle(
-                        fontSize: isTablet ? 14.sp : 16.sp,
+                        fontSize: isTablet ? 12.sp : 14.sp,
                         fontWeight: FontWeight.w500,
                         color: theme.colorScheme.primary)),
               )),

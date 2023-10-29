@@ -4,6 +4,7 @@ import 'package:e_commerce/generated/assets.dart';
 import 'package:e_commerce/models/review.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:intl/intl.dart';
 
@@ -15,21 +16,22 @@ class ReviewCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     ThemeData theme = Theme.of(context);
+    final bool isTablet = ScreenUtils.isTablet(context);
     return Container(
-      margin: const EdgeInsets.only(bottom: 10),
+      margin: EdgeInsets.only(bottom: 10.h),
       padding: EdgeInsets.symmetric(
-          vertical: 5, horizontal: ScreenUtils.isTablet(context) ? 20 : 10),
+          vertical: 5.h, horizontal: 10.w),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             review.title,
             style: TextStyle(
-                fontSize: ScreenUtils.isTablet(context) ? 20 : 17,
+                fontSize: isTablet ? 15.sp : 17.sp,
                 fontWeight: FontWeight.w500),
           ),
-          const SizedBox(
-            height: 7,
+          SizedBox(
+            height: 7.h,
           ),
           Row(
             crossAxisAlignment: CrossAxisAlignment.center,
@@ -37,7 +39,7 @@ class ReviewCard extends StatelessWidget {
             children: [
               CircleAvatar(
                 backgroundColor: theme.cardColor,
-                radius: ScreenUtils.isTablet(context) ? 25 : 18,
+                radius: isTablet ? 16.sp : 18.sp,
                 child: ClipOval(
                   child: review.user.profilePicture != null
                       ? CachedImage(
@@ -49,41 +51,41 @@ class ReviewCard extends StatelessWidget {
                         ),
                 ),
               ),
-              const SizedBox(
-                width: 5,
+              SizedBox(
+                width: 5.w,
               ),
               Text(
                 "${review.user.firstName} ${review.user.lastName}",
                 style: TextStyle(
                     color: theme.colorScheme.secondaryContainer,
-                    fontSize: ScreenUtils.isTablet(context) ? 18 : 15),
+                    fontSize: isTablet ? 13.sp : 15.sp),
               ),
-              const SizedBox(
-                width: 10,
+              SizedBox(
+                width: 10.w,
               ),
               Text(
                 review.rating.toString(),
                 style: TextStyle(
-                    fontSize: ScreenUtils.isTablet(context) ? 18 : 15),
+                    fontSize: isTablet ? 13.sp : 15.sp),
               ),
               StarRating(rating: review.rating.toDouble()),
             ],
           ),
-          const SizedBox(
-            height: 7,
+          SizedBox(
+            height: 7.h,
           ),
           Text(
             DateFormat('yyyy-MM-dd HH:mm').format(review.time),
             style: TextStyle(
                 color: theme.colorScheme.secondaryContainer,
-                fontSize: ScreenUtils.isTablet(context) ? 16 : 13),
+                fontSize: isTablet ? 11.sp : 13.sp),
           ),
-          const SizedBox(
-            height: 7,
+          SizedBox(
+            height: 7.h,
           ),
           Text(
             review.body,
-            style: TextStyle(fontSize: ScreenUtils.isTablet(context) ? 18 : 15),
+            style: TextStyle(fontSize: isTablet ? 13.sp : 15.sp),
           )
         ],
       ),
