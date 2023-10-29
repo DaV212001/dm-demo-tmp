@@ -7,6 +7,7 @@ import 'package:e_commerce/theme/app_theme.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
 
 class ItemCard extends StatefulWidget {
@@ -29,6 +30,7 @@ class _ItemCardState extends State<ItemCard> {
 
   @override
   Widget build(BuildContext context) {
+    final bool isTablet = ScreenUtils.isTablet(context);
     final ThemeData theme = Theme.of(context);
     return Ink(
       child: InkWell(
@@ -42,7 +44,7 @@ class _ItemCardState extends State<ItemCard> {
           );
         },
         child: Container(
-          margin: EdgeInsets.symmetric(vertical: 5, horizontal: 5),
+          margin: EdgeInsets.symmetric(vertical: 5.h, horizontal: 5.w),
           decoration: BoxDecoration(
             color: theme.cardColor,
             borderRadius: AppTheme.allBorderRadius,
@@ -54,7 +56,7 @@ class _ItemCardState extends State<ItemCard> {
             children: [
               Container(
                   width: double.infinity,
-                  height: ScreenUtils.isTablet(context) ? 120 : 110,
+                  height: isTablet ? 105.h : 110.h,
                   child: ClipRRect(
                     borderRadius: AppTheme.topBorderRadius,
                     child: CachedImage(
@@ -71,10 +73,11 @@ class _ItemCardState extends State<ItemCard> {
   }
 
   Widget buildDetails(BuildContext context, ThemeData theme) {
+    final bool isTablet = ScreenUtils.isTablet(context);
     bool discounted = widget.item.discountPrice < widget.item.price;
     return Expanded(
       child: Container(
-        padding: const EdgeInsets.only(bottom: 5, left: 5, right: 5),
+        padding: EdgeInsets.only(bottom: 5.h, left: 5.w, right: 5.w),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -83,7 +86,7 @@ class _ItemCardState extends State<ItemCard> {
               "Min Order " + widget.item.minimumOrder.toString(),
               textAlign: TextAlign.start,
               style: TextStyle(
-                  fontSize: 12,
+                  fontSize: isTablet ? 8.sp : 12.sp,
                   fontWeight: FontWeight.w400,
                   color: theme.colorScheme.secondaryContainer),
             ),
@@ -91,7 +94,7 @@ class _ItemCardState extends State<ItemCard> {
               widget.item.name,
               textAlign: TextAlign.start,
               style: TextStyle(
-                  fontSize: 14,
+                  fontSize: isTablet ? 10.sp : 14.sp,
                   fontWeight: FontWeight.w500,
                   color: theme.colorScheme.tertiary),
             ),
@@ -101,20 +104,20 @@ class _ItemCardState extends State<ItemCard> {
                 if (discounted)
                   Text(
                     "etb".tr(
-                        args: [widget.item.discountPrice.toStringAsFixed(2)]),
+                        args: [widget.item.discountPrice.toString()]),
                     style: TextStyle(
-                        fontSize: 13,
+                        fontSize: isTablet ? 9.sp :13.sp,
                         fontWeight: FontWeight.w400,
                         color: theme.buttonTheme.colorScheme?.primary),
                   ),
                 if (discounted)
                   SizedBox(
-                    width: 10,
+                    width: 10.w,
                   ),
                 Text(
-                  "etb".tr(args: [widget.item.price.toStringAsFixed(2)]),
+                  "etb".tr(args: [widget.item.price.toString()]),
                   style: TextStyle(
-                      fontSize: 13,
+                      fontSize: isTablet ? 9.sp : 13.sp,
                       fontWeight: FontWeight.w400,
                       decoration:
                           discounted ? TextDecoration.lineThrough : null,
@@ -126,7 +129,7 @@ class _ItemCardState extends State<ItemCard> {
             ),
             SizedBox(
               width: double.infinity,
-              height: ScreenUtils.isTablet(context) ? 40 : 30,
+              height: isTablet ? 26.h : 30.h,
               child: ElevatedButton(
                 onPressed: () {
                   Cart.addItem(widget.item);
@@ -136,12 +139,14 @@ class _ItemCardState extends State<ItemCard> {
                 },
                 style: ElevatedButton.styleFrom(
                     backgroundColor: theme.buttonTheme.colorScheme?.primary),
-                child: Text(
-                  'add_to_cart'.tr(),
-                  style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w500,
-                      color: theme.buttonTheme.colorScheme?.secondary),
+                child: FittedBox(
+                  child: Text(
+                    'add_to_cart'.tr(),
+                    style: TextStyle(
+                        fontSize: isTablet ? 12.sp : 16.sp,
+                        fontWeight: FontWeight.w500,
+                        color: theme.buttonTheme.colorScheme?.secondary),
+                  ),
                 ),
               ),
             ),

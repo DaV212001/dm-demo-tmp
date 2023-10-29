@@ -1,5 +1,6 @@
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class StarRating extends StatelessWidget {
   final double rating;
@@ -8,18 +9,19 @@ class StarRating extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final bool isTablet = ScreenUtils.isTablet(context);
     final ThemeData theme = Theme.of(context);
     final roundedRating = rating.round();
     return Row(
       children: List.generate(5, (index) {
         return Container(
-          margin: const EdgeInsets.only(right: 2),
+          margin: EdgeInsets.only(right: 2.w),
           child: Icon(
             Icons.star,
             color: index < roundedRating
                 ? theme.canvasColor
                 : theme.unselectedWidgetColor,
-            size: ScreenUtils.isTablet(context) ? 20 : 15.0,
+            size: isTablet ? 11.sp : 15.sp,
           ),
         );
       }),

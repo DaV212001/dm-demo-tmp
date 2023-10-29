@@ -1,8 +1,9 @@
 import 'package:carousel_slider/carousel_slider.dart';
+import 'package:e_commerce/components/home/add_carousel_component.dart';
 import 'package:e_commerce/models/ads.dart';
 import 'package:e_commerce/screens/checkout/cart_screen.dart';
-import 'package:e_commerce/components/home/add_carousel_component.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class AdsCarousel extends StatefulWidget {
   const AdsCarousel({super.key});
@@ -13,6 +14,7 @@ class AdsCarousel extends StatefulWidget {
 
 class _AdsCarouselState extends State<AdsCarousel> {
   bool? fetched;
+
   @override
   void initState() {
     //fetchImages();;
@@ -57,9 +59,28 @@ class _AdsCarouselState extends State<AdsCarousel> {
                 Container(
                     decoration: const BoxDecoration(
                         image: DecorationImage(
-                            image: AssetImage("assets/images/MERKATO_WEB_09.jpg"),
+                            image:
+                                AssetImage("assets/images/MERKATO_WEB_09.jpg"),
                             fit: BoxFit.fill)),
-                    child:AdCarouselComponent(
+                    child: AdCarouselComponent(
+                        label: '',
+                        description: '',
+                        icon: IconButton(
+                          onPressed: () {
+                            Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) => const CartScreen()));
+                          },
+                          icon: const Icon(Icons.shopping_cart),
+                          color: theme.colorScheme.primary,
+                        ))),
+                Container(
+                  decoration: const BoxDecoration(
+                      image: DecorationImage(
+                          image: AssetImage("assets/images/MERKATO_WEB_10.jpg"),
+                          fit: BoxFit.fill)),
+                  child: AdCarouselComponent(
                       label: '',
                       description: '',
                       icon: IconButton(
@@ -67,57 +88,31 @@ class _AdsCarouselState extends State<AdsCarousel> {
                           Navigator.push(
                               context,
                               MaterialPageRoute(
-                                  builder: (context) =>
-                                      const CartScreen()));
+                                  builder: (context) => CartScreen()));
                         },
                         icon: const Icon(Icons.shopping_cart),
                         color: theme.colorScheme.primary,
-                      )
-                    )
-                ),
-                Container(
-                  decoration: const BoxDecoration(
-                      image: DecorationImage(
-                          image: AssetImage("assets/images/MERKATO_WEB_10.jpg"),
-                          fit: BoxFit.fill)),
-                  child: AdCarouselComponent(
-                    label: '',
-                    description: '',
-                    icon: IconButton(
-                      onPressed: () {
-                        Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                                builder: (context) =>
-                                    CartScreen()));
-                      },
-                      icon: const Icon(Icons.shopping_cart),
-                      color: theme.colorScheme.primary,
-                    )
-                  ),
-
+                      )),
                 ),
                 Container(
                     decoration: const BoxDecoration(
                         image: DecorationImage(
                             image:
-                            AssetImage("assets/images/MERKATO_WEB_11.jpg"),
+                                AssetImage("assets/images/MERKATO_WEB_11.jpg"),
                             fit: BoxFit.fill)),
-                    child:  AdCarouselComponent(
+                    child: AdCarouselComponent(
                         label: '',
                         description: '',
-                      icon: IconButton(
-                        onPressed: () {
-                          Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                  builder: (context) =>
-                                      CartScreen()));
-                        },
-                        icon: const Icon(Icons.shopping_cart),
-                        color: theme.colorScheme.primary,
-                      )
-                    ))
+                        icon: IconButton(
+                          onPressed: () {
+                            Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                    builder: (context) => CartScreen()));
+                          },
+                          icon: const Icon(Icons.shopping_cart),
+                          color: theme.colorScheme.primary,
+                        )))
               ],
               carouselController: carouselController,
               options: CarouselOptions(
@@ -134,10 +129,10 @@ class _AdsCarouselState extends State<AdsCarousel> {
             ),
           ),
           Positioned(
-              bottom: 10,
+              bottom: 10.h,
               right: 0,
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 17),
+                padding: EdgeInsets.symmetric(horizontal: 17.w),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.end,
@@ -149,13 +144,13 @@ class _AdsCarouselState extends State<AdsCarousel> {
                           onTap: () =>
                               carouselController.animateToPage(entry.key),
                           child: Container(
-                            width: currentIndex == entry.key ? 17 : 7,
-                            height: 7.0,
-                            margin: const EdgeInsets.symmetric(
-                              horizontal: 3.0,
+                            width: currentIndex == entry.key ? 17.w : 7.w,
+                            height: 7.h,
+                            margin: EdgeInsets.symmetric(
+                              horizontal: 3.0.w,
                             ),
                             decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(10),
+                                borderRadius: BorderRadius.circular(10.r),
                                 color: currentIndex == entry.key
                                     ? theme.colorScheme.inversePrimary
                                     : theme.cardColor),

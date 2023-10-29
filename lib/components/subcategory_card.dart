@@ -6,6 +6,7 @@ import 'package:e_commerce/screens/category/subcategory_screen.dart';
 import 'package:e_commerce/theme/app_theme.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
 
 class SubcategoryCard extends StatelessWidget {
@@ -31,6 +32,7 @@ class SubcategoryCard extends StatelessWidget {
       image = subSubcategory!.image;
     }
     final ThemeData theme = Theme.of(context);
+    final bool isTablet = ScreenUtils.isTablet(context);
     return GestureDetector(
       onTap: () {
         pushNewScreen(
@@ -43,8 +45,8 @@ class SubcategoryCard extends StatelessWidget {
         );
       },
       child: Container(
-        margin: EdgeInsets.all(3),
-        padding: EdgeInsets.only(left: 5, right: 5, bottom: 5),
+        margin: EdgeInsets.all(3.w),
+        padding: EdgeInsets.only(left: 5.w, right: 5.w, bottom: 5.h),
         decoration: BoxDecoration(
           borderRadius: AppTheme.allBorderRadius,
           color: theme.cardColor,
@@ -55,7 +57,7 @@ class SubcategoryCard extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
             SizedBox(
-                height: ScreenUtils.isTablet(context) ? 120 : 100,
+                height: isTablet ? 100.h : 100.h,
                 width: double.infinity,
                 child: CachedImage(
                   url: image,
@@ -65,7 +67,7 @@ class SubcategoryCard extends StatelessWidget {
               title,
               textAlign: TextAlign.center,
               style: TextStyle(
-                  fontSize: 14,
+                  fontSize: isTablet ? 11.sp : 14.sp,
                   fontWeight: FontWeight.w500,
                   color: theme.colorScheme.tertiary
               ),

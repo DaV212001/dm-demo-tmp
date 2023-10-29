@@ -9,7 +9,9 @@ import 'package:e_commerce/screens/checkout/cart_screen.dart';
 import 'package:e_commerce/screens/notification/notification_screen.dart';
 import 'package:e_commerce/screens/search/search_screen.dart';
 import 'package:e_commerce/services/notification_service.dart';
+import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
 
 class MainAppBar extends StatefulWidget implements PreferredSizeWidget {
@@ -94,14 +96,40 @@ class _MainAppBarState extends State<MainAppBar> {
       elevation: 0,
       title: buildTitle(theme),
       leading: buildLeading(context, theme),
-      actions: buildActionsList(theme),
+      actions: buildActionsList(context),
       automaticallyImplyLeading: widget.specialAction == null,
     );
   }
 
   Widget? buildLeading(BuildContext context, ThemeData theme) {
+    final bool isTablet = ScreenUtils.isTablet(context);
+    if(isTablet && widget.hasBackButton) {
+      return IconButton(
+        icon:  Padding(
+          padding: EdgeInsets.symmetric(horizontal: 5),
+          child: SvgIcon(
+            image: Assets.iconsArrow,
+            color: theme.colorScheme.primary,
+            size: 30.sp,
+          ),
+        ),
+        onPressed: () {
+          if (widget.specialBackButton == null) {
+            Navigator.of(context).pop();
+          } else {
+            widget.specialBackButton!();
+          }
+        },
+        color: theme.primaryColor,
+      );
+    }
     if (widget.hasBackButton) {
       return BackButton(
+        style: ButtonStyle(
+            iconSize:MaterialStateProperty.resolveWith<double?>((Set<MaterialState> states) {
+              return isTablet? 40.sp : 10.sp;
+            })
+        ),
         onPressed: () {
           if (widget.specialBackButton == null) {
             Navigator.of(context).pop();
@@ -116,10 +144,11 @@ class _MainAppBarState extends State<MainAppBar> {
   }
 
   Widget? buildTitle(ThemeData theme) {
+    final bool isTablet = ScreenUtils.isTablet(context);
     if (widget.title != "") {
       return Text(widget.title,
           style: TextStyle(
-              fontSize: 20,
+              fontSize: isTablet ? 15.sp : 20.sp,
               fontWeight: FontWeight.bold,
               color: theme.primaryColor));
     } else if (widget.hasSearchField && widget.onSearchQueryChange == null) {
@@ -147,16 +176,19 @@ class _MainAppBarState extends State<MainAppBar> {
     return null;
   }
 
-  List<Widget>? buildActionsList(ThemeData theme) {
+  List<Widget>? buildActionsList(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
+    final bool isTablet = ScreenUtils.isTablet(context);
     if (widget.specialAction == null && widget.hasMainIcons) {
       return [
         AppBarIcon(
           icon: SvgIcon(
             image: Assets.iconsNotification,
             color: theme.colorScheme.tertiary,
-            size: 35,
+            size: isTablet ? 40.sp : 35.sp,
           ),
           number: notificationNum,
+          showNum: false,
           onPress: () {
             pushNewScreen(
               context,
@@ -172,7 +204,7 @@ class _MainAppBarState extends State<MainAppBar> {
             icon: SvgIcon(
               image: Assets.iconsCart,
               color: theme.colorScheme.tertiary,
-              size: 35,
+              size: 35.sp,
             ),
             number: cartNum,
             onPress: () {
@@ -185,7 +217,7 @@ class _MainAppBarState extends State<MainAppBar> {
             },
           ),
         ),
-        const SizedBox(width: 10),
+        SizedBox(width: 10.w),
       ];
     } else {
       return widget.specialAction;
