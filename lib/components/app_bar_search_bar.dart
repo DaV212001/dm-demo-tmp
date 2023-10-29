@@ -29,12 +29,14 @@ class _AppBarSearchBarState extends State<AppBarSearchBar> {
       enabled: widget.enabled,
       keyboardType: TextInputType.text,
       textAlignVertical: TextAlignVertical.center,
+      style: TextStyle(
+          color: theme.colorScheme.secondaryContainer,
+          fontSize: isTablet ? 9.sp : 18.sp),
       decoration: InputDecoration(
         hintText: "search".tr(),
         hintStyle: TextStyle(
             color: theme.colorScheme.secondaryContainer,
-            fontSize: isTablet? 9.sp : 18.sp
-        ),
+            fontSize: isTablet ? 9.sp : 18.sp),
         border: OutlineInputBorder(
           borderRadius:
               BorderRadius.all(Radius.circular(isTablet ? 5.r : 10.r)),
@@ -43,26 +45,29 @@ class _AppBarSearchBarState extends State<AppBarSearchBar> {
             width: 1.5.w,
           ),
         ),
-        prefixIcon:
-            Icon(Icons.search, color: theme.colorScheme.secondaryContainer,
-            size: isTablet? 12.sp : 25.sp,
-            ),
+        prefixIcon: Icon(
+          Icons.search,
+          color: theme.colorScheme.secondaryContainer,
+          size: isTablet ? 12.sp : 25.sp,
+        ),
         enabledBorder: OutlineInputBorder(
           borderSide: BorderSide(
             color: theme.colorScheme.secondaryContainer,
             width: 1.5.w,
           ),
-          borderRadius: BorderRadius.all(Radius.circular(isTablet ? 5.r : 10.r)),
+          borderRadius:
+              BorderRadius.all(Radius.circular(isTablet ? 5.r : 10.r)),
         ),
         focusedBorder: OutlineInputBorder(
           borderSide: BorderSide(
             color: theme.colorScheme.primary,
-            width: 1.5,
+            width: 1.5.w,
           ),
-          borderRadius: BorderRadius.all(Radius.circular(isTablet ? 5.r : 10.r)),
+          borderRadius:
+              BorderRadius.all(Radius.circular(isTablet ? 5.r : 10.r)),
         ),
         alignLabelWithHint: true,
-        contentPadding: EdgeInsets.symmetric(vertical: isTablet ? 2.h : 10.h),
+        contentPadding: EdgeInsets.symmetric(vertical: isTablet ? 0.1 : 0.1),
       ),
     );
   }

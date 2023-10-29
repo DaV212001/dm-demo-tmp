@@ -204,9 +204,9 @@ class _MainAppBarState extends State<MainAppBar> {
             icon: SvgIcon(
               image: Assets.iconsCart,
               color: theme.colorScheme.tertiary,
-              size: 35.sp,
+              size: isTablet ? 40.sp : 35.sp,
             ),
-            number: cartNum,
+            number: 1,
             onPress: () {
               pushNewScreen(
                 context,

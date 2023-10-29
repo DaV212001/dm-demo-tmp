@@ -19,7 +19,6 @@ class AppBarIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool isTablet = ScreenUtils.isTablet(context);
-    final ThemeData theme = Theme.of(context);
     return Stack(
       children: [
         Padding(
@@ -28,31 +27,39 @@ class AppBarIcon extends StatelessWidget {
         Visibility(
           visible: number != 0,
           child: Positioned(
-            top: isTablet ? 5 : 10,
-            right: isTablet ? 5 : 8,
-            child: Container(
-              padding: EdgeInsets.all(isTablet ? 8 : 5.r),
-              decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: theme.buttonTheme.colorScheme?.primary),
-              child: Visibility(
-                visible: showNum,
-                replacement: SizedBox(
-                  height: isTablet ? 0.5.h : 5.h,
-                  width: isTablet ? 0.5.w : 5.h,
-                ),
-                child: Text(
-                  number.toString(),
-                  style: TextStyle(
-                      color: theme.buttonTheme.colorScheme?.secondary,
-                      fontWeight: FontWeight.bold,
-                      fontSize: 13.sp),
-                ),
-              ),
-            ),
-          ),
+              top: isTablet ? 4 : 10,
+              right: isTablet ? 2 : 8,
+              child: primaryContainer(context, primaryContent(context))),
         ),
       ],
     );
+  }
+
+  Widget primaryContainer(BuildContext context, Widget? child) {
+    final ThemeData theme = Theme.of(context);
+    final bool isTablet = ScreenUtils.isTablet(context);
+    return Container(
+        decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: theme.buttonTheme.colorScheme?.primary),
+        child: SizedBox(
+          height: isTablet ? 10.h : 15.h,
+          width: isTablet ? 10.w : 15.h,
+          child: child,
+        ));
+  }
+
+  Widget? primaryContent(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
+    final bool isTablet = ScreenUtils.isTablet(context);
+    if (showNum) {
+      return FittedBox(
+          child: Text(number.toString(),
+              style: TextStyle(
+                  color: theme.buttonTheme.colorScheme?.secondary,
+                  fontWeight: FontWeight.bold,
+                  fontSize: isTablet ? 8.sp : 13.sp)));
+    }
+    return null;
   }
 }
