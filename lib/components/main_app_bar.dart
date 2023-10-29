@@ -148,7 +148,7 @@ class _MainAppBarState extends State<MainAppBar> {
     if (widget.title != "") {
       return Text(widget.title,
           style: TextStyle(
-              fontSize: isTablet ? 15.sp : 20.sp,
+              fontSize: isTablet ? 13.sp : 20.sp,
               fontWeight: FontWeight.bold,
               color: theme.primaryColor));
     } else if (widget.hasSearchField && widget.onSearchQueryChange == null) {

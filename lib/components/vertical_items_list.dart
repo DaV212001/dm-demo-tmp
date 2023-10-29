@@ -4,6 +4,7 @@ import 'package:e_commerce/components/loading.dart';
 import 'package:e_commerce/models/item.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 
 class VerticalItemsList extends StatelessWidget {
@@ -12,8 +13,9 @@ class VerticalItemsList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final double desiredItemWidth = ScreenUtils.isTablet(context) ? 250 : 150;
-    final double desiredItemHeight = ScreenUtils.isTablet(context) ? 300 : 180;
+    final bool isTablet = ScreenUtils.isTablet(context);
+    final double desiredItemWidth = isTablet ? 130.w : 150.w;
+    final double desiredItemHeight = isTablet ? 230.h : 190.h;
     final double screenWidth = ScreenUtils.width(context);
 
     final int crossAxisCount = (screenWidth / desiredItemWidth).floor();
@@ -24,7 +26,7 @@ class VerticalItemsList extends StatelessWidget {
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: crossAxisCount,
         childAspectRatio: childAspectRatio,
-        mainAxisSpacing: ScreenUtils.isTablet(context) ? 5 : 0,
+        mainAxisSpacing: isTablet ? 5 : 0,
       ),
       builderDelegate: PagedChildBuilderDelegate<Item>(
         firstPageProgressIndicatorBuilder: (_) => Loading(),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class AppTheme {
   static ThemeData lightTheme = ThemeData(
@@ -69,7 +70,7 @@ class AppTheme {
       TextStyle(color: color, fontWeight: FontWeight.normal, fontSize: 15);
 
   static BorderRadius topBorderRadius = BorderRadius.only(
-      topLeft: Radius.circular(5), topRight: Radius.circular(5));
+      topLeft: Radius.circular(5.r), topRight: Radius.circular(5.r));
 
-  static BorderRadius allBorderRadius = BorderRadius.all(Radius.circular(5));
+  static BorderRadius allBorderRadius = BorderRadius.all(Radius.circular(5.r));
 }

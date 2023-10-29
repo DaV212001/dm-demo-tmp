@@ -1,6 +1,7 @@
 import 'package:e_commerce/components/cached_image.dart';
 import 'package:e_commerce/models/category.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CategorySideBarCard extends StatelessWidget {
   final Category category;
@@ -23,19 +24,25 @@ class CategorySideBarCard extends StatelessWidget {
           onTap: onTap,
           splashColor: theme.colorScheme.secondaryContainer,
           child: Column(children: [
-            CachedImage(
-              url: category.image,
-              fit: BoxFit.fill,
+            SizedBox(
+              height: 100.h,
+              child: CachedImage(
+                url: category.image,
+                fit: BoxFit.fill,
+              ),
             ),
             Text(
               category.name,
               textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 10.sp
+              ),
             ),
             Divider(
               color: isSelected
                   ? theme.primaryColor
                   : theme.colorScheme.inversePrimary,
-              thickness: 2,
+              thickness: 2.h,
             )
           ]),
         ),
