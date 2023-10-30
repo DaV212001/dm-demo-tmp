@@ -10,9 +10,11 @@ import 'package:e_commerce/screens/user/sections/user_screen_header.dart';
 import 'package:e_commerce/services/authorization_service.dart';
 import 'package:e_commerce/services/user_service.dart';
 import 'package:e_commerce/theme/model_theme.dart';
+import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:e_commerce/utils/update_manager.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
 
 class PostLoginUserScreen extends StatefulWidget {
@@ -77,6 +79,7 @@ class _PostLoginUserScreenState extends State<PostLoginUserScreen> {
 
   Widget buildUserScreen(
       User user, BuildContext context, ModelTheme themeNotifier) {
+    final bool isTablet = ScreenUtils.isTablet(context);
     return Center(
         child: ListView(scrollDirection: Axis.vertical, children: [
       buildAppBar(context, themeNotifier),
@@ -84,26 +87,26 @@ class _PostLoginUserScreenState extends State<PostLoginUserScreen> {
         user: user,
       ),
       RouteList(user: user),
-      Padding(
-        padding: const EdgeInsets.only(left: 12.0, right: 12.0, bottom: 10),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Button(
-              awaitResponse: awaitResponse,
-              press: () async {
-                setState(() {
-                  awaitResponse = true;
-                });
-                AuthService.logout();
-                Navigator.pushReplacement(
-                  context,
-                  MaterialPageRoute(builder: (context) => PreLoginUserScreen()),
-                );
-              },
-              text: 'logout'.tr(),
-            )
-          ],
+      SizedBox(height: 10.h),
+      Container(
+        padding: EdgeInsets.only(
+            left: isTablet ? 100.w : 12.w,
+            right: isTablet ? 100.w : 12.w,
+            bottom: 10.h),
+        height: 50.h,
+        child: Button(
+          awaitResponse: awaitResponse,
+          press: () async {
+            setState(() {
+              awaitResponse = true;
+            });
+            AuthService.logout();
+            Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(builder: (context) => PreLoginUserScreen()),
+            );
+          },
+          text: 'logout'.tr(),
         ),
       )
     ]));
@@ -111,27 +114,25 @@ class _PostLoginUserScreenState extends State<PostLoginUserScreen> {
 
   Widget buildAppBar(BuildContext context, ModelTheme themeNotifier) {
     ThemeData theme = Theme.of(context);
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.end,
-      children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 10),
-          child: IconButton(
-            onPressed: () {
-              theme.brightness == Brightness.light
-                  ? themeNotifier.isDark = true
-                  : themeNotifier.isDark = false;
-            },
-            icon: SvgIcon(
-              image: theme.brightness == Brightness.dark
-                  ? Assets.iconsLight
-                  : Assets.iconsDark,
-              color: theme.colorScheme.primary,
-              size: 140,
-            ),
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 10.w),
+      child: Align(
+        alignment: Alignment.centerRight,
+        child: IconButton(
+          onPressed: () {
+            theme.brightness == Brightness.light
+                ? themeNotifier.isDark = true
+                : themeNotifier.isDark = false;
+          },
+          icon: SvgIcon(
+            image: theme.brightness == Brightness.dark
+                ? Assets.iconsLight
+                : Assets.iconsDark,
+            color: theme.colorScheme.primary,
+            size: 150.sp,//TODO FIX SIZE FOR Tablet
           ),
-        )
-      ],
+        ),
+      ),
     );
   }
 }

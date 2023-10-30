@@ -1,6 +1,8 @@
 import 'package:e_commerce/components/cached_image.dart';
+import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ProfileWidget extends StatelessWidget {
   final dynamic imagePath;
@@ -24,7 +26,7 @@ class ProfileWidget extends StatelessWidget {
         Center(
           child: Stack(
             children: [
-              buildImage(theme.cardColor),
+              buildImage(theme.cardColor, context),
               if (hasEditButton && imagePath != null)
                 Positioned(
                   bottom: 0,
@@ -42,13 +44,14 @@ class ProfileWidget extends StatelessWidget {
     );
   }
 
-  Widget buildImage(Color color) {
+  Widget buildImage(Color color, BuildContext context) {
+    final bool isTablet = ScreenUtils.isTablet(context);
     return ClipOval(
       child: Material(
         color: color,
         child: Ink(
-          width: 128,
-          height: 128,
+          width: 128.w,
+          height: isTablet ? 165.h : 128.h,
           child: InkWell(
               child: isFile
                   ? Image.file(
@@ -64,7 +67,7 @@ class ProfileWidget extends StatelessWidget {
                           onPressed: onClicked,
                           icon: Icon(
                             CupertinoIcons.camera,
-                            size: 50,
+                            size: 50.sp,
                           ))),
         ),
       ),
@@ -73,14 +76,14 @@ class ProfileWidget extends StatelessWidget {
 
   Widget buildEditIcon(Color color) => buildCircle(
         color: Colors.white,
-        all: 3,
+        all: 3.r,
         child: buildCircle(
           color: color,
-          all: 8,
+          all: 8.r,
           child: Icon(
             Icons.edit,
             color: Colors.white,
-            size: 20,
+            size: 20.sp,
           ),
         ),
       );
