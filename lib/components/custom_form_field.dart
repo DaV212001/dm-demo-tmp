@@ -1,5 +1,8 @@
+import 'package:e_commerce/theme/app_theme.dart';
+import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CustomFormField extends StatelessWidget {
   final TextEditingController controller;
@@ -21,26 +24,29 @@ class CustomFormField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final bool isTablet = ScreenUtils.isTablet(context);
     return TextFormField(
       maxLines: maxLines,
       minLines: minLines,
       keyboardType: TextInputType.name,
       controller: controller,
       textAlignVertical: TextAlignVertical.top,
+      style: isTablet ? AppTheme.inputFieldStyleTablet : null,
       decoration: InputDecoration(
         hintText: hint,
         labelText: name,
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(10.r),
         ),
         focusedBorder: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(10),
+            borderRadius: BorderRadius.circular(10.r),
             borderSide:
             BorderSide(width: 1, color: Theme
                 .of(context)
                 .colorScheme
                 .primary)
         ),
+        errorStyle: isTablet ? AppTheme.inputFieldErrorStyleTablet : null,
       ),
       validator: (value) {
         if (value!.isEmpty && required) {

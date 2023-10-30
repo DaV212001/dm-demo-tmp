@@ -7,6 +7,7 @@ import 'package:e_commerce/screens/address/location_selection_screen.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
 
@@ -66,13 +67,13 @@ class _AddressScreenState extends State<AddressScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final double screenWidth = ScreenUtils.width(context);
-    final double desiredItemWidth =
-        ScreenUtils.isTablet(context) ? 380 : screenWidth - 20;
-    final double desiredItemHeight = ScreenUtils.isTablet(context) ? 140 : 150;
-    final int crossAxisCount = (screenWidth / desiredItemWidth).floor();
-    final double childAspectRatio = desiredItemWidth / desiredItemHeight;
     final ThemeData theme = Theme.of(context);
+    final bool isTablet = ScreenUtils.isTablet(context);
+    final double desiredItemWidth = isTablet ? 200.w : 400.w;
+    final double desiredItemHeight = isTablet ? 150.h : 160.h;
+    final int crossAxisCount =
+        (ScreenUtils.width(context) / desiredItemWidth).floor();
+    final double childAspectRatio = desiredItemWidth / desiredItemHeight;
     return Scaffold(
         appBar: MainAppBar(
           title: "your_addresses".tr(),
@@ -87,11 +88,14 @@ class _AddressScreenState extends State<AddressScreen> {
                   pageTransitionAnimation: PageTransitionAnimation.cupertino,
                 );
               },
+              iconSize: isTablet ? 20.sp : 30.sp,
               icon: Icon(
                 Icons.add,
                 color: theme.primaryColor,
+
               ),
-            )
+            ),
+            SizedBox(width: isTablet ? 5.w : null)
           ],
         ),
         body: GridView.builder(
@@ -102,7 +106,7 @@ class _AddressScreenState extends State<AddressScreen> {
           itemCount: user.addresses?.length ?? 0,
           itemBuilder: (context, index) {
             return Padding(
-              padding: EdgeInsets.all(ScreenUtils.isTablet(context) ? 10 : 5),
+              padding: EdgeInsets.symmetric(vertical: 5.h, horizontal: 5.w),
               child: AddressCard(
                 address: user.addresses![index],
                 onTapEdit: () {

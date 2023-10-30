@@ -22,7 +22,7 @@ class NameFormField extends StatelessWidget {
         keyboardType: TextInputType.name,
         controller: controller,
         style:
-            isTablet ? TextStyle(fontSize: 10.sp) : null,
+            isTablet ? AppTheme.inputFieldStyleTablet : null,
         decoration: InputDecoration(
           labelText: "name".tr(args: [nameType]),
           border: const OutlineInputBorder(),

@@ -5,6 +5,7 @@ import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/models/address.dart';
 import 'package:e_commerce/screens/address/save_location_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:location/location.dart';
 
@@ -77,25 +78,28 @@ class _LocationSelectionScreenState extends State<LocationSelectionScreen> {
           ),
           Align(
               alignment: Alignment.bottomCenter,
-              child: Button(
-                text: "Select Location",
-                enabled: !isLocating,
-                press: () {
-                  widget.address?.latLng = markerPosition;
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => SaveLocationScreen(
-                        address: widget.address ??
-                            Address(
-                              latLng: markerPosition,
-                              type: Address.MAP_LOCATION,
-                            ),
+              child: Padding(
+                padding: EdgeInsets.only(bottom: 15.h),
+                child: Button(
+                  text: "Select Location",//Todo localization
+                  enabled: !isLocating,
+                  press: () {
+                    widget.address?.latLng = markerPosition;
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => SaveLocationScreen(
+                          address: widget.address ??
+                              Address(
+                                latLng: markerPosition,
+                                type: Address.MAP_LOCATION,
+                              ),
+                        ),
+                        settings: RouteSettings(name: '/save_location_screen'),
                       ),
-                      settings: RouteSettings(name: '/save_location_screen'),
-                    ),
-                  );
-                },
+                    );
+                  },
+                ),
               ))
         ]),
       )),
