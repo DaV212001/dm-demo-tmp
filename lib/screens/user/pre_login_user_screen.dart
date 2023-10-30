@@ -1,6 +1,5 @@
 import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/screens/auth/login_screen.dart';
-import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:e_commerce/utils/update_manager.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -24,7 +23,6 @@ class _PreLoginUserScreenState extends State<PreLoginUserScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final bool isTablet = ScreenUtils.isTablet(context);
     return Scaffold(
         body: Center(
       child: Column(
@@ -43,24 +41,17 @@ class _PreLoginUserScreenState extends State<PreLoginUserScreen> {
                 fontWeight: FontWeight.w500),
           ),
           SizedBox(height: 15.h),
-          Container(
-              padding: EdgeInsets.only(
-                  left: isTablet ? 100.w : 50.w,
-                  right: isTablet ? 100.w : 50.w,
-                  bottom: 10.h),
-              height: 50.h,
-              width: double.infinity,
-              child: Button(
-                press: () {
-                  pushNewScreen(
-                    context,
-                    screen: const LoginScreen(),
-                    withNavBar: false,
-                    pageTransitionAnimation: PageTransitionAnimation.cupertino,
-                  );
-                },
-                text: 'login'.tr(),
-              ))
+          Button(
+            press: () {
+              pushNewScreen(
+                context,
+                screen: const LoginScreen(),
+                withNavBar: false,
+                pageTransitionAnimation: PageTransitionAnimation.cupertino,
+              );
+            },
+            text: 'login'.tr(),
+          )
         ],
       ),
     ));

@@ -1,14 +1,18 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:e_commerce/components/auth/code_form_field.dart';
 import 'package:e_commerce/components/auth/password_form_field.dart';
 import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/models/user.dart';
 import 'package:e_commerce/screens/user/post_login_user_screen.dart';
 import 'package:e_commerce/services/user_service.dart';
+import 'package:e_commerce/theme/app_theme.dart';
+import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:http/http.dart' as http;
 
 class SignupScreen1 extends StatefulWidget {
@@ -64,30 +68,35 @@ class _SignupScreen1State extends State<SignupScreen1> {
   }
 
   Future<http.Response?> _registration() async {
+    final bool isTablet = ScreenUtils.isTablet(context);
+    SnackBar success = SnackBar(
+        content: Text(
+      "registration_successful".tr(),
+      style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle,
+    ));
+    SnackBar failed = SnackBar(
+        content: Text(
+      "registration_failed".tr(),
+      style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle,
+    ));
     try {
       widget.user.password = passwordController.text;
       UserService service = UserService();
       var response = await service.registerUser(widget.user);
       if (response.statusCode == 200) {
-        await ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text("registration_successful".tr())),
-        );
+        await ScaffoldMessenger.of(context).showSnackBar(success);
       } else {
         setState(() {
           awaitResponse = false;
         });
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text("registration_failed".tr())),
-        );
+        ScaffoldMessenger.of(context).showSnackBar(failed);
       }
     } catch (e) {
       print(e);
       setState(() {
         awaitResponse = false;
       });
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("registration_failed".tr())),
-      );
+      ScaffoldMessenger.of(context).showSnackBar(failed);
     }
     return null;
   }
@@ -112,41 +121,36 @@ class _SignupScreen1State extends State<SignupScreen1> {
 
   @override
   Widget build(BuildContext context) {
+    final bool isTablet = ScreenUtils.isTablet(context);
     return Scaffold(
         appBar: MainAppBar(title: "set_password".tr(), hasMainIcons: false),
         body: ListView(
           scrollDirection: Axis.vertical,
           children: [
             Container(
-                padding: const EdgeInsets.only(left: 40, right: 40),
+                padding: EdgeInsets.only(
+                    left: isTablet ? 80.w : 40.w,
+                    right: isTablet ? 80.w : 40.w,
+                    top: isTablet ? 50.h : 10.h),
                 child: Form(
                   key: formKey,
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      Text("enter_otp_code".tr()),
-                      const SizedBox(
-                        height: 20,
+                      Text(
+                        "enter_otp_code".tr(),
+                        style: TextStyle(
+                          fontSize: isTablet ? 13.sp : 15.sp,
+                        ),
                       ),
-                      TextFormField(
-                          keyboardType: TextInputType.emailAddress,
-                          //Later change this to number only
-                          controller: codeController,
-                          decoration: InputDecoration(
-                            labelText: "code".tr(),
-                            border: OutlineInputBorder(),
-                            prefixIcon: Icon(Icons.numbers),
-                          ),
-                          validator: (value) {
-                            if (value!.isEmpty) {
-                              return "code_is_required".tr();
-                            }
-                            return null;
-                          }),
+                      SizedBox(
+                        height: 20.h,
+                      ),
+                      CodeFormField(controller: codeController),
                       buildResendButtonOrCountdown(),
-                      const SizedBox(
-                        height: 20,
+                      SizedBox(
+                        height: 20.h,
                       ),
                       buildPasswordInput()
                     ],
@@ -175,6 +179,7 @@ class _SignupScreen1State extends State<SignupScreen1> {
     if (!correct && resend) {
       return Column(
         children: [
+          SizedBox(height: 20.h),
           Button(
             awaitResponse: false,
             press: () {
@@ -188,16 +193,18 @@ class _SignupScreen1State extends State<SignupScreen1> {
             },
             text: 'resend'.tr(),
           ),
+          SizedBox(height: 20.h),
           submitButton
         ],
       );
     } else if (!correct) {
       return Column(
         children: [
-          const SizedBox(
-            height: 10,
-          ),
-          Text("_second_s".tr(args: [_start.toString()])),
+          SizedBox(height: 20.h),
+          Text("_second_s".tr(args: [_start.toString()]),
+              style: TextStyle(
+                fontSize: 13.sp,
+              )),
           submitButton
         ],
       );
@@ -211,11 +218,11 @@ class _SignupScreen1State extends State<SignupScreen1> {
       return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         PasswordFormField(
             controller: passwordController, label: "password".tr()),
-        const SizedBox(height: 20),
+        SizedBox(height: 20.h),
         PasswordFormField(
             controller: confirmPasswordController,
             label: "confirm_password".tr()),
-        const SizedBox(height: 20),
+        SizedBox(height: 20.h),
         Button(
           awaitResponse: awaitResponse,
           press: () async {
