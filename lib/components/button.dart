@@ -1,4 +1,3 @@
-import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -18,13 +17,15 @@ class Button extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     ThemeData theme = Theme.of(context);
-    return Expanded(
+    return SizedBox(
+      width: 200.w,
+      height: 45.h,
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(
-            backgroundColor: enabled
-                ? theme.buttonTheme.colorScheme?.primary
-                : theme.buttonTheme.colorScheme?.primaryContainer,
-            elevation: 2,
+          backgroundColor: enabled
+              ? theme.buttonTheme.colorScheme?.primary
+              : theme.buttonTheme.colorScheme?.primaryContainer,
+          elevation: 2,
         ),
         onPressed: awaitResponse
             ? null
@@ -42,7 +43,7 @@ class Button extends StatelessWidget {
                 text,
                 style: TextStyle(
                   color: theme.buttonTheme.colorScheme?.secondary,
-                  fontSize: ScreenUtils.isTablet(context) ? 12.sp : 14.sp,
+                  fontSize: 13.sp,
                 ),
               ),
       ),

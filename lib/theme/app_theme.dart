@@ -73,4 +73,13 @@ class AppTheme {
       topLeft: Radius.circular(5.r), topRight: Radius.circular(5.r));
 
   static BorderRadius allBorderRadius = BorderRadius.all(Radius.circular(5.r));
+
+  static BoxConstraints  inputFieldIconTablet = BoxConstraints(
+    minWidth: 25.w,
+    minHeight: 15.h,
+  );
+  static TextStyle inputFieldStyleTablet = TextStyle(fontSize: 10.sp);
+  static TextStyle inputFieldErrorStyleTablet = TextStyle(fontSize: 10.sp);
+  static TextStyle snackBarStyleTablet = TextStyle(fontSize: 13.sp);
+  static TextStyle snackBarStyle = TextStyle(fontSize: 15.sp);
 }

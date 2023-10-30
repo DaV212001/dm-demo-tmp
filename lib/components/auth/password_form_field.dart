@@ -1,44 +1,61 @@
+import 'package:e_commerce/theme/app_theme.dart';
+import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
 class PasswordFormField extends StatefulWidget {
   final TextEditingController controller;
   final String label;
-  const PasswordFormField({super.key, required this.controller, required this.label});
+
+  const PasswordFormField(
+      {super.key, required this.controller, required this.label});
 
   @override
   State<PasswordFormField> createState() => _PasswordFormFieldState();
 }
 
 class _PasswordFormFieldState extends State<PasswordFormField> {
-  Icon icon = Icon(Icons.visibility);
   bool obscure = true;
+
   @override
   Widget build(BuildContext context) {
-
+    final bool isTablet = ScreenUtils.isTablet(context);
     return TextFormField(
         keyboardType: TextInputType.text,
         obscureText: obscure,
         controller: widget.controller,
+        style: isTablet ? AppTheme.inputFieldStyleTablet : null,
         decoration: InputDecoration(
-            labelText: widget.label,
-            border: const OutlineInputBorder(),
-            prefixIcon: const Icon(Icons.lock),
+          labelText: widget.label,
+          border: const OutlineInputBorder(),
+          prefixIcon: Icon(
+            Icons.lock,
+            size: isTablet ? 15.sp : null,
+          ),
           suffixIcon: IconButton(
               onPressed: () {
                 setState(() {
                   if (obscure == true) {
                     obscure = false;
-                    icon = Icon(Icons.visibility_off);
                   } else {
                     obscure = true;
-                    icon = Icon(Icons.visibility);
                   }
                 });
               },
-              icon: icon
-          ),
+              icon: obscure
+                  ? Icon(Icons.visibility_off, size: isTablet ? 15.sp : null)
+                  : Icon(
+                      Icons.visibility,
+                      size: isTablet ? 15.sp : null,
+                    )),
+          prefixIconConstraints:
+              isTablet ? AppTheme.inputFieldIconTablet : null,
+          errorStyle: isTablet ? AppTheme.inputFieldErrorStyleTablet : null,
+          suffixIconConstraints:
+              isTablet ? AppTheme.inputFieldIconTablet : null,
         ),
-        validator:  (value) {
+        validator: (value) {
           if (value!.isEmpty) {
             return "password_is_required".tr();
           } else if (widget.controller.text.length < 8) {
@@ -53,8 +70,6 @@ class _PasswordFormFieldState extends State<PasswordFormField> {
             return "password_symbol_error".tr();
           }
           return null;
-        }
-
-    );
+        });
   }
 }
