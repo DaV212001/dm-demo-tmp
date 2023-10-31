@@ -2,9 +2,10 @@ import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/components/notification/notification_card.dart';
 import 'package:e_commerce/models/notification_data.dart';
 import 'package:e_commerce/services/notification_service.dart';
+import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_slidable/flutter_slidable.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 
 class NotificationScreen extends StatefulWidget {
@@ -43,6 +44,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final bool isTablet = ScreenUtils.isTablet(context);
     final ThemeData theme = Theme.of(context);
     return Scaffold(
         appBar: MainAppBar(
@@ -57,7 +59,9 @@ class _NotificationScreenState extends State<NotificationScreen> {
                 },
                 child: Text(
                   "mark_all_as_read".tr(),
-                  style: TextStyle(color: theme.buttonTheme.colorScheme?.primary),
+                  style: TextStyle(
+                      color: theme.buttonTheme.colorScheme?.primary,
+                      fontSize: isTablet ? 10.sp : null),
                 ))
           ],
         ),
@@ -71,47 +75,19 @@ class _NotificationScreenState extends State<NotificationScreen> {
 
   Widget buildSlidableCards(
       NotificationData notification, int index, ThemeData theme) {
-    return Slidable(
-      child: NotificationCard(
-        data: notification,
-      ),
-      endActionPane: ActionPane(
-        motion: ScrollMotion(),
-        children: [
-          notification.isRead
-              ? Container()
-              : SlidableAction(
-                  onPressed: (context) {
-                    setState(() {
-                      notification.isRead = true;
-                      markNotificationAsRead(notification.id);
-                    });
-                  },
-                  backgroundColor: theme.primaryColor,
-                  foregroundColor: theme.colorScheme.secondary,
-                  icon: Icons.mark_email_read_outlined,
-                  label: 'read'.tr(),
-                ),
-          SlidableAction(
-            onPressed: (context) {
-              setState(() {
-                _pagingController.itemList?.removeAt(index);
-                removeNotification(notification.id);
-              });
-            },
-            backgroundColor: theme.colorScheme.error,
-            foregroundColor: theme.colorScheme.secondary,
-            icon: Icons.delete,
-            label: 'delete'.tr(),
-          ),
-        ],
+    return Ink(
+      child: InkWell(
+        onTap: () {
+          setState(() {
+            notification.isRead = true;
+          });
+          markNotificationAsRead(notification.id);
+        },
+        child: NotificationCard(
+          data: notification,
+        ),
       ),
     );
-  }
-
-  void removeNotification(String id) {
-    NotificationService service = NotificationService();
-    service.removeNotification(id);
   }
 
   void markNotificationAsRead(String id) {
