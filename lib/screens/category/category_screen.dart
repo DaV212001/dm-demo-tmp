@@ -10,6 +10,7 @@ import 'package:e_commerce/services/category_service.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:e_commerce/utils/update_manager.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CategoryScreen extends StatefulWidget {
   final Category? category;
@@ -73,24 +74,25 @@ class _CategoryScreenState extends State<CategoryScreen> {
   int selectedIndex = 0;
 
   Widget buildCategoryScreen(List<Category> categories) {
-    const double desiredItemWidth = 150;
-    const double desiredItemHeight = 150;
+    final bool isTablet = ScreenUtils.isTablet(context);
+    final double desiredItemWidth = isTablet? 135.w : 150.w;
+    final double desiredItemHeight = isTablet? 160.h : 150.h;
     final double screenWidth = ScreenUtils.width(context);
 
     final int crossAxisCount = (screenWidth / desiredItemWidth).floor();
-    const double childAspectRatio = desiredItemWidth / desiredItemHeight;
+    final double childAspectRatio = desiredItemWidth / desiredItemHeight;
 
     ThemeData theme = Theme.of(context);
     return Row(
       children: [
         Container(
-          width: 120,
+          width: 100.w,
           height: double.infinity,
           decoration: BoxDecoration(color: theme.cardColor),
           child: ListView.builder(
               scrollDirection: Axis.vertical,
               itemCount: categories.length,
-              itemExtent: ScreenUtils.isTablet(context) ? 210 : 175,
+              itemExtent: isTablet ? 150.h : 140.h,
               itemBuilder: (BuildContext context, i) {
                 return Column(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -114,7 +116,6 @@ class _CategoryScreenState extends State<CategoryScreen> {
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: crossAxisCount,
                 childAspectRatio: childAspectRatio,
-                mainAxisSpacing: ScreenUtils.isTablet(context) ? 3 : 0,
               ),
               itemBuilder: (context, j) {
                 return SubcategoryCircularCard(

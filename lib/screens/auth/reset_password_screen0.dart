@@ -1,9 +1,12 @@
+import 'package:e_commerce/components/auth/code_form_field.dart';
 import 'package:e_commerce/components/auth/email_phone_number_form_field.dart';
 import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/screens/auth/reset_password_screen1.dart';
+import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ResetPasswordScreen0 extends StatefulWidget {
   const ResetPasswordScreen0({super.key});
@@ -24,13 +27,18 @@ class _ResetPasswordScreen0State extends State<ResetPasswordScreen0> {
   @override
   Widget build(BuildContext context) {
     //TODO clean this up like signup 1
+    final bool isTablet = ScreenUtils.isTablet(context);
     return Scaffold(
         appBar: MainAppBar(title: "reset_password".tr(), hasMainIcons: false),
         body: ListView(
           scrollDirection: Axis.vertical,
           children: [
             Container(
-                padding: const EdgeInsets.only(left: 40, right: 40),
+                padding: EdgeInsets.only(
+                  left: isTablet ? 80.w : 40.w,
+                  right: isTablet ? 80.w : 40.w,
+                  top: isTablet ? 50.h : 10.h,
+                ),
                 child: Form(
                   key: formKey,
                   child: Column(
@@ -38,32 +46,24 @@ class _ResetPasswordScreen0State extends State<ResetPasswordScreen0> {
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
                       EmailOrPhoneNumberFormField(controller: emailController),
-                      const SizedBox(height: 10),
+                      SizedBox(height: 20.h),
                       Container(
                         child: correct
                             ? Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
+                                crossAxisAlignment: CrossAxisAlignment.center,
                                 children: [
-                                    Text("enter_otp_code".tr()),
-                                    TextFormField(
-                                        keyboardType:
-                                            TextInputType.emailAddress,
-                                        controller: codeController,
-                                        decoration: InputDecoration(
-                                          labelText: "code".tr(),
-                                          border: OutlineInputBorder(),
-                                          prefixIcon: Icon(Icons.numbers),
-                                        ),
-                                        validator: (value) {
-                                          if (value!.isEmpty) {
-                                            return "code_is_required".tr();
-                                          }
-                                          return null;
-                                        })
+                                    Text(
+                                      "enter_otp_code".tr(),
+                                      style: TextStyle(
+                                        fontSize: isTablet ? 13.sp : 15.sp,
+                                      ),
+                                    ),
+                                    SizedBox(height: 5.h),
+                                    CodeFormField(controller: codeController),
                                   ])
                             : null,
                       ),
-                      const SizedBox(height: 10),
+                      SizedBox(height: 20.h),
                       Container(
                         child: correct
                             ? Button(

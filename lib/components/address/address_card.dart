@@ -1,6 +1,8 @@
 import 'package:e_commerce/models/address.dart';
+import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class AddressCard extends StatelessWidget {
   final Address address;
@@ -14,7 +16,7 @@ class AddressCard extends StatelessWidget {
   Widget build(BuildContext context) {
     String header;
     String body;
-    if(address.type == Address.TEXT_ADDRESS){
+    if (address.type == Address.TEXT_ADDRESS) {
       header = "${address.city}, ${address.country}";
       body = "${address.subCity}, ${address.woreda}";
     } else {
@@ -23,12 +25,16 @@ class AddressCard extends StatelessWidget {
     }
     address.other ??= "";
     final ThemeData theme = Theme.of(context);
+    final bool isTablet = ScreenUtils.isTablet(context);
     return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 10),
-      padding: const EdgeInsets.only(top: 10, right: 10, left: 10),
+      margin: EdgeInsets.symmetric(horizontal: isTablet ? 0.w : 10.w),
+      padding: EdgeInsets.only(
+          top: isTablet ? 5.w : 10.h,
+          right: isTablet ? 5.w : 10.w,
+          left: isTablet ? 5.w : 10.w),
       decoration: BoxDecoration(
         color: theme.cardColor,
-        borderRadius: BorderRadius.all(Radius.circular(10)),
+        borderRadius: BorderRadius.all(Radius.circular(10.r)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -36,20 +42,26 @@ class AddressCard extends StatelessWidget {
         children: [
           Text(
             header,
-            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+            style: TextStyle(
+                fontSize: isTablet ? 12.sp : 18.sp,
+                fontWeight: FontWeight.w600),
           ),
           Visibility(
             visible: body != "",
             child: Text(
               body,
-              style: TextStyle(color: theme.colorScheme.secondaryContainer, fontSize: 13),
+              style: TextStyle(
+                  color: theme.colorScheme.secondaryContainer,
+                  fontSize: isTablet ? 9.sp : 13.sp),
             ),
           ),
           Visibility(
             visible: address.other != "",
             child: Text(
               address.other!,
-              style: TextStyle(color: theme.colorScheme.secondaryContainer, fontSize: 13),
+              style: TextStyle(
+                  color: theme.colorScheme.secondaryContainer,
+                  fontSize: isTablet ? 9.sp : 13.sp),
             ),
           ),
           const Divider(),
@@ -59,22 +71,22 @@ class AddressCard extends StatelessWidget {
     );
   }
 
-  Widget buildButtons(BuildContext context){
+  Widget buildButtons(BuildContext context) {
     final ThemeData theme = Theme.of(context);
+    final bool isTablet = ScreenUtils.isTablet(context);
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         InkWell(
           onTap: onTapEdit,
           child: Padding(
-            padding:
-            const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+            padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 10.h),
             child: Text(
               "edit".tr(),
               style: TextStyle(
                 color: theme.primaryColor,
                 fontWeight: FontWeight.normal,
-                fontSize: 15,
+                fontSize: isTablet? 11.sp : 15.sp,
               ),
             ),
           ),
@@ -82,14 +94,13 @@ class AddressCard extends StatelessWidget {
         InkWell(
           onTap: onTapRemove,
           child: Padding(
-            padding:
-            const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+            padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 10.h),
             child: Text(
               "remove".tr(),
               style: TextStyle(
                   color: theme.colorScheme.error,
                   fontWeight: FontWeight.normal,
-                  fontSize: 15),
+                  fontSize: isTablet? 11.sp : 15.sp),
             ),
           ),
         )

@@ -1,6 +1,7 @@
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class BottomCostBar extends StatelessWidget {
   final ValueChanged<Null>? refresh;
@@ -31,9 +32,9 @@ class BottomCostBar extends StatelessWidget {
         decoration: BoxDecoration(
           color: theme.buttonTheme.colorScheme?.primaryContainer,
         ),
-        height: 80,
+        height: 80.h,
         child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 2),
+            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 2.h),
             child: buildBottomAppBarContent(context)),
       ),
     );
@@ -52,6 +53,7 @@ class BottomCostBar extends StatelessWidget {
     // discounted = false;
 
     ThemeData theme = Theme.of(context);
+    final bool isTablet = ScreenUtils.isTablet(context);
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -60,77 +62,89 @@ class BottomCostBar extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             if (discounted)
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Text(
-                  'Price: ',
-                  style: TextStyle(
-                      fontSize: ScreenUtils.isTablet(context) ? 20 : 18,
-                      color: theme.colorScheme.tertiary,
-                      fontWeight: FontWeight.w500),
-                ),
+            FittedBox(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
                   Text(
-                "etb".tr(args: [discountPrice.toString()]),
+                    'Price: ',
                     style: TextStyle(
+                        fontSize: isTablet ? 15.sp : 18.sp,
                         color: theme.colorScheme.tertiary,
-                        fontSize: ScreenUtils.isTablet(context) ? 20 : 18,
                         fontWeight: FontWeight.w500),
                   ),
-              ],
+                    Text(
+                  "etb".tr(args: [discountPrice.toString()]),
+                      style: TextStyle(
+                          color: theme.colorScheme.tertiary,
+                          fontSize: isTablet ? 15.sp : 18.sp,
+                          fontWeight: FontWeight.w500),
+                    ),
+                ],
+              ),
             ),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                Text(
-                  'Original Price: ',
-                  style: TextStyle(
-                      decoration:
-                      discounted ? TextDecoration.lineThrough : null,
-                      color: discounted
-                          ? theme.colorScheme.secondaryContainer
-                          : theme.colorScheme.tertiary,
-                      fontSize: discounted
-                          ? ScreenUtils.isTablet(context) ? 20 : 15
-                          : ScreenUtils.isTablet(context) ? 20 : 18,
-                      fontWeight: FontWeight.w500),
-                ),
-                Text(
-                  "etb".tr(args: [price.toString()]),
-                  style: TextStyle(
-                      decoration:
-                      discounted ? TextDecoration.lineThrough : null,
-                      color: discounted
-                          ? theme.colorScheme.secondaryContainer
-                          : theme.colorScheme.tertiary,
-                      fontSize:  discounted
-                          ? ScreenUtils.isTablet(context) ? 20 : 15
-                          : ScreenUtils.isTablet(context) ? 20 : 16,
-                      fontWeight: FontWeight.w500),
-                ),
-              ],
+            FittedBox(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Text(
+                    'Price: ',
+                    style: TextStyle(
+                        decoration:
+                        discounted ? TextDecoration.lineThrough : null,
+                        color: discounted
+                            ? theme.colorScheme.secondaryContainer
+                            : theme.colorScheme.tertiary,
+                        fontSize: discounted
+                            ? isTablet ? 15.sp : 15.sp
+                            : isTablet ? 15.sp : 18.sp,
+                        fontWeight: FontWeight.w500),
+                  ),
+                  Text(
+                    "etb".tr(args: [price.toString()]),
+                    style: TextStyle(
+                        decoration:
+                        discounted ? TextDecoration.lineThrough : null,
+                        color: discounted
+                            ? theme.colorScheme.secondaryContainer
+                            : theme.colorScheme.tertiary,
+                        fontSize:  discounted
+                            ? isTablet ? 15.sp : 15.sp
+                            : isTablet ? 15.sp : 16.sp,
+                        fontWeight: FontWeight.w500),
+                  ),
+                ],
+              ),
             ),
             // Text(
             //   deliveryText,
             //   style: TextStyle(
-            //       fontSize: ScreenUtils.isTablet(context) ? 20 : 14,
+            //       fontSize: isTablet ? 20 : 14,
             //       color: theme.colorScheme.secondaryContainer,
             //       fontWeight: FontWeight.w500),
             // ),
           ],
         ),
-        ElevatedButton(
-          style: ElevatedButton.styleFrom(
-            backgroundColor: theme.buttonTheme.colorScheme?.primary,
-            // fixedSize: Size(ScreenUtils.isTablet(context) ? 200 : 130,
-            //     ScreenUtils.isTablet(context) ? 50 : 35)
-          ),
-          onPressed: onClick,
-          child: Text(
-            buttonLabel,
-            style: TextStyle(
-              color: theme.buttonTheme.colorScheme?.secondary,
-              fontSize: ScreenUtils.isTablet(context) ? 22 : 18,
+        SizedBox(
+          width: isTablet? 150.w: 200.w,
+          height: 50.h,
+          child: Expanded(
+            child: ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: theme.buttonTheme.colorScheme?.primary,
+                // fixedSize: Size(isTablet ? 200 : 130,
+                //     isTablet ? 50 : 35)
+              ),
+              onPressed: onClick,
+              child: FittedBox(
+                child: Text(
+                  buttonLabel,
+                  style: TextStyle(
+                    color: theme.buttonTheme.colorScheme?.secondary,
+                    fontSize: isTablet ? 17.spMax : 20.spMax,
+                  ),
+                ),
+              ),
             ),
           ),
         ),

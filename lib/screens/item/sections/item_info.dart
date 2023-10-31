@@ -1,6 +1,7 @@
 import 'package:e_commerce/components/star_rating.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ItemInfo extends StatelessWidget {
   final String title;
@@ -17,11 +18,12 @@ class ItemInfo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final bool isTablet = ScreenUtils.isTablet(context);
     final ThemeData theme = Theme.of(context);
     return Container(
-      margin: const EdgeInsets.only(bottom: 10),
+      margin: EdgeInsets.only(bottom: 10.h, top: 10.h),
       padding: EdgeInsets.symmetric(
-          horizontal: ScreenUtils.isTablet(context) ? 20 : 10),
+          horizontal: isTablet ? 20.w : 10.w),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -31,25 +33,25 @@ class ItemInfo extends StatelessWidget {
             style: TextStyle(
                 color: theme.colorScheme.tertiary,
                 fontWeight: FontWeight.w600,
-                fontSize: ScreenUtils.isTablet(context) ? 23 : 17),
+                fontSize: isTablet ? 15.sp : 17.sp),
           ),
           description != null ? Text(
             description!,
             style: TextStyle(
                 color: theme.colorScheme.tertiary,
-                fontSize: ScreenUtils.isTablet(context) ? 21 : 15),
+                fontSize: isTablet ? 13.sp : 15.sp),
           ) : SizedBox.shrink(),
           Row(
             children: [
               StarRating(rating: rating),
-              const SizedBox(
-                width: 10,
+              SizedBox(
+                width: 10.w,
               ),
               Text(
                 noOfRating.toString(),
                 style: TextStyle(
                     color: theme.colorScheme.secondaryContainer,
-                    fontSize: ScreenUtils.isTablet(context) ? 21 : 15),
+                    fontSize: isTablet ? 13.sp : 15.sp),
               ),
             ],
           )

@@ -1,11 +1,12 @@
-import 'package:e_commerce/utils/screen_utils.dart';
-import 'package:flutter/material.dart';
 import 'package:carousel_slider/carousel_slider.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ItemImageCarousel extends StatefulWidget {
   final List<String> imageList;
 
-  const ItemImageCarousel({Key? key, required this.imageList}) : super(key: key);
+  const ItemImageCarousel({Key? key, required this.imageList})
+      : super(key: key);
 
   @override
   State<ItemImageCarousel> createState() => _ItemImageCarouselState();
@@ -48,17 +49,17 @@ class _ItemImageCarouselState extends State<ItemImageCarousel> {
               ),
             ),
             Container(
-              margin: const EdgeInsets.only(bottom: 5),
+              margin: EdgeInsets.only(bottom: 5.h),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: widget.imageList.map((String imagePath) {
                   int index = widget.imageList.indexOf(imagePath);
                   return Container(
-                    width: 20.0,
-                    height:  ScreenUtils.isTablet(context) ? 8 : 3.0,
-                    margin: const EdgeInsets.symmetric(horizontal: 4.0),
+                    width: 25.w,
+                    height: 5.h,
+                    margin: EdgeInsets.symmetric(horizontal: 4.w),
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(10),
+                      borderRadius: BorderRadius.circular(10.r),
                       color: _currentIndex == index
                           ? theme.colorScheme.primary
                           : theme.colorScheme.inversePrimary,

@@ -13,7 +13,6 @@ class NotificationService {
             id: "$i",
             title: "Notification Title $i",
             body: "Notification Body $i",
-            image: "https://picsum.photos/seed/picsum/100/100",
             isRead: i % 3 != 0,
             date: "${i}d",
           ),

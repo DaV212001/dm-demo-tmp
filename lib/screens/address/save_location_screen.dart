@@ -6,6 +6,7 @@ import 'package:e_commerce/models/address.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class SaveLocationScreen extends StatefulWidget {
   final Address address;
@@ -31,6 +32,7 @@ class _SaveLocationScreenState extends State<SaveLocationScreen> {
       nameController.text = "${widget.address.name}";
       descriptionController.text = widget.address.description ?? "";
     }
+    final bool isTablet = ScreenUtils.isTablet(context);
     return Scaffold(
         appBar: MainAppBar(
           title: "_address".tr(args: [title]),
@@ -38,13 +40,11 @@ class _SaveLocationScreenState extends State<SaveLocationScreen> {
         ),
         body: SingleChildScrollView(
           child: SafeArea(
-            child: Container(
-              alignment: Alignment.center,
-              margin: EdgeInsets.symmetric(
-                  horizontal: ScreenUtils.isTablet(context)
-                      ? ScreenUtils.width(context) / 4
-                      : 0),
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+            child: Padding(
+              padding: EdgeInsets.only(
+                  left: isTablet ? 80.w : 40.w,
+                  right: isTablet ? 80.w : 40.w,
+                  top: isTablet ? 50.h : 10.h),
               child: Form(
                 key: formKey,
                 child: Column(
@@ -56,7 +56,7 @@ class _SaveLocationScreenState extends State<SaveLocationScreen> {
                       name: "Location name",
                     ),
                     SizedBox(
-                      height: ScreenUtils.isTablet(context) ? 20 : 20,
+                      height: 20.h
                     ),
                     CustomFormField(
                       controller: descriptionController,
@@ -66,12 +66,16 @@ class _SaveLocationScreenState extends State<SaveLocationScreen> {
                       maxLines: 2,
                     ),
                     SizedBox(
-                      height: ScreenUtils.isTablet(context) ? 20 : 10,
+                        height: 20.h
                     ),
                     Text(
-                        "Longitude: ${widget.address.latLng?.longitude}\n\nLatitude: ${widget.address.latLng?.latitude}"),
+                        "Longitude: ${widget.address.latLng?.longitude}\n\nLatitude: ${widget.address.latLng?.latitude}",
+                      style: TextStyle(
+                        fontSize: isTablet ? 10.sp : null,
+                      )
+                    ),
                     SizedBox(
-                      height: ScreenUtils.isTablet(context) ? 20 : 25,
+                        height: 20.h
                     ),
                     Button(
                       press: () async {

@@ -3,6 +3,7 @@ import 'package:e_commerce/components/subcategory_card.dart';
 import 'package:e_commerce/models/subcategory.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class SubcategoryScreen extends StatefulWidget {
   final Subcategory subcategory;
@@ -16,12 +17,13 @@ class SubcategoryScreen extends StatefulWidget {
 class _SubcategoryScreenState extends State<SubcategoryScreen> {
   @override
   Widget build(BuildContext context) {
-    const double desiredItemWidth = 150;
-    const double desiredItemHeight = 115;
+    final bool isTablet = ScreenUtils.isTablet(context);
+    final double desiredItemWidth = isTablet? 130.w : 150.w;
+    final double desiredItemHeight = isTablet? 150.h : 130.h;
     final double screenWidth = ScreenUtils.width(context);
 
     final int crossAxisCount = (screenWidth / desiredItemWidth).floor();
-    const double childAspectRatio = desiredItemWidth / desiredItemHeight;
+    final double childAspectRatio = desiredItemWidth / desiredItemHeight;
 
     return Scaffold(
       appBar: MainAppBar(
@@ -35,8 +37,8 @@ class _SubcategoryScreenState extends State<SubcategoryScreen> {
             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: crossAxisCount,
                 childAspectRatio: childAspectRatio,
-                mainAxisSpacing: ScreenUtils.isTablet(context) ? 30 : 15,
-                crossAxisSpacing: ScreenUtils.isTablet(context) ? 30 : 15),
+                mainAxisSpacing: isTablet ? 30 : 15,
+                crossAxisSpacing: isTablet ? 30 : 15),
             itemBuilder: (context, j) {
               return SubcategoryCard(
                   isSubCategory: false,

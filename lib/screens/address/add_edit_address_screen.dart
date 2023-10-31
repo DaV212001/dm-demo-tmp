@@ -1,5 +1,5 @@
 import 'package:e_commerce/components/button.dart';
-import 'package:e_commerce/components/custom_dropdown_form_field.dart';
+import 'package:e_commerce/components/address/custom_dropdown_form_field.dart';
 import 'package:e_commerce/components/custom_form_field.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/models/address.dart';
@@ -8,6 +8,7 @@ import 'package:e_commerce/screens/address/location_selection_screen.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class AddEditAddressScreen extends StatefulWidget {
   final User? user;
@@ -57,6 +58,7 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
       }
     }
     ThemeData theme = Theme.of(context);
+    final bool isTablet = ScreenUtils.isTablet(context);
     return Scaffold(
         appBar: MainAppBar(
           title: "_address".tr(args: [title]),
@@ -64,13 +66,11 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
         ),
         body: SingleChildScrollView(
           child: SafeArea(
-            child: Container(
-              alignment: Alignment.center,
-              margin: EdgeInsets.symmetric(
-                  horizontal: ScreenUtils.isTablet(context)
-                      ? ScreenUtils.width(context) / 4
-                      : 0),
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+            child: Padding(
+              padding: EdgeInsets.only(
+                left: isTablet ? 80.w : 40.w,
+                right: isTablet ? 80.w : 40.w,
+                top: isTablet ? 50.h : 10.h),
               child: Form(
                 key: formKey,
                 child: Column(
@@ -114,6 +114,8 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
                       name: "other".tr(),
                       required: false,
                     ),
+                    if(widget.address == null && isTablet)
+                    gap(context),
                     Visibility(
                       visible: widget.address == null,
                       child: TextButton(
@@ -133,18 +135,20 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
                             Icon(
                               Icons.location_on_outlined,
                               color: theme.colorScheme.primary,
+                              size: isTablet? 18.sp : null,
                             ),
                             Text(
-                              "Use location instead.",
+                              "Use location instead.",//Todo localization
                               style: TextStyle(
                                   fontWeight: FontWeight.w400,
-                                  fontSize: 14,
+                                  fontSize: 14.sp,
                                   color: theme.colorScheme.primary),
                             )
                           ],
                         ),
                       ),
                     ),
+                    gap(context),
                     Button(
                       press: () async {
                         if (formKey.currentState!.validate()) {
@@ -172,7 +176,7 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
 
   Widget gap(BuildContext context) {
     return SizedBox(
-      height: ScreenUtils.isTablet(context) ? 20 : 10,
+      height: 20.h,
     );
   }
 }

@@ -1,8 +1,10 @@
 import 'dart:io';
+
 import 'package:e_commerce/components/profile_widget.dart';
 import 'package:e_commerce/models/user.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
 
 class UserScreenHeader extends StatefulWidget {
@@ -15,8 +17,8 @@ class UserScreenHeader extends StatefulWidget {
 }
 
 class _UserScreenHeaderState extends State<UserScreenHeader> {
-  final double coverHeight = 210;
-  final double imageHeight = 144;
+  final double coverHeight = 210.h;
+  final double imageHeight = 144.w;
   final picker = ImagePicker();
   late var profilePicture;
   bool isFile = false;
@@ -40,18 +42,19 @@ class _UserScreenHeaderState extends State<UserScreenHeader> {
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         ProfileWidget(
-            imagePath: profilePicture,
-            hasEditButton: false,
-            isFile: isFile,
-            onClicked: showOptions,
+          imagePath: profilePicture,
+          hasEditButton: false,
+          isFile: isFile,
+          onClicked: showOptions,
         ),
-        const SizedBox(height: 5),
+        SizedBox(height: 5.h),
         Text("$formattedName",
-            style: TextStyle(color: theme.primaryColor, fontSize: 20)),
-        const SizedBox(height: 5),
+            style: TextStyle(color: theme.primaryColor, fontSize: 20.sp)),
+        SizedBox(height: 5.h),
         Text("${widget.user.email}",
-            style: TextStyle(color: theme.colorScheme.tertiary, fontSize: 15)),
-        const SizedBox(height: 15),
+            style:
+                TextStyle(color: theme.colorScheme.tertiary, fontSize: 15.sp)),
+        SizedBox(height: 15.h),
       ],
     );
   }
@@ -87,7 +90,10 @@ class _UserScreenHeaderState extends State<UserScreenHeader> {
       builder: (context) => CupertinoActionSheet(
         actions: [
           CupertinoActionSheetAction(
-            child: Text('Photo Gallery'),
+            child: Text(
+              'Photo Gallery',
+              style: TextStyle(fontSize: 20.sp),
+            ),
             onPressed: () {
               // close the options modal
               Navigator.of(context).pop();
@@ -96,7 +102,10 @@ class _UserScreenHeaderState extends State<UserScreenHeader> {
             },
           ),
           CupertinoActionSheetAction(
-            child: Text('Camera'),
+            child: Text(
+              'Camera',
+              style: TextStyle(fontSize: 20.sp),
+            ),
             onPressed: () {
               // close the options modal
               Navigator.of(context).pop();
@@ -108,5 +117,4 @@ class _UserScreenHeaderState extends State<UserScreenHeader> {
       ),
     );
   }
-
 }

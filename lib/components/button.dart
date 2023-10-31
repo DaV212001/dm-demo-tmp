@@ -1,5 +1,5 @@
-import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class Button extends StatelessWidget {
   final String text;
@@ -17,33 +17,36 @@ class Button extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     ThemeData theme = Theme.of(context);
-    return ElevatedButton(
-      style: ElevatedButton.styleFrom(
+    return SizedBox(
+      width: 200.w,
+      height: 45.h,
+      child: ElevatedButton(
+        style: ElevatedButton.styleFrom(
           backgroundColor: enabled
               ? theme.buttonTheme.colorScheme?.primary
               : theme.buttonTheme.colorScheme?.primaryContainer,
           elevation: 2,
-          fixedSize: Size(ScreenUtils.isTablet(context) ? 200 : 150,
-              ScreenUtils.isTablet(context) ? 50 : 35)),
-      onPressed: awaitResponse
-          ? null
-          : enabled
-              ? press
-              : null,
-      child: awaitResponse
-          ? SizedBox(
-              width: 20.0,
-              height: 20.0,
-              child: CircularProgressIndicator(
+        ),
+        onPressed: awaitResponse
+            ? null
+            : enabled
+                ? press
+                : null,
+        child: awaitResponse
+            ? SizedBox(
+                width: 20.0.w,
+                height: 20.0.h,
+                child: CircularProgressIndicator(
+                    color: theme.buttonTheme.colorScheme?.secondary,
+                    strokeWidth: 2.0))
+            : Text(
+                text,
+                style: TextStyle(
                   color: theme.buttonTheme.colorScheme?.secondary,
-                  strokeWidth: 2.0))
-          : Text(
-              text,
-              style: TextStyle(
-                color: theme.buttonTheme.colorScheme?.secondary,
-                fontSize: ScreenUtils.isTablet(context) ? 20 : 14,
+                  fontSize: 13.sp,
+                ),
               ),
-            ),
+      ),
     );
   }
 }

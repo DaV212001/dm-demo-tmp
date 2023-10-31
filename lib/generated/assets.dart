@@ -27,6 +27,7 @@ class Assets {
   static const String fontsRubikRegular = 'assets/fonts/Rubik-Regular.ttf';
   static const String fontsRubikSemiBold = 'assets/fonts/Rubik-SemiBold.ttf';
   static const String iconsAddress = 'assets/images/icons/address.svg';
+  static const String iconsArrow = 'assets/images/icons/arrow.svg';
   static const String iconsCart = 'assets/images/icons/cart.svg';
   static const String iconsCategory = 'assets/images/icons/category.svg';
   static const String iconsDark = 'assets/images/icons/dark.svg';

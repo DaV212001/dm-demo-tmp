@@ -1,11 +1,12 @@
 import 'dart:convert';
 import 'dart:io' show Platform;
+
 import 'package:e_commerce/components/update_alert_card.dart';
-import 'package:e_commerce/utils/filled_data.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:package_info_plus/package_info_plus.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:http/http.dart' as http;
+import 'package:package_info_plus/package_info_plus.dart';
 
 class UpdateManager {
   static final int statusNoUpdate = 0;
@@ -16,13 +17,14 @@ class UpdateManager {
   Future<int> checkForUpdate() async {
     try {
       PackageInfo packageInfo = await PackageInfo.fromPlatform();
-      final response = await http
-          .get(Uri.parse('https://api.digitalmerkato.co/api/check_app_versions'));
+      final response = await http.get(
+          Uri.parse('https://api.digitalmerkato.co/api/check_app_versions'));
 
       if (response.statusCode != 200) {
         throw Exception(response.statusCode.toString());
       }
       final jsonData = json.decode(response.body)["data"];
+      print(jsonData);
       final updateInfoJson = {
         'latest_version_android': jsonData["latest_version_android"],
         'minimum_version_android': jsonData["minimum_version_android"],
@@ -41,13 +43,14 @@ class UpdateManager {
         platform = "ios";
       }
       String installedVersion = packageInfo.version;
-      String latestVersion = updateInfoJson['latest_version_$platform'].toString();
-      String minimumVersion = updateInfoJson['minimum_version_$platform'].toString();
-      minimumVersion = FilledData.minVersion;
+      String latestVersion =
+          updateInfoJson['latest_version_$platform'].toString();
+      String minimumVersion =
+          updateInfoJson['minimum_version_$platform'].toString();
 
       if (installedVersion == latestVersion) {
         return statusNoUpdate;
-      } else if (isVersionNewer(installedVersion, minimumVersion)){
+      } else if (isVersionNewer(installedVersion, minimumVersion)) {
         return statusRequiredUpdate;
       } else if (isVersionNewer(installedVersion, latestVersion)) {
         return statusUpdate;
@@ -59,11 +62,11 @@ class UpdateManager {
   }
 
   void showUpdateDialog(BuildContext context) async {
-    if(popUpShowed){
+    if (popUpShowed) {
       return;
     }
     int updateStatus = await checkForUpdate();
-    if(updateStatus == statusNoUpdate){
+    if (updateStatus == statusNoUpdate) {
       return;
     }
     bool requiredUpdate = updateStatus == statusRequiredUpdate;
@@ -74,17 +77,19 @@ class UpdateManager {
       builder: (context) {
         return WillPopScope(
           onWillPop: () async {
-            if(requiredUpdate){
+            if (requiredUpdate) {
               SystemNavigator.pop();
             }
             return !requiredUpdate;
           },
           child: Dialog(
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(20.0),
+              borderRadius: BorderRadius.circular(20.r),
             ),
             backgroundColor: Theme.of(context).cardColor,
-            child: UpdateCard(isRequired: requiredUpdate,),
+            child: UpdateCard(
+              isRequired: requiredUpdate,
+            ),
           ),
         );
       },

@@ -7,9 +7,11 @@ import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/components/phone_form_field.dart';
 import 'package:e_commerce/components/profile_widget.dart';
 import 'package:e_commerce/models/user.dart';
+import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:http/http.dart' as http;
 import 'package:image_picker/image_picker.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -46,6 +48,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final bool isTablet = ScreenUtils.isTablet(context);
     return Scaffold(
         appBar: const MainAppBar(
           title: "Update Profile",
@@ -55,9 +58,10 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
         body: Form(
           key: formKey,
           child: Padding(
-            padding: const EdgeInsets.only(
-              left: 20,
-              right: 20,
+            padding: EdgeInsets.only(
+                left: isTablet ? 80.w : 40.w,
+                right: isTablet ? 80.w : 40.w,
+                top: isTablet ? 50.h : 10.h
             ),
             child: ListView(
               scrollDirection: Axis.vertical,
@@ -68,27 +72,27 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                   isFile: isFile,
                   onClicked: showOptions,
                 ),
-                const SizedBox(height: 15),
+                SizedBox(height: 15.h),
                 Row(
                   children: [
                     NameFormField(
                       controller: firstNameController,
                       nameType: "first".tr(),
                     ),
-                    const SizedBox(width: 10),
+                    SizedBox(width: 10.h),
                     NameFormField(
                       controller: lastNameController,
                       nameType: "last".tr(),
                     ),
                   ],
                 ),
-                const SizedBox(height: 20),
+                SizedBox(height: 20.h),
                 EmailFormField(
                   controller: emailController,
                 ),
-                const SizedBox(height: 20),
+                SizedBox(height: 20.h),
                 PhoneFormField(controller: phoneNumberController),
-                const SizedBox(height: 10),
+                SizedBox(height: 20.h),
                 Button(
                   awaitResponse: awaitResponse,
                   press: () async {
@@ -194,7 +198,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
       builder: (context) => CupertinoActionSheet(
         actions: [
           CupertinoActionSheetAction(
-            child: Text('Photo Gallery'),
+            child: Text('Photo Gallery',),
             onPressed: () {
               // close the options modal
               Navigator.of(context).pop();

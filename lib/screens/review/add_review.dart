@@ -8,6 +8,7 @@ import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class AddReview extends StatefulWidget {
   final int itemId;
@@ -28,6 +29,7 @@ class _AddReviewState extends State<AddReview> {
 
   @override
   Widget build(BuildContext context) {
+    final bool isTablet = ScreenUtils.isTablet(context);
     ThemeData theme = Theme.of(context);
     return Scaffold(
         appBar: MainAppBar(
@@ -36,13 +38,12 @@ class _AddReviewState extends State<AddReview> {
         ),
         body: SingleChildScrollView(
           child: SafeArea(
-            child: Container(
-              alignment: Alignment.center,
-              margin: EdgeInsets.symmetric(
-                  horizontal: ScreenUtils.isTablet(context)
-                      ? ScreenUtils.width(context) / 4
-                      : 0),
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 20),
+            child: Padding(
+              padding: EdgeInsets.only(
+                  left: isTablet ? 80.w : 40.w,
+                  right: isTablet ? 80.w : 40.w,
+                  top: isTablet ? 50.h : 10.h
+              ),
               child: Form(
                 key: formKey,
                 child: Column(
@@ -54,7 +55,7 @@ class _AddReviewState extends State<AddReview> {
                         Text(
                           "rating_".tr(),
                           style: TextStyle(
-                              fontSize: 16,
+                              fontSize: 16.sp,
                               fontWeight: FontWeight.bold,
                               color: theme.colorScheme.primary),
                         ),
@@ -63,8 +64,8 @@ class _AddReviewState extends State<AddReview> {
                           minRating: 1,
                           direction: Axis.horizontal,
                           itemCount: 5,
-                          itemPadding: EdgeInsets.symmetric(horizontal: 4.0),
-                          itemSize: ScreenUtils.isTablet(context) ? 30 : 25.0,
+                          itemPadding: EdgeInsets.symmetric(horizontal: 4.w),
+                          itemSize: 25.sp,
                           itemBuilder: (context, _) => Icon(
                             Icons.star,
                             color: theme.colorScheme.inversePrimary,
@@ -76,10 +77,14 @@ class _AddReviewState extends State<AddReview> {
                             });
                           },
                         ),
-                        Text(ratingController.toString())
+                        Text(
+                          ratingController.toString(),
+                          style: TextStyle(
+                            fontSize: 15.sp
+                          ),
+                        )
                       ],
                     ),
-                    gap(context),
                     gap(context),
                     CustomFormField(
                       controller: titleController,
@@ -140,7 +145,7 @@ class _AddReviewState extends State<AddReview> {
 
   Widget gap(BuildContext context) {
     return SizedBox(
-      height: ScreenUtils.isTablet(context) ? 20 : 10,
+      height: 20.h,
     );
   }
 }

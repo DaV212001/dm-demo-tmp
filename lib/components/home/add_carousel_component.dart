@@ -4,7 +4,9 @@ class AdCarouselComponent extends StatefulWidget {
   final String label;
   final String description;
   final IconButton? icon;
-  AdCarouselComponent({super.key, required this.label, required this.description, this.icon});
+
+  AdCarouselComponent(
+      {super.key, required this.label, required this.description, this.icon});
 
   @override
   State<AdCarouselComponent> createState() => _AdCarouselComponentState();
@@ -42,19 +44,8 @@ class _AdCarouselComponentState extends State<AdCarouselComponent> {
                 Container(
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(2),
-                      border: Border(
-                          right: BorderSide(
-                              color: theme.colorScheme.primary,
-                              width: 2),
-                          left: BorderSide(
-                              color: theme.colorScheme.primary,
-                              width: 2),
-                          bottom: BorderSide(
-                              color: theme.colorScheme.primary,
-                              width: 2),
-                          top: BorderSide(
-                              color: theme.colorScheme.primary,
-                              width: 2)),
+                      border: Border.all(
+                          color: theme.colorScheme.primary, width: 2),
                     ),
                     child: widget.icon)
               ],

@@ -5,6 +5,7 @@ import 'package:e_commerce/models/item_variation.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class VariationList extends StatefulWidget {
   final ItemType itemType;
@@ -32,11 +33,11 @@ class _VariationListState extends State<VariationList> {
 
   @override
   Widget build(BuildContext context) {
-
-    final double desiredItemWidth = ScreenUtils.isTablet(context) ? 170 : 200;
-    final double desiredItemHeight = ScreenUtils.isTablet(context) ? 120 : 100;
+    final bool isTablet = ScreenUtils.isTablet(context);
+    final double desiredItemWidth = isTablet ? 185.w : 220.w;
+    final double desiredItemHeight = widget.itemVariations.length * 37.h;
     final double childAspectRatio = desiredItemHeight / desiredItemWidth;
-    final double mainAxisSpacing = ScreenUtils.isTablet(context) ? 5 : 0;
+    final double mainAxisSpacing = isTablet ? 5 : 0;
 
     return Column(
       children: [
@@ -48,7 +49,7 @@ class _VariationListState extends State<VariationList> {
               scrollDirection: Axis.horizontal,
               shrinkWrap: true,
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                childAspectRatio:  childAspectRatio,
+                childAspectRatio: childAspectRatio,
                 crossAxisCount: 2,
                 mainAxisSpacing: mainAxisSpacing,
               ),

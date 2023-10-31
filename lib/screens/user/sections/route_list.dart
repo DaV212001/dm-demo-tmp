@@ -7,13 +7,15 @@ import 'package:e_commerce/screens/auth/change_password_screen.dart';
 import 'package:e_commerce/screens/auth/update_profile_screen.dart';
 import 'package:e_commerce/screens/language/change_language_screen.dart';
 import 'package:e_commerce/screens/order/order_screen.dart';
+import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
-
 
 class RouteList extends StatefulWidget {
   final User user;
+
   const RouteList({super.key, required this.user});
 
   @override
@@ -25,6 +27,9 @@ class _RouteListState extends State<RouteList> {
   Widget build(BuildContext context) {
     ThemeData theme = Theme.of(context);
     String selectedLanguage = Language.getSelectedLanguage(context).name;
+    Icon arrowIcon = Icon(Icons.chevron_right_outlined,
+        color: theme.colorScheme.primary, size: 25.sp);
+    final bool isTablet = ScreenUtils.isTablet(context);
     final List<Map<String, dynamic>> itemList = [
       {
         "title": "change_profile".tr(),
@@ -32,17 +37,18 @@ class _RouteListState extends State<RouteList> {
         "onTap": () {
           pushNewScreen(
             context,
-            screen: UpdateProfileScreen(user: widget.user,),
+            screen: UpdateProfileScreen(
+              user: widget.user,
+            ),
             withNavBar: false,
             pageTransitionAnimation: PageTransitionAnimation.cupertino,
           );
         },
-        "trailing": Icon(Icons.chevron_right_outlined,
-            color: theme.colorScheme.primary),
+        "trailing": arrowIcon,
         "special_icon": SvgIcon(
           image: Assets.iconsEditProfile,
           color: theme.colorScheme.primary,
-          size: 25,
+          size: 25.sp,
         )
       },
       {
@@ -56,8 +62,7 @@ class _RouteListState extends State<RouteList> {
             pageTransitionAnimation: PageTransitionAnimation.cupertino,
           );
         },
-        "trailing":
-            Icon(Icons.chevron_right_outlined, color: theme.colorScheme.primary)
+        "trailing": arrowIcon
       },
       {
         "title": "change_language".tr(),
@@ -70,11 +75,14 @@ class _RouteListState extends State<RouteList> {
             pageTransitionAnimation: PageTransitionAnimation.cupertino,
           );
         },
-        "trailing": Text(selectedLanguage),
+        "trailing": Text(
+          selectedLanguage,
+          style: TextStyle(fontSize: 13.sp),
+        ),
         "special_icon": SvgIcon(
           image: Assets.iconsLanguage,
           color: theme.colorScheme.primary,
-          size: 25,
+          size: 25.sp,
         )
       },
       {
@@ -88,12 +96,11 @@ class _RouteListState extends State<RouteList> {
             pageTransitionAnimation: PageTransitionAnimation.cupertino,
           );
         },
-        "trailing":
-            Icon(Icons.chevron_right_outlined, color: theme.colorScheme.primary),
+        "trailing": arrowIcon,
         "special_icon": SvgIcon(
           image: Assets.iconsOrders,
           color: theme.colorScheme.primary,
-          size: 25,
+          size: 25.sp,
         )
       },
       {
@@ -108,42 +115,38 @@ class _RouteListState extends State<RouteList> {
             pageTransitionAnimation: PageTransitionAnimation.cupertino,
           );
         },
-        "trailing":
-            Icon(Icons.chevron_right_outlined, color: theme.colorScheme.primary),
+        "trailing": arrowIcon,
         "special_icon": SvgIcon(
           image: Assets.iconsAddress,
           color: theme.colorScheme.primary,
-          size: 25,
+          size: 25.sp,
         )
       },
       {
         "title": "privacy_policy".tr(),
         "leadingIcon": Icons.privacy_tip_outlined,
         "onTap": () {},
-        "trailing":
-            Icon(Icons.chevron_right_outlined, color: theme.colorScheme.primary)
+        "trailing": arrowIcon
       },
       {
         "title": "about".tr(),
         "leadingIcon": Icons.info_outline_rounded,
         "onTap": () {},
-        "trailing":
-            Icon(Icons.chevron_right_outlined, color: theme.colorScheme.primary)
+        "trailing": arrowIcon
       },
       {
         "title": "delete_account".tr(),
         "leadingIcon": Icons.delete_outline,
         "onTap": () {},
-        "trailing":
-            Icon(Icons.chevron_right_outlined, color: theme.colorScheme.primary)
+        "trailing": arrowIcon
       },
     ];
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 12.0),
+      padding: EdgeInsets.symmetric(horizontal: isTablet ? 20.w :12.w),
       child: Container(
         decoration: BoxDecoration(
             color: theme.buttonTheme.colorScheme?.primaryContainer,
-            borderRadius: BorderRadius.circular(10)),
+            borderRadius: BorderRadius.circular(10.r)),
         child: ListView.builder(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
@@ -151,23 +154,36 @@ class _RouteListState extends State<RouteList> {
           itemBuilder: (context, index) {
             final item = itemList[index];
             final specialIcon = item["special_icon"];
-            return Column(
-              children: [
-                ListTile(
-                  onTap: item["onTap"],
-                  leading: specialIcon != null
-                      ? specialIcon
-                      : Icon(item["leadingIcon"], color: theme.primaryColor),
-                  title: Text(item["title"]),
-                  trailing: item["trailing"],
-                ),
-                index != itemList.length - 1
-                    ? Divider(
-                        thickness: 1,
-                        height: 1,
-                      )
-                    : SizedBox()
-              ],
+            return SizedBox(
+              height: 60.h,
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  Flexible(
+                    child: ListTile(
+                      contentPadding:
+                          EdgeInsets.symmetric(vertical: isTablet ? 10.h : 0, horizontal: 16.w),
+                      onTap: item["onTap"],
+                      leading: specialIcon != null
+                          ? specialIcon
+                          : Icon(
+                              item["leadingIcon"],
+                              color: theme.primaryColor,
+                              size: 25.sp,
+                            ),
+                      title: Text(item["title"], style: TextStyle(fontSize: isTablet? 13.sp : 16.sp)),
+                      trailing: item["trailing"],
+                    ),
+                  ),
+                  Divider(
+                    thickness: 1,
+                    height: 1,
+                    color: index != itemList.length - 1
+                        ? theme.dividerColor
+                        : Colors.transparent,
+                  )
+                ],
+              ),
             );
           },
         ),
