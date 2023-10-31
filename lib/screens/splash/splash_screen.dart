@@ -2,6 +2,7 @@ import 'package:animated_splash_screen/animated_splash_screen.dart';
 import 'package:e_commerce/generated/assets.dart';
 import 'package:e_commerce/screens/main_layout_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:page_transition/page_transition.dart';
 
 class SplashScreen extends StatelessWidget {
@@ -11,7 +12,7 @@ class SplashScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return AnimatedSplashScreen(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-        splashIconSize: 350,
+        splashIconSize: 350.sp,
         splash: Image.asset(
           Assets.imagesLogo2,
           fit: BoxFit.fill,

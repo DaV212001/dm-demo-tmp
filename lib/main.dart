@@ -1,4 +1,3 @@
-import 'package:device_preview/device_preview.dart';
 import 'package:e_commerce/models/language.dart';
 import 'package:e_commerce/screens/main_layout_screen.dart';
 import 'package:e_commerce/screens/splash/splash_screen.dart';
@@ -6,7 +5,6 @@ import 'package:e_commerce/theme/app_theme.dart';
 import 'package:e_commerce/theme/model_theme.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:fast_cached_network_image/fast_cached_network_image.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -22,25 +20,27 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await FastCachedImageConfig.init(clearCacheAfter: const Duration(days: 15));
   await EasyLocalization.ensureInitialized();
-  await GoogleMapsFlutterAndroid().initializeWithRenderer(AndroidMapRenderer.latest); //map crashes with out this
+  await GoogleMapsFlutterAndroid().initializeWithRenderer(
+      AndroidMapRenderer.latest); //map crashes with out this
   //this code prevents hot reload. todo uncomment when done debuging
 
   runApp(
-    DevicePreview(
-      enabled: !kReleaseMode,
-      builder: (context) => EasyLocalization(
-          supportedLocales: [
-            // needed to use these locales because om,ti and, sm where not supported
-            Locale('en'),
-            Locale('en', 'AU'),
-            Locale('en', 'CA'),
-            Locale('am'),
-            Locale('en', 'GB'),
-          ],
-          path: 'assets/locale',
-          fallbackLocale: Locale('en'),
-          child: DigitalMerkato()),
-    ),
+    // DevicePreview(
+    //   enabled: !kReleaseMode,
+    //   builder: (context) =>
+    EasyLocalization(
+        supportedLocales: [
+          // needed to use these locales because om,ti and, sm where not supported
+          Locale('en'),
+          Locale('en', 'AU'),
+          Locale('en', 'CA'),
+          Locale('am'),
+          Locale('en', 'GB'),
+        ],
+        path: 'assets/locale',
+        fallbackLocale: Locale('en'),
+        child: DigitalMerkato()),
+    // ),
   );
 }
 
@@ -59,7 +59,7 @@ class _DigitalMerkatoState extends State<DigitalMerkato> {
           builder: (context, ModelTheme themeNotifier, child) {
         // themeNotifier.isDark = true; // using to check dark theme
         return ScreenUtilInit(
-          designSize: const Size(412,883), //Never change this value
+          designSize: const Size(412, 883), //Never change this value
           child: MaterialApp(
               localizationsDelegates: [
                 GlobalMaterialLocalizations.delegate,
@@ -69,7 +69,8 @@ class _DigitalMerkatoState extends State<DigitalMerkato> {
               ],
               supportedLocales: context.supportedLocales,
               locale: context.locale,
-              themeMode: themeNotifier.isDark ? ThemeMode.dark : ThemeMode.light,
+              themeMode:
+                  themeNotifier.isDark ? ThemeMode.dark : ThemeMode.light,
               theme: AppTheme.lightTheme,
               darkTheme: AppTheme.darkTheme,
               initialRoute: '/',

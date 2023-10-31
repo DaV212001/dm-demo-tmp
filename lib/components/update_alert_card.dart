@@ -1,35 +1,38 @@
-import 'package:e_commerce/theme/app_theme.dart';
+import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 
 class UpdateCard extends StatelessWidget {
   final bool isRequired;
+
   const UpdateCard({super.key, required this.isRequired});
 
   @override
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
+    final bool isTablet = ScreenUtils.isTablet(context);
     return Container(
-      height: 450,
-      width: 400,
-      padding: const EdgeInsets.symmetric(vertical: 5, horizontal: 10),
-      margin: EdgeInsets.symmetric(vertical: 5, horizontal: 10),
+      height: isTablet ? 600.h : 450.h,
+      width: isTablet ? 275.w : 400.w,
+      padding: EdgeInsets.symmetric(vertical: 5.h, horizontal: 10.w),
+      margin: EdgeInsets.symmetric(vertical: 5.h, horizontal: 10.w),
       child: Column(
         mainAxisSize: MainAxisSize.max,
         crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
           SvgPicture.asset(
-          "assets/images/update.svg",
-            height: 200,
+            "assets/images/update.svg",
+            height: isTablet ? 250.h : 200.h,
           ),
           Text(
             "update_title".tr(),
             textAlign: TextAlign.start,
             style: TextStyle(
-              fontSize: 20,
+              fontSize: 20.sp,
               color: theme.canvasColor,
             ),
           ),
@@ -38,32 +41,19 @@ class UpdateCard extends StatelessWidget {
             style: TextStyle(
               color: theme.colorScheme.tertiary,
               fontWeight: FontWeight.normal,
-              fontSize: 15,
+              fontSize: 15.sp,
             ),
             textAlign: TextAlign.center,
           ),
           Column(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
-              SizedBox(
-                width: double.infinity,
-                height: ScreenUtils.isTablet(context) ? 50 : 40,
-                child: ElevatedButton(
-                  onPressed: () {
+              Button(
+                  text: 'update'.tr(),
+                  press: () {
                     //Later go to app store or play store
-                  },
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: theme.buttonTheme.colorScheme?.primary,
-                  ),
-                  child: Text(
-                    'update'.tr(),
-                    style: TextStyle(
-                        color: AppTheme.white,
-                        fontWeight: FontWeight.w400,
-                        fontSize: ScreenUtils.isTablet(context) ? 20 : 15),
-                  ),
-                ),
-              ),
+                  }),
+              SizedBox(height: 10.h),
               Visibility(
                 visible: !isRequired,
                 child: TextButton(
@@ -72,7 +62,9 @@ class UpdateCard extends StatelessWidget {
                     },
                     child: Text(
                       "update_later".tr(),
-                      style: TextStyle(color: theme.canvasColor),
+                      style: TextStyle(
+                          color: theme.canvasColor,
+                          fontSize: 14.sp),
                     )),
               ),
             ],
