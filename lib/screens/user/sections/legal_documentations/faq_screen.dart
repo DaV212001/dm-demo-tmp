@@ -57,6 +57,7 @@ class _FAQScreenState extends State<FAQScreen> {
         });
   }
   Widget buildScreen(List<FAQ> faq) {
+    ThemeData theme = Theme.of(context);
     return
       Scaffold(
         appBar: MainAppBar(
@@ -70,7 +71,7 @@ class _FAQScreenState extends State<FAQScreen> {
               itemCount: faq.length,
               itemBuilder: (context, index) {
                 return ExpansionTile(
-                  title: Text(faq[index].title.toString()),
+                  title: Text(faq[index].title.toString(),style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
                   children: [
                     Padding(
                       padding: const EdgeInsets.all(8.0),

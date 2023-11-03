@@ -27,6 +27,7 @@ class ItemService {
   }
 
   Future<List<Item>> fetchItemsWithBestDeals() async {
+    print("4");
     try {
       await ErrorUtil.checkConnection();
       final response = await http

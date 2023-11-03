@@ -1,12 +1,19 @@
+import 'dart:convert';
+
 import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/components/phone_form_field.dart';
-import 'package:e_commerce/screens/checkout/successful_purchase.dart';
+import 'package:e_commerce/screens/checkout/sector/successful_purchase.dart';
+import 'package:e_commerce/services/user_service.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../../models/address.dart';
 import 'failed_purchase.dart';
+import 'package:http/http.dart' as http;
 
 class PaymentFieldScreen extends StatefulWidget {
+  final Address? addressSelected;
   final String payment_mode;
   final String payment_instruction;
   final Function(bool)? selectedScreen;
@@ -15,7 +22,9 @@ class PaymentFieldScreen extends StatefulWidget {
       {super.key,
       required this.payment_mode,
       required this.payment_instruction,
-      this.selectedScreen});
+      this.selectedScreen,
+        this.addressSelected
+      });
 
   @override
   State<PaymentFieldScreen> createState() => _PaymentFieldScreenState();
@@ -24,12 +33,54 @@ class PaymentFieldScreen extends StatefulWidget {
 class _PaymentFieldScreenState extends State<PaymentFieldScreen> {
   final phoneNumberController = TextEditingController();
 
+  Future<http.Response> composeAndSendMyOrder() async {
+    final sharedPreferences = await SharedPreferences.getInstance();
+    final jsonString = sharedPreferences.getString('cartItems') ?? '[]';
+    List<dynamic> cartItemsList = jsonDecode(jsonString);
+    List<Map<String, dynamic>> myOrders = cartItemsList.map((item) {
+      return {
+        "item_variation_id": item["itemVariation_id"],
+        "quantity": item["quantity"],
+      };
+    }).toList();
+
+
+    // TODO FROM THE widget.addressSelected get all the location,location_id,longitude, and latitude
+    // TODO and put it inside the for loop below
+    // TODO String location = widget.addressSelected.location
+    // TODO int location_id = widget.addressSelected.location_id
+    // TODO String longitude = widget.addressSelected.longitude
+    // TODO String latitude = widget.addressSelected.latitude
+
+    for (int i = 0; i < myOrders.length; i++) {
+      myOrders[i]["location"] = "My Location";
+      myOrders[i]["location_id"] = 1;
+      myOrders[i]["longitude"] = "1.23456";
+      myOrders[i]["latitude"] = "2.34567";
+    }
+    print(myOrders);
+    UserService service = UserService();
+
+    var res = await service.sendOrder(myOrders);
+
+    if(res.statusCode==200){
+      print("res.statusCode sent ${res.statusCode}");
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text("Order Sent"))
+      );
+    }
+    return res;
+  }
+
   @override
   Widget build(BuildContext context) {
     ThemeData theme = Theme.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        MaterialButton(
+            onPressed: composeAndSendMyOrder,
+            child: Text("Send")),
         Container(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(2),

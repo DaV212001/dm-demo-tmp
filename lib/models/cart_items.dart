@@ -1,4 +1,6 @@
-class ToBeDisplayed{
+
+
+class CartItems{
   int selectedItemVariation;
   int? item_id;
   int? itemVariation_id;
@@ -8,7 +10,7 @@ class ToBeDisplayed{
   String thumbnail;
   String description;
 
-  ToBeDisplayed({
+  CartItems({
     required this.price,
     this.quantity = 0,
     required this.name,
@@ -18,8 +20,8 @@ class ToBeDisplayed{
     required this.itemVariation_id,
     required this.description
   });
-  factory ToBeDisplayed.fromJson(Map<String, dynamic> json) {
-    return ToBeDisplayed(
+  factory CartItems.fromJson(Map<String, dynamic> json) {
+    return CartItems(
         item_id: json["item_id"],
         name: json["name"],
         price: json["price"].toDouble(),
@@ -42,4 +44,5 @@ class ToBeDisplayed{
       'selectedItemVariation': selectedItemVariation
     };
   }
+
 }

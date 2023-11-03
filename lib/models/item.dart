@@ -74,8 +74,8 @@ class Item {
         id: json['id'],
         name: json['name'][Language.getLocaleCode()] ?? json['name']["en"],
         quantity: json['quantity'] ?? FilledData.quantity,
-        price: json['price'].toDouble(),
-        discountPrice: json["discount_price"].toDouble() ?? json['price'].toDouble(),
+        price: json['price']==null? 0 : json['price'].toDouble(),
+        discountPrice: json["discount_price"]==null?0:json["discount_price"].toDouble(),
         thumbnailUrl: json['image'] ?? FilledData.image,
         rating: json['rating'].toDouble(),
         minimumOrder: json["min_order"] ?? FilledData.minOrder);

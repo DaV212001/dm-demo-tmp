@@ -61,11 +61,11 @@ class _MainAppBarState extends State<MainAppBar> {
       NotificationService service = NotificationService();
       int newNotificationNum = await service.getNumberOfUnreadNotification();
       Cart.updateItemCount();
-      if (cartNum == Cart.num && notificationNum == newNotificationNum) {
+      if (cartNum == Cart.cartItemCount && notificationNum == newNotificationNum) {
         return;
       }
       setState(() {
-        cartNum = Cart.num;
+        cartNum = Cart.cartItemCount;
         notificationNum = newNotificationNum;
       });
     });

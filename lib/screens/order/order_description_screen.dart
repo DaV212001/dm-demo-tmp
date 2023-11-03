@@ -36,7 +36,7 @@ class _OrderDescriptionScreenState extends State<OrderDescriptionScreen> {
       {
         "title": "Ordered date",
         "leadingIcon": Icons.calendar_month,
-        "trailing": DateFormat('yyyy-MM-dd HH:mm').format(widget.order.date)
+        "trailing": DateFormat('yyyy-MM-dd HH:mm').format(widget.order.date!)
       },
       {
         "title": "Delivery",
@@ -46,11 +46,11 @@ class _OrderDescriptionScreenState extends State<OrderDescriptionScreen> {
       {
         "title": "Destination",
         "leadingIcon": Icons.location_on,
-        "trailing": widget.order.address.country
+        "trailing": widget.order.address!.country?? ""
       },
-      {"title": "", "trailing": widget.order.address.city ?? ""},
-      {"title": "", "trailing": widget.order.address.subCity?? ""},
-      {"title": "", "trailing": widget.order.address.other?? ""}
+      {"title": "", "trailing": widget.order.address!.city ?? ""},
+      {"title": "", "trailing": widget.order.address!.subCity?? ""},
+      // {"title": "", "trailing": widget.order.address.other?? ""}
     ];
     ThemeData theme = Theme.of(context);
     return Scaffold(

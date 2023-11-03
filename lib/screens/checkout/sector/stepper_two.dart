@@ -4,8 +4,6 @@ import 'package:e_commerce/models/cart.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
-import '../../services/order_service.dart';
-
 class StepperTwo extends StatefulWidget {
   final Address? addressSelected;
   StepperTwo({super.key, this.addressSelected});
@@ -44,7 +42,7 @@ class _StepperTwoState extends State<StepperTwo> {
           'order_list'.tr(),
           style: styleTitle,
         ),
-        for (var item in Cart.items)
+        for (var item in Cart.cartItems)
           CheckoutCartItems(
             item_name: item.name,
             item_quantity: item.quantity.toString(),
@@ -80,16 +78,6 @@ class _StepperTwoState extends State<StepperTwo> {
                 style: styleOtherBolder),
           ],
         ),
-        MaterialButton(
-    onPressed: () async{
-      print("Send order");
-      OrderService service = OrderService();
-      print(Cart.orderItemVariations);
-      var response = await service.sendOrder(
-        Cart.orderItemVariations
-      );
-      print(response.statusCode);
-    },child: Text("Send"))
       ],
     );
   }

@@ -22,8 +22,8 @@ class _TermsAndConditionScreenState extends State<TermsAndConditionScreen> {
 
   Future<dynamic> fetchTermsAndConditions() async {
     LegalDocumentsService service = LegalDocumentsService();
-    tac = await service.getTermsAndConditions();
-    return tac;
+    var res = await service.getTermsAndConditions();
+    return res;
   }
 
   @override
@@ -55,10 +55,11 @@ class _TermsAndConditionScreenState extends State<TermsAndConditionScreen> {
                   },
                 ));
           }
-          return buildScreen(snapshot.data as List<TermsAndConditions>);
+          return buildScreen(snapshot.data as TermsAndConditions);
         });
   }
-  Widget buildScreen(List<TermsAndConditions> tac) {
+  Widget buildScreen(TermsAndConditions tac) {
+    ThemeData theme = Theme.of(context);
     return
       Scaffold(
         appBar: MainAppBar(
@@ -67,25 +68,15 @@ class _TermsAndConditionScreenState extends State<TermsAndConditionScreen> {
         ),
         body: Container(
           padding: const EdgeInsets.all(8),
-          child: ListView.builder(
-              shrinkWrap: true,
-              itemCount: tac.length,
-              itemBuilder: (context, index) {
-                return ExpansionTile(
-                  title: Text(tac[index].title.toString()),
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: Text(tac[index].body.toString(),
-                          style:
-                          Theme.of(context).textTheme.bodyLarge!.copyWith(
-                              fontSize: 16,
-                              fontWeight: FontWeight.normal)
-                      ),
-                    ),
-                  ],
-                );
-              }),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(tac.title.toString(), style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold,
+                  color: theme.primaryColor),),
+        SizedBox(height: 5,),
+              Text(tac.body.toString())
+            ],
+          ),
         ),
       );
   }

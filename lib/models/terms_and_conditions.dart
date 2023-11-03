@@ -1,3 +1,5 @@
+import 'language.dart';
+
 class TermsAndConditions{
   int? id;
   String? title;
@@ -9,10 +11,10 @@ class TermsAndConditions{
   });
 
   TermsAndConditions.fromJson(Map<String, dynamic> json) {
-    print("TermsAndConditions.fromJson $json");
-    id = json['id'];
-    title = json['title'];
-    body = json['body'];
+    var data = json['data'];
+    id = data['id'];
+    title = data['title'][Language.getLocaleCode()] ?? data['title']["en"];
+    body = data['body'][Language.getLocaleCode()] ?? data['body']["en"];
   }
 
 }

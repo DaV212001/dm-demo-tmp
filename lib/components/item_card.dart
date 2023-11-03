@@ -9,6 +9,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
 
+import '../models/cart_items.dart';
 import '../services/item_service.dart';
 
 class ItemCard extends StatefulWidget {
@@ -35,7 +36,7 @@ class _ItemCardState extends State<ItemCard> {
       final itemService = ItemService();
       final itemData = await itemService.fetchItemById(widget.item.id);
       items = itemData;
-      print("itemData = $itemData");
+      // print("itemData = $itemData");
       setState(() {
         _isLoading = false;
       });
@@ -173,15 +174,15 @@ class _ItemCardState extends State<ItemCard> {
                 onPressed: () async {
                   print("Add from item card");
 
+                  //
+                  // print("Widget item id ${widget.item.id}");
+                  // print("Fetched item id ${items.id}");
+                  // print("itemVariation ${items.itemVariations![0]}");
+                  // print("itemVariation ${items.itemVariations![0].id}");
+                  // print(widget.item);
+                  // Cart.addOrderItemVariation(items.itemVariations![0].id);
 
-                  print("Widget item id ${widget.item.id}");
-                  print("Fetched item id ${items.id}");
-                  print("itemVariation ${items.itemVariations![0]}");
-                  print("itemVariation ${items.itemVariations![0].id}");
-                  print(widget.item);
-                  Cart.addOrderItemVariation(items.itemVariations![0].id);
-
-                  Cart.addToBeDisplayed(
+                  Cart.AddToCart(
                     0,
                       widget.item.id,
                       items.itemVariations![0].id,
@@ -190,7 +191,7 @@ class _ItemCardState extends State<ItemCard> {
                     widget.item.thumbnailUrl,
                     widget.item.description ?? ''
                   );
-                  print("Cart = ${Cart.orderItemVariations}");
+                  // print("Cart = ${Cart.orderItemVariations}");
                   // Cart.fetchDataInCartScreen();
                   // print(widget.item.itemVariations?[0]);
                   // Cart.addItemVariation(widget.item.itemVariations![0]);

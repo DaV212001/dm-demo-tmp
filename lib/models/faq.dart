@@ -9,7 +9,6 @@ class FAQ{
   });
 
   FAQ.fromJson(Map<String, dynamic> json) {
-    print("FAQ.fromJson $json");
     id = json['id'];
     title = json['title'];
     body = json['body'];

@@ -1,7 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
-import '../../components/checkout/circular_payment_card.dart';
+import '../../../components/checkout/circular_payment_card.dart';
 
 class PaymentModeScreen extends StatefulWidget {
   late Function(String)? paymentName;

@@ -8,8 +8,10 @@ import 'package:e_commerce/screens/home/sections/best_deals.dart';
 import 'package:e_commerce/screens/home/sections/three_categories.dart';
 import 'package:e_commerce/services/category_service.dart';
 import 'package:e_commerce/services/item_service.dart';
-import 'package:e_commerce/utils/update_manager.dart';
+// import 'package:e_commerce/utils/update_manager.dart';
 import 'package:flutter/material.dart';
+
+import '../../utils/update_manager.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -30,11 +32,17 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Future<dynamic> fetchData() async {
+    print("Fetch");
     try {
+      print("1");
       final itemService = ItemService();
+      print("2");
       final categoryService = CategoryService();
+      print("3");
       final itemData = await itemService.fetchItemsWithBestDeals();
+      print("7");
       final categoryData = await categoryService.fetchCategories();
+      print("8");
       return [itemData, categoryData];
     } catch (error) {
       rethrow;

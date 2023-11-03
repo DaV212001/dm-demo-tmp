@@ -15,6 +15,8 @@ import 'package:e_commerce/services/item_service.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
+import '../../models/cart_items.dart';
+
 class ItemScreen extends StatefulWidget {
   final Item item;
 
@@ -118,8 +120,8 @@ class _ItemScreenState extends State<ItemScreen> {
         showErrorText: selectedAvailableIndex == -1,
         onClick: () {
           print("Add from item screen");
-          Cart.addOrderItemVariation(item.itemVariations![selectedAvailableIndex].id);
-          Cart.addToBeDisplayed(
+          // Cart.addOrderItemVariation(item.itemVariations![selectedAvailableIndex].id);
+          Cart.AddToCart(
             selectedAvailableIndex,
             item.id,
             item.itemVariations![selectedAvailableIndex].id,
@@ -128,7 +130,7 @@ class _ItemScreenState extends State<ItemScreen> {
             item.thumbnailUrl,
             item.description ?? ''
           );
-          print("Cart = ${Cart.orderItemVariations}");
+          // print("Cart = ${Cart.orderItemVariations}");
           // Cart.fetchDataInCartScreen();
           // Cart.addItem(item);
           // print(item.itemVariations![selectedAvailableIndex]);

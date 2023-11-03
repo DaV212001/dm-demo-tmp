@@ -1,10 +1,13 @@
-import 'package:e_commerce/screens/checkout/payment_field_screen.dart';
-import 'package:e_commerce/screens/checkout/payment_mode_screen.dart';
+import 'package:e_commerce/screens/checkout/sector/payment_field_screen.dart';
+import 'package:e_commerce/screens/checkout/sector/payment_mode_screen.dart';
 import 'package:flutter/material.dart';
 
+import '../../../models/address.dart';
+
 class StepperThree extends StatefulWidget {
+  final Address? addressSelected;
   final Function(int) activePhase;
-  StepperThree({super.key, required this.activePhase});
+  StepperThree({super.key, required this.activePhase,this.addressSelected});
 
   @override
   State<StepperThree> createState() => _StepperThreeState();
@@ -20,11 +23,13 @@ class _StepperThreeState extends State<StepperThree> {
   }
   @override
   Widget build(BuildContext context) {
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Visibility(
             replacement: PaymentFieldScreen(
+              addressSelected: widget.addressSelected,
               payment_instruction: payment_instruction,
               payment_mode: payment_name,
               selectedScreen: (value){
