@@ -6,10 +6,7 @@ import 'item.dart';
 
 class Order{
   int quantity;
-  int? location_id;
-  String? location;
-  String? latitude;
-  String? longitude;
+
   int item_variation_id;
   String? picture;
   String? itemName;
@@ -21,11 +18,6 @@ class Order{
       {
         required this.item_variation_id,
         this.quantity = 0,
-        this.location_id = 1,
-        this.location = "Harar",
-        this.latitude = "1.111212",
-        this.longitude = "12.221",
-
         this.picture,
         this.itemName,
         this.price,
@@ -34,26 +26,8 @@ class Order{
         this.status = StatusProcessing
       });
 
-  Map<String, dynamic> toJson() {
-    return {
-      'item_variation_id': item_variation_id,
-      'quantity': quantity,
-      'location_id': location_id,
-      'location': location,
-      'latitude': latitude,
-      'longitude': longitude
-    };
-  }
-  factory Order.fromMyOrdersJson(Map<String, dynamic> json) {
-    return Order(
-        item_variation_id: json["item_variation_id"],
-        quantity: json["quantity"],
-        location_id: json["location_id"],
-        location: json["location"],
-        latitude: json['latitude'],
-        longitude: json['longitude']
-    );
-  }
+
+
   static const int StatusProcessing = 0;
   static const int StatusShipped = 1;
   static const int StatusDelivered = 2;
