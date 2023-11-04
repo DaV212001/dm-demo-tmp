@@ -120,7 +120,6 @@ class _ItemScreenState extends State<ItemScreen> {
         showErrorText: selectedAvailableIndex == -1,
         onClick: () {
           print("Add from item screen");
-          // Cart.addOrderItemVariation(item.itemVariations![selectedAvailableIndex].id);
           Cart.AddToCart(
             selectedAvailableIndex,
             item.id,
@@ -130,12 +129,6 @@ class _ItemScreenState extends State<ItemScreen> {
             item.thumbnailUrl,
             item.description ?? ''
           );
-          // print("Cart = ${Cart.orderItemVariations}");
-          // Cart.fetchDataInCartScreen();
-          // Cart.addItem(item);
-          // print(item.itemVariations![selectedAvailableIndex]);
-          // Cart.addItemVariation(item.itemVariations![selectedAvailableIndex]);
-          // print("Cart = ${Cart.itemVariations}");
         },
       ),
     );
