@@ -40,7 +40,7 @@ class _FAQScreenState extends State<FAQScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: MainAppBar(
-        title: "faq".tr(), // TODO Localisation
+        title: "faq".tr(),
         hasMainIcons: false,
       ),
       body: FutureBuilder(

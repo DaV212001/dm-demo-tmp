@@ -1,5 +1,8 @@
 import 'dart:convert';
 
+import 'package:e_commerce/models/footer_data.dart';
+import 'package:e_commerce/utils/filled_data.dart';
+
 import '../models/faq.dart';
 
 import 'package:http/http.dart' as http;
@@ -61,6 +64,26 @@ class LegalDocumentsService{
         dynamic jsonData = json.decode(response.body);
         final PrivacyPolicy privacyData = PrivacyPolicy.fromJson(jsonData);
         return privacyData;
+      } else {
+        throw Exception(response.statusCode.toString());
+      }
+    } catch (error) {
+      rethrow;
+    }
+  }
+
+  Future<FooterData> getFooterData() async { //Later edit when api comes
+    try {
+      await ErrorUtil.checkConnection();
+      final response = await http.get(Uri.parse(
+          'https://api.digitalmerkato.co/api/privacy_policy'),
+        headers: {
+          "Content-type": "application/json",
+        },);
+      if (response.statusCode == 200) {
+        dynamic jsonData = FilledData.footerData;
+        final FooterData footerData = FooterData.fromJson(jsonData);
+        return footerData;
       } else {
         throw Exception(response.statusCode.toString());
       }

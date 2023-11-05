@@ -20,7 +20,7 @@ class BestDeals extends StatelessWidget {
 
     return Column(
       children: [
-        Header(title: "best_deals".tr()),
+        Header(title: "top_deals".tr()),
         SizedBox(
           width: double.infinity,
           height: desiredItemHeight * 2,

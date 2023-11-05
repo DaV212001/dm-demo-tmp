@@ -54,6 +54,13 @@ class Assets {
   static const String localeEnAU = 'assets/locale/en-AU.json';
   static const String localeEnCA = 'assets/locale/en-CA.json';
   static const String localeEnGB = 'assets/locale/en-GB.json';
+  static const String socialFacebook = 'assets/images/social/facebook.svg';
+  static const String socialInstagram = 'assets/images/social/instagram.svg';
+  static const String socialLinkedin = 'assets/images/social/linkedin.svg';
+  static const String socialTelegram = 'assets/images/social/telegram.svg';
+  static const String socialTiktok = 'assets/images/social/tiktok.svg';
+  static const String socialTwitter = 'assets/images/social/twitter.svg';
+  static const String socialYoutube = 'assets/images/social/youtube.svg';
   static const String splashScreensSplashScreen0 = 'assets/images/splash_screens/splash_screen0.png';
   static const String splashScreensSplashScreen1 = 'assets/images/splash_screens/splash_screen1.png';
   static const String splashScreensSplashScreen2 = 'assets/images/splash_screens/splash_screen2.png';

@@ -57,7 +57,7 @@ class _OrderDescriptionScreenState extends State<OrderDescriptionScreen> {
     return Scaffold(
         appBar: MainAppBar(
           color: theme.colorScheme.primaryContainer,
-          title: "My Order", // TODO Localisation
+          title: "my_orders".tr(),
           hasMainIcons: false,
         ),
         body: SingleChildScrollView(

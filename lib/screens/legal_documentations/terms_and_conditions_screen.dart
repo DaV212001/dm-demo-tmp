@@ -41,7 +41,7 @@ class _TermsAndConditionScreenState extends State<TermsAndConditionScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: MainAppBar(
-          title: "terms_and_conditions".tr(), // TODO Localisation
+          title: "terms_and_conditions".tr(),
           hasMainIcons: false,
         ),
         body: FutureBuilder(

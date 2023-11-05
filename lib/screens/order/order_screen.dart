@@ -2,6 +2,7 @@ import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/models/order.dart';
 import 'package:e_commerce/screens/order/sections/vertical_orders_list.dart';
 import 'package:e_commerce/services/user_service.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 
@@ -45,7 +46,7 @@ class _OrderScreenState extends State<OrderScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: MainAppBar(
-          title: "Orders", // TODO Localisation
+          title: "orders".tr(),
           hasMainIcons: false,
         ),
         body: VerticalOrdersList(

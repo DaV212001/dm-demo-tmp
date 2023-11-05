@@ -4,7 +4,6 @@ import 'package:e_commerce/components/loading.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/models/cart.dart';
 import 'package:e_commerce/models/item.dart';
-import 'package:e_commerce/screens/checkout/cart_screen.dart';
 import 'package:e_commerce/screens/item/sections/extra_info.dart';
 import 'package:e_commerce/screens/item/sections/image_carousel.dart';
 import 'package:e_commerce/screens/item/sections/item_info.dart';
@@ -14,8 +13,6 @@ import 'package:e_commerce/screens/item/sections/variation_list.dart';
 import 'package:e_commerce/services/item_service.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-
-import '../../models/cart_items.dart';
 
 class ItemScreen extends StatefulWidget {
   final Item item;
@@ -114,7 +111,8 @@ class _ItemScreenState extends State<ItemScreen> {
       ),
       bottomNavigationBar: BottomCostBar(
         price: item.itemVariations![selectedAvailableIndex].price,
-        discountPrice: item.itemVariations![selectedAvailableIndex].discountPrice,
+        discountPrice:
+            item.itemVariations![selectedAvailableIndex].discountPrice,
         buttonLabel: "add_to_cart".tr(),
         deliveryText: "delivery_estimate".tr(args: ["Date"]),
         errorText: "unavailable_message".tr(),
@@ -122,14 +120,13 @@ class _ItemScreenState extends State<ItemScreen> {
         onClick: () {
           print("Add from item screen");
           Cart.AddToCart(
-            selectedAvailableIndex,
-            item.id,
-            item.itemVariations![selectedAvailableIndex].id,
-            item.itemVariations![selectedAvailableIndex].price,
-            item.name,
-            item.thumbnailUrl,
-            item.description ?? ''
-          );
+              selectedAvailableIndex,
+              item.id,
+              item.itemVariations![selectedAvailableIndex].id,
+              item.itemVariations![selectedAvailableIndex].price,
+              item.name,
+              item.thumbnailUrl,
+              item.description ?? '');
         },
       ),
     );

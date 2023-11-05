@@ -91,4 +91,18 @@ class FilledData {
   static double price2 = 1000;
   static double rating = 3;
 
+  static Map<String, dynamic> footerData = {
+    "copy_right_text": "Copyright © Digital Merkato",
+    "social_media_links": {
+      "facebook": "https://www.digitalmerkato.co/",
+      "youtube": "https://www.digitalmerkato.co/",
+      "instagram": "https://www.digitalmerkato.co/",
+      "tiktok": "https://www.digitalmerkato.co/",
+      "telegram": "https://www.digitalmerkato.co/",
+      "twitter": "https://www.digitalmerkato.co/",
+      "linkedin": "https://www.digitalmerkato.co/"
+    }
+  };
+
+
 }

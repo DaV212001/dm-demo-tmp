@@ -40,7 +40,7 @@ class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: MainAppBar(
-          title: "privacy_policy".tr(), // TODO Localisation
+          title: "privacy_policy".tr(),
           hasMainIcons: false,
         ),
         body: FutureBuilder(

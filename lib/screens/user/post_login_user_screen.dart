@@ -3,11 +3,14 @@ import 'package:e_commerce/components/error_card.dart';
 import 'package:e_commerce/components/loading.dart';
 import 'package:e_commerce/components/svg_icon.dart';
 import 'package:e_commerce/generated/assets.dart';
+import 'package:e_commerce/models/footer_data.dart';
 import 'package:e_commerce/models/user.dart';
 import 'package:e_commerce/screens/user/pre_login_user_screen.dart';
 import 'package:e_commerce/screens/user/sections/route_list.dart';
+import 'package:e_commerce/screens/user/sections/user_screen_footer.dart';
 import 'package:e_commerce/screens/user/sections/user_screen_header.dart';
 import 'package:e_commerce/services/authorization_service.dart';
+import 'package:e_commerce/services/legal_documents_services.dart';
 import 'package:e_commerce/services/user_service.dart';
 import 'package:e_commerce/theme/model_theme.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
@@ -25,18 +28,19 @@ class PostLoginUserScreen extends StatefulWidget {
 }
 
 class _PostLoginUserScreenState extends State<PostLoginUserScreen> {
-  late Future<User> user;
   bool awaitResponse = false;
+  Future? _future;
 
-  Future<User> fetchUser() async {
+  Future<dynamic> fetchData() async {
     print("Fetching user data");
     try {
       UpdateManager um = UpdateManager();
       um.showUpdateDialog(context);
       final userService = UserService();
       final userData = await userService.fetchLoggedInUser();
-      print("Fetched user data");
-      return userData;
+      final LegalDocumentsService footerService = LegalDocumentsService();
+      final FooterData footerData = await footerService.getFooterData();
+      return [userData, footerData];
     } catch (error) {
       print('Error: $error');
       rethrow;
@@ -44,9 +48,9 @@ class _PostLoginUserScreenState extends State<PostLoginUserScreen> {
   }
 
   @override
-  initState() {
+  void initState() {
     super.initState();
-    user = fetchUser();
+    _future = fetchData();
   }
 
   @override
@@ -54,8 +58,8 @@ class _PostLoginUserScreenState extends State<PostLoginUserScreen> {
     return Consumer<ModelTheme>(
         builder: (context, ModelTheme themeNotifier, child) {
       return Scaffold(
-          body: FutureBuilder<User>(
-        future: user,
+          body: FutureBuilder(
+        future: _future,
         builder: (context, snapshot) {
           if (snapshot.connectionState == ConnectionState.waiting) {
             return Loading();
@@ -66,19 +70,20 @@ class _PostLoginUserScreenState extends State<PostLoginUserScreen> {
               errorType: snapshot.error.toString(),
               refresh: () {
                 setState(() {
-                  user = fetchUser();
+                  _future = fetchData();
                 });
               },
             ));
           }
-          return buildUserScreen(snapshot.data!, context, themeNotifier);
+          return buildUserScreen(snapshot.data[0]! as User,
+              snapshot.data[1]! as FooterData, context, themeNotifier);
         },
       ));
     });
   }
 
-  Widget buildUserScreen(
-      User user, BuildContext context, ModelTheme themeNotifier) {
+  Widget buildUserScreen(User user, FooterData footerData, BuildContext context,
+      ModelTheme themeNotifier) {
     final bool isTablet = ScreenUtils.isTablet(context);
     return Center(
         child: ListView(scrollDirection: Axis.vertical, children: [
@@ -108,7 +113,8 @@ class _PostLoginUserScreenState extends State<PostLoginUserScreen> {
           },
           text: 'logout'.tr(),
         ),
-      )
+      ),
+      UserScreenFooter(footerData: footerData)
     ]));
   }
 
@@ -129,7 +135,7 @@ class _PostLoginUserScreenState extends State<PostLoginUserScreen> {
                 ? Assets.iconsLight
                 : Assets.iconsDark,
             color: theme.colorScheme.primary,
-            size: 150.sp,//TODO FIX SIZE FOR Tablet
+            size: 150.sp, //TODO FIX SIZE FOR Tablet
           ),
         ),
       ),
