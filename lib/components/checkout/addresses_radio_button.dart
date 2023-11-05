@@ -1,6 +1,8 @@
 import 'package:e_commerce/screens/address/location_selection_screen.dart';
+import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
 
 import '../../models/address.dart';
@@ -48,13 +50,15 @@ class _AddressRadioButtonState extends State<AddressRadioButton> {
   }
 
   Widget buildTile(Address address) {
-    TextStyle _style = TextStyle(fontSize: 14, color: Colors.black);
+    TextStyle _style = TextStyle(
+        fontSize: 14.sp, color: Theme.of(context).colorScheme.tertiary);
     List<Widget> children;
     if (address.type == Address.TEXT_ADDRESS) {
       children = [
         Text(
           address.country!,
-          style: TextStyle(fontSize: 16, color: Theme.of(context).primaryColor),
+          style:
+              TextStyle(fontSize: 16.sp, color: Theme.of(context).primaryColor),
         ),
         Text(address.city!, style: _style),
         Text(address.subCity!, style: _style),
@@ -82,7 +86,12 @@ class _AddressRadioButtonState extends State<AddressRadioButton> {
             ),
           ),
           TextButton(
-            child: Text('edit'.tr()),
+            child: Text(
+              'edit'.tr(),
+              style: TextStyle(
+                  fontSize: ScreenUtils.isTablet(context) ? 14.sp : 16.sp,
+                  color: Theme.of(context).primaryColor),
+            ),
             onPressed: () {
               if (address.type == Address.TEXT_ADDRESS) {
                 pushNewScreenWithRouteSettings(

@@ -80,7 +80,7 @@ class _TermsAndConditionScreenState extends State<TermsAndConditionScreen> {
                 color: theme.primaryColor),
           ),
           SizedBox(
-            height: 5,
+            height: 5.h,
           ),
           Text(tac.body.toString(),
               style: TextStyle(

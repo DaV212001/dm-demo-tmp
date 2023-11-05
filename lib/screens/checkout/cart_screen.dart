@@ -6,8 +6,10 @@ import 'package:e_commerce/models/cart.dart';
 import 'package:e_commerce/screens/auth/login_screen.dart';
 import 'package:e_commerce/screens/checkout/checkout_screen.dart';
 import 'package:e_commerce/services/authorization_service.dart';
+import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -67,12 +69,14 @@ class _CartScreenState extends State<CartScreen> {
   @override
   Widget build(BuildContext context) {
     ThemeData theme = Theme.of(context);
+    final bool isTablet = ScreenUtils.isTablet(context);
     return Scaffold(
       appBar: AppBar(
         leadingWidth: 0,
         leading: SizedBox.shrink(),
         backgroundColor: theme.scaffoldBackgroundColor,
         elevation: 0,
+        toolbarHeight: 50.h,
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -80,14 +84,14 @@ class _CartScreenState extends State<CartScreen> {
               "shopping_cart".tr(),
               style: TextStyle(
                 color: theme.colorScheme.secondaryContainer,
-                fontSize: 18,
+                fontSize: isTablet? 16.sp : 18.sp,
               ),
             ),
             Text(
               Cart.cartItemCount.toString() + "item_s".tr(),
               style: TextStyle(
                 color: theme.unselectedWidgetColor,
-                fontSize: 14,
+                fontSize: 14.sp,
               ),
             )
           ],
@@ -113,8 +117,8 @@ class _CartScreenState extends State<CartScreen> {
                     itemCount: Cart.cartItems.length,
                     itemBuilder: (context, index) {
                       return Padding(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 5, vertical: 5),
+                        padding: EdgeInsets.symmetric(
+                            horizontal: 5.w, vertical: 5.h),
                         child: CartCard(
                           itemIndex: index,
                           refresh: (int x) {

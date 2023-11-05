@@ -5,6 +5,7 @@ import 'package:e_commerce/models/address.dart';
 import 'package:e_commerce/screens/address/add_edit_address_screen.dart';
 import 'package:e_commerce/screens/checkout/sector/stepper_three.dart';
 import 'package:e_commerce/screens/checkout/sector/stepper_two.dart';
+import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -189,19 +190,20 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
 
   Widget shipping(){
     ThemeData theme = Theme.of(context);
+    final bool isTablet = ScreenUtils.isTablet(context);
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(
           'shipping_billing'.tr(),
           style: TextStyle(
-            fontSize: 17,
+            fontSize: isTablet? 12.sp : 15.sp,
             fontWeight: FontWeight.bold,
           ),
         ),
         TextButton(
             child: Text("add_address".tr(),
-                style: TextStyle(color: theme.primaryColor, fontSize: 14)),
+                style: TextStyle(color: theme.primaryColor, fontSize: isTablet? 12.sp : 14.sp)),
             onPressed: () {
               pushNewScreenWithRouteSettings(
                 context,

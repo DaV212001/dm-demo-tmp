@@ -1,5 +1,6 @@
 import 'package:e_commerce/models/cart.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../models/cart_items.dart';
 
@@ -27,14 +28,14 @@ class _CartCardState extends State<CartCard> {
       elevation: 2,
       child: Stack(children: [
         Padding(
-          padding: const EdgeInsets.only(top: 10, bottom: 10, left: 5),
+          padding: EdgeInsets.only(top: 10.h, bottom: 10.h, left: 5.w),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               ClipRRect(
-                borderRadius: const BorderRadius.only(
-                    topLeft: Radius.circular(5),
-                    bottomLeft: Radius.circular(5)),
+                borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(5.r),
+                    bottomLeft: Radius.circular(5.r)),
                 child: Image.network(
                   item.thumbnail,
                   fit: BoxFit.fill,
@@ -42,7 +43,7 @@ class _CartCardState extends State<CartCard> {
                   width: 110,
                 ),
               ),
-              const SizedBox(width: 10),
+              SizedBox(width: 10.w),
               Expanded(
                 child: Column(
                   // name description, and row of price and quantity selector
@@ -50,27 +51,27 @@ class _CartCardState extends State<CartCard> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     SizedBox(
-                      width: 235,
+                      width: 235.w,
                       child: Text(
                         item.name,
                         style: TextStyle(
-                            fontSize: 15,
+                            fontSize: 15.sp,
                             fontWeight: FontWeight.w500,
                             color: theme.colorScheme.primary),
                       ),
                     ),
                     Visibility(
-                      replacement: const SizedBox(
-                        height: 10,
+                      replacement: SizedBox(
+                        height: 10.h,
                       ),
                       visible: item.description != null,
                       child: SizedBox(
-                        width: 235,
+                        width: 235.w,
                         child: Text(
                           item.description ?? "",
                           style: TextStyle(
-                              fontSize: 13,
-                              fontWeight: FontWeight.w500,
+                              fontSize: 11.sp,
+                              fontWeight: FontWeight.w300,
                               color: theme.colorScheme.tertiary),
                         ),
                       ),
@@ -79,12 +80,16 @@ class _CartCardState extends State<CartCard> {
                       //prise and quantity selector
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(item.price.toString()),
+                        Text(item.price.toString(),
+                            style: TextStyle(
+                                fontSize: 13.sp,
+                                fontWeight: FontWeight.w400,
+                                color: theme.colorScheme.tertiary)),
                         Row(
                           //quantity selector
                           children: [
                             IconButton(
-                                icon: const Icon(
+                                icon: Icon(
                                   Icons.remove,
                                   size: 30,
                                 ),
@@ -92,9 +97,12 @@ class _CartCardState extends State<CartCard> {
                                   Cart.decrementItemAtIndex(cartIndex);
                                   widget.refresh(0);
                                 }),
-                            Text(item.quantity.toString()),
+                            Text(item.quantity.toString(),
+                                style: TextStyle(
+                                    fontSize: 13.sp,
+                                    color: theme.colorScheme.tertiary)),
                             IconButton(
-                                icon: const Icon(
+                                icon: Icon(
                                   Icons.add,
                                   size: 30,
                                 ),
@@ -115,7 +123,7 @@ class _CartCardState extends State<CartCard> {
         ),
         Positioned(
           top: 0,
-          right: 0,
+          right: 5,
           child: IconButton(
             icon: Icon(Icons.delete, color: theme.colorScheme.error),
             onPressed: () {

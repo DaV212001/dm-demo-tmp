@@ -3,6 +3,7 @@ import 'package:e_commerce/models/address.dart';
 import 'package:e_commerce/models/cart.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class StepperTwo extends StatefulWidget {
   final Address? addressSelected;
@@ -18,15 +19,15 @@ class _StepperTwoState extends State<StepperTwo> {
   Widget build(BuildContext context) {
     ThemeData theme = Theme.of(context);
     TextStyle styleTitle = TextStyle(
-      fontSize: 15,
+      fontSize: 15.sp,
       fontWeight: FontWeight.bold,
     );
     TextStyle styleOther = TextStyle(
-        fontSize: 13,
+        fontSize: 13.sp,
         fontWeight: FontWeight.w500,
         color: theme.unselectedWidgetColor);
     TextStyle styleOtherBolder =
-        TextStyle(fontSize: 13, fontWeight: FontWeight.bold);
+        TextStyle(fontSize: 13.sp, fontWeight: FontWeight.bold);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -34,7 +35,7 @@ class _StepperTwoState extends State<StepperTwo> {
           'delivery'.tr(),
           style: styleTitle,
         ),
-        SizedBox(height: 5),
+        SizedBox(height: 5.h),
         Text(
           '${widget.addressSelected?.woreda}, ${widget.addressSelected?.subCity}, ${widget.addressSelected?.city}, ${widget.addressSelected?.country}',
           style: styleOther,
@@ -56,7 +57,7 @@ class _StepperTwoState extends State<StepperTwo> {
           Text('etb'.tr(), style: styleOtherBolder)
           // TODO await for the api and integrate the Loading indicator
         ]),
-        SizedBox(height: 10),
+        SizedBox(height: 10.h),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -80,7 +81,7 @@ class _StepperTwoState extends State<StepperTwo> {
                 style: styleOtherBolder),
           ],
         ),
-        SizedBox(height: 10),
+        SizedBox(height: 10.h),
       ],
     );
   }
@@ -88,13 +89,13 @@ class _StepperTwoState extends State<StepperTwo> {
   Widget customDivider() {
     return Column(
       children: [
-        SizedBox(height: 20),
+        SizedBox(height: 20.h),
         Divider(
           color: Theme.of(context).colorScheme.secondaryContainer,
           height: 2,
           thickness: 1,
         ),
-        SizedBox(height: 20),
+        SizedBox(height: 20.h),
       ],
     );
   }
