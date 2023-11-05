@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../components/error_card.dart';
 import '../../../../components/loading.dart';
@@ -66,17 +67,17 @@ class _FAQScreenState extends State<FAQScreen> {
 
   Widget buildScreen(List<FAQ> faq) {
     return Container(
-      padding: const EdgeInsets.all(8),
+      padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 8.h),
       child: ListView.builder(
           shrinkWrap: true,
           itemCount: faq.length,
           itemBuilder: (context, index) {
             return ExpansionTile(
               title: Text(faq[index].title.toString(),
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                  style: TextStyle(fontSize: 15.sp, fontWeight: FontWeight.w500)),
               children: [
                 Padding(
-                  padding: const EdgeInsets.all(8.0),
+                  padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 8.h),
                   child: Text(faq[index].body.toString(),
                       style:
                       Theme
@@ -84,7 +85,7 @@ class _FAQScreenState extends State<FAQScreen> {
                           .textTheme
                           .bodyLarge!
                           .copyWith(
-                          fontSize: 16,
+                          fontSize: 16.sp,
                           fontWeight: FontWeight.normal)
                   ),
                 ),

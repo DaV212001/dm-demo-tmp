@@ -1,5 +1,6 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../../components/error_card.dart';
 import '../../../../components/loading.dart';
@@ -67,21 +68,23 @@ class _TermsAndConditionScreenState extends State<TermsAndConditionScreen> {
   Widget buildScreen(TermsAndConditions tac) {
     ThemeData theme = Theme.of(context);
     return Container(
-      padding: const EdgeInsets.all(8),
+      padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 8.h),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             tac.title.toString(),
             style: TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
+                fontSize: 15.sp,
+                fontWeight: FontWeight.w500,
                 color: theme.primaryColor),
           ),
           SizedBox(
             height: 5,
           ),
-          Text(tac.body.toString())
+          Text(tac.body.toString(),
+              style: TextStyle(
+                  fontSize: 13.sp))
         ],
       ),
     );
