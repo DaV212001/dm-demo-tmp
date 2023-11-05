@@ -4,7 +4,7 @@ import 'package:e_commerce/components/loading.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/models/cart.dart';
 import 'package:e_commerce/models/item.dart';
-import 'package:e_commerce/screens/item/sections/extra_info.dart';
+import 'package:e_commerce/screens/item/sections/other_info.dart';
 import 'package:e_commerce/screens/item/sections/image_carousel.dart';
 import 'package:e_commerce/screens/item/sections/item_info.dart';
 import 'package:e_commerce/screens/item/sections/reviews.dart';

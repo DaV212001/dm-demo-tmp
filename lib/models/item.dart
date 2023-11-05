@@ -112,7 +112,9 @@ class Item {
       itemVariations: (itemData['item_variation'] as List)
           .map((variation) => ItemVariation.fromJson(variation))
           .toList(),
-      extras: FilledData.extras,
+      extras: (itemData['product_notes'] as List)
+          .map((extra) => Extra.fromJson(extra))
+          .toList(),
       reviews: reviews.isNotEmpty
           ? (reviews).map((review) => Review.fromJson(review)).toList()
           : FilledData.reviews,

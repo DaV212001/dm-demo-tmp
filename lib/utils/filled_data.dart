@@ -1,11 +1,11 @@
 import 'package:e_commerce/models/extra.dart';
 import 'package:e_commerce/models/review.dart';
 import 'package:e_commerce/models/user.dart';
-import 'package:flutter/material.dart';
 
 class FilledData {
   //Later remove all filled data
-  static String image = "https://images.unsplash.com/photo-1695653422259-8a74ffe90401?ixlib=rb-4.0.3&ixid=M3wxMjA3fDF8MHxlZGl0b3JpYWwtZmVlZHwxfHx8ZW58MHx8fHx8&auto=format&fit=crop&w=500&q=60";
+  static String image =
+      "https://images.unsplash.com/photo-1695653422259-8a74ffe90401?ixlib=rb-4.0.3&ixid=M3wxMjA3fDF8MHxlZGl0b3JpYWwtZmVlZHwxfHx8ZW58MHx8fHx8&auto=format&fit=crop&w=500&q=60";
   static List<String> images = [
     "https://images.unsplash.com/photo-1695653422259-8a74ffe90401?ixlib=rb-4.0.3&ixid=M3wxMjA3fDF8MHxlZGl0b3JpYWwtZmVlZHwxfHx8ZW58MHx8fHx8&auto=format&fit=crop&w=500&q=60",
     "https://images.unsplash.com/photo-1695681675989-7b03f0dfffd8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxlZGl0b3JpYWwtZmVlZHw0fHx8ZW58MHx8fHx8&auto=format&fit=crop&w=500&q=60"
@@ -13,7 +13,6 @@ class FilledData {
 
   static List<Extra> extras = [
     Extra(
-      icon: Icons.insert_drive_file_outlined,
       title: "Specifications",
       description: "Brand, Express Delivery, Model",
       body: """
@@ -22,19 +21,16 @@ class FilledData {
                 - Colors:""",
     ),
     Extra(
-      icon: Icons.local_shipping_outlined,
       title: "Delivery Option",
       description: "Paid Delivery for BR25",
       body: "",
     ),
     Extra(
-      icon: Icons.shield_outlined,
       title: "Services",
       description: "Warranty Available and 7-day returns",
       body: "",
     ),
     Extra(
-      icon: Icons.payment,
       title: "Payment Option",
       description: "Credit Card, Mobile Money, Loans, Cash",
       body: "",
@@ -64,7 +60,8 @@ class FilledData {
       id: 2,
       rating: 2,
       title: "Not Satisfied",
-      body: "The product didn't meet my expectations. I'm not happy with the performance.",
+      body:
+          "The product didn't meet my expectations. I'm not happy with the performance.",
       time: DateTime.parse("2023-09-28T12:02:14.000000Z"),
       user: User(firstName: "Natnael", lastName: "Solomon"),
     ),
@@ -78,15 +75,17 @@ class FilledData {
     ),
   ];
 
-  static String reviewBody = "I love the design and performance. It's a great product!";
+  static String reviewBody =
+      "I love the design and performance. It's a great product!";
 
   static String orderName = "Laptop";
 
-  static String tokenWithOrders ="24|9yEuc0allJCaq8HakdBu8mI0YHZdnArn55Ehb2G29e74bab2";
+  static String tokenWithOrders =
+      "24|9yEuc0allJCaq8HakdBu8mI0YHZdnArn55Ehb2G29e74bab2";
 
-  static int minOrder= 1;
+  static int minOrder = 1;
 
-  static String  minVersion = "1.0.0";
+  static String minVersion = "1.0.0";
 
   static double price2 = 1000;
   static double rating = 3;
@@ -103,6 +102,4 @@ class FilledData {
       "linkedin": "https://www.digitalmerkato.co/"
     }
   };
-
-
 }
