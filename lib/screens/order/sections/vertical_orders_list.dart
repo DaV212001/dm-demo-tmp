@@ -31,7 +31,7 @@ class VerticalOrdersList extends StatelessWidget {
         firstPageProgressIndicatorBuilder: (_) => Loading(),
         newPageProgressIndicatorBuilder: (_) => Loading(),
         noMoreItemsIndicatorBuilder: (_) => SizedBox.shrink(),
-        noItemsFoundIndicatorBuilder: (_) => ErrorCard(errorType: "empty_list"),
+        noItemsFoundIndicatorBuilder: (_) => ErrorCard(errorType: "empty_order_list"),
         firstPageErrorIndicatorBuilder: (_) => ErrorCard(
           refresh: () => pagingController.refresh(),
           errorType: pagingController.error.toString(),

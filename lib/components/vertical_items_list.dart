@@ -9,7 +9,10 @@ import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 
 class VerticalItemsList extends StatelessWidget {
   final PagingController<int, Item> pagingController;
-  const VerticalItemsList({super.key, required this.pagingController});
+  final bool isSearchList;
+
+  const VerticalItemsList(
+      {super.key, required this.pagingController, this.isSearchList = false});
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +35,8 @@ class VerticalItemsList extends StatelessWidget {
         firstPageProgressIndicatorBuilder: (_) => Loading(),
         newPageProgressIndicatorBuilder: (_) => Loading(),
         noMoreItemsIndicatorBuilder: (_) => SizedBox.shrink(),
-        noItemsFoundIndicatorBuilder: (_) => ErrorCard(errorType: "empty_list"),
+        noItemsFoundIndicatorBuilder: (_) => ErrorCard(
+            errorType: isSearchList ? "empty_search_list" : "empty_list"),
         firstPageErrorIndicatorBuilder: (_) => ErrorCard(
           refresh: () => pagingController.refresh(),
           errorType: pagingController.error.toString(),

@@ -164,5 +164,9 @@
   "faq": "FAQ",
   "terms_and_conditions": "Terms and conditions",
   "about_screen_body":
-  "Welcome to the Digital Merkato Platform, where tradition meets technology for a brighter future in buying and selling! We envision harmoniously merging age-old Merkato practices with modern technology to empower individuals, businesses, and communities. We are a diverse team of innovators, tech enthusiasts, and cultural preservationists, united by our passion for revolutionizing Merkato markets."
+  "Welcome to the Digital Merkato Platform, where tradition meets technology for a brighter future in buying and selling! We envision harmoniously merging age-old Merkato practices with modern technology to empower individuals, businesses, and communities. We are a diverse team of innovators, tech enthusiasts, and cultural preservationists, united by our passion for revolutionizing Merkato markets.",
+  "empty_order_list_title":  "You don't have any orders.",
+  "empty_order_list_body":  "We did not find any orders linked to this account.",
+  "empty_search_list_title": "No results found for your search.",
+  "empty_search_list_body": "Try a different search term or check your filters."
 }

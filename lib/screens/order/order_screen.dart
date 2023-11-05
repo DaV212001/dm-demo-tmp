@@ -21,12 +21,6 @@ class _OrderScreenState extends State<OrderScreen> {
     try {
       final service = UserService();
       final data = await service.fetchOrders(pageKey);
-      print("Order Data ${data[0]}");
-      print("Order item_variation_id ${data[0].item_variation_id}");
-      print("Order quantity ${data[0].quantity}");
-      print("Order country ${data[0].address!.country}");
-      print("Order city ${data[0].address!.city}");
-      print("Order subCity ${data[0].address!.subCity}");
       return data;
     } catch (error) {
       print('Error: $error');

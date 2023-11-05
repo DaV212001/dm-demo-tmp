@@ -51,6 +51,16 @@ class ErrorUtil {
     body: "empty_item_list_body".tr(),
     image: "assets/images/errors/empty_list.svg",
   );
+  static ErrorData emptyOrderListError = ErrorData(
+    title: "empty_order_list_title".tr(),
+    body: "empty_order_list_body".tr(),
+    image: "assets/images/errors/empty_list.svg",
+  );
+  static ErrorData emptySearchListError = ErrorData(
+    title: "empty_order_list_title".tr(),
+    body: "empty_order_list_body".tr(),
+    image: "assets/images/errors/empty_list.svg",
+  );
   static ErrorData emptyCartError = ErrorData(
     title: "empty_cart_title".tr(),
     body: "empty_cart_body".tr(),
@@ -91,6 +101,10 @@ class ErrorUtil {
         return emptyCartError;
       case "empty_list":
         return emptyListError;
+      case "empty_order_list":
+        return emptyOrderListError;
+      case "empty_search_list":
+        return emptySearchListError;
       case "no_internet":
         return noConnectionError;
       default:

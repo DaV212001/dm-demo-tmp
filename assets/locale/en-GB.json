@@ -163,5 +163,9 @@
   "faq": "Gaaffiiwwan yeroo baay’ee gaafataman",
   "terms_and_conditions": "Haalawwanii fi dambiiwwan",
   "about_screen_body":
-  "Welcome to the Digital Merkato Platform, where tradition meets technology for a brighter future in buying and selling! We envision harmoniously merging age-old Merkato practices with modern technology to empower individuals, businesses, and communities. We are a diverse team of innovators, tech enthusiasts, and cultural preservationists, united by our passion for revolutionizing Merkato markets."
+  "Welcome to the Digital Merkato Platform, where tradition meets technology for a brighter future in buying and selling! We envision harmoniously merging age-old Merkato practices with modern technology to empower individuals, businesses, and communities. We are a diverse team of innovators, tech enthusiasts, and cultural preservationists, united by our passion for revolutionizing Merkato markets.",
+  "empty_order_list_title": "Wax amar ah ma haysatid",
+  "empty_order_list_body": "Maanu helin wax amarro ah oo ku xidhan akoonkan.",
+  "empty_search_list_title": "Natiijooyin looma helin raadintaada",
+  "empty_search_list_body": "Isku day eray raadin oo ka duwan ama hubi filtarradaada."
 }

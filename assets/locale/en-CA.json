@@ -163,5 +163,9 @@
   "add_review_failed": "Dib u eegis lagu daray ayaa fashilantay",
   "faq": "FAQ",
   "terms_and_conditions": "Tulaga ma aiaiga",
-  "about_screen_body": "Baga gara Waltajjii Dijitaalaa Merkaatootti dhuftan, bakka duudhaan teeknooloojiin wal argan egeree ifa ta'eef bittaa fi gurgurtaa keessatti Nuyi yaadna walsimsiisuun shaakala Merkato bara durii teeknooloojii ammayyaa waliin walitti makuun namoota dhuunfaa daldalaa fi hawaasa humneessuu Nuti garee adda addaa kalaqxoota"
+  "about_screen_body": "Baga gara Waltajjii Dijitaalaa Merkaatootti dhuftan, bakka duudhaan teeknooloojiin wal argan egeree ifa ta'eef bittaa fi gurgurtaa keessatti Nuyi yaadna walsimsiisuun shaakala Merkato bara durii teeknooloojii ammayyaa waliin walitti makuun namoota dhuunfaa daldalaa fi hawaasa humneessuu Nuti garee adda addaa kalaqxoota",
+  "empty_order_list_title": "Wax amar ah ma haysatid",
+  "empty_order_list_body": "Maanu helin wax amarro ah oo ku xidhan akoonkan.",
+  "empty_search_list_title": "Natiijooyin looma helin raadintaada",
+  "empty_search_list_body": "Isku day eray raadin oo ka duwan ama hubi filtarradaada."
 }
