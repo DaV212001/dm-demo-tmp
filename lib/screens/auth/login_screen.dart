@@ -152,9 +152,6 @@ class _LoginScreenState extends State<LoginScreen> {
                             '/main',
                             (route) => false,
                           );
-                          setState(() {
-                            
-                          });
                         }
                       },
                       text: 'login'.tr(),

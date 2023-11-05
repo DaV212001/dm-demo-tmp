@@ -66,21 +66,24 @@ class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
 
   Widget buildScreen(PrivacyPolicy privacy_policy) {
     ThemeData theme = Theme.of(context);
-    return Container(
-      padding: const EdgeInsets.all(8),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(privacy_policy.title.toString(),
-              style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                  color: theme.primaryColor)),
-          SizedBox(
-            height: 5,
-          ),
-          Text(privacy_policy.body.toString())
-        ],
+    return SingleChildScrollView(
+      child: Container(
+        padding: const EdgeInsets.all(8),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+                privacy_policy.title.toString(),
+                style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.bold,
+                    color: theme.primaryColor)),
+            SizedBox(
+              height: 5,
+            ),
+            Text(privacy_policy.body.toString())
+          ],
+        ),
       ),
     );
   }

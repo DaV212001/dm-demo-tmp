@@ -4,7 +4,7 @@ import 'dart:async';
 import 'package:e_commerce/components/bottom_cost_bar.dart';
 import 'package:e_commerce/models/cart.dart';
 import 'package:e_commerce/screens/auth/login_screen.dart';
-import 'package:e_commerce/screens/checkout/sector/checkout_screen.dart';
+import 'package:e_commerce/screens/checkout/checkout_screen.dart';
 import 'package:e_commerce/services/authorization_service.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';

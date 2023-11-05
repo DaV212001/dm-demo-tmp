@@ -6,19 +6,20 @@ class Button extends StatelessWidget {
   final VoidCallback press;
   final bool awaitResponse;
   final bool enabled;
+  final double? width;
 
   const Button(
       {super.key,
       required this.text,
       required this.press,
       this.enabled = true,
-      this.awaitResponse = false});
+      this.awaitResponse = false, this.width});
 
   @override
   Widget build(BuildContext context) {
     ThemeData theme = Theme.of(context);
     return SizedBox(
-      width: 200.w,
+      width: width ?? 200.w,
       height: 45.h,
       child: ElevatedButton(
         style: ElevatedButton.styleFrom(

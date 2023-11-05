@@ -126,8 +126,8 @@ class BottomCostBar extends StatelessWidget {
           ],
         ),
         SizedBox(
-          width: isTablet? 150.w: 200.w,
-          height: 50.h,
+          width: 150.w,
+          height: 40.h,
           child: ElevatedButton(
             style: ElevatedButton.styleFrom(
               backgroundColor: theme.buttonTheme.colorScheme?.primary,
@@ -140,7 +140,7 @@ class BottomCostBar extends StatelessWidget {
                 buttonLabel,
                 style: TextStyle(
                   color: theme.buttonTheme.colorScheme?.secondary,
-                  fontSize: isTablet ? 17.spMax : 20.spMax,
+                  fontSize: 17.spMax,
                 ),
               ),
             ),

@@ -1,11 +1,9 @@
 import 'package:e_commerce/models/cart.dart';
-import 'package:e_commerce/models/item.dart';
 import 'package:flutter/material.dart';
 
 import '../../models/cart_items.dart';
 
 class CartCard extends StatefulWidget {
-
   final int itemIndex;
   final ValueChanged<int> refresh;
 
@@ -70,10 +68,10 @@ class _CartCardState extends State<CartCard> {
                         width: 235,
                         child: Text(
                           item.description ?? "",
-                          style: const TextStyle(
+                          style: TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w500,
-                              color: Colors.black),
+                              color: theme.colorScheme.tertiary),
                         ),
                       ),
                     ),
@@ -119,10 +117,7 @@ class _CartCardState extends State<CartCard> {
           top: 0,
           right: 0,
           child: IconButton(
-            icon: Icon(
-              Icons.delete,
-              color: theme.colorScheme.error
-            ),
+            icon: Icon(Icons.delete, color: theme.colorScheme.error),
             onPressed: () {
               print("pressed delete item");
               print(Cart.cartItems[cartIndex].itemVariation_id);

@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 
 class StepperTwo extends StatefulWidget {
   final Address? addressSelected;
+
   StepperTwo({super.key, this.addressSelected});
 
   @override
@@ -13,7 +14,6 @@ class StepperTwo extends StatefulWidget {
 }
 
 class _StepperTwoState extends State<StepperTwo> {
-
   @override
   Widget build(BuildContext context) {
     ThemeData theme = Theme.of(context);
@@ -22,9 +22,11 @@ class _StepperTwoState extends State<StepperTwo> {
       fontWeight: FontWeight.bold,
     );
     TextStyle styleOther = TextStyle(
-        fontSize: 13, fontWeight: FontWeight.w500, color: theme.unselectedWidgetColor);
+        fontSize: 13,
+        fontWeight: FontWeight.w500,
+        color: theme.unselectedWidgetColor);
     TextStyle styleOtherBolder =
-    TextStyle(fontSize: 13, fontWeight: FontWeight.bold);
+        TextStyle(fontSize: 13, fontWeight: FontWeight.bold);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -54,7 +56,7 @@ class _StepperTwoState extends State<StepperTwo> {
           Text('etb'.tr(), style: styleOtherBolder)
           // TODO await for the api and integrate the Loading indicator
         ]),
-    SizedBox(height: 10),
+        SizedBox(height: 10),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -78,6 +80,7 @@ class _StepperTwoState extends State<StepperTwo> {
                 style: styleOtherBolder),
           ],
         ),
+        SizedBox(height: 10),
       ],
     );
   }
@@ -95,5 +98,4 @@ class _StepperTwoState extends State<StepperTwo> {
       ],
     );
   }
-
 }

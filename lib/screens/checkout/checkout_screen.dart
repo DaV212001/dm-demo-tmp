@@ -7,6 +7,7 @@ import 'package:e_commerce/screens/checkout/sector/stepper_three.dart';
 import 'package:e_commerce/screens/checkout/sector/stepper_two.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
 
 class CheckoutScreen extends StatefulWidget {
@@ -105,10 +106,12 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
             Button(
               text: 'back'.tr(),
               press: customOnStepBack,
+              width: 175.w,
             ),
             Button(
               text: 'confirm'.tr(),
               press: customOnStepContinue,
+              width: 175.w,
             )
           ])
           : SizedBox());
@@ -179,7 +182,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         steps: stepperList(),
         currentStep: activePhase,
         controlsBuilder: customControlsBuilder,
-        connectorColor: MaterialStatePropertyAll(Colors.white),
+        connectorColor: MaterialStatePropertyAll(theme.colorScheme.tertiary),
       ),
     );
   }

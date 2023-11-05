@@ -37,7 +37,6 @@ class CustomDropdownFormField extends StatelessWidget {
         focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10.r),
             borderSide: BorderSide(width: 1, color: theme.colorScheme.primary)),
-
       ),
       hint: Text("select_your".tr(args: [labelText]),
           style: isTablet ? AppTheme.inputFieldStyleTablet : null
@@ -76,6 +75,7 @@ class CustomDropdownFormField extends StatelessWidget {
       ),
       dropdownStyleData: DropdownStyleData(
         decoration: BoxDecoration(
+          color:  theme.scaffoldBackgroundColor,
           borderRadius: BorderRadius.circular(10.r),
         ),
       ),
