@@ -53,7 +53,6 @@ class ItemService {
       await ErrorUtil.checkConnection();
       final response = await http.get(Uri.parse(
           'https://api.digitalmerkato.co/api/product/$id?populate=true'));
-      print("iddddddddddddddddddddddddddddddddddddd ============== $id\n");
       if (response.statusCode == 200) {
         dynamic jsonData = json.decode(response.body);
         print("jsonData = $jsonData");

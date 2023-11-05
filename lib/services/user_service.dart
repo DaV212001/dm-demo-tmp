@@ -132,7 +132,7 @@ class UserService {
       Uri.parse("https://api.digitalmerkato.co/api/get_orders?paginate=${pageKey}&populate=true"),
       headers: {
         "Content-type": "application/json",
-        'Authorization': 'Bearer ${access_token}',//Later update when create order is made
+        'Authorization': 'Bearer ${FilledData.tokenWithOrders}',//Later update when create order is made
       },
     );
     if (response.statusCode == 200) {

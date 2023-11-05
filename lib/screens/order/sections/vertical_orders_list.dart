@@ -4,6 +4,7 @@ import 'package:e_commerce/components/order/order_card.dart';
 import 'package:e_commerce/models/order.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 
 class VerticalOrdersList extends StatelessWidget {
@@ -13,12 +14,13 @@ class VerticalOrdersList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final double screenWidth = ScreenUtils.width(context);
-    final double desiredItemWidth =
-        ScreenUtils.isTablet(context) ? 380 : screenWidth - 20;
-    final double desiredItemHeight = ScreenUtils.isTablet(context) ? 140 : 150;
-    final int crossAxisCount = (screenWidth / desiredItemWidth).floor();
-    final double childAspectRatio = desiredItemWidth / desiredItemHeight;
+  final bool isTablet = ScreenUtils.isTablet(context);
+  final double desiredItemWidth = isTablet? 200.w : 250.w;
+  final double desiredItemHeight = isTablet? 150.h : 100.h;
+  final double screenWidth = ScreenUtils.width(context);
+
+  final int crossAxisCount = (screenWidth / desiredItemWidth).floor();
+  final double childAspectRatio = desiredItemWidth / desiredItemHeight;
 
     return PagedGridView<int, Order>(
       pagingController: pagingController,

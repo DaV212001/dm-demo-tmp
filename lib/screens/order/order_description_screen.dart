@@ -2,6 +2,7 @@ import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/generated/assets.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../models/order.dart';
 
@@ -40,16 +41,16 @@ class _OrderDescriptionScreenState extends State<OrderDescriptionScreen> {
       },
       {
         "title": "Delivery",
-        "leadingIcon": statusIcon() ,
+        "leadingIcon": statusIcon(),
         "trailing": statusName()
       },
       {
         "title": "Destination",
         "leadingIcon": Icons.location_on,
-        "trailing": widget.order.address!.country?? ""
+        "trailing": widget.order.address!.country ?? ""
       },
       {"title": "", "trailing": widget.order.address!.city ?? ""},
-      {"title": "", "trailing": widget.order.address!.subCity?? ""},
+      {"title": "", "trailing": widget.order.address!.subCity ?? ""},
       // {"title": "", "trailing": widget.order.address.other?? ""}
     ];
     ThemeData theme = Theme.of(context);
@@ -59,7 +60,8 @@ class _OrderDescriptionScreenState extends State<OrderDescriptionScreen> {
           title: "My Order", // TODO Localisation
           hasMainIcons: false,
         ),
-        body: SingleChildScrollView(//TODO fix the end of slider effect
+        body: SingleChildScrollView(
+            //TODO fix the end of slider effect
             scrollDirection: Axis.vertical,
             child: Column(children: [
               Row(
@@ -69,23 +71,23 @@ class _OrderDescriptionScreenState extends State<OrderDescriptionScreen> {
                     decoration: BoxDecoration(
                         color: theme.colorScheme.primaryContainer,
                         borderRadius: BorderRadius.only(
-                            bottomLeft: Radius.circular(40),
-                            bottomRight: Radius.circular(40))),
+                            bottomLeft: Radius.circular(40.r),
+                            bottomRight: Radius.circular(40.r))),
                     child: Center(
                         child: ClipRRect(
                       borderRadius: BorderRadius.circular(10),
                       child: Image.asset(
                         Assets.imagesLaptop,
                         fit: BoxFit.fill,
-                        height: 200,
-                        width: 200,
+                        height: 200.h,
+                        width: 200.w,
                       ),
                     )),
                   ))
                 ],
               ),
               Padding(
-                padding: const EdgeInsets.only(top: 10, left: 10, right: 10),
+                padding: EdgeInsets.only(top: 10.h, left: 10.w, right: 10.w),
                 child: ListView.builder(
                     scrollDirection: Axis.vertical,
                     itemCount: orderList.length,
@@ -93,15 +95,20 @@ class _OrderDescriptionScreenState extends State<OrderDescriptionScreen> {
                     itemBuilder: (context, index) {
                       final order = orderList[index];
                       return ListTile(
-                          title: Text(order["title"]),
-                          leading: Icon(order["leadingIcon"]),
-                          trailing: Text(order["trailing"]));
+                          title: Text(order["title"],
+                              style: TextStyle(fontSize: 13.sp)),
+                          leading: Icon(
+                            order["leadingIcon"],
+                            size: 15.sp,
+                          ),
+                          trailing: Text(order["trailing"],
+                              style: TextStyle(fontSize: 12.sp)));
                     }),
               )
             ])));
   }
 
-  IconData statusIcon(){
+  IconData statusIcon() {
     if (widget.order.status == Order.StatusDelivered) {
       return Icons.check_circle_outline;
     } else if (widget.order.status == Order.StatusShipped) {
@@ -112,7 +119,8 @@ class _OrderDescriptionScreenState extends State<OrderDescriptionScreen> {
       return Icons.question_mark_outlined;
     }
   }
-  String statusName(){
+
+  String statusName() {
     if (widget.order.status == Order.StatusDelivered) {
       return "Delivered";
     } else if (widget.order.status == Order.StatusShipped) {

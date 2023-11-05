@@ -1,8 +1,10 @@
 import 'package:e_commerce/components/cached_image.dart';
 import 'package:e_commerce/models/order.dart';
 import 'package:e_commerce/screens/order/order_description_screen.dart';
+import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
 
 class OrderCard extends StatefulWidget {
@@ -20,28 +22,29 @@ class OrderCard extends StatefulWidget {
 class _OrderCardState extends State<OrderCard> {
   @override
   Widget build(BuildContext context) {
+    final bool isTablet = ScreenUtils.isTablet(context);
     ThemeData theme = Theme.of(context);
     return Padding(
-      padding: const EdgeInsets.only(left: 30, right: 30),
+      padding: EdgeInsets.symmetric(horizontal: isTablet ? 10.w : 30.w),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-            child:
-                Text(DateFormat('yyyy-MM-dd HH:mm').format(widget.order.date!)),
+            padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
+            child: Text(
+              DateFormat('yyyy-MM-dd HH:mm').format(widget.order.date!),
+              style: TextStyle(fontSize: 12.sp),
+            ),
           ),
           Card(
             elevation: 3,
             child: InkWell(
               onTap: () {
-                pushNewScreen(
-                    context,
-                    screen: OrderDescriptionScreen(order: widget.order)
-                );
+                pushNewScreen(context,
+                    screen: OrderDescriptionScreen(order: widget.order));
               },
               child: Container(
-                padding: EdgeInsets.all(10),
+                padding: EdgeInsets.symmetric(vertical: 10.h, horizontal: 10.w),
                 child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.center,
@@ -54,25 +57,27 @@ class _OrderCardState extends State<OrderCard> {
                           Text(
                             widget.order.itemName!,
                             style: TextStyle(
-                                fontSize: 14, fontWeight: FontWeight.bold),
+                                fontSize: isTablet ? 12.sp : 14.sp,
+                                fontWeight: FontWeight.bold),
                           ),
-                          SizedBox(height: 5),
+                          SizedBox(height: 5.h),
                           Text(
                             "ETB${widget.order.price}",
                             style: TextStyle(
-                                fontSize: 12, color: theme.colorScheme.primary),
+                                fontSize: isTablet ? 10.sp : 12.sp,
+                                color: theme.colorScheme.primary),
                           ),
-                          SizedBox(height: 10),
+                          SizedBox(height: 10.h),
                           status(context)
                         ],
                       )),
                       Center(
                         child: Container(
                             decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(5)),
+                                borderRadius: BorderRadius.circular(5.r)),
                             child: SizedBox(
-                              height: 100,
-                              width: 110,
+                              height: isTablet ? 80.h : 100.h,
+                              width: isTablet ? 85.w : 110.w,
                               child: CachedImage(
                                 url: widget.order.picture!,
                                 fit: BoxFit.fill,
@@ -89,35 +94,48 @@ class _OrderCardState extends State<OrderCard> {
   }
 
   Widget status(BuildContext context) {
+    final bool isTablet = ScreenUtils.isTablet(context);
     ThemeData theme = Theme.of(context);
     if (widget.order.status == Order.StatusDelivered) {
       return Container(
         padding: EdgeInsets.all(5),
-        child: Text("Delivered", style: TextStyle(color: Colors.white)),
+        child: Text("Delivered",
+            style: TextStyle(
+                color: theme.colorScheme.tertiary,
+                fontSize: isTablet ? 10.sp : 12.sp)),
         decoration: BoxDecoration(
             color: theme.colorScheme.primary,
-            borderRadius: BorderRadius.circular(10)),
+            borderRadius: BorderRadius.circular(5.r)),
       );
     } else if (widget.order.status == Order.StatusShipped) {
       return Container(
         padding: EdgeInsets.all(5),
-        child: Text("In Travel"),
+        child: Text("In Travel",
+            style: TextStyle(
+                color: theme.colorScheme.tertiary,
+                fontSize: isTablet ? 10.sp : 12.sp)),
         decoration: BoxDecoration(
-            color: theme.cardColor, borderRadius: BorderRadius.circular(5)),
+            color: theme.cardColor, borderRadius: BorderRadius.circular(5.r)),
       );
     } else if (widget.order.status == Order.StatusProcessing) {
       return Container(
         padding: EdgeInsets.all(5),
-        child: Text("In Warehouse"),
+        child: Text("In Warehouse",
+            style: TextStyle(
+                color: theme.colorScheme.tertiary,
+                fontSize: isTablet ? 10.sp : 12.sp)),
         decoration: BoxDecoration(
-            color: theme.cardColor, borderRadius: BorderRadius.circular(5)),
+            color: theme.cardColor, borderRadius: BorderRadius.circular(5.r)),
       );
     } else {
       return Container(
         padding: EdgeInsets.all(5),
-        child: Text("Unknown"),
+        child: Text("Unknown",
+            style: TextStyle(
+                color: theme.colorScheme.tertiary,
+                fontSize: isTablet ? 10.sp : 12.sp)),
         decoration: BoxDecoration(
-            color: theme.cardColor, borderRadius: BorderRadius.circular(5)),
+            color: theme.cardColor, borderRadius: BorderRadius.circular(5.r)),
       );
     }
   }
