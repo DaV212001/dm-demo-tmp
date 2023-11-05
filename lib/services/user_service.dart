@@ -105,19 +105,39 @@ class UserService {
   void updateAddresses(User user) {
 
   }
+  Future<http.Response> sendOrder(List<dynamic> order) async {
+    final requestBody = jsonEncode(order);
 
+    final access_token = await AuthService.getAuthorizationToken();
+
+    print("access_token $access_token");
+
+    var response = await http.post(
+      // Uri.https("api.digitalmerkato.co", "/api/create_order"),
+        Uri.parse("https://api.digitalmerkato.co/api/create_order"),
+        headers: {
+          "Content-type": "application/json",
+          'Authorization': 'Bearer $access_token',
+        },
+        body: requestBody
+    );
+    print("Response Body  == ${response.body} == Response Body");
+    return response;
+  }
   Future<List<Order>> fetchOrders(int pageKey) async{
-    // final access_token = await AuthService.getAuthorizationToken();
+    // /get_orders?paginate=10&populate=true
+    final access_token = await AuthService.getAuthorizationToken();
+    print("access_token $access_token");
     final response = await http.get(
-      Uri.parse("https://api.digitalmerkato.co/api/get_orders?page=$pageKey"),
+      Uri.parse("https://api.digitalmerkato.co/api/get_orders?paginate=${pageKey}&populate=true"),
       headers: {
         "Content-type": "application/json",
-        'Authorization': 'Bearer ${FilledData.tokenWithOrders}',//Later update when create order is made
+        'Authorization': 'Bearer ${access_token}',//Later update when create order is made
       },
     );
     if (response.statusCode == 200) {
       final jsonData = json.decode(response.body);
-      // print("User Date Retrieved ${jsonData['data']}");
+      print("User Date Retrieved ${jsonData['data']['data']}");
       final List<dynamic> orders = jsonData["data"]["data"];
       final List<Order> listOfOrders = orders.map((order) {
         return Order.fromJson(order);

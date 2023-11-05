@@ -1,6 +1,5 @@
 import 'package:e_commerce/components/cached_image.dart';
 import 'package:e_commerce/components/star_rating.dart';
-import 'package:e_commerce/models/cart.dart';
 import 'package:e_commerce/models/item.dart';
 import 'package:e_commerce/screens/item/item_screen.dart';
 import 'package:e_commerce/theme/app_theme.dart';
@@ -24,50 +23,32 @@ class ItemCard extends StatefulWidget {
 
 class _ItemCardState extends State<ItemCard> {
   @override
-  void initState() {
-    super.initState();
-  }
-
-  @override
   Widget build(BuildContext context) {
     final bool isTablet = ScreenUtils.isTablet(context);
     final ThemeData theme = Theme.of(context);
-    return Ink(
-      child: InkWell(
-        onTap: () {
-          pushNewScreenWithRouteSettings(
-            context,
-            screen: ItemScreen(item: widget.item),
-            withNavBar: false,
-            settings: RouteSettings(name: '/item_screen'),
-            pageTransitionAnimation: PageTransitionAnimation.cupertino,
-          );
-        },
-        child: Container(
-          margin: EdgeInsets.symmetric(vertical: 5.h, horizontal: 5.w),
-          decoration: BoxDecoration(
-            color: theme.cardColor,
-            borderRadius: AppTheme.allBorderRadius,
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.max,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              Container(
-                  width: double.infinity,
-                  height: isTablet ? 105.h : 110.h,
-                  child: ClipRRect(
-                    borderRadius: AppTheme.topBorderRadius,
-                    child: CachedImage(
-                      url: widget.item.thumbnailUrl,
-                      fit: BoxFit.fill,
-                    ),
-                  )),
-              buildDetails(context, theme)
-            ],
-          ),
-        ),
+    return Container(
+      margin: EdgeInsets.symmetric(vertical: 5.h, horizontal: 5.w),
+      decoration: BoxDecoration(
+        color: theme.cardColor,
+        borderRadius: AppTheme.allBorderRadius,
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.max,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        children: [
+          Container(
+              width: double.infinity,
+              height: isTablet ? 105.h : 110.h,
+              child: ClipRRect(
+                borderRadius: AppTheme.topBorderRadius,
+                child: CachedImage(
+                  url: widget.item.thumbnailUrl,
+                  fit: BoxFit.fill,
+                ),
+              )),
+          buildDetails(context, theme)
+        ],
       ),
     );
   }
@@ -103,10 +84,9 @@ class _ItemCardState extends State<ItemCard> {
               children: [
                 if (discounted)
                   Text(
-                    "etb".tr(
-                        args: [widget.item.discountPrice.toString()]),
+                    "etb".tr(args: [widget.item.discountPrice.toString()]),
                     style: TextStyle(
-                        fontSize: isTablet ? 9.sp :13.sp,
+                        fontSize: isTablet ? 9.sp : 13.sp,
                         fontWeight: FontWeight.w400,
                         color: theme.buttonTheme.colorScheme?.primary),
                   ),
@@ -131,11 +111,14 @@ class _ItemCardState extends State<ItemCard> {
               width: double.infinity,
               height: isTablet ? 26.h : 30.h,
               child: ElevatedButton(
-                onPressed: () {
-                  Cart.addItem(widget.item);
-                  setState(() {
-                    Cart.updateItemCount();
-                  });
+                onPressed: () async {
+                  pushNewScreenWithRouteSettings(
+                    context,
+                    screen: ItemScreen(item: widget.item),
+                    withNavBar: false,
+                    settings: RouteSettings(name: '/item_screen'),
+                    pageTransitionAnimation: PageTransitionAnimation.cupertino,
+                  );
                 },
                 style: ElevatedButton.styleFrom(
                     backgroundColor: theme.buttonTheme.colorScheme?.primary),

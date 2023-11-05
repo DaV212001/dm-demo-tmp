@@ -54,19 +54,23 @@ class Item {
   }
 
   factory Item.fromJson(Map<String, dynamic> json) {
-    double rating = json["rating"] != null ? json["rating"].toDouble() : 2;
+    double rating =
+        json["rating"] != null ? json["rating"].toDouble() : FilledData.rating;
+    double price =
+    json["price"] != null ? json["price"].toDouble() : FilledData.price2;
+    double discountPrice =
+    json["discount_price"] != null ? json["discount_price"].toDouble() : price;
     return Item(
         id: json["id"],
         name: json["name"][Language.getLocaleCode()] ?? json['name']["en"],
-        price: json["price"].toDouble(),
-        discountPrice: json["discount_price"].toDouble() ?? json['price'].toDouble(),
+        price: price,
+        discountPrice: discountPrice,
         description: json["description"][Language.getLocaleCode()] ??
             json['description']["en"],
         rating: rating,
         quantity: json["quantity"] ?? FilledData.quantity,
         thumbnailUrl: json["image"] ?? FilledData.image,
-        minimumOrder: json["min_order"] ?? FilledData.minOrder
-    );
+        minimumOrder: json["min_order"] ?? FilledData.minOrder);
   }
 
   factory Item.fromJsonSimilar(Map<String, dynamic> json) {
@@ -74,8 +78,10 @@ class Item {
         id: json['id'],
         name: json['name'][Language.getLocaleCode()] ?? json['name']["en"],
         quantity: json['quantity'] ?? FilledData.quantity,
-        price: json['price'].toDouble(),
-        discountPrice: json["discount_price"].toDouble() ?? json['price'].toDouble(),
+        price: json['price'] == null ? 0 : json['price'].toDouble(),
+        discountPrice: json["discount_price"] == null
+            ? 0
+            : json["discount_price"].toDouble(),
         thumbnailUrl: json['image'] ?? FilledData.image,
         rating: json['rating'].toDouble(),
         minimumOrder: json["min_order"] ?? FilledData.minOrder);
@@ -99,15 +105,17 @@ class Item {
       noOfRating: itemData['noOfRating'] ?? FilledData.noOfReview,
       price: firstItemVariationJson.price,
       discountPrice: firstItemVariationJson.discountPrice,
-      imagesUrl: firstItemVariationJson.images.isNotEmpty ? firstItemVariationJson.images : FilledData.images,
+      imagesUrl: firstItemVariationJson.images.isNotEmpty
+          ? firstItemVariationJson.images
+          : FilledData.images,
       itemType: ItemType.fromJson(itemData['item_type']),
       itemVariations: (itemData['item_variation'] as List)
           .map((variation) => ItemVariation.fromJson(variation))
           .toList(),
       extras: FilledData.extras,
-      reviews: reviews.isNotEmpty ? (reviews)
-          .map((review) => Review.fromJson(review))
-          .toList() : FilledData.reviews,
+      reviews: reviews.isNotEmpty
+          ? (reviews).map((review) => Review.fromJson(review)).toList()
+          : FilledData.reviews,
       similarProducts: (itemData['similar_products'] as List)
           .map((product) => Item.fromJsonSimilar(product))
           .toList(),

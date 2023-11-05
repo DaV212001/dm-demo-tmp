@@ -160,5 +160,9 @@
   "your_purchase_failed": "Your Purchase Failed",
   "failed": "Failed",
   "add_review_successful" : "Added review successfully",
-  "add_review_failed" : "Added review failed"
+  "add_review_failed" : "Added review failed",
+  "faq": "FAQ",
+  "terms_and_conditions": "Terms and conditions",
+  "about_screen_body":
+  "Welcome to the Digital Merkato Platform, where tradition meets technology for a brighter future in buying and selling! We envision harmoniously merging age-old Merkato practices with modern technology to empower individuals, businesses, and communities. We are a diverse team of innovators, tech enthusiasts, and cultural preservationists, united by our passion for revolutionizing Merkato markets."
 }

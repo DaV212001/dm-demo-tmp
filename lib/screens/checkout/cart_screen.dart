@@ -1,18 +1,21 @@
+
+
 import 'dart:async';
 import 'package:e_commerce/components/bottom_cost_bar.dart';
-import 'package:e_commerce/components/checkout/cart_card.dart';
-import 'package:e_commerce/components/error_card.dart';
-import 'package:e_commerce/components/loading.dart';
 import 'package:e_commerce/models/cart.dart';
-import 'package:e_commerce/models/item.dart';
 import 'package:e_commerce/screens/auth/login_screen.dart';
-import 'package:e_commerce/screens/checkout/checkout_screen.dart';
+import 'package:e_commerce/screens/checkout/sector/checkout_screen.dart';
 import 'package:e_commerce/services/authorization_service.dart';
-import 'package:e_commerce/utils/update_manager.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../../components/checkout/cart_card.dart';
+import '../../components/error_card.dart';
+import '../../components/loading.dart';
+import '../../models/cart_items.dart';
+
 
 class CartScreen extends StatefulWidget {
   const CartScreen({super.key});
@@ -22,22 +25,41 @@ class CartScreen extends StatefulWidget {
 }
 
 class _CartScreenState extends State<CartScreen> {
-  Future<List<Item>> getCartItems() async {
-    UpdateManager um = UpdateManager();
-    um.showUpdateDialog(context);
+
+
+  Future<List<CartItems>> getCartItems() async {
     final sharedPreferences = await SharedPreferences.getInstance();
     final jsonString = sharedPreferences.getString('cartItems') ?? '[]';
     final cartItems = Cart.decodeCartItems(jsonString);
     setState(() {
-      Cart.items = cartItems;
+      Cart.cartItems = cartItems;
     });
     return cartItems;
   }
 
   Future? _future;
 
+  late Timer timer;
+
+  void getCartItemCounts() async {
+    //Later find a better way
+    timer = Timer.periodic(const Duration(milliseconds: 1000), (timer) async {
+      if (!mounted) {
+        timer.cancel();
+        // Stop the timer if the widget is not mounted
+        return;
+      }
+
+      setState(() {
+        _future = getCartItems();
+      });
+    });
+  }
+
+
   @override
   void initState() {
+    getCartItemCounts();
     _future = getCartItems();
     super.initState();
   }
@@ -62,7 +84,7 @@ class _CartScreenState extends State<CartScreen> {
               ),
             ),
             Text(
-              Cart.num.toString() + "item_s".tr(),
+              Cart.cartItemCount.toString() + "item_s".tr(),
               style: TextStyle(
                 color: theme.unselectedWidgetColor,
                 fontSize: 14,
@@ -76,7 +98,7 @@ class _CartScreenState extends State<CartScreen> {
           future: _future,
           builder: (context, snapshot) {
             if (snapshot.hasData) {
-              if(Cart.items == 0) {
+              if(Cart.cartItemCount == 0) {
                 return Center(child: ErrorCard(
                   refresh: () {
                     setState(() {
@@ -88,7 +110,7 @@ class _CartScreenState extends State<CartScreen> {
               }
               return Scaffold(
                   body: ListView.builder(
-                    itemCount: Cart.items.length,
+                    itemCount: Cart.cartItems.length,
                     itemBuilder: (context, index) {
                       return Padding(
                         padding: const EdgeInsets.symmetric(
@@ -105,11 +127,11 @@ class _CartScreenState extends State<CartScreen> {
                     },
                   ),
                   bottomNavigationBar: Visibility(
-                      visible: Cart.items.isNotEmpty,
+                      visible: Cart.cartItems.isNotEmpty,
                       child: BottomCostBar(
                         buttonLabel: "checkout".tr(),
                         deliveryText: "delivery_charges".tr(),
-                        price: Cart.getTotalPrice,
+                        price: Cart.getToBeDisplayedTotalPrice,
                         refresh: (void x) {
                           setState(() {
                             _future = getCartItems();
@@ -131,11 +153,11 @@ class _CartScreenState extends State<CartScreen> {
                                 content: Text("login_before_checking_out".tr()),
                               ),
                             );
-                            Navigator.push(
+                            pushNewScreen(
                               context,
-                              MaterialPageRoute(
-                                builder: (context) => const LoginScreen(),
-                              ),
+                              screen: LoginScreen(),
+                              withNavBar: false,
+                              pageTransitionAnimation: PageTransitionAnimation.cupertino,
                             );
                           }
                         },
@@ -155,7 +177,7 @@ class _CartScreenState extends State<CartScreen> {
                 });
               }, errorType: '',
             ));
-          }),
+          })
     );
   }
 }

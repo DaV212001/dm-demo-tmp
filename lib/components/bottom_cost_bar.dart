@@ -128,21 +128,19 @@ class BottomCostBar extends StatelessWidget {
         SizedBox(
           width: isTablet? 150.w: 200.w,
           height: 50.h,
-          child: Expanded(
-            child: ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: theme.buttonTheme.colorScheme?.primary,
-                // fixedSize: Size(isTablet ? 200 : 130,
-                //     isTablet ? 50 : 35)
-              ),
-              onPressed: onClick,
-              child: FittedBox(
-                child: Text(
-                  buttonLabel,
-                  style: TextStyle(
-                    color: theme.buttonTheme.colorScheme?.secondary,
-                    fontSize: isTablet ? 17.spMax : 20.spMax,
-                  ),
+          child: ElevatedButton(
+            style: ElevatedButton.styleFrom(
+              backgroundColor: theme.buttonTheme.colorScheme?.primary,
+              // fixedSize: Size(isTablet ? 200 : 130,
+              //     isTablet ? 50 : 35)
+            ),
+            onPressed: onClick,
+            child: FittedBox(
+              child: Text(
+                buttonLabel,
+                style: TextStyle(
+                  color: theme.buttonTheme.colorScheme?.secondary,
+                  fontSize: isTablet ? 17.spMax : 20.spMax,
                 ),
               ),
             ),

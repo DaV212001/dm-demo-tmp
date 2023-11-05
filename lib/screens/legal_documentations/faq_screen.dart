@@ -1,0 +1,97 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/material.dart';
+
+import '../../../../components/error_card.dart';
+import '../../../../components/loading.dart';
+import '../../../../components/main_app_bar.dart';
+import '../../../../models/faq.dart';
+import '../../../../services/legal_documents_services.dart';
+
+class FAQScreen extends StatefulWidget {
+  FAQScreen({super.key});
+
+  @override
+  State<FAQScreen> createState() => _FAQScreenState();
+}
+
+class _FAQScreenState extends State<FAQScreen> {
+  Future? _future;
+  List<FAQ> faq = [];
+
+  Future<dynamic> fetchFaq() async {
+    LegalDocumentsService service = LegalDocumentsService();
+    faq = await service.getFAQ();
+    return faq;
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _future = fetchFaq();
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: MainAppBar(
+        title: "faq".tr(), // TODO Localisation
+        hasMainIcons: false,
+      ),
+      body: FutureBuilder(
+          future: _future,
+          builder: (context, AsyncSnapshot<dynamic> snapshot) {
+            if (snapshot.connectionState == ConnectionState.waiting) {
+              return Loading();
+            }
+            if (snapshot.hasError) {
+              return Center(
+                  child: ErrorCard(
+                    errorType: snapshot.error.toString(),
+                    refresh: () {
+                      setState(() {
+                        _future = fetchFaq();
+                      });
+                    },
+                  ));
+            }
+            return buildScreen(snapshot.data as List<FAQ>);
+          }),
+    );
+  }
+
+  Widget buildScreen(List<FAQ> faq) {
+    return Container(
+      padding: const EdgeInsets.all(8),
+      child: ListView.builder(
+          shrinkWrap: true,
+          itemCount: faq.length,
+          itemBuilder: (context, index) {
+            return ExpansionTile(
+              title: Text(faq[index].title.toString(),
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+              children: [
+                Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Text(faq[index].body.toString(),
+                      style:
+                      Theme
+                          .of(context)
+                          .textTheme
+                          .bodyLarge!
+                          .copyWith(
+                          fontSize: 16,
+                          fontWeight: FontWeight.normal)
+                  ),
+                ),
+              ],
+            );
+          }),
+
+    );
+  }
+}

@@ -29,7 +29,7 @@ class _OrderCardState extends State<OrderCard> {
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 10, vertical: 5),
             child:
-                Text(DateFormat('yyyy-MM-dd HH:mm').format(widget.order.date)),
+                Text(DateFormat('yyyy-MM-dd HH:mm').format(widget.order.date!)),
           ),
           Card(
             elevation: 3,
@@ -52,7 +52,7 @@ class _OrderCardState extends State<OrderCard> {
                         mainAxisAlignment: MainAxisAlignment.start,
                         children: [
                           Text(
-                            widget.order.itemName,
+                            widget.order.itemName!,
                             style: TextStyle(
                                 fontSize: 14, fontWeight: FontWeight.bold),
                           ),
@@ -74,7 +74,7 @@ class _OrderCardState extends State<OrderCard> {
                               height: 100,
                               width: 110,
                               child: CachedImage(
-                                url: widget.order.picture,
+                                url: widget.order.picture!,
                                 fit: BoxFit.fill,
                               ),
                             )),

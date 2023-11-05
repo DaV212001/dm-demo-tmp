@@ -6,12 +6,17 @@ import 'package:e_commerce/screens/address/address_screen.dart';
 import 'package:e_commerce/screens/auth/change_password_screen.dart';
 import 'package:e_commerce/screens/auth/update_profile_screen.dart';
 import 'package:e_commerce/screens/language/change_language_screen.dart';
+import 'package:e_commerce/screens/legal_documentations/about_screen.dart';
+import 'package:e_commerce/screens/legal_documentations/faq_screen.dart';
+import 'package:e_commerce/screens/legal_documentations/privacy_policy_screen.dart';
+import 'package:e_commerce/screens/legal_documentations/terms_and_conditions_screen.dart';
 import 'package:e_commerce/screens/order/order_screen.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
+
 
 class RouteList extends StatefulWidget {
   final User user;
@@ -125,13 +130,53 @@ class _RouteListState extends State<RouteList> {
       {
         "title": "privacy_policy".tr(),
         "leadingIcon": Icons.privacy_tip_outlined,
-        "onTap": () {},
+        "onTap": () {
+          pushNewScreen(
+            context,
+            screen: PrivacyPolicyScreen(),
+            withNavBar: false,
+            pageTransitionAnimation: PageTransitionAnimation.cupertino,
+          );
+        },
+        "trailing": arrowIcon
+      },
+      {
+        "title": "faq".tr(),
+        "leadingIcon": Icons.question_mark,
+        "onTap": () {
+          pushNewScreen(
+            context,
+            screen: FAQScreen(),
+            withNavBar: false,
+            pageTransitionAnimation: PageTransitionAnimation.cupertino,
+          );
+        },
+        "trailing": arrowIcon
+      },
+      {
+        "title": "terms_and_conditions".tr(),
+        "leadingIcon": Icons.error,
+        "onTap": () {
+          pushNewScreen(
+            context,
+            screen: TermsAndConditionScreen(),
+            withNavBar: false,
+            pageTransitionAnimation: PageTransitionAnimation.cupertino,
+          );
+        },
         "trailing": arrowIcon
       },
       {
         "title": "about".tr(),
         "leadingIcon": Icons.info_outline_rounded,
-        "onTap": () {},
+        "onTap": () {
+          pushNewScreen(
+            context,
+            screen: AboutScreen(),
+            withNavBar: false,
+            pageTransitionAnimation: PageTransitionAnimation.cupertino,
+          );
+        },
         "trailing": arrowIcon
       },
       {

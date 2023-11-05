@@ -88,4 +88,7 @@ class FilledData {
 
   static String  minVersion = "1.0.0";
 
+  static double price2 = 1000;
+  static double rating = 3;
+
 }

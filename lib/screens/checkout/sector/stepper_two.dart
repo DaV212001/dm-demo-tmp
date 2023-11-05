@@ -42,7 +42,7 @@ class _StepperTwoState extends State<StepperTwo> {
           'order_list'.tr(),
           style: styleTitle,
         ),
-        for (var item in Cart.items)
+        for (var item in Cart.cartItems)
           CheckoutCartItems(
             item_name: item.name,
             item_quantity: item.quantity.toString(),
@@ -77,7 +77,7 @@ class _StepperTwoState extends State<StepperTwo> {
             Text('etb'.tr(args: [Cart.getTotalPrice.toString()]),
                 style: styleOtherBolder),
           ],
-        )
+        ),
       ],
     );
   }

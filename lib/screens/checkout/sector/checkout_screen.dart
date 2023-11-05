@@ -3,8 +3,8 @@ import 'package:e_commerce/components/checkout/addresses_radio_button.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/models/address.dart';
 import 'package:e_commerce/screens/address/add_edit_address_screen.dart';
-import 'package:e_commerce/screens/checkout/stepper_three.dart';
-import 'package:e_commerce/screens/checkout/stepper_two.dart';
+import 'package:e_commerce/screens/checkout/sector/stepper_three.dart';
+import 'package:e_commerce/screens/checkout/sector/stepper_two.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
@@ -57,7 +57,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         Step(
           title: Text('payment'.tr()),
           isActive: activePhase >= 2,
-          content: StepperThree(activePhase: (value) {
+          content: StepperThree(
+              addressSelected: addressSelected,
+              activePhase: (value) {
             setState(() {
               activePhase = 1;
             });

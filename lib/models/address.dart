@@ -2,7 +2,7 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 
 class Address {
   int? id;
-  int type;
+  int? type;
   String? country;
   String? city;
   String? subCity;
@@ -16,7 +16,7 @@ class Address {
   static final int TEXT_ADDRESS = 2;
 
   Address({this.id,
-    required this.type,
+    this.type,
     this.country,
     this.city,
     this.subCity,
@@ -37,7 +37,16 @@ class Address {
       'other': other
     };
   }
-
+  factory Address.fromOrderJson(Map<String, dynamic> json) {
+    print("fromOrderJson $json");
+    return Address(
+      id: json['id'],
+      country: json['country'],
+      city: json['city'],
+      subCity: json['region'],
+      woreda: json['specific_address']
+    );
+  }
   factory Address.fromJson(Map<String, dynamic> json) {
     return Address(
       type: json['type'],
