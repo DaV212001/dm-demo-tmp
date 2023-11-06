@@ -1,12 +1,13 @@
+import 'package:e_commerce/generated/assets.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 import '../../../components/checkout/circular_payment_card.dart';
 
 class PaymentModeScreen extends StatefulWidget {
-  late Function(String)? paymentName;
-  late Function(String)? paymentInstructions;
-  late Function(bool)? selectedScreen;
+  final Function(String)? paymentName;
+  final Function(String)? paymentInstructions;
+  final Function(bool)? selectedScreen;
   PaymentModeScreen({super.key, this.paymentName, this.paymentInstructions,this.selectedScreen});
 
   @override
@@ -16,37 +17,20 @@ class PaymentModeScreen extends StatefulWidget {
 class _PaymentModeScreenState extends State<PaymentModeScreen> {
   final List<Map<String, dynamic>> mobileBanking = [
     {
-      "payment_name": "SahayPay",
-      "image_url": "",
-      "payment_instruction": "- SahayPay instruction one\n\n"
-                              "- SahayPay instruction two\n\n"
-                               "- SahayPay instruction three"
-    },
-      {
-        "payment_name": "Hello Cash",
-        "image_url": "",
-      "payment_instruction": "- Hello Cash instruction one\n\n"
-                              "- Hello Cash instruction two\n\n"
-                                "- Hello Cash instruction three"
-      },
-      {
-        "payment_name": "Ebirr-coop",
-        "image_url": "",
-        "payment_instruction":"- Ebirr-coop instruction one\n\n"
-                                "- Ebirr-coop instruction two\n\n"
-                                  "- Ebirr-coop instruction three"
-      },
-
+      "payment_name": "Chapa",
+      "image_url": Assets.paymentsChapa,
+      "payment_instruction": "Pay using Chapa and you will have finalized your payment. After you finish payment just close the tab and you will be able to find the order in my orders screen"
+    }
   ];
-  final List<Map<String, dynamic>> cash = [
-    {
-      "payment_name": "Cash",
-      "image_url": "",
-      "payment_instruction":"- Cash instruction one\n\n"
-                              "- Cash instruction two\n\n"
-                                "- Cash instruction three"
-    },
-    ];
+  // final List<Map<String, dynamic>> cash = [
+  //   {
+  //     "payment_name": "Cash",
+  //     "image_url": "",
+  //     "payment_instruction":"- Cash instruction one\n\n"
+  //                             "- Cash instruction two\n\n"
+  //                               "- Cash instruction three"
+  //   },
+  //   ];
 
   final List<Map<String, dynamic>> loan = [
     {
@@ -117,7 +101,6 @@ class _PaymentModeScreenState extends State<PaymentModeScreen> {
                   widget.paymentName!(method["payment_name"]);
                   widget.paymentInstructions!(method["payment_instruction"]);
                 });
-
               },
             )
         ],

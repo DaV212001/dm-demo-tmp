@@ -12,11 +12,10 @@ class VariationList extends StatefulWidget {
   final List<ItemVariation> itemVariations;
   final ValueChanged<int> onChanged;
 
-  const VariationList(
-      {super.key,
-      required this.itemType,
-      required this.itemVariations,
-      required this.onChanged});
+  const VariationList({super.key,
+    required this.itemType,
+    required this.itemVariations,
+    required this.onChanged});
 
   @override
   State<VariationList> createState() => _VariationListState();
@@ -35,7 +34,10 @@ class _VariationListState extends State<VariationList> {
   Widget build(BuildContext context) {
     final bool isTablet = ScreenUtils.isTablet(context);
     final double desiredItemWidth = isTablet ? 185.w : 220.w;
-    final double desiredItemHeight = widget.itemVariations.length * 37.h;
+    //Todo remove temp solution for card height
+    final double heightForOne = widget.itemVariations.length == 2 ? 40.h : 37.h;
+    final double desiredItemHeight = widget.itemVariations.length *
+        heightForOne;
     final double childAspectRatio = desiredItemHeight / desiredItemWidth;
     final double mainAxisSpacing = isTablet ? 5 : 0;
 

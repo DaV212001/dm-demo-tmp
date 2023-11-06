@@ -1,16 +1,19 @@
 import 'dart:convert';
 
 import 'package:e_commerce/components/button.dart';
-import 'package:e_commerce/components/phone_form_field.dart';
 import 'package:e_commerce/screens/checkout/sector/successful_purchase.dart';
 import 'package:e_commerce/services/user_service.dart';
+import 'package:e_commerce/theme/app_theme.dart';
+import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../models/address.dart';
 import 'failed_purchase.dart';
-import 'package:http/http.dart' as http;
 
 class PaymentFieldScreen extends StatefulWidget {
   final Address? addressSelected;
@@ -23,16 +26,13 @@ class PaymentFieldScreen extends StatefulWidget {
       required this.payment_mode,
       required this.payment_instruction,
       this.selectedScreen,
-        this.addressSelected
-      });
+      this.addressSelected});
 
   @override
   State<PaymentFieldScreen> createState() => _PaymentFieldScreenState();
 }
 
 class _PaymentFieldScreenState extends State<PaymentFieldScreen> {
-  final phoneNumberController = TextEditingController();
-
   Future<http.Response> composeAndSendMyOrder() async {
     final sharedPreferences = await SharedPreferences.getInstance();
     final jsonString = sharedPreferences.getString('cartItems') ?? '[]';
@@ -43,7 +43,6 @@ class _PaymentFieldScreenState extends State<PaymentFieldScreen> {
         "quantity": item["quantity"],
       };
     }).toList();
-
 
     // TODO FROM THE widget.addressSelected get all the location,location_id,longitude, and latitude
     // TODO and put it inside the for loop below
@@ -63,11 +62,10 @@ class _PaymentFieldScreenState extends State<PaymentFieldScreen> {
 
     var res = await service.sendOrder(myOrders);
 
-    if(res.statusCode==200){
+    if (res.statusCode == 200) {
       print("res.statusCode sent ${res.statusCode}");
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text("Order Sent"))
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text("Order Sent")));
     }
     return res;
   }
@@ -78,9 +76,7 @@ class _PaymentFieldScreenState extends State<PaymentFieldScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        MaterialButton(
-            onPressed: composeAndSendMyOrder,
-            child: Text("Send")),
+        MaterialButton(onPressed: composeAndSendMyOrder, child: Text("Send")),
         Container(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(2),
@@ -106,14 +102,12 @@ class _PaymentFieldScreenState extends State<PaymentFieldScreen> {
                 ],
               ),
             )),
-        customDivider(),
-        Text('enter_phone_number'.tr()),
         SizedBox(
-          height: 5,
+          height: 15.h,
         ),
-        PhoneFormField(controller: phoneNumberController),
         Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
           Button(
+              width: 175.w,
               text: 'cancel'.tr(),
               press: () {
                 setState(() {
@@ -121,9 +115,20 @@ class _PaymentFieldScreenState extends State<PaymentFieldScreen> {
                 });
               }),
           Button(
+              width: 175.w,
               text: 'submit'.tr(),
               press: () async {
                 switch (widget.payment_mode) {
+                  case 'Chapa':
+                    _launchUrl(
+                        "http://checkout.chapa.co/checkout/web/payment/PL-ueFSJ9MF623g",
+                        ScreenUtils.isTablet(context));
+                    Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => SuccessfulPurchase()));
+                    //TODO implement Mobile banking using a function
+                    break;
                   case 'SahayPay':
                     Navigator.pushReplacement(
                         context,
@@ -181,5 +186,16 @@ class _PaymentFieldScreenState extends State<PaymentFieldScreen> {
         SizedBox(height: 5),
       ],
     );
+  }
+
+  Future<void> _launchUrl(String url, bool isTablet) async {
+    final Uri _url = Uri.parse(url);
+    if (!await launchUrl(_url)) {
+      SnackBar(
+          content: Text(
+        'open_link_failed'.tr(),
+        style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle,
+      ));
+    }
   }
 }

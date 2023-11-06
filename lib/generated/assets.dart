@@ -54,6 +54,7 @@ class Assets {
   static const String localeEnAU = 'assets/locale/en-AU.json';
   static const String localeEnCA = 'assets/locale/en-CA.json';
   static const String localeEnGB = 'assets/locale/en-GB.json';
+  static const String paymentsChapa = 'assets/images/payments/chapa.png';
   static const String socialFacebook = 'assets/images/social/facebook.svg';
   static const String socialInstagram = 'assets/images/social/instagram.svg';
   static const String socialLinkedin = 'assets/images/social/linkedin.svg';
