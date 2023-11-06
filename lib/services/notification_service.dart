@@ -1,33 +1,34 @@
+import 'dart:convert';
+
 import 'package:e_commerce/models/notification_data.dart';
+import 'package:e_commerce/services/authorization_service.dart';
 import 'package:e_commerce/utils/error_util.dart';
+import 'package:http/http.dart' as http;
 
 class NotificationService {
   //Later remove simulation adn use actual data
   Future<List<NotificationData>> fetchNotifications(int pageKey) async {
     try {
       await ErrorUtil.checkConnection();
-      List<NotificationData> allNotifications = [];
-      for (int i = 1; i <= 100; i++) {
-        allNotifications.add(
-          NotificationData(
-            id: "$i",
-            title: "Notification Title $i",
-            body: "Notification Body $i",
-            isRead: i % 3 != 0,
-            date: "${i}d",
-          ),
-        );
+      print("hereeeeeeeeeeeee");
+      final Uri url = Uri.parse(
+          'https://api.digitalmerkato.co/api/product_notifications');
+      final access_token = await AuthService.getAuthorizationToken();
+      final response = await http.get(url, headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer $access_token'
+      });
+      if (response.statusCode == 200) {
+        final Map<String, dynamic> jsonData = json.decode(response.body);
+        final List<dynamic> products = jsonData["data"]["data"];
+        final List<NotificationData> notifications =
+            products.map((notification) {
+          return NotificationData.fromJson(notification);
+        }).toList();
+        return notifications;
+      } else {
+        throw Exception(response.statusCode.toString());
       }
-
-      int pageSize = 10;
-      int startIndex = (pageKey - 1) * pageSize;
-      int endIndex = startIndex + pageSize;
-
-      List<NotificationData> currentPageNotifications = allNotifications
-          .sublist(startIndex, endIndex)
-          .toList(growable: false);
-
-      return currentPageNotifications;
     } catch (error) {
       rethrow;
     }

@@ -1,9 +1,9 @@
 class NotificationData {
-  String id;
+  int id;
   String title;
   String body;
   bool isRead;
-  String date;
+  DateTime date;
   Function? onTap;
 
   NotificationData(
@@ -13,4 +13,13 @@ class NotificationData {
       required this.isRead,
       required this.date,
       this.onTap});
+
+  factory NotificationData.fromJson(Map<String, dynamic> json) {
+    return NotificationData(
+        id: json["id"],
+        title: json["message"],
+        body: json["message"],
+        isRead: json["is_seen"] == 0 ? false : true,
+        date: DateTime.parse(json['created_at']));
+  }
 }

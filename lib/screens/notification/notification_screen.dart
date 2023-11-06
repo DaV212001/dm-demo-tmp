@@ -1,3 +1,5 @@
+import 'package:e_commerce/components/error_card.dart';
+import 'package:e_commerce/components/loading.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/components/notification/notification_card.dart';
 import 'package:e_commerce/models/notification_data.dart';
@@ -68,6 +70,13 @@ class _NotificationScreenState extends State<NotificationScreen> {
         body: PagedListView(
           pagingController: _pagingController,
           builderDelegate: PagedChildBuilderDelegate<NotificationData>(
+              firstPageProgressIndicatorBuilder: (_) => Loading(),
+              newPageProgressIndicatorBuilder: (_) => Loading(),
+              firstPageErrorIndicatorBuilder: (_) => ErrorCard(
+                refresh: () => _pagingController.refresh(),
+                errorType: _pagingController.error.toString(),
+              ),
+              noMoreItemsIndicatorBuilder: (_) => SizedBox.shrink(),
               itemBuilder: (context, notification, index) =>
                   buildSlidableCards(notification, index, theme)),
         ));
@@ -81,7 +90,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
           setState(() {
             notification.isRead = true;
           });
-          markNotificationAsRead(notification.id);
+          markNotificationAsRead(notification.id.toString());
         },
         child: NotificationCard(
           data: notification,

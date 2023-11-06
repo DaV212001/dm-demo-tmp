@@ -3,6 +3,7 @@ import 'package:e_commerce/services/notification_service.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:intl/intl.dart';
 
 class NotificationCard extends StatefulWidget {
   final NotificationData data;
@@ -16,7 +17,7 @@ class NotificationCard extends StatefulWidget {
 class _NotificationCardState extends State<NotificationCard> {
   void remove() {
     NotificationService service = NotificationService();
-    service.removeNotification(widget.data.id);
+    service.removeNotification(widget.data.id.toString());
   }
 
   @override
@@ -70,7 +71,7 @@ class _NotificationCardState extends State<NotificationCard> {
               ),
             ),
             Text(
-              widget.data.date,
+              DateFormat('yyyy-MM-dd HH:mm').format(widget.data.date),
               style: TextStyle(fontSize: isTablet ? 10.sp : 12.sp),
             )
           ],
