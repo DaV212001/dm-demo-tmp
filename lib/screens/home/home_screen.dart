@@ -11,6 +11,9 @@ import 'package:e_commerce/services/item_service.dart';
 import 'package:e_commerce/utils/update_manager.dart';
 import 'package:flutter/material.dart';
 
+import '../../models/ads.dart';
+import '../../services/ads_service.dart';
+
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -28,14 +31,17 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Future<dynamic> fetchData() async {
+    print("fetchData");
     try {
       UpdateManager um = UpdateManager();
       um.showUpdateDialog(context);
+      final promotionService = PromotionService();
       final itemService = ItemService();
       final categoryService = CategoryService();
+      final promotionsData = await promotionService.fetchPromotions();
       final itemData = await itemService.fetchItemsWithBestDeals();
       final categoryData = await categoryService.fetchCategories();
-      return [itemData, categoryData];
+      return [itemData, categoryData, promotionsData];
     } catch (error) {
       rethrow;
     }
@@ -61,11 +67,11 @@ class _HomeScreenState extends State<HomeScreen> {
             ));
           }
           return buildHomePage(snapshot.data[0] as List<Item>,
-              snapshot.data[1] as List<Category>);
+              snapshot.data[1] as List<Category>, snapshot.data[2] as List<Promotions>);
         });
   }
 
-  Widget buildHomePage(List<Item> bestDealItems, List<Category> categories) {
+  Widget buildHomePage(List<Item> bestDealItems, List<Category> categories, List<Promotions> promotions) {
     return Scaffold(
       appBar: const MainAppBar(
         hasBackButton: false,
@@ -73,7 +79,7 @@ class _HomeScreenState extends State<HomeScreen> {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            const AdsCarousel(),
+            AdsCarousel(promotions: promotions),
             BestDeals(
               items: bestDealItems,
             ),

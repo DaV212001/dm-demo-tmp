@@ -125,7 +125,7 @@ class _ItemScreenState extends State<ItemScreen> {
             selectedAvailableIndex,
             item.id,
             item.itemVariations![selectedAvailableIndex].id,
-            item.itemVariations![selectedAvailableIndex].price,
+            item.itemVariations![selectedAvailableIndex].discountPrice,
             item.name,
             item.thumbnailUrl,
             item.description ?? ''

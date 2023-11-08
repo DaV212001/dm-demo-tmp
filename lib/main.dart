@@ -11,6 +11,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_maps_flutter_android/google_maps_flutter_android.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() async {
   //this changes the status bar color
@@ -20,8 +21,8 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await FastCachedImageConfig.init(clearCacheAfter: const Duration(days: 15));
   await EasyLocalization.ensureInitialized();
-  await GoogleMapsFlutterAndroid().initializeWithRenderer(
-      AndroidMapRenderer.latest); //map crashes with out this
+  // await GoogleMapsFlutterAndroid().initializeWithRenderer(
+  //     AndroidMapRenderer.latest); //map crashes with out this
   //this code prevents hot reload. todo uncomment when done debuging
 
   runApp(
@@ -50,6 +51,28 @@ class DigitalMerkato extends StatefulWidget {
 }
 
 class _DigitalMerkatoState extends State<DigitalMerkato> {
+
+  bool isFirstTimeUser = true;
+  @override
+  void initState() {
+    // TODO: implement initState
+    _checkFirstTimeUser();
+    super.initState();
+  }
+
+  Future<void> _checkFirstTimeUser() async {
+    print("Checking First TimeUser");
+    final prefs = await SharedPreferences.getInstance();
+    final hasLaunchedBefore = prefs.getBool('hasLaunchedBefore') ?? false;
+    if (hasLaunchedBefore) {
+      setState(() {
+        isFirstTimeUser = false;
+      });
+    } else {
+      await prefs.setBool('hasLaunchedBefore', true);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     Language.selectedLanguage = Language.getSelectedLanguage(context);
@@ -58,6 +81,15 @@ class _DigitalMerkatoState extends State<DigitalMerkato> {
       child: Consumer<ModelTheme>(
           builder: (context, ModelTheme themeNotifier, child) {
         // themeNotifier.isDark = true; // using to check dark theme
+            Widget homeScreen;
+            print("First Time User status $isFirstTimeUser");
+            if (isFirstTimeUser) {
+              print("To SplashScreen $isFirstTimeUser");
+              homeScreen = SplashScreen();
+            } else {
+              print("To SignupScreen $isFirstTimeUser");
+              homeScreen = MainLayoutScreen();
+            }
         return ScreenUtilInit(
           designSize: const Size(412, 883), //Never change this value
           child: MaterialApp(
@@ -75,7 +107,7 @@ class _DigitalMerkatoState extends State<DigitalMerkato> {
               darkTheme: AppTheme.darkTheme,
               initialRoute: '/',
               routes: {
-                '/': (context) => const SplashScreen(),
+                '/': (context) => homeScreen,
                 '/main': (context) => const MainLayoutScreen(),
               }),
         );

@@ -59,8 +59,13 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
       items: _navBarsItems(),
       confineInSafeArea: true,
       backgroundColor: theme.bottomNavigationBarTheme.backgroundColor!,
-      popAllScreensOnTapOfSelectedTab: true,
-      popActionScreens: PopActionScreensType.all,
+
+      floatingActionButton: OutlinedButton.icon(
+          onPressed: (){
+
+          },
+          icon: Icon(Icons.phone),
+          label: Text("Call")),
       itemAnimationProperties: ItemAnimationProperties(
         duration: Duration(milliseconds: 200),
         curve: Curves.ease,

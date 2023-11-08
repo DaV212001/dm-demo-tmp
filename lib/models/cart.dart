@@ -88,6 +88,7 @@ class Cart {
       toDisplay.quantity = 1;
       cartItems.add(toDisplay);
     }
+    updateItemCount();
     updateSharedPreference();
 
   }
