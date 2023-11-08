@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:e_commerce/models/notification_data.dart';
 import 'package:e_commerce/services/authorization_service.dart';
+import 'package:e_commerce/utils/constants.dart';
 import 'package:e_commerce/utils/error_util.dart';
 import 'package:http/http.dart' as http;
 
@@ -12,7 +13,7 @@ class NotificationService {
       await ErrorUtil.checkConnection();
       print("hereeeeeeeeeeeee");
       final Uri url = Uri.parse(
-          'https://api.digitalmerkato.co/api/product_notifications');
+          '${Constants.API}/product_notifications');
       final access_token = await AuthService.getAuthorizationToken();
       final response = await http.get(url, headers: {
         'Content-Type': 'application/json',

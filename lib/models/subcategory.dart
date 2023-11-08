@@ -1,5 +1,6 @@
 import 'package:e_commerce/models/language.dart';
 import 'package:e_commerce/models/sub_subcategory.dart';
+import 'package:e_commerce/utils/filled_data.dart';
 
 class Subcategory {
   int id;
@@ -23,8 +24,8 @@ class Subcategory {
     return Subcategory(
       id: json['id'],
       name: json['name'][Language.getLocaleCode()] ?? json['name']["en"],
-      image: json['image'] ?? "https://commercepal.s3.af-south-1.amazonaws.com/WebThumbnail/Images/parent_1654505707041_831.png",
-      categoryId: json["category_id"],
+      image: json['image'] ?? FilledData.imageCategory,
+      categoryId: int.parse(json["category_id"]),
       subSubcategories: (json['sub_sub_category'] as List)
           .map((subSubcategory) =>
           SubSubcategory.fromJson(subSubcategory))

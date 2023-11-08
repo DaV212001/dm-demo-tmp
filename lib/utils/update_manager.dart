@@ -1,12 +1,13 @@
 import 'dart:convert';
 import 'dart:io' show Platform;
-
 import 'package:e_commerce/components/update_alert_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:http/http.dart' as http;
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:e_commerce/utils/constants.dart';
+
 
 class UpdateManager {
   static final int statusNoUpdate = 0;
@@ -18,7 +19,7 @@ class UpdateManager {
     try {
       PackageInfo packageInfo = await PackageInfo.fromPlatform();
       final response = await http.get(
-          Uri.parse('https://api.digitalmerkato.co/api/check_app_versions'));
+          Uri.parse('${Constants.API}/check_app_versions'));
 
       if (response.statusCode != 200) {
         throw Exception(response.statusCode.toString());

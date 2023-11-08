@@ -54,36 +54,47 @@ class Item {
   }
 
   factory Item.fromJson(Map<String, dynamic> json) {
-    double rating =
-        json["rating"] != null ? json["rating"].toDouble() : FilledData.rating;
+    double rating = json["rating"] != null
+        ? double.parse(json["rating"])
+        : FilledData.rating;
     double price =
-    json["price"] != null ? json["price"].toDouble() : FilledData.price2;
-    double discountPrice =
-    json["discount_price"] != null ? json["discount_price"].toDouble() : price;
+        json["price"] != null ? double.parse(json["price"]) : FilledData.price2;
+    double discountPrice = json["discount_price"] != null
+        ? double.parse(json["discount_price"])
+        : price;
     return Item(
         id: json["id"],
         name: json["name"][Language.getLocaleCode()] ?? json['name']["en"],
         price: price,
         discountPrice: discountPrice,
         description: json["description"][Language.getLocaleCode()] ??
-            json['description']["en"],
+            json['description']["en"] ??
+            FilledData.description,
         rating: rating,
-        quantity: json["quantity"] ?? FilledData.quantity,
+        quantity: json["quantity"] != null
+            ? int.parse(json["quantity"])
+            : FilledData.quantity,
         thumbnailUrl: json["image"] ?? FilledData.image,
         minimumOrder: json["min_order"] ?? FilledData.minOrder);
   }
 
   factory Item.fromJsonSimilar(Map<String, dynamic> json) {
+    print("hereeeeeeeeeeeeee in similars");
+    double price = json["price"] != null
+        ? double.parse(json["price"])
+        : FilledData.price2;
     return Item(
         id: json['id'],
         name: json['name'][Language.getLocaleCode()] ?? json['name']["en"],
         quantity: json['quantity'] ?? FilledData.quantity,
-        price: json['price'] == null ? 0 : json['price'].toDouble(),
-        discountPrice: json["discount_price"] == null
-            ? 0
-            : json["discount_price"].toDouble(),
+        price: price,
+        discountPrice: json["discount_price"] != null
+            ? double.parse(json["discount_price"])
+            : price,
         thumbnailUrl: json['image'] ?? FilledData.image,
-        rating: json['rating'].toDouble(),
+        rating: json['rating'] != null
+            ? json['rating'].toDouble()
+            : FilledData.rating,
         minimumOrder: json["min_order"] ?? FilledData.minOrder);
   }
 
@@ -96,12 +107,15 @@ class Item {
       id: itemData['id'],
       name:
           itemData['name'][Language.getLocaleCode()] ?? itemData['name']["en"],
-      quantity: itemData['quantity'] ?? FilledData.quantity,
+      quantity: json["quantity"] != null
+          ? int.parse(json["quantity"])
+          : FilledData.quantity,
       thumbnailUrl: itemData['thumbnailUrl'] ?? FilledData.image,
       minimumOrder: json["min_order"] ?? FilledData.minOrder,
       rating: itemData['rating'].toDouble(),
       description: itemData['description'][Language.getLocaleCode()] ??
-          itemData['description']["en"],
+          itemData['description']["en"] ??
+          FilledData.description,
       noOfRating: itemData['noOfRating'] ?? FilledData.noOfReview,
       price: firstItemVariationJson.price,
       discountPrice: firstItemVariationJson.discountPrice,

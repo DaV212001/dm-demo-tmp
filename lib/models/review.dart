@@ -19,11 +19,12 @@ class Review {
       required this.body});
 
   factory Review.fromJson(Map<String, dynamic> json) {
+    print("hereeeeeeeeeeeeeeeee at review");
     return Review(
       id: json["id"],
       title: json['title'],
       user: User.fromReviewJson(json['user']),
-      rating: json['rating'],
+      rating: int.parse(json['rating']),
       time: DateTime.parse(json['created_at'] ?? FilledData.date),
       body: json['body'] ?? FilledData.reviewBody,
     );

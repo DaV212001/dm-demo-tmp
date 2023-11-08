@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:e_commerce/models/item.dart';
 import 'package:e_commerce/models/review.dart';
 import 'package:e_commerce/services/authorization_service.dart';
+import 'package:e_commerce/utils/constants.dart';
 import 'package:e_commerce/utils/error_util.dart';
 import 'package:http/http.dart' as http;
 
@@ -10,7 +11,7 @@ class ItemService {
     try {
       await ErrorUtil.checkConnection();
       final response = await http.get(Uri.parse(
-          'https://api.digitalmerkato.co/api/sub_sub_category/$id?page=$pageKey&populate=true'));
+          '${Constants.API}/sub_sub_category/$id?page=$pageKey&populate=true'));
       if (response.statusCode == 200) {
         Map<String, dynamic> jsonData = json.decode(response.body);
         final List<dynamic> products = jsonData["data"]["products"];
@@ -27,18 +28,18 @@ class ItemService {
   }
 
   Future<List<Item>> fetchItemsWithBestDeals() async {
-    print("4");
+    print("Entering top deals");
     try {
       await ErrorUtil.checkConnection();
       final response = await http
-          .get(Uri.parse('https://api.digitalmerkato.co/api/top_deals'));
-
+          .get(Uri.parse('${Constants.API}/top_deals'));
       if (response.statusCode == 200) {
         final Map<String, dynamic> jsonData = json.decode(response.body);
         final List<dynamic> products = jsonData["data"];
         final List<Item> listOfItems = products.map((item) {
           return Item.fromJson(item);
         }).toList();
+        print("Going out of top deals");
         return listOfItems;
       } else {
         throw Exception(response.statusCode.toString());
@@ -52,7 +53,7 @@ class ItemService {
     try {
       await ErrorUtil.checkConnection();
       final response = await http.get(Uri.parse(
-          'https://api.digitalmerkato.co/api/product/$id?populate=true'));
+          '${Constants.API}/product/$id?populate=true'));
       if (response.statusCode == 200) {
         dynamic jsonData = json.decode(response.body);
         print("jsonData = $jsonData");
@@ -70,7 +71,7 @@ class ItemService {
     try {
       await ErrorUtil.checkConnection();
       final response = await http.get(
-          Uri.parse('https://api.digitalmerkato.co/api/search?search=$query'));
+          Uri.parse('${Constants.API}/search?search=$query'));
       if (response.statusCode == 200) {
         final Map<String, dynamic> jsonData = json.decode(response.body);
         final List<dynamic> products = jsonData["data"];
@@ -99,7 +100,7 @@ class ItemService {
         "body": review.body,
       });
       final response = await http.post(
-        Uri.parse('https://api.digitalmerkato.co/api/create_review_rate'),
+        Uri.parse('${Constants.API}/create_review_rate'),
         headers: {
           "Content-type": "application/json",
           'Authorization': 'Bearer $access_token',

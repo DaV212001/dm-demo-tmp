@@ -26,10 +26,11 @@ class ItemVariation {
       measurements: (json['measurements'] as List)
           .map((measurementJson) => Measurement.fromJson(measurementJson))
           .toList(),
-      price: json['price'].toDouble(),
-      discountPrice:
-          json['discount_price'].toDouble() ?? json['price'].toDouble(),
-      quantity: json['quantity'] ?? FilledData.quantity,
+      price: double.parse(json['price']),
+      discountPrice: double.parse(json['discount_price'] ?? json['price']),
+      quantity: json['quantity'] != null
+          ? int.parse(json['quantity'])
+          : FilledData.quantity,
     );
   }
 

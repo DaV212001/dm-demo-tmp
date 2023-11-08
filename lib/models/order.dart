@@ -54,7 +54,7 @@ class Order{
     // print(price);
     print("hereeeeeeeeee");
      // item = fetchData(json["item_id"]);
-
+    print(json);
     return Order(
       item_variation_id: json["item_variation_id"],
       picture: json["product"]['image']??FilledData.image,

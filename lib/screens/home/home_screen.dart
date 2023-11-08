@@ -43,45 +43,45 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder(
-        future: _future,
-        builder: (context, AsyncSnapshot<dynamic> snapshot) {
-          if (snapshot.connectionState == ConnectionState.waiting) {
-            return Loading();
-          }
-          if (snapshot.hasError) {
-            return Center(
-                child: ErrorCard(
-              errorType: snapshot.error.toString(),
-              refresh: () {
-                setState(() {
-                  _future = fetchData();
-                });
-              },
-            ));
-          }
-          return buildHomePage(snapshot.data[0] as List<Item>,
-              snapshot.data[1] as List<Category>);
-        });
-  }
-
-  Widget buildHomePage(List<Item> bestDealItems, List<Category> categories) {
     return Scaffold(
       appBar: const MainAppBar(
         hasBackButton: false,
       ),
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            const AdsCarousel(),
-            BestDeals(
-              items: bestDealItems,
-            ),
-            ThreeCategories(
-              categories: categories,
-            ),
-          ],
-        ),
+      body: FutureBuilder(
+          future: _future,
+          builder: (context, AsyncSnapshot<dynamic> snapshot) {
+            if (snapshot.connectionState == ConnectionState.waiting) {
+              return Loading();
+            }
+            if (snapshot.hasError) {
+              return Center(
+                  child: ErrorCard(
+                errorType: snapshot.error.toString(),
+                refresh: () {
+                  setState(() {
+                    _future = fetchData();
+                  });
+                },
+              ));
+            }
+            return buildHomePage(snapshot.data[0] as List<Item>,
+                snapshot.data[1] as List<Category>);
+          }),
+    );
+  }
+
+  Widget buildHomePage(List<Item> bestDealItems, List<Category> categories) {
+    return SingleChildScrollView(
+      child: Column(
+        children: [
+          const AdsCarousel(),
+          BestDeals(
+            items: bestDealItems,
+          ),
+          ThreeCategories(
+            categories: categories,
+          ),
+        ],
       ),
     );
   }

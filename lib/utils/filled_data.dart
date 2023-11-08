@@ -6,10 +6,14 @@ class FilledData {
   //Later remove all filled data
   static String image =
       "https://images.unsplash.com/photo-1695653422259-8a74ffe90401?ixlib=rb-4.0.3&ixid=M3wxMjA3fDF8MHxlZGl0b3JpYWwtZmVlZHwxfHx8ZW58MHx8fHx8&auto=format&fit=crop&w=500&q=60";
+  static String imageCategory =
+  "https://commercepal.s3.af-south-1.amazonaws.com/WebThumbnail/Images/parent_1654505707041_831.png";
   static List<String> images = [
     "https://images.unsplash.com/photo-1695653422259-8a74ffe90401?ixlib=rb-4.0.3&ixid=M3wxMjA3fDF8MHxlZGl0b3JpYWwtZmVlZHwxfHx8ZW58MHx8fHx8&auto=format&fit=crop&w=500&q=60",
     "https://images.unsplash.com/photo-1695681675989-7b03f0dfffd8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxlZGl0b3JpYWwtZmVlZHw0fHx8ZW58MHx8fHx8&auto=format&fit=crop&w=500&q=60"
   ];
+
+  static String description = "Product Description";
 
   static List<Extra> extras = [
     Extra(

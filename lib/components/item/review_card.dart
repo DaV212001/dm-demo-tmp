@@ -19,20 +19,10 @@ class ReviewCard extends StatelessWidget {
     final bool isTablet = ScreenUtils.isTablet(context);
     return Container(
       margin: EdgeInsets.only(bottom: 10.h),
-      padding: EdgeInsets.symmetric(
-          vertical: 5.h, horizontal: 10.w),
+      padding: EdgeInsets.symmetric(vertical: 5.h, horizontal: 10.w),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            review.title,
-            style: TextStyle(
-                fontSize: isTablet ? 15.sp : 17.sp,
-                fontWeight: FontWeight.w500),
-          ),
-          SizedBox(
-            height: 7.h,
-          ),
           Row(
             crossAxisAlignment: CrossAxisAlignment.center,
             mainAxisAlignment: MainAxisAlignment.start,
@@ -47,7 +37,7 @@ class ReviewCard extends StatelessWidget {
                           fit: BoxFit.cover,
                         )
                       : SvgPicture.asset(
-                         Assets.imagesPerson,
+                          Assets.imagesPerson,
                         ),
                 ),
               ),
@@ -65,8 +55,7 @@ class ReviewCard extends StatelessWidget {
               ),
               Text(
                 review.rating.toString(),
-                style: TextStyle(
-                    fontSize: isTablet ? 13.sp : 15.sp),
+                style: TextStyle(fontSize: isTablet ? 13.sp : 15.sp),
               ),
               StarRating(rating: review.rating.toDouble()),
             ],
@@ -84,8 +73,19 @@ class ReviewCard extends StatelessWidget {
             height: 7.h,
           ),
           Text(
+            review.title,
+            style: TextStyle(
+                fontSize: isTablet ? 15.sp : 17.sp,
+                fontWeight: FontWeight.w500),
+          ),
+          SizedBox(
+            height: 7.h,
+          ),
+          Text(
             review.body,
-            style: TextStyle(fontSize: isTablet ? 13.sp : 15.sp),
+            style: TextStyle(
+                fontSize: isTablet ? 13.sp : 15.sp,
+                fontWeight: FontWeight.w300),
           )
         ],
       ),

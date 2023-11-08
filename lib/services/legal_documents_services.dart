@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:e_commerce/models/footer_data.dart';
+import 'package:e_commerce/utils/constants.dart';
 import 'package:e_commerce/utils/filled_data.dart';
 
 import '../models/faq.dart';
@@ -16,7 +17,7 @@ class LegalDocumentsService{
     List<FAQ> faq = [];
 
     final response = await http.get(
-      Uri.parse("https://api.digitalmerkato.co/api/faq"),
+      Uri.parse("${Constants.API}/faq"),
       headers: {
         "Content-type": "application/json",
       },
@@ -37,7 +38,7 @@ class LegalDocumentsService{
     try {
       await ErrorUtil.checkConnection();
       final response = await http.get(Uri.parse(
-          'https://api.digitalmerkato.co/api/term_and_conditions'),
+          '${Constants.API}/term_and_conditions'),
         headers: {
           "Content-type": "application/json",
         },);
@@ -56,7 +57,7 @@ class LegalDocumentsService{
     try {
       await ErrorUtil.checkConnection();
       final response = await http.get(Uri.parse(
-          'https://api.digitalmerkato.co/api/privacy_policy'),
+          '${Constants.API}/privacy_policy'),
         headers: {
           "Content-type": "application/json",
         },);
@@ -76,7 +77,7 @@ class LegalDocumentsService{
     try {
       await ErrorUtil.checkConnection();
       final response = await http.get(Uri.parse(
-          'https://api.digitalmerkato.co/api/privacy_policy'),
+          '${Constants.API}/privacy_policy'),
         headers: {
           "Content-type": "application/json",
         },);

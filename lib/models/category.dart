@@ -1,5 +1,6 @@
 import 'package:e_commerce/models/language.dart';
 import 'package:e_commerce/models/subcategory.dart';
+import 'package:e_commerce/utils/filled_data.dart';
 
 class Category {
   int id;
@@ -16,7 +17,7 @@ class Category {
       required this.image,
         this.createdAt, this.updatedAt});
 
-  static List<Category> convertJsonToCategories(Map<String, dynamic> jsonData) {
+  static List<Category> jsonToCategories(Map<String, dynamic> jsonData) {
     //Later move data up to service
     List<Category> categories = [];
     if (jsonData.containsKey('data')) {
@@ -32,7 +33,7 @@ class Category {
     return Category(
       id: json['id'],
       name: json['name'][Language.getLocaleCode()] ?? json['name']["en"],
-      image: json['image'] ?? "https://commercepal.s3.af-south-1.amazonaws.com/WebThumbnail/Images/parent_1654505707041_831.png",
+      image: json['image'] ?? FilledData.image,
       subcategories: (json['sub_category'] as List)
           .map((subcategory) => Subcategory.fromJson(subcategory))
           .toList(),
