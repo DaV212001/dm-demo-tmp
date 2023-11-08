@@ -20,16 +20,15 @@ class FooterData {
   });
 
   factory FooterData.fromJson(Map<String, dynamic> json) {
-    final sm = json["social_media_links"];
     return FooterData(
         copyWriteText: json["copy_right_text"],
-        faceBookLink: sm["facebook"],
-        instagramLink: sm["instagram"],
-        linkedInLink: sm["linkedin"],
-        twitterLink: sm["twitter"],
-        youtubeLink: sm["youtube"],
-        telegramLink: sm["telegram"],
-        tiktokLink: sm["tiktok"]);
+        faceBookLink: json["facebook"],
+        instagramLink: json["instagram"],
+        linkedInLink: json["linkedin"],
+        twitterLink: json["twitter"],
+        youtubeLink: json["youtube"],
+        telegramLink: json["telegram"],
+        tiktokLink: json["tiktok"]);
   }
 
   @override

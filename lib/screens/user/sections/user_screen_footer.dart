@@ -25,18 +25,25 @@ class UserScreenFooter extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
+            if(footerData.faceBookLink != "")
             socialMediaButton(color, footerData.faceBookLink,
                 Assets.socialFacebook, isTablet),
+            if(footerData.youtubeLink != "")
             socialMediaButton(color, footerData.youtubeLink,
                 Assets.socialYoutube, isTablet),
+            if(footerData.instagramLink != "")
             socialMediaButton(color, footerData.instagramLink,
                 Assets.socialInstagram, isTablet),
+            if(footerData.linkedInLink != "")
             socialMediaButton(color, footerData.linkedInLink,
                 Assets.socialLinkedin, isTablet),
+            if(footerData.twitterLink != "")
             socialMediaButton(color, footerData.twitterLink,
                 Assets.socialTwitter, isTablet),
+            if(footerData.telegramLink != "")
             socialMediaButton(color, footerData.telegramLink,
                 Assets.socialTelegram, isTablet),
+            if(footerData.tiktokLink != "")
             socialMediaButton(color, footerData.tiktokLink,
                 Assets.socialTiktok, isTablet),
           ],
