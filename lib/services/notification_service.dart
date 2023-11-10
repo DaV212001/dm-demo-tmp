@@ -35,11 +35,46 @@ class NotificationService {
     }
   }
 
-  void removeNotification(String id) async {}
 
-  void markAllNotificationAsRead() async {}
+  void markAllNotificationAsRead() async {
+    try {
+      await ErrorUtil.checkConnection();
+      final Uri url = Uri.parse(
+          '${Constants.API}/read_all_product_notifications');
+      final access_token = await AuthService.getAuthorizationToken();
+      final response = await http.get(url, headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer $access_token'
+      });
+      if (response.statusCode == 200) {
 
-  void markNotificationAsRead(String id) async {}
+      } else {
+        throw Exception(response.statusCode.toString());
+      }
+    } catch (error) {
+      rethrow;
+    }
+  }
+
+  void markNotificationAsRead(String id) async {
+    try {
+      await ErrorUtil.checkConnection();
+      final Uri url = Uri.parse(
+          '${Constants.API}/read_all_product_notifications/$id');
+      final access_token = await AuthService.getAuthorizationToken();
+      final response = await http.get(url, headers: {
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer $access_token'
+      });
+      if (response.statusCode == 200) {
+
+      } else {
+        throw Exception(response.statusCode.toString());
+      }
+    } catch (error) {
+      rethrow;
+    }
+  }
 
   Future<int> getNumberOfUnreadNotification() async {
     return 5;

@@ -33,7 +33,7 @@ class Category {
     return Category(
       id: json['id'],
       name: json['name'][Language.getLocaleCode()] ?? json['name']["en"],
-      image: json['image'] ?? FilledData.image,
+      image: json['image'] ?? FilledData.imageCategory,
       subcategories: (json['sub_category'] as List)
           .map((subcategory) => Subcategory.fromJson(subcategory))
           .toList(),
