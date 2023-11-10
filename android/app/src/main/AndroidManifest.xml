@@ -7,7 +7,10 @@
     <application
         android:label="Digital Merkato"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/ic_launcher"
+        android:usesCleartextTraffic="true"
+        android:networkSecurityConfig="@xml/network_security_config"
+        >
         <meta-data android:name="com.google.android.geo.API_KEY"
             android:value="AIzaSyCC7k9W3b47lEmdTIZhv1ox2E-w4u9Qi7Q"/>
         <activity
