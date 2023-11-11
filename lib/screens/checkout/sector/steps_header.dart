@@ -79,14 +79,14 @@ class _StepsHeaderState extends State<StepsHeader> {
         )
     ),
     EasyStep(
-        title:'payment'.tr(),
+        title:'Status',
         activeIcon: Icon(
-          Icons.payment,
+          Icons.check_circle,
           grade: 1.1,
           color: theme.primaryColor,
         ),
         icon: Icon(
-          Icons.payment,
+          Icons.check_circle,
           grade: 1.1,
           color: theme.unselectedWidgetColor,
         ),

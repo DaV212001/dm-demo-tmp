@@ -147,5 +147,11 @@ class Cart {
     return orderData;
   }
 
+  static clearCart() async {
+    cartItemCount = 0;
+    cartItems = [];
+    updateSharedPreference();
+  }
+
 }
 

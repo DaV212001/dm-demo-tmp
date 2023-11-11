@@ -1,10 +1,11 @@
-import 'package:e_commerce/components/checkout/stepper_control_buttons.dart';
+import 'package:e_commerce/screens/checkout/sector/stepper_control_buttons.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/models/address.dart';
 import 'package:e_commerce/screens/checkout/sector/address_step.dart';
 import 'package:e_commerce/screens/checkout/sector/order_summary_step.dart';
 import 'package:e_commerce/screens/checkout/sector/payment_step.dart';
 import 'package:e_commerce/screens/checkout/sector/steps_header.dart';
+import 'package:e_commerce/screens/checkout/sector/successful_order_step.dart';
 import 'package:e_commerce/services/user_service.dart';
 import 'package:e_commerce/theme/app_theme.dart';
 import 'package:e_commerce/utils/cart.dart';
@@ -24,6 +25,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   Address? addressSelected;
   int activeStep = 0;
   bool awaitResponse = false;
+  bool showBackButton = true;
 
   @override
   Widget build(BuildContext context) {
@@ -55,11 +57,12 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                 ),
                 Visibility(
                     visible: activeStep == 2,
-                    child: PaymentStep(addressSelected: addressSelected)),
+                    child: SuccessfulOrderStep()),
                 Visibility(
                     visible: activeStep == 3,
                     child: PaymentStep(addressSelected: addressSelected)),
                 StepperControlButtons(
+                    showBackButton: showBackButton,
                     awaitResponse: awaitResponse,
                     next: incrementStep,
                     back: decrementStep,
@@ -85,8 +88,12 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       if (!createOrder) {
         return;
       }
+    } else if (activeStep == 3) {
+      Navigator.of(context).popUntil((route) {
+        return route.settings.name == '/checkout';
+      });
+      Navigator.of(context).pop();
     }
-    //todo create order before payment
     setState(() {
       activeStep++;
     });
@@ -104,16 +111,12 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   Future<bool> composeAndSendMyOrder() async {
     setState(() {
       awaitResponse = true;
+      showBackButton = false;
     });
     final bool isTablet = ScreenUtils.isTablet(context);
-    SnackBar success = SnackBar(
-        content: Text(
-      'Order created', // Todo localization
-      style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle,
-    ));
     SnackBar failed = SnackBar(
         content: Text(
-      "Order was not created",
+      "Order was not created",//Todo localization
       style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle,
     ));
     Map<String, dynamic> orderData = await Cart.composeOrder(addressSelected!);
@@ -125,11 +128,12 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         setState(() {
           awaitResponse = false;
         });
-        ScaffoldMessenger.of(context).showSnackBar(success);
+        Cart.clearCart();
         return true;
       } else {
         setState(() {
           awaitResponse = false;
+          showBackButton = true;
         });
         ScaffoldMessenger.of(context).showSnackBar(failed);
         return false;
@@ -138,6 +142,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       print(e);
       setState(() {
         awaitResponse = false;
+        showBackButton = true;
       });
       ScaffoldMessenger.of(context).showSnackBar(failed);
       return false;

@@ -84,9 +84,6 @@ class FilledData {
 
   static String orderName = "Laptop";
 
-  static String tokenWithOrders =
-      "24|9yEuc0allJCaq8HakdBu8mI0YHZdnArn55Ehb2G29e74bab2";
-
   static int minOrder = 1;
 
   static String minVersion = "1.0.0";

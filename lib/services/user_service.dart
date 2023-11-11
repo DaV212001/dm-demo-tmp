@@ -3,9 +3,7 @@ import 'dart:convert';
 import 'package:e_commerce/models/order.dart';
 import 'package:e_commerce/models/user.dart';
 import 'package:e_commerce/utils/constants.dart';
-import 'package:e_commerce/utils/filled_data.dart';
 import 'package:http/http.dart' as http;
-
 import 'authorization_service.dart';
 
 class UserService {
@@ -71,8 +69,7 @@ class UserService {
 
   Future<http.Response> updateUserAccount(
       String first_name, String last_name) async {
-    final Uri url =
-        Uri.parse("${Constants.API}/change_password");
+    final Uri url = Uri.parse("${Constants.API}/change_password");
 
     final access_token = await AuthService.getAuthorizationToken();
 
@@ -103,8 +100,7 @@ class UserService {
 
     print("access_token $access_token");
 
-    var response = await http.post(
-        Uri.parse("${Constants.API}/create_order"),
+    var response = await http.post(Uri.parse("${Constants.API}/create_order"),
         headers: {
           "Content-type": "application/json",
           'Authorization': 'Bearer $access_token',
@@ -123,8 +119,7 @@ class UserService {
           "${Constants.API}/get_orders?paginate=${pageKey}&populate=true"),
       headers: {
         "Content-type": "application/json",
-        'Authorization': 'Bearer ${FilledData.tokenWithOrders}',
-        //Later update when create order is made
+        'Authorization': 'Bearer $access_token',
       },
     );
     if (response.statusCode == 200) {
