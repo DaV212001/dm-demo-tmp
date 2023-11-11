@@ -69,7 +69,7 @@ class _DigitalMerkatoState extends State<DigitalMerkato> {
         isFirstTimeUser = false;
       });
     } else {
-      await prefs.setBool('hasLaunchedBefore', true);
+      await prefs.setBool('hasLaunchedDigitalMerkatoBefore', true);
     }
   }
 
