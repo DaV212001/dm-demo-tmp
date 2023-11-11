@@ -63,7 +63,7 @@ class _DigitalMerkatoState extends State<DigitalMerkato> {
   Future<void> _checkFirstTimeUser() async {
     print("Checking First TimeUser");
     final prefs = await SharedPreferences.getInstance();
-    final hasLaunchedBefore = prefs.getBool('hasLaunchedBefore') ?? false;
+    final hasLaunchedBefore = prefs.getBool('hasLaunchedDigitalMerkatoBefore') ?? false;
     if (hasLaunchedBefore) {
       setState(() {
         isFirstTimeUser = false;
