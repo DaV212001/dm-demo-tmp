@@ -12,6 +12,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class MainLayoutScreen extends StatefulWidget {
   const MainLayoutScreen({super.key});
@@ -61,8 +62,13 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
       backgroundColor: theme.bottomNavigationBarTheme.backgroundColor!,
 
       floatingActionButton: OutlinedButton.icon(
-          onPressed: (){
-
+          onPressed: ()async{
+            // const url = "tel:1234"; //TODO  replace with the actual number
+            // if (await canLaunchUrl(Uri.parse(url))) {
+            // await launchUrl(Uri.parse(url));
+            // } else {
+            // throw 'Could not launch $url';
+            // }
           },
           icon: Icon(Icons.phone),
           label: Text("Call")),
