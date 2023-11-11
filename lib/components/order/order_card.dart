@@ -98,7 +98,7 @@ class _OrderCardState extends State<OrderCard> {
   Widget status(BuildContext context) {
     final bool isTablet = ScreenUtils.isTablet(context);
     ThemeData theme = Theme.of(context);
-    if (widget.order.status == Order.StatusDelivered) {
+    if (widget.order.status.id == Order.StatusDelivered) {
       return Container(
         padding: EdgeInsets.all(5),
         child: Text("Delivered",
@@ -109,7 +109,7 @@ class _OrderCardState extends State<OrderCard> {
             color: theme.colorScheme.primary,
             borderRadius: BorderRadius.circular(5.r)),
       );
-    } else if (widget.order.status == Order.StatusShipped) {
+    } else if (widget.order.status.id == Order.StatusShipped) {
       return Container(
         padding: EdgeInsets.all(5),
         child: Text("In Travel",
@@ -119,7 +119,7 @@ class _OrderCardState extends State<OrderCard> {
         decoration: BoxDecoration(
             color: theme.cardColor, borderRadius: BorderRadius.circular(5.r)),
       );
-    } else if (widget.order.status == Order.StatusProcessing) {
+    } else if (widget.order.status.id == Order.StatusProcessing) {
       return Container(
         padding: EdgeInsets.all(5),
         child: Text("In Warehouse",

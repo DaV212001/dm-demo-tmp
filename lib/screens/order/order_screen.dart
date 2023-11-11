@@ -36,11 +36,16 @@ class _OrderScreenState extends State<OrderScreen> {
     print("fetch order");
     _pagingController.addPageRequestListener((pageKey) {
       fetchData(pageKey).then((data) {
-        if(data != null){
+        if(data != null && data.isNotEmpty){
+          print(data);
           print("DAAAAAAAAAAAAAATTTTTTTTTTTTTTTTTAAAAAAAAAAAAAA");
           _pagingController.appendPage(data!, pageKey + 1);
         }else{
           print("NUUUUUUUUUUULLLLLLLLLLLLLLLLLL");
+          print(data);
+           // _pagingController.dispose();
+           // _pagingController.appendLastPage(data!);
+
         }
       }).catchError((error) {
         _pagingController.error = error;
@@ -58,6 +63,8 @@ class _OrderScreenState extends State<OrderScreen> {
         ),
         body: VerticalOrdersList(
           pagingController: _pagingController,
-        ));
+        )
+
+    );
   }
 }

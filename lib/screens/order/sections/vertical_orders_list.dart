@@ -32,9 +32,11 @@ class VerticalOrdersList extends StatelessWidget {
         mainAxisSpacing: ScreenUtils.isTablet(context) ? 5 : 0,
       ),
       builderDelegate: PagedChildBuilderDelegate<MyOrders>(
-        firstPageProgressIndicatorBuilder: (_) => Loading(),
+        firstPageProgressIndicatorBuilder: (context) => Loading(),
         newPageProgressIndicatorBuilder: (_) => Loading(),
-        noMoreItemsIndicatorBuilder: (_) => SizedBox.shrink(),
+        noMoreItemsIndicatorBuilder:  (context) {
+            return MyOrders == null ? SizedBox.shrink():SizedBox.shrink();
+        },
         noItemsFoundIndicatorBuilder: (_) => ErrorCard(errorType: "empty_order_list"),
         firstPageErrorIndicatorBuilder: (_) => ErrorCard(
           refresh: () => pagingController.refresh(),
