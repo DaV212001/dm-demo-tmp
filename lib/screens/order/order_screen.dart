@@ -20,7 +20,7 @@ class _OrderScreenState extends State<OrderScreen> {
   final PagingController<int, MyOrders> _pagingController =
       PagingController(firstPageKey: 1);
 
-  Future<List<MyOrders>> fetchData(int pageKey) async {
+  Future<List<MyOrders>?> fetchData(int pageKey) async {
     try {
       final service = UserService();
       final data = await service.fetchOrders(pageKey);
@@ -36,7 +36,12 @@ class _OrderScreenState extends State<OrderScreen> {
     print("fetch order");
     _pagingController.addPageRequestListener((pageKey) {
       fetchData(pageKey).then((data) {
-        _pagingController.appendPage(data, pageKey + 1);
+        if(data != null){
+          print("DAAAAAAAAAAAAAATTTTTTTTTTTTTTTTTAAAAAAAAAAAAAA");
+          _pagingController.appendPage(data!, pageKey + 1);
+        }else{
+          print("NUUUUUUUUUUULLLLLLLLLLLLLLLLLL");
+        }
       }).catchError((error) {
         _pagingController.error = error;
       });
