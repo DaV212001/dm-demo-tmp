@@ -2,7 +2,7 @@ import 'package:e_commerce/components/bottom_cost_bar.dart';
 import 'package:e_commerce/components/error_card.dart';
 import 'package:e_commerce/components/loading.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
-import 'package:e_commerce/models/cart.dart';
+import 'package:e_commerce/utils/cart.dart';
 import 'package:e_commerce/models/item.dart';
 import 'package:e_commerce/screens/item/sections/other_info.dart';
 import 'package:e_commerce/screens/item/sections/image_carousel.dart';
@@ -119,11 +119,12 @@ class _ItemScreenState extends State<ItemScreen> {
         showErrorText: selectedAvailableIndex == -1,
         onClick: () {
           print("Add from item screen");
+          //TODO CHECK THE AMOUNT AVAILABLE IN STOCK
           Cart.AddToCart(
               selectedAvailableIndex,
               item.id,
               item.itemVariations![selectedAvailableIndex].id,
-              item.itemVariations![selectedAvailableIndex].price,
+              item.itemVariations![selectedAvailableIndex].discountPrice,
               item.name,
               item.thumbnailUrl,
               item.description ?? '');

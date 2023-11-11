@@ -28,6 +28,7 @@ class _StepsHeaderState extends State<StepsHeader> {
       showStepBorder: false,
       stepShape: StepShape.rRectangle,
       lineStyle: LineStyle(
+        lineThickness: 2,
         lineLength: 90,
         lineSpace: 0,
         lineType: LineType.normal,
@@ -68,6 +69,24 @@ class _StepsHeaderState extends State<StepsHeader> {
         ),
         icon: Icon(
           Icons.list,
+          grade: 1.1,
+          color: theme.unselectedWidgetColor,
+        ),
+        finishIcon: Icon(
+          Icons.check_circle,
+          grade: 1.1,
+          color: theme.primaryColor,
+        )
+    ),
+    EasyStep(
+        title:'payment'.tr(),
+        activeIcon: Icon(
+          Icons.payment,
+          grade: 1.1,
+          color: theme.primaryColor,
+        ),
+        icon: Icon(
+          Icons.payment,
           grade: 1.1,
           color: theme.unselectedWidgetColor,
         ),

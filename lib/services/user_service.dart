@@ -96,7 +96,7 @@ class UserService {
 
   void updateAddresses(User user) {}
 
-  Future<http.Response> sendOrder(List<dynamic> order) async {
+  Future<http.Response> sendOrder(Map<String, dynamic> order) async {
     final requestBody = jsonEncode(order);
 
     final access_token = await AuthService.getAuthorizationToken();

@@ -6,26 +6,39 @@ class StepperControlButtons extends StatelessWidget {
   final int index;
   final Function() next;
   final Function()? back;
+  final bool awaitResponse;
 
   const StepperControlButtons(
-      {super.key, required this.next, this.back, required this.index});
+      {super.key,
+      required this.next,
+      this.back,
+      required this.index,
+      this.awaitResponse = false});
 
   @override
   Widget build(BuildContext context) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
-        if (index != 0) Button(width: 175, press: back!, text: 'back'.tr()),
+        if (index != 0 && index != 2 && index != 3)
+          Button(width: 175, press: back!, text: 'back'.tr()),
         Spacer(),
-        Button(width: 175, press: next, text: nextButtonText())
+        Button(
+          width: 175,
+          press: next,
+          text: nextButtonText(),
+          awaitResponse: awaitResponse
+        )
       ],
     );
   }
 
-  String nextButtonText(){
-    if(index == 0) {
+  String nextButtonText() {
+    if (index == 0) {
       return 'continue'.tr();
-    } else{
+    } else if (index == 1) {
+      return 'Create order'; //Todo localization
+    } else {
       return 'confirm'.tr();
     }
   }
