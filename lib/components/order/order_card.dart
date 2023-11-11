@@ -7,8 +7,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
 
+import '../../models/my_orders.dart';
+
 class OrderCard extends StatefulWidget {
-  final Order order;
+  final MyOrders order;
 
   OrderCard({
     super.key,
@@ -55,7 +57,7 @@ class _OrderCardState extends State<OrderCard> {
                         mainAxisAlignment: MainAxisAlignment.start,
                         children: [
                           Text(
-                            widget.order.itemName!,
+                            widget.order.product.name!,
                             style: TextStyle(
                                 fontSize: isTablet ? 12.sp : 14.sp,
                                 fontWeight: FontWeight.bold),
@@ -79,7 +81,7 @@ class _OrderCardState extends State<OrderCard> {
                               height: isTablet ? 80.h : 100.h,
                               width: isTablet ? 85.w : 110.w,
                               child: CachedImage(
-                                url: widget.order.picture!,
+                                url: widget.order.product.image!,
                                 fit: BoxFit.fill,
                               ),
                             )),

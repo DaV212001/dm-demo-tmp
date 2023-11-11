@@ -54,14 +54,21 @@ class Item {
   }
 
   factory Item.fromJson(Map<String, dynamic> json) {
-    double rating = json["rating"] != null
-        ? double.parse(json["rating"])
-        : FilledData.rating;
+    print('Item.fromJson json $json');
+    print("parsing");
+    // double rating = json["rating"] != null
+    //     ? double.parse(json["rating"])
+    //     : FilledData.rating;
+    double rating = json["rating"].toDouble();
+    print("rating = $rating");
     double price =
         json["price"] != null ? double.parse(json["price"]) : FilledData.price2;
+    print("price = $price");
     double discountPrice = json["discount_price"] != null
         ? double.parse(json["discount_price"])
         : price;
+    print("discountPrice = $discountPrice");
+    print('json $json');
     return Item(
         id: json["id"],
         name: json["name"][Language.getLocaleCode()] ?? json['name']["en"],

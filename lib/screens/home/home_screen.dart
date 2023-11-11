@@ -29,10 +29,13 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Future<dynamic> fetchData() async {
     try {
-      UpdateManager um = UpdateManager();
-      um.showUpdateDialog(context);
+      // UpdateManager um = UpdateManager();
+      // um.showUpdateDialog(context);
       final itemService = ItemService();
+      print('itemService');
       final categoryService = CategoryService();
+      print('categoryService');
+      print('fetchItemsWithBestDeals');
       final itemData = await itemService.fetchItemsWithBestDeals();
       final categoryData = await categoryService.fetchCategories();
       return [itemData, categoryData];

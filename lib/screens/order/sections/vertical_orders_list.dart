@@ -7,8 +7,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 
+import '../../../models/my_orders.dart';
+
 class VerticalOrdersList extends StatelessWidget {
-  final PagingController<int, Order> pagingController;
+  final PagingController<int, MyOrders> pagingController;
 
   const VerticalOrdersList({super.key, required this.pagingController});
 
@@ -22,14 +24,14 @@ class VerticalOrdersList extends StatelessWidget {
   final int crossAxisCount = (screenWidth / desiredItemWidth).floor();
   final double childAspectRatio = desiredItemWidth / desiredItemHeight;
 
-    return PagedGridView<int, Order>(
+    return PagedGridView<int, MyOrders>(
       pagingController: pagingController,
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: crossAxisCount,
         childAspectRatio: childAspectRatio,
         mainAxisSpacing: ScreenUtils.isTablet(context) ? 5 : 0,
       ),
-      builderDelegate: PagedChildBuilderDelegate<Order>(
+      builderDelegate: PagedChildBuilderDelegate<MyOrders>(
         firstPageProgressIndicatorBuilder: (_) => Loading(),
         newPageProgressIndicatorBuilder: (_) => Loading(),
         noMoreItemsIndicatorBuilder: (_) => SizedBox.shrink(),

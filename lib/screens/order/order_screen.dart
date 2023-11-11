@@ -6,6 +6,8 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 
+import '../../models/my_orders.dart';
+
 class OrderScreen extends StatefulWidget {
   const OrderScreen({super.key});
 
@@ -14,11 +16,11 @@ class OrderScreen extends StatefulWidget {
 }
 
 class _OrderScreenState extends State<OrderScreen> {
-  late Future<List<Order>> orders;
-  final PagingController<int, Order> _pagingController =
+  late Future<List<MyOrders>> orders;
+  final PagingController<int, MyOrders> _pagingController =
       PagingController(firstPageKey: 1);
 
-  Future<List<Order>> fetchData(int pageKey) async {
+  Future<List<MyOrders>> fetchData(int pageKey) async {
     try {
       final service = UserService();
       final data = await service.fetchOrders(pageKey);

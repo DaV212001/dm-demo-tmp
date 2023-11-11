@@ -41,26 +41,43 @@ class _PaymentFieldScreenState extends State<PaymentFieldScreen> {
       return {
         "item_variation_id": item["itemVariation_id"],
         "quantity": item["quantity"],
+        "location": "location",
+        "location_id": 2,
+        "latitude": "latitude",
+        "longitude": "longitude",
       };
     }).toList();
 
-    // TODO FROM THE widget.addressSelected get all the location,location_id,longitude, and latitude
-    // TODO and put it inside the for loop below
-    // TODO String location = widget.addressSelected.location
-    // TODO int location_id = widget.addressSelected.location_id
-    // TODO String longitude = widget.addressSelected.longitude
-    // TODO String latitude = widget.addressSelected.latitude
+    Map<String, dynamic> orderDetails = {
+      "total_price": "1000",
+      "orders": myOrders,
+    };
 
-    for (int i = 0; i < myOrders.length; i++) {
-      myOrders[i]["location"] = "My Location";
-      myOrders[i]["location_id"] = 1;
-      myOrders[i]["longitude"] = "1.23456";
-      myOrders[i]["latitude"] = "2.34567";
-    }
-    print(myOrders);
+    print(orderDetails);
+    // List<Map<String, dynamic>> myOrders = cartItemsList.map((item) {
+    //   return {
+    //     "item_variation_id": item["itemVariation_id"],
+    //     "quantity": item["quantity"],
+    //   };
+    // }).toList();
+    //
+    // // TODO FROM THE widget.addressSelected get all the location,location_id,longitude, and latitude
+    // // TODO and put it inside the for loop below
+    // // TODO String location = widget.addressSelected.location
+    // // TODO int location_id = widget.addressSelected.location_id
+    // // TODO String longitude = widget.addressSelected.longitude
+    // // TODO String latitude = widget.addressSelected.latitude
+    //
+    // for (int i = 0; i < myOrders.length; i++) {
+    //   myOrders[i]["location"] = "My Location";
+    //   myOrders[i]["location_id"] = 1;
+    //   myOrders[i]["longitude"] = "1.23456";
+    //   myOrders[i]["latitude"] = "2.34567";
+    // }
+    // print(myOrders);
     UserService service = UserService();
 
-    var res = await service.sendOrder(myOrders);
+    var res = await service.sendOrder(orderDetails);
 
     if (res.statusCode == 200) {
       print("res.statusCode sent ${res.statusCode}");

@@ -6,6 +6,7 @@ import 'package:e_commerce/utils/constants.dart';
 import 'package:e_commerce/utils/filled_data.dart';
 import 'package:http/http.dart' as http;
 
+import '../models/my_orders.dart';
 import 'authorization_service.dart';
 
 class UserService {
@@ -29,7 +30,7 @@ class UserService {
 
     if (response.statusCode == 200) {
       final jsonData = json.decode(response.body);
-      print("User Date Retrieved ${jsonData['data']}");
+      // print("User Date Retrieved ${jsonData['data']}");
       final user = User.fromJson(jsonData['data']);
       return user;
     } else {
@@ -96,8 +97,10 @@ class UserService {
 
   void updateAddresses(User user) {}
 
-  Future<http.Response> sendOrder(List<dynamic> order) async {
+  Future<http.Response> sendOrder(Map<String, dynamic> order) async {
+    print("order $order");
     final requestBody = jsonEncode(order);
+    print("requestBody $requestBody");
 
     final access_token = await AuthService.getAuthorizationToken();
 
@@ -114,8 +117,9 @@ class UserService {
     return response;
   }
 
-  Future<List<Order>> fetchOrders(int pageKey) async {
+  Future<List<MyOrders>> fetchOrders(int pageKey) async {
     // /get_orders?paginate=10&populate=true
+    print("fetchOrders pageKey = $pageKey");
     final access_token = await AuthService.getAuthorizationToken();
     print("access_token $access_token");
     final response = await http.get(
@@ -123,16 +127,18 @@ class UserService {
           "${Constants.API}/get_orders?paginate=${pageKey}&populate=true"),
       headers: {
         "Content-type": "application/json",
-        'Authorization': 'Bearer ${FilledData.tokenWithOrders}',
+        'Authorization': 'Bearer ${access_token}',
         //Later update when create order is made
       },
     );
     if (response.statusCode == 200) {
       final jsonData = json.decode(response.body);
-      print("User Date Retrieved ${jsonData['data']['data']}");
+      // print("jsonData $jsonData");
+      // print("User Date Retrieved ${jsonData['data']['data']}");
       final List<dynamic> orders = jsonData["data"]["data"];
-      final List<Order> listOfOrders = orders.map((order) {
-        return Order.fromJson(order);
+      // print("orders $orders");
+      final List<MyOrders> listOfOrders = orders.map((order) {
+        return MyOrders.fromJson(order);
       }).toList();
       return listOfOrders;
     } else {

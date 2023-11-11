@@ -1,11 +1,16 @@
+import 'package:e_commerce/utils/filled_data.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
 class Address {
   int? id;
   int? type;
   String? country;
+  String? region;
   String? city;
   String? subCity;
+  String? specific_address;
+  String? longitude;
+  String? latitude;
   String? woreda;
   String? other;
   LatLng? latLng;
@@ -18,7 +23,11 @@ class Address {
   Address({this.id,
     this.type,
     this.country,
+    this.region,
     this.city,
+    this.longitude,
+    this.latitude,
+    this.specific_address,
     this.subCity,
     this.woreda,
     this.other,
@@ -37,14 +46,22 @@ class Address {
       'other': other
     };
   }
+
   factory Address.fromOrderJson(Map<String, dynamic> json) {
-    print("fromOrderJson $json");
+    // print("fromOrderJson $json");
+    // print(json['id']);
+    // print(json['country']);
+    // print(json['city']);
+    // print(json['region']);
+    // print(json['specific_address']);
     return Address(
-      id: json['id'],
-      country: json['country'],
-      city: json['city'],
-      subCity: json['region'],
-      woreda: json['specific_address']
+      id: json['id'] ?? "0",//
+      country: json['country'] ?? "Ethiopia",//
+      city: json['city'] ?? "Addis Ababa",//
+      region: json['region'] ??"Addis Ababa",//
+      specific_address: json['specific_address']?? 'Addis Ababa',
+      latitude: json['latitude'] ?? "longitude",
+      longitude: json['longitude'] ?? "longitude",
     );
   }
   factory Address.fromJson(Map<String, dynamic> json) {

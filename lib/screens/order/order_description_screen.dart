@@ -4,10 +4,11 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../models/my_orders.dart';
 import '../../models/order.dart';
 
 class OrderDescriptionScreen extends StatefulWidget {
-  final Order order;
+  final MyOrders order;
 
   OrderDescriptionScreen({super.key, required this.order});
 
@@ -22,7 +23,7 @@ class _OrderDescriptionScreenState extends State<OrderDescriptionScreen> {
       {
         "title": "Name",
         "leadingIcon": Icons.category,
-        "trailing": widget.order.itemName
+        "trailing": widget.order.product.name
       },
       {
         "title": "Quantity",
@@ -51,7 +52,7 @@ class _OrderDescriptionScreenState extends State<OrderDescriptionScreen> {
       },
       {"title": "", "trailing": widget.order.address!.city ?? ""},
       {"title": "", "trailing": widget.order.address!.subCity ?? ""},
-      // {"title": "", "trailing": widget.order.address.other?? ""}
+      {"title": "", "trailing": widget.order.address!.woreda?? ""}
     ];
     ThemeData theme = Theme.of(context);
     return Scaffold(
@@ -109,11 +110,11 @@ class _OrderDescriptionScreenState extends State<OrderDescriptionScreen> {
   }
 
   IconData statusIcon() {
-    if (widget.order.status == Order.StatusDelivered) {
+    if (widget.order.status.id == Order.StatusDelivered) {
       return Icons.check_circle_outline;
-    } else if (widget.order.status == Order.StatusShipped) {
+    } else if (widget.order.status.id == Order.StatusShipped) {
       return Icons.delivery_dining_outlined;
-    } else if (widget.order.status == Order.StatusProcessing) {
+    } else if (widget.order.status.id == Order.StatusProcessing) {
       return Icons.warehouse_outlined;
     } else {
       return Icons.question_mark_outlined;
@@ -121,11 +122,11 @@ class _OrderDescriptionScreenState extends State<OrderDescriptionScreen> {
   }
 
   String statusName() {
-    if (widget.order.status == Order.StatusDelivered) {
+    if (widget.order.status.id == Order.StatusDelivered) {
       return "Delivered";
-    } else if (widget.order.status == Order.StatusShipped) {
+    } else if (widget.order.status.id == Order.StatusShipped) {
       return "In Travel";
-    } else if (widget.order.status == Order.StatusProcessing) {
+    } else if (widget.order.status.id == Order.StatusProcessing) {
       return "In Warehouse";
     } else {
       return "Unknown";
