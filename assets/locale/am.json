@@ -169,5 +169,6 @@
   "empty_order_list_body": "ከዚህ መለያ ጋር የተገናኘ ምንም አይነት ትዕዛዝ አላገኘንም።",
   "empty_search_list_title": "ለፍለጋዎ ምንም ውጤቶች አልተገኙም።",
   "empty_search_list_body": "የተለየ የፍለጋ ቃል ይሞክሩ ወይም ማጣሪያዎችዎን ያረጋግጡ።",
-  "shop": "ይግዙ"
+  "shop": "ይግዙ",
+  "added_to_cart": "{} ወደ ጋሪ ታክሏል።"
 }

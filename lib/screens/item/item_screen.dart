@@ -14,6 +14,7 @@ import 'package:e_commerce/screens/item/sections/variation_list.dart';
 import 'package:e_commerce/services/item_service.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
 
 import '../../models/cart_items.dart';
 
@@ -87,6 +88,7 @@ class _ItemScreenState extends State<ItemScreen> {
   }
 
   Widget buildItemScreenBody(Item item) {
+    ThemeData theme = Theme.of(context);
     return Scaffold(
       body: SingleChildScrollView(
         child: Column(
@@ -130,6 +132,26 @@ class _ItemScreenState extends State<ItemScreen> {
             item.thumbnailUrl,
             item.description ?? ''
           );
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text('added_to_cart'.tr()),
+                backgroundColor: theme.cardColor,
+                action: SnackBarAction(
+                  label: 'View Cart',
+                  textColor: Colors.white,
+                  onPressed: () {
+                    // Navigate to the cart screen
+                    pushNewScreen(
+                      context,
+                      screen: CartScreen(),
+                      withNavBar: false,
+                      pageTransitionAnimation: PageTransitionAnimation.cupertino,
+                    );
+                  },
+                ),
+              ),
+            );
+
         },
       ),
     );

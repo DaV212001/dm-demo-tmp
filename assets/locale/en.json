@@ -169,5 +169,6 @@
   "empty_order_list_body":  "We did not find any orders linked to this account.",
   "empty_search_list_title": "No results found for your search.",
   "empty_search_list_body": "Try a different search term or check your filters.",
-  "shop": "Shop"
+  "shop": "Shop",
+  "added_to_cart": "{} added to cart"
 }

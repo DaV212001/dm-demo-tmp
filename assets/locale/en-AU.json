@@ -168,6 +168,7 @@
   "empty_order_list_body": "ምስዚ ኣካውንት ዝተኣሳሰር ዝኾነ ትእዛዝ ኣይረኸብናን።",
   "empty_search_list_title": "ንዝገበርካዮ ምድላይ ዝኾነ ውጽኢት ኣይተረኽበን።",
   "empty_search_list_body": "ዝተፈለየ ናይ ምድላይ ቃል ፈትኑ ወይ ድማ ፍልትራትኩም መርምሩ።",
-  "shop": "ድኳን"
+  "shop": "ድኳን",
+  "added_to_cart": "{} ኣብ ሳጹን ተወሰኸ"
 
 }
