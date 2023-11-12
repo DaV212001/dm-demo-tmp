@@ -71,6 +71,7 @@ dependencies:
   device_preview: ^1.1.0
   flutter_screenutil: ^5.9.0
   url_launcher: ^6.2.1
+  moment_dart: ^1.1.0
 
 dev_dependencies:
   flutter_test:

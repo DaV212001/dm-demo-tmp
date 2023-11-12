@@ -117,14 +117,15 @@ class UserService {
     return response;
   }
 
-  Future<List<MyOrders>?> fetchOrders(int pageKey) async {
+  Future<List<MyOrders>> fetchOrders() async {
     // /get_orders?paginate=10&populate=true
-    print("fetchOrders pageKey = $pageKey");
+    // print("fetchOrders pageKey = $pageKey");
     final access_token = await AuthService.getAuthorizationToken();
     print("access_token $access_token");
+    //?paginate=${pageKey}&populate=true&order_by=asc
     final response = await http.get(
       Uri.parse(
-          "${Constants.API}/get_orders?paginate=${pageKey}&populate=true&order_by=asc"),
+          "${Constants.API}/get_orders?order_by=desc"),
       headers: {
         "Content-type": "application/json",
         'Authorization': 'Bearer ${access_token}',
@@ -132,19 +133,13 @@ class UserService {
       },
     );
     if (response.statusCode == 200) {
-      final jsonData = json.decode(response.body);
-      // print("jsonData $jsonData");
-      // print("User Date Retrieved ${jsonData['data']['data']}");
+      Map<String, dynamic> jsonData = json.decode(response.body);
       final List<dynamic> orders = jsonData["data"]["data"];
-      if(jsonData["data"]["next_page_url"] != null){
-        print(jsonData["data"]["next_page_url"]);
         final List<MyOrders> listOfOrders = orders.map((order) {
           return MyOrders.fromJson(order);
         }).toList();
         return listOfOrders;
-      }else{
-        return null;
-      }
+
     } else {
       throw Exception(response.statusCode.toString());
     }

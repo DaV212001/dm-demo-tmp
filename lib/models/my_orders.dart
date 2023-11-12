@@ -1,3 +1,6 @@
+import 'package:easy_localization/easy_localization.dart';
+import 'package:moment_dart/moment_dart.dart';
+
 import '../utils/filled_data.dart';
 import 'address.dart';
 
@@ -22,7 +25,9 @@ class MyOrders {
   final ItemVariation itemVariation;
   final Product product;
   Address? address;
+  final String timeDifference;
   DateTime date;
+  Moment createdAt;
 
   MyOrders({
     required this.id,
@@ -45,18 +50,30 @@ class MyOrders {
     required this.itemVariation,
     required this.product,
     required this.address,
-    required this.date
+    required this.date,
+    required this.timeDifference,
+    required this.createdAt
   });
 
   factory MyOrders.fromJson(Map<String, dynamic> json) {
-    // print("MyOrders.fromJson json $json");
-    // print("json['order_status_id'] ${json['order_status_id']}");
-    // print("json['status'] ${json['status']}");
-    // print("json['item_variation'] ${json['item_variation']}");
-    // print("json['product'] ${json['product']}");
-    // print("json['location_id'] ${json['location_id']}");
+
+        Moment createdAtMoment = Moment.parse(json['created_at']);
+    Moment now = Moment.now();
+    print("The order created at moment $createdAtMoment");
+        print("My local time $now");
+        Duration duration = now.difference(createdAtMoment);
+        int totalSeconds = duration.inSeconds;
+        int day = duration.inDays;
+        int hour = (duration.inHours % 24);
+        int minute = (duration.inMinutes % 60);
+        int second = (totalSeconds % 60);
+        String  time_differences =
+            '${day.toString()} ${tr('days')}, ${hour.toString()} ${tr('hour')}, '
+            '${minute.toString()} ${tr('minute')}, ${tr("and")} ${second.toString()} ${tr('second')}';
+
+        print(time_differences);
     return MyOrders(
-      id: json['id'] ?? "0",
+      id: json['id'] ?? 0,
       userId: json['user_id']??"0",
       itemVariationId: json['item_variation_id']??"0",
       quantity: json['quantity']??FilledData.quantity.toString(),
@@ -85,7 +102,9 @@ class MyOrders {
       ),
       itemVariation: ItemVariation.fromJson(json['item_variation']),
       product: Product.fromJson(json['product']),
-      date: DateTime.parse(json['created_at'] ?? FilledData.date),
+      date: createdAtMoment,
+        timeDifference: time_differences,
+      createdAt: createdAtMoment,
     );
   }
 
@@ -129,13 +148,13 @@ class OrderStatus {
   });
 
   factory OrderStatus.fromJson(Map<String, dynamic> json) {
-    // print("json $json");
+
     return OrderStatus(
-      id: json['id'] ?? "0",
+      id: json['id'] ?? 0,
       isDeleted: json['is_deleted'] ?? "false",
       createdAt: json['created_at'] ?? FilledData.date,
       updatedAt: json['updated_at'] ?? FilledData.date,
-      name: json['name']['en'] ?? "Pending", // TODO
+      name: json['name_en'] ?? "Pending", // TODO
     );
   }
 
@@ -173,17 +192,17 @@ class Product {
   });
 
   factory Product.fromJson(Map<String, dynamic> json) {
-    // print("Product.fromJson json $json");
+
     return Product(
-      id: json['id'] ?? "0",
-      image: json['image'] ?? FilledData.image,
+      id: json['id'] ?? 0,
+      image: json['image'] ?? 'assets/images/logo2.png',
       subSubCategoryId: json['sub_sub_category_id']?? "0",
       isEssential: json['is_essential'] ?? "false",
       isDeleted: json['is_deleted'] ??"false",
       createdAt: json['created_at'] ?? FilledData.date,
       updatedAt: json['updated_at']?? FilledData.date,
-      name: json['name']['en'] ?? FilledData.orderName, // TODO
-      description: json['description']['en']??FilledData.description, // TODO
+      name: json['name_en'] ?? FilledData.orderName, // TODO
+      description: json['description_en']??FilledData.description, // TODO
     );
   }
 
@@ -224,9 +243,9 @@ class ItemVariation {
   });
 
   factory ItemVariation.fromJson(Map<String, dynamic> json) {
-    // print("ItemVariation.fromJson json $json");
+    // print("ItemVariation.fromJson");
     return ItemVariation(
-      id: json['id'] ?? "0",
+      id: json['id'] ?? 0,
       price: json['price'] ?? FilledData.price,
       discountPrice: json['discount_price'] ?? FilledData.price.toString(),
       quantity: json['quantity']?? FilledData.quantity.toString(),

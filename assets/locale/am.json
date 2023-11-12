@@ -171,5 +171,11 @@
   "empty_search_list_body": "የተለየ የፍለጋ ቃል ይሞክሩ ወይም ማጣሪያዎችዎን ያረጋግጡ።",
   "top_deals": "ከፍተኛ ቅናሾች",
   "orders": "ትዕዛዞች",
-  "open_link_failed": "Could not open link."
+  "open_link_failed": "Could not open link.",
+  "days": "ቀን(ዎች)",
+  "hour": "ሰዓት(ሰዓት)",
+  "minute": "ደቂቃ(ደቂቃ)",
+  "second": "ሰከንድ(ዎች)",
+  "ago": "በፊት",
+  "and": "እና"
 }

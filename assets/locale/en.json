@@ -171,5 +171,11 @@
   "empty_search_list_body": "Try a different search term or check your filters.",
   "top_deals": "Top Deals",
   "orders": "Orders",
-  "open_link_failed": "Could not open link."
+  "open_link_failed": "Could not open link.",
+  "days": "day(s)",
+  "hour": "hour(s)",
+  "minute": "minute(s)",
+  "second": "second(s)",
+  "ago": "ago",
+  "and": "and"
 }

@@ -170,5 +170,11 @@
   "empty_search_list_body": "Isku day eray raadin oo ka duwan ama hubi filtarradaada.",
   "top_deals": "Waliigalteewwan Ol'aanoo",
   "orders": "Ajaja",
-  "open_link_failed": "Link banachuu hin dandeenye."
+  "open_link_failed": "Link banachuu hin dandeenye.",
+  "days": "guyyaa",
+  "hour": "sa'a",
+  "minute": "daqiiqaa",
+  "second": "lammaffaa",
+  "ago": "dura",
+  "and": "fi"
 }
