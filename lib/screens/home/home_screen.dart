@@ -1,6 +1,7 @@
 import 'package:e_commerce/components/error_card.dart';
 import 'package:e_commerce/components/loading.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
+import 'package:e_commerce/models/ads.dart';
 import 'package:e_commerce/models/category.dart';
 import 'package:e_commerce/models/item.dart';
 import 'package:e_commerce/screens/home/sections/ads_carousel.dart';
@@ -44,45 +45,46 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const MainAppBar(
-        hasBackButton: false,
-      ),
-      body: FutureBuilder(
-          future: _future,
-          builder: (context, AsyncSnapshot<dynamic> snapshot) {
-            if (snapshot.connectionState == ConnectionState.waiting) {
-              return Loading();
-            }
-            if (snapshot.hasError) {
-              return Center(
-                  child: ErrorCard(
-                errorType: snapshot.error.toString(),
-                refresh: () {
-                  setState(() {
-                    _future = fetchData();
-                  });
-                },
-              ));
-            }
-            return buildHomePage(snapshot.data[0] as List<Item>,
-                snapshot.data[1] as List<Category>);
-          }),
-    );
+        appBar: const MainAppBar(
+          hasBackButton: false,
+        ),
+        body: FutureBuilder(
+            future: _future,
+            builder: (context, AsyncSnapshot<dynamic> snapshot) {
+              if (snapshot.connectionState == ConnectionState.waiting) {
+                return Loading();
+              }
+              if (snapshot.hasError) {
+                return Center(
+                    child: ErrorCard(
+                  errorType: snapshot.error.toString(),
+                  refresh: () {
+                    setState(() {
+                      _future = fetchData();
+                    });
+                  },
+                ));
+              }
+              return buildHomePage(
+                  snapshot.data[0] as List<Item>,
+                  snapshot.data[1] as List<Category>,
+                  snapshot.data[2] as List<Promotions>);
+            }));
   }
 
-  Widget buildHomePage(List<Item> bestDealItems, List<Category> categories) {
+  Widget buildHomePage(List<Item> bestDealItems, List<Category> categories,
+      List<Promotions> promotions) {
     return SingleChildScrollView(
-      child: Column(
-        children: [
-          const AdsCarousel(),
-          BestDeals(
-            items: bestDealItems,
-          ),
-          ThreeCategories(
-            categories: categories,
-          ),
-        ],
-      ),
-    );
+        child: Column(
+      children: [
+        AdsCarousel(promotions: promotions),
+        BestDeals(
+          items: bestDealItems,
+        ),
+        ThreeCategories(
+          categories: categories,
+        ),
+      ],
+    ));
   }
 }

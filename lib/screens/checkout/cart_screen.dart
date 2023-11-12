@@ -45,22 +45,26 @@ class _CartScreenState extends State<CartScreen> {
 
   void getCartItemCounts() async {
     //Later find a better way
-    timer = Timer.periodic(const Duration(milliseconds: 1000), (timer) async {
-      if (!mounted) {
-        timer.cancel();
-        // Stop the timer if the widget is not mounted
-        return;
-      }
-
+    // timer = Timer.periodic(const Duration(milliseconds: 1000), (timer) async {
+    //   if (!mounted) {
+    //     timer.cancel();
+    //     // Stop the timer if the widget is not mounted
+    //     return;
+    //   }
+    //
+    //   setState(() {
+    //     _future = getCartItems();
+    //   });
+    // });
       setState(() {
         _future = getCartItems();
       });
-    });
   }
 
 
   @override
   void initState() {
+    print("Cart Screen");
     getCartItemCounts();
     _future = getCartItems();
     super.initState();

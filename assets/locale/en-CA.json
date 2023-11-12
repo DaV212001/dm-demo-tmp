@@ -170,5 +170,7 @@
   "empty_search_list_body": "Isku day eray raadin oo ka duwan ama hubi filtarradaada.",
   "top_deals": "Heshiisyada ugu sarreeya",
   "orders": "Dalabka",
-  "open_link_failed": "Ma furi karo iskuxiraha"
+  "open_link_failed": "Ma furi karo iskuxiraha",
+  "shop": "Fa'atau",
+  "added_to_cart": "{} fa'aopoopo i le ta'avale"
 }
