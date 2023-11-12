@@ -1,20 +1,20 @@
 import 'package:e_commerce/components/checkout/cart_item_list.dart';
 import 'package:e_commerce/models/address.dart';
-import 'package:e_commerce/models/cart.dart';
+import 'package:e_commerce/utils/cart.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-class StepperTwo extends StatefulWidget {
+class OrderSummaryStep extends StatefulWidget {
   final Address? addressSelected;
 
-  StepperTwo({super.key, this.addressSelected});
+  OrderSummaryStep({super.key, this.addressSelected});
 
   @override
-  State<StepperTwo> createState() => _StepperTwoState();
+  State<OrderSummaryStep> createState() => _OrderSummaryStepState();
 }
 
-class _StepperTwoState extends State<StepperTwo> {
+class _OrderSummaryStepState extends State<OrderSummaryStep> {
   @override
   Widget build(BuildContext context) {
     ThemeData theme = Theme.of(context);
@@ -81,7 +81,7 @@ class _StepperTwoState extends State<StepperTwo> {
                 style: styleOtherBolder),
           ],
         ),
-        SizedBox(height: 10.h),
+        SizedBox(height: 10.h)
       ],
     );
   }

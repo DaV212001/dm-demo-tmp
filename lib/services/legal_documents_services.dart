@@ -75,7 +75,6 @@ class LegalDocumentsService {
   }
 
   Future<FooterData> getFooterData() async {
-    //Later edit when api comes
     try {
       await ErrorUtil.checkConnection();
       final response = await http.get(

@@ -1,12 +1,12 @@
 import 'package:e_commerce/components/svg_icon.dart';
 import 'package:e_commerce/generated/assets.dart';
-import 'package:e_commerce/models/cart.dart';
 import 'package:e_commerce/screens/category/category_screen.dart';
 import 'package:e_commerce/screens/checkout/cart_screen.dart';
 import 'package:e_commerce/screens/home/home_screen.dart';
 import 'package:e_commerce/screens/user/post_login_user_screen.dart';
 import 'package:e_commerce/screens/user/pre_login_user_screen.dart';
 import 'package:e_commerce/services/authorization_service.dart';
+import 'package:e_commerce/utils/cart.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';

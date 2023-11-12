@@ -10,7 +10,7 @@ import '../../screens/address/add_edit_address_screen.dart';
 
 class AddressRadioButton extends StatefulWidget {
   final Function(bool) onAddressSelected;
-  late Function(Address)? addressSelected;
+  final Function(Address)? addressSelected;
 
   AddressRadioButton(
       {Key? key, required this.onAddressSelected, this.addressSelected})
@@ -37,6 +37,8 @@ class _AddressRadioButtonState extends State<AddressRadioButton> {
         subCity: 'Westlands',
         woreda: '456 Elm Street')
   ];
+
+
 
   @override
   Widget build(BuildContext context) {

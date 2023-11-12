@@ -1,5 +1,5 @@
 import 'dart:convert';
-
+import 'package:e_commerce/models/address.dart';
 import 'package:e_commerce/models/cart_items.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -123,6 +123,34 @@ class Cart {
     final jsonString0 = encodeCartItems(cartItems);
     print("updateSharedPreference $jsonString0");
     await sharedPreferences.setString('cartItems', jsonString0);
+  }
+
+  static Future<Map<String, dynamic>> composeOrder(Address address) async {
+    final sharedPreferences = await SharedPreferences.getInstance();
+    final jsonString = sharedPreferences.getString('cartItems') ?? '[]';
+    List<dynamic> cartItemsList = jsonDecode(jsonString);
+    List<Map<String, dynamic>> myOrders = cartItemsList.map((item) {
+      return {
+        "item_variation_id": item["itemVariation_id"],
+        "quantity": item["quantity"],
+        "location": "My Location",
+        "location_id": 0,
+        "latitude": "1.2222222222222",
+        "longitude": "2.22222222222"
+      };
+    }).toList();
+
+    Map<String, dynamic> orderData = {
+      "total_price": Cart.getToBeDisplayedTotalPrice,
+      "orders": myOrders,
+    };
+    return orderData;
+  }
+
+  static clearCart() async {
+    cartItemCount = 0;
+    cartItems = [];
+    updateSharedPreference();
   }
 
 }

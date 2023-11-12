@@ -2,7 +2,7 @@
 
 import 'dart:async';
 import 'package:e_commerce/components/bottom_cost_bar.dart';
-import 'package:e_commerce/models/cart.dart';
+import 'package:e_commerce/utils/cart.dart';
 import 'package:e_commerce/screens/auth/login_screen.dart';
 import 'package:e_commerce/screens/checkout/checkout_screen.dart';
 import 'package:e_commerce/services/authorization_service.dart';
