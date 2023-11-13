@@ -35,7 +35,11 @@ class _SubSubcategoryScreenState extends State<SubSubcategoryScreen> {
   void initState() {
     _pagingController.addPageRequestListener((pageKey) {
       fetchData(widget.subSubcategory.id, pageKey).then((data) {
-        _pagingController.appendPage(data, pageKey + 1);
+        if (data.length < 15) {
+          _pagingController.appendLastPage(data);
+        } else {
+          _pagingController.appendPage(data, pageKey + 1);
+        }
       }).catchError((error) {
         _pagingController.error = error;
       });

@@ -55,6 +55,7 @@ class ErrorUtil {
     title: "empty_order_list_title".tr(),
     body: "empty_order_list_body".tr(),
     image: "assets/images/errors/empty_list.svg",
+    buttonText: "refresh".tr(),
   );
   static ErrorData emptySearchListError = ErrorData(
     title: "empty_order_list_title".tr(),

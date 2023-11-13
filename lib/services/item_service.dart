@@ -11,7 +11,7 @@ class ItemService {
     try {
       await ErrorUtil.checkConnection();
       final response = await http.get(Uri.parse(
-          '${Constants.API}/sub_sub_category/$id?page=$pageKey&populate=true'));
+          '${Constants.API}/sub_sub_category/$id?page=$pageKey&populate=true&paginate=15'));
       if (response.statusCode == 200) {
         Map<String, dynamic> jsonData = json.decode(response.body);
         final List<dynamic> products = jsonData["data"]["products"];
@@ -71,7 +71,7 @@ class ItemService {
     try {
       await ErrorUtil.checkConnection();
       final response = await http.get(
-          Uri.parse('${Constants.API}/search?search=$query'));
+          Uri.parse('${Constants.API}/search?search=$query&page=$pageKey&paginate=15'));
       if (response.statusCode == 200) {
         final Map<String, dynamic> jsonData = json.decode(response.body);
         final List<dynamic> products = jsonData["data"];

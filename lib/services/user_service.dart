@@ -116,7 +116,7 @@ class UserService {
     print("access_token $access_token");
     final response = await http.get(
       Uri.parse(
-          "${Constants.API}/get_orders?paginate=${pageKey}&populate=true"),
+          "${Constants.API}/get_orders?paginate=${pageKey}&populate=true&paginate=15"),
       headers: {
         "Content-type": "application/json",
         'Authorization': 'Bearer $access_token',

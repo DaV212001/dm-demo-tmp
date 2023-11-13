@@ -13,7 +13,7 @@ class NotificationService {
       await ErrorUtil.checkConnection();
       print("hereeeeeeeeeeeee");
       final Uri url = Uri.parse(
-          '${Constants.API}/product_notifications');
+          '${Constants.API}/product_notifications?page=$pageKey&paginate=15');
       final access_token = await AuthService.getAuthorizationToken();
       final response = await http.get(url, headers: {
         'Content-Type': 'application/json',

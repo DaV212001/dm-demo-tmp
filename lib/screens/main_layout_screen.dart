@@ -7,12 +7,10 @@ import 'package:e_commerce/screens/user/post_login_user_screen.dart';
 import 'package:e_commerce/screens/user/pre_login_user_screen.dart';
 import 'package:e_commerce/services/authorization_service.dart';
 import 'package:e_commerce/utils/cart.dart';
-import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 class MainLayoutScreen extends StatefulWidget {
   const MainLayoutScreen({super.key});
@@ -61,17 +59,17 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
       confineInSafeArea: true,
       backgroundColor: theme.bottomNavigationBarTheme.backgroundColor!,
 
-      floatingActionButton: OutlinedButton.icon(
-          onPressed: ()async{
-            // const url = "tel:1234"; //TODO  replace with the actual number
-            // if (await canLaunchUrl(Uri.parse(url))) {
-            // await launchUrl(Uri.parse(url));
-            // } else {
-            // throw 'Could not launch $url';
-            // }
-          },
-          icon: Icon(Icons.phone),
-          label: Text("Call")),
+      //   floatingActionButton: OutlinedButton.icon(
+      //       onPressed: ()async{
+      //         // const url = "tel:1234"; //TODO  replace with the actual number
+      //         // if (await canLaunchUrl(Uri.parse(url))) {
+      //         // await launchUrl(Uri.parse(url));
+      //         // } else {
+      //         // throw 'Could not launch $url';
+      //         // }
+      //       },
+      //       icon: Icon(Icons.phone),
+      //       label: Text("Call")),
       itemAnimationProperties: ItemAnimationProperties(
         duration: Duration(milliseconds: 200),
         curve: Curves.ease,
@@ -102,9 +100,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
             size: 30.sp,
           ),
           title: ('home'.tr()),
-          textStyle: TextStyle(
-              fontSize: 10.sp
-          ),
+          textStyle: TextStyle(fontSize: 10.sp),
           activeColorPrimary: activeColor,
           inactiveColorPrimary: inactiveColor,
           routeAndNavigatorSettings:
@@ -121,9 +117,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
             size: 30.sp,
           ),
           title: ('category'.tr()),
-          textStyle: TextStyle(
-            fontSize: 10.sp
-          ),
+          textStyle: TextStyle(fontSize: 10.sp),
           activeColorPrimary: activeColor,
           inactiveColorPrimary: inactiveColor,
           routeAndNavigatorSettings:
@@ -140,9 +134,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
             size: 30.sp,
           ),
           title: ('cart'.tr()),
-          textStyle: TextStyle(
-              fontSize: 10.sp
-          ),
+          textStyle: TextStyle(fontSize: 10.sp),
           activeColorPrimary: activeColor,
           inactiveColorPrimary: inactiveColor,
           routeAndNavigatorSettings:
@@ -159,9 +151,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
             size: 30.sp,
           ),
           title: ('profile'.tr()),
-          textStyle: TextStyle(
-              fontSize: 10.sp
-          ),
+          textStyle: TextStyle(fontSize: 10.sp),
           activeColorPrimary: activeColor,
           inactiveColorPrimary: inactiveColor,
           routeAndNavigatorSettings:

@@ -11,7 +11,9 @@ import 'package:e_commerce/screens/item/sections/reviews.dart';
 import 'package:e_commerce/screens/item/sections/similar_items_carousel.dart';
 import 'package:e_commerce/screens/item/sections/variation_list.dart';
 import 'package:e_commerce/services/item_service.dart';
+import 'package:e_commerce/theme/app_theme.dart';
 import 'package:e_commerce/utils/cart.dart';
+import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
@@ -87,6 +89,7 @@ class _ItemScreenState extends State<ItemScreen> {
 
   Widget buildItemScreenBody(Item item) {
     ThemeData theme = Theme.of(context);
+    final bool isTablet = ScreenUtils.isTablet(context);
     return Scaffold(
       body: SingleChildScrollView(
         child: Column(
@@ -133,11 +136,12 @@ class _ItemScreenState extends State<ItemScreen> {
               item.description ?? '');
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
-              content: Text('added_to_cart'.tr()),
-              backgroundColor: theme.cardColor,
+              content: Text('added_to_cart'.tr(),
+              style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle),
               action: SnackBarAction(
-                label: 'View Cart',
-                textColor: Colors.white,
+                label: 'View Cart',//Todo localization
+                textColor: theme.primaryColor,
+                backgroundColor: theme.cardColor,
                 onPressed: () {
                   // Navigate to the cart screen
                   pushNewScreen(

@@ -55,7 +55,7 @@ class Item {
 
   factory Item.fromJson(Map<String, dynamic> json) {
     double rating = json["rating"] != null
-        ? double.parse(json["rating"])
+        ? json["rating"].toDouble()
         : FilledData.rating;
     double price =
         json["price"] != null ? double.parse(json["price"]) : FilledData.price2;

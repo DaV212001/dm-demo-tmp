@@ -7,6 +7,7 @@ import 'package:e_commerce/models/item.dart';
 import 'package:e_commerce/screens/home/sections/ads_carousel.dart';
 import 'package:e_commerce/screens/home/sections/best_deals.dart';
 import 'package:e_commerce/screens/home/sections/three_categories.dart';
+import 'package:e_commerce/services/ads_service.dart';
 import 'package:e_commerce/services/category_service.dart';
 import 'package:e_commerce/services/item_service.dart';
 import 'package:e_commerce/utils/update_manager.dart';
@@ -32,11 +33,13 @@ class _HomeScreenState extends State<HomeScreen> {
     try {
       UpdateManager um = UpdateManager();
       um.showUpdateDialog(context);
+      final promotionService = PromotionService();
       final itemService = ItemService();
       final categoryService = CategoryService();
+      final promotionsData = await promotionService.fetchPromotions();
       final itemData = await itemService.fetchItemsWithBestDeals();
       final categoryData = await categoryService.fetchCategories();
-      return [itemData, categoryData];
+      return [itemData, categoryData, promotionsData];
     } catch (error) {
       rethrow;
     }

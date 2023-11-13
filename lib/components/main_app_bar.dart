@@ -206,7 +206,7 @@ class _MainAppBarState extends State<MainAppBar> {
               color: theme.colorScheme.tertiary,
               size: isTablet ? 40.sp : 35.sp,
             ),
-            number: 1,
+            number: cartNum,
             onPress: () {
               pushNewScreen(
                 context,

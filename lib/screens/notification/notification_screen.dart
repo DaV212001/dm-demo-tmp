@@ -35,8 +35,12 @@ class _NotificationScreenState extends State<NotificationScreen> {
   @override
   void initState() {
     _pagingController.addPageRequestListener((pageKey) {
-      fetchData(pageKey).then((data) {
-        _pagingController.appendPage(data, pageKey + 1);
+      fetchData(pageKey).then((data){
+        if (data.length < 15) {
+          _pagingController.appendLastPage(data);
+        } else {
+          _pagingController.appendPage(data, pageKey + 1);
+        }
       }).catchError((error) {
         _pagingController.error = error;
       });

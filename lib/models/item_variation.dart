@@ -29,7 +29,7 @@ class ItemVariation {
       price: double.parse(json['price']),
       discountPrice: double.parse(json['discount_price'] ?? json['price']),
       quantity: json['quantity'] != null
-          ? int.parse(json['quantity'])
+          ? json['quantity']
           : FilledData.quantity,
     );
   }

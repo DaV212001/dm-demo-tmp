@@ -23,7 +23,11 @@ class _SearchScreenState extends State<SearchScreen> {
   void initState() {
     _pagingController.addPageRequestListener((pageKey) {
       fetchData(currentQuery, pageKey).then((data) {
-        _pagingController.appendPage(data, pageKey + 1);
+        if (data.length < 15) {
+          _pagingController.appendLastPage(data);
+        } else {
+          _pagingController.appendPage(data, pageKey + 1);
+        }
       }).catchError((error) {
         _pagingController.error = error;
       });
