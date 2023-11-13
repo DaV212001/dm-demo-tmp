@@ -1,4 +1,5 @@
 import 'package:e_commerce/models/language.dart';
+import 'package:e_commerce/utils/constants.dart';
 import 'package:e_commerce/utils/filled_data.dart';
 
 class SubSubcategory {
@@ -23,7 +24,9 @@ class SubSubcategory {
       id: json['id'],
       name: json['name'][Language.getLocaleCode()] ?? json['name']["en"],
       subcategoryId: int.parse(json["sub_category_id"]),
-      image: json['image'] ?? FilledData.imageCategory,
+      image: json['image'] != null
+          ? Constants.ImageAPI + json['image']
+          : FilledData.imageCategory,
     );
   }
 }

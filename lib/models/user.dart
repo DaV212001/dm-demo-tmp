@@ -1,5 +1,6 @@
 import 'package:e_commerce/models/address.dart';
 import 'package:e_commerce/services/user_service.dart';
+import 'package:e_commerce/utils/constants.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 part 'user.g.dart';
@@ -20,8 +21,7 @@ class User {
   List<Address>? addresses;
 
   User(
-      {
-        required this.firstName,
+      {required this.firstName,
       required this.lastName,
       this.email,
       this.password,
@@ -64,13 +64,14 @@ class User {
   }
 
   factory User.fromReviewJson(Map<String, dynamic> json) {
+    print("here in user");
     return User(
       id: json['id'],
       firstName: json['first_name'],
       lastName: json['last_name'],
-      profilePicture: json['profile_picture'],
+      profilePicture: json['profile_picture'] != null
+          ? Constants.ImageAPI + json['profile_picture'].toString()
+          : null,
     );
   }
-
-
 }

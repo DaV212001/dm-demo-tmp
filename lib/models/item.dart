@@ -3,6 +3,7 @@ import 'package:e_commerce/models/item_type.dart';
 import 'package:e_commerce/models/item_variation.dart';
 import 'package:e_commerce/models/language.dart';
 import 'package:e_commerce/models/review.dart';
+import 'package:e_commerce/utils/constants.dart';
 import 'package:e_commerce/utils/filled_data.dart';
 
 class Item {
@@ -74,7 +75,8 @@ class Item {
         quantity: json["quantity"] != null
             ? int.parse(json["quantity"])
             : FilledData.quantity,
-        thumbnailUrl: json["image"] ?? FilledData.image,
+        thumbnailUrl: json['image'] != null
+            ? Constants.ImageAPI + json['image'] : FilledData.image,
         minimumOrder: json["min_order"] ?? FilledData.minOrder);
   }
 
@@ -91,7 +93,8 @@ class Item {
         discountPrice: json["discount_price"] != null
             ? double.parse(json["discount_price"])
             : price,
-        thumbnailUrl: json['image'] ?? FilledData.image,
+        thumbnailUrl: json['image'] != null
+            ? Constants.ImageAPI + json['image'] : FilledData.image,
         rating: json['rating'] != null
             ? json['rating'].toDouble()
             : FilledData.rating,
@@ -110,7 +113,8 @@ class Item {
       quantity: json["quantity"] != null
           ? int.parse(json["quantity"])
           : FilledData.quantity,
-      thumbnailUrl: itemData['thumbnailUrl'] ?? FilledData.image,
+      thumbnailUrl: itemData['thumbnailUrl'] != null
+          ? Constants.ImageAPI + itemData['thumbnailUrl'] : FilledData.image,
       minimumOrder: json["min_order"] ?? FilledData.minOrder,
       rating: itemData['rating'].toDouble(),
       description: itemData['description'][Language.getLocaleCode()] ??

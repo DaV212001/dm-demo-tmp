@@ -35,7 +35,7 @@ class _VariationListState extends State<VariationList> {
     final bool isTablet = ScreenUtils.isTablet(context);
     final double desiredItemWidth = isTablet ? 185.w : 220.w;
     //Todo remove temp solution for card height
-    final double heightForOne = widget.itemVariations.length == 2 ? 40.h : 37.h;
+    final double heightForOne = 40.h;
     final double desiredItemHeight = widget.itemVariations.length *
         heightForOne;
     final double childAspectRatio = desiredItemHeight / desiredItemWidth;
