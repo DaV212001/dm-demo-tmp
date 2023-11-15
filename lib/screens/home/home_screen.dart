@@ -50,6 +50,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return Scaffold(
         appBar: const MainAppBar(
           hasBackButton: false,
+          hasCartIcon: false
         ),
         body: FutureBuilder(
             future: _future,

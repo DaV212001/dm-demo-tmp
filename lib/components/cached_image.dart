@@ -1,6 +1,5 @@
 import 'package:fast_cached_network_image/fast_cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class CachedImage extends StatelessWidget {
   final String url;
@@ -17,10 +16,11 @@ class CachedImage extends StatelessWidget {
       errorBuilder: (context, exception, stacktrace) {
         return Container(
           color: Colors.transparent,
-          child: Icon(
-            Icons.broken_image_outlined,
-            color: theme.unselectedWidgetColor,
-            size: 50.sp,
+          child: Expanded(
+            child: Icon(
+              Icons.broken_image_outlined,
+              color: theme.unselectedWidgetColor,
+            ),
           ),
         );
       },
