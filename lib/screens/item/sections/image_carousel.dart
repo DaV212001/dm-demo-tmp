@@ -30,11 +30,9 @@ class _ItemImageCarouselState extends State<ItemImageCarousel> {
                   builder: (BuildContext context) {
                     return Container(
                       width: MediaQuery.of(context).size.width,
-                      child: Expanded(
-                        child: CachedImage(
-                          url: imagePath,
-                          fit: BoxFit.fitHeight,
-                        ),
+                      child: CachedImage(
+                        url: imagePath,
+                        fit: BoxFit.fitHeight,
                       ),
                     );
                   },

@@ -16,9 +16,7 @@ class CachedImage extends StatelessWidget {
       errorBuilder: (context, exception, stacktrace) {
         return Container(
           color: Colors.transparent,
-          child: Expanded(
-            child: Image.asset(Assets.imagesLauncherNoBg)
-          ),
+          child: Image.asset(Assets.imagesLauncherNoBg),
         );
       },
       loadingBuilder: (context, progress) {
