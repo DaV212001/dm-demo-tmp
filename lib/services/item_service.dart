@@ -13,8 +13,9 @@ class ItemService {
       final response = await http.get(Uri.parse(
           '${Constants.API}/sub_category/$id?page=$pageKey&populate=true&paginate=15'));
       if (response.statusCode == 200) {
+        print(response.body);
         Map<String, dynamic> jsonData = json.decode(response.body);
-        final List<dynamic> products = jsonData["data"]["products"];
+        final List<dynamic> products = jsonData["data"]["products"]["data"];
         final List<Item> listOfItems = products.map((item) {
           return Item.fromJson(item);
         }).toList();
