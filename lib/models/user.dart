@@ -1,5 +1,4 @@
 import 'package:e_commerce/models/address.dart';
-import 'package:e_commerce/services/user_service.dart';
 import 'package:e_commerce/utils/constants.dart';
 import 'package:json_annotation/json_annotation.dart';
 
@@ -37,31 +36,6 @@ class User {
   factory User.fromJson(Map<String, dynamic> json) => _$UserFromJson(json);
 
   Map<String, dynamic> toJson() => _$UserToJson(this);
-
-  void addEditAddress(Address address) {
-    UserService service = UserService();
-    if (addresses == null) {
-      addresses = [];
-      addresses!.add(address);
-      service.updateAddresses(this);
-      return;
-    }
-    addresses?.forEach((element) {
-      if (element.id == address.id) {
-        element = address;
-        service.updateAddresses(this);
-        return;
-      }
-    });
-    addresses!.add(address);
-    service.updateAddresses(this);
-  }
-
-  void removeAddress(int index) {
-    addresses!.removeAt(index);
-    UserService service = UserService();
-    service.updateAddresses(this);
-  }
 
   factory User.fromReviewJson(Map<String, dynamic> json) {
     print("here in user");

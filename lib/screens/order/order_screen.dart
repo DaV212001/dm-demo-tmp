@@ -14,7 +14,6 @@ class OrderScreen extends StatefulWidget {
 }
 
 class _OrderScreenState extends State<OrderScreen> {
-  late Future<List<Order>> orders;
   final PagingController<int, Order> _pagingController =
       PagingController(firstPageKey: 1);
 

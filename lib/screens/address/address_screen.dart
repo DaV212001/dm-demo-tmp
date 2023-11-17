@@ -1,14 +1,16 @@
 import 'package:e_commerce/components/address/address_card.dart';
+import 'package:e_commerce/components/error_card.dart';
+import 'package:e_commerce/components/loading.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/models/address.dart';
-import 'package:e_commerce/models/user.dart';
 import 'package:e_commerce/screens/address/add_edit_address_screen.dart';
 import 'package:e_commerce/screens/address/location_selection_screen.dart';
+import 'package:e_commerce/services/user_service.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
 
 class AddressScreen extends StatefulWidget {
@@ -19,62 +21,36 @@ class AddressScreen extends StatefulWidget {
 }
 
 class _AddressScreenState extends State<AddressScreen> {
-  // Future<List<AddressSe>> fetchData(int id, int pageKey) async {
-  //   try {
-  //     final service = ItemService();
-  //     final data = await service.fetchItemsForSubSubcategory(id, pageKey);
-  //     return data;
-  //   } catch (error) {
-  //     print('Error: $error');
-  //     rethrow;
-  //   }
-  // }
+  final PagingController<int, Address> _pagingController =
+      PagingController(firstPageKey: 1);
 
-  final user = User(
-    //later get current user
-    id: 1,
-    firstName: "John",
-    lastName: "Doe",
-    addresses: [
-      Address(
-        type: Address.TEXT_ADDRESS,
-        id: 1,
-        country: "United States",
-        city: "New York",
-        subCity: "Manhattan",
-        woreda: "Midtown",
-        other: "1234 Elm Street",
-      ),
-      Address(
-        type: Address.TEXT_ADDRESS,
-        id: 2,
-        country: "United States",
-        city: "Los Angeles",
-        subCity: "Downtown",
-        woreda: "Main Street",
-        other: "Apt 567",
-      ),
-      Address(
-        type: Address.MAP_LOCATION,
-        id: 3,
-        name: "Home",
-        latLng: LatLng(8.974355921580651, 38.724621310830116),
-      ),
-      Address(
-        type: Address.MAP_LOCATION,
-        id: 4,
-        name: "Work",
-        description: "Around the building in front of lafto mall",
-        latLng: LatLng(8.988363885405334, 38.72336603701115),
-      ),
-      Address(
-        type: Address.MAP_LOCATION,
-        id: 5,
-        name: "School",
-        latLng: LatLng(8.952035583445387, 38.71237266808748),
-      ),
-    ],
-  );
+  Future<List<Address>> fetchData(int pageKey) async {
+    try {
+      final service = UserService();
+      final data = await service.fetchAddress(pageKey);
+      return data;
+    } catch (error) {
+      print('Error: $error');
+      rethrow;
+    }
+  }
+
+  @override
+  void initState() {
+    print("fetch address");
+    _pagingController.addPageRequestListener((pageKey) {
+      fetchData(pageKey).then((data) {
+        if (data.length < 15) {
+          _pagingController.appendLastPage(data);
+        } else {
+          _pagingController.appendPage(data, pageKey + 1);
+        }
+      }).catchError((error) {
+        _pagingController.error = error;
+      });
+    });
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -103,51 +79,64 @@ class _AddressScreenState extends State<AddressScreen> {
               icon: Icon(
                 Icons.add,
                 color: theme.primaryColor,
-
               ),
             ),
             SizedBox(width: isTablet ? 5.w : null)
           ],
         ),
-        body: GridView.builder(
+        body: PagedGridView<int, Address>(
+          pagingController: _pagingController,
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: crossAxisCount,
             childAspectRatio: childAspectRatio,
           ),
-          itemCount: user.addresses?.length ?? 0,
-          itemBuilder: (context, index) {
-            return Padding(
-              padding: EdgeInsets.symmetric(vertical: 5.h, horizontal: 5.w),
-              child: AddressCard(
-                address: user.addresses![index],
-                onTapEdit: () {
-                  if (user.addresses![index].type == Address.TEXT_ADDRESS) {
-                    Navigator.push(
+          builderDelegate: PagedChildBuilderDelegate<Address>(
+            firstPageProgressIndicatorBuilder: (_) => Loading(),
+            newPageProgressIndicatorBuilder: (_) => Loading(),
+            noMoreItemsIndicatorBuilder: (_) => SizedBox.shrink(),
+            noItemsFoundIndicatorBuilder: (_) =>
+                ErrorCard(errorType: "empty_list"),
+            firstPageErrorIndicatorBuilder: (_) => ErrorCard(
+              refresh: () => _pagingController.refresh(),
+              errorType: _pagingController.error.toString(),
+            ),
+            // newPageErrorIndicatorBuilder: (_) => NewPageErrorIndicator(
+            //   error: _pagingController.error,
+            //   onTryAgain: () => _pagingController.retryLastFailedRequest(),
+            // ),
+            itemBuilder: (context, address, index) {
+              return Padding(
+                padding: EdgeInsets.symmetric(vertical: 5.h, horizontal: 5.w),
+                child: AddressCard(
+                  address: address,
+                  onTapEdit: () {
+                    if (address.type == Address.TEXT_ADDRESS) {
+                      Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) =>
+                                AddEditAddressScreen(address: address),
+                          ));
+                    } else {
+                      pushNewScreenWithRouteSettings(
                         context,
-                        MaterialPageRoute(
-                          builder: (context) => AddEditAddressScreen(
-                              user: user, address: user.addresses![index]),
-                        ));
-                  } else {
-                    pushNewScreenWithRouteSettings(
-                      context,
-                      settings: RouteSettings(name: '/location_selector'),
-                      screen: LocationSelectionScreen(
-                          address: user.addresses![index]),
-                      withNavBar: false,
-                      pageTransitionAnimation:
-                          PageTransitionAnimation.cupertino,
-                    );
-                  }
-                },
-                onTapRemove: () {
-                  setState(() {
-                    user.removeAddress(index);
-                  });
-                },
-              ),
-            );
-          },
+                        settings: RouteSettings(name: '/location_selector'),
+                        screen: LocationSelectionScreen(address: address),
+                        withNavBar: false,
+                        pageTransitionAnimation:
+                            PageTransitionAnimation.cupertino,
+                      );
+                    }
+                  },
+                  onTapRemove: () {
+                    setState(() {
+                      // user.removeAddress(index);
+                    });
+                  },
+                ),
+              );
+            },
+          ),
         ));
   }
 }

@@ -37,7 +37,7 @@ class _OrderSummaryStepState extends State<OrderSummaryStep> {
         ),
         SizedBox(height: 5.h),
         Text(
-          '${widget.addressSelected?.woreda}, ${widget.addressSelected?.subCity}, ${widget.addressSelected?.city}, ${widget.addressSelected?.country}',
+          '${widget.addressSelected?.region}, ${widget.addressSelected?.city}, ${widget.addressSelected?.country}',
           style: styleOther,
         ),
         customDivider(),

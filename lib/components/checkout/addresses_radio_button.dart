@@ -28,14 +28,14 @@ class _AddressRadioButtonState extends State<AddressRadioButton> {
         type: Address.TEXT_ADDRESS,
         country: 'Ethiopia',
         city: 'Addis Ababa',
-        subCity: 'Bole',
-        woreda: '123 Main Street'),
+        region: 'Bole',
+        other: '123 Main Street'),
     Address(
         type: Address.TEXT_ADDRESS,
         country: 'Kenya',
         city: 'Nairobi',
-        subCity: 'Westlands',
-        woreda: '456 Elm Street')
+        region: 'Westlands',
+        other: '456 Elm Street')
   ];
 
 
@@ -63,8 +63,8 @@ class _AddressRadioButtonState extends State<AddressRadioButton> {
               TextStyle(fontSize: 16.sp, color: Theme.of(context).primaryColor),
         ),
         Text(address.city!, style: _style),
-        Text(address.subCity!, style: _style),
-        Text(address.woreda!, style: _style),
+        Text(address.region!, style: _style),
+        Text(address.other!, style: _style),
       ];
     } else {
       children = [
@@ -118,8 +118,8 @@ class _AddressRadioButtonState extends State<AddressRadioButton> {
               print("Edit");
               print("edit ${address.country}");
               print(address.city);
-              print(address.subCity);
-              print(address.woreda);
+              print(address.region);
+              print(address.other);
             },
           )
         ],
@@ -136,8 +136,8 @@ class _AddressRadioButtonState extends State<AddressRadioButton> {
           print(value);
           print(address.country);
           print(address.city);
-          print(address.subCity);
-          print(address.woreda);
+          print(address.region);
+          print(address.other);
         });
       },
     );
