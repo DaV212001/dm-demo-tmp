@@ -5,7 +5,6 @@ import 'package:e_commerce/screens/checkout/sector/address_step.dart';
 import 'package:e_commerce/screens/checkout/sector/order_summary_step.dart';
 import 'package:e_commerce/screens/checkout/sector/payment_step.dart';
 import 'package:e_commerce/screens/checkout/sector/steps_header.dart';
-import 'package:e_commerce/screens/checkout/sector/successful_order_step.dart';
 import 'package:e_commerce/services/user_service.dart';
 import 'package:e_commerce/theme/app_theme.dart';
 import 'package:e_commerce/utils/cart.dart';
@@ -55,11 +54,11 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                   visible: activeStep == 1,
                   child: OrderSummaryStep(addressSelected: addressSelected),
                 ),
+                // Visibility(
+                //     visible: activeStep == 2,
+                //     child: SuccessfulOrderStep()),
                 Visibility(
                     visible: activeStep == 2,
-                    child: SuccessfulOrderStep()),
-                Visibility(
-                    visible: activeStep == 3,
                     child: PaymentStep(addressSelected: addressSelected)),
                 StepperControlButtons(
                     showBackButton: showBackButton,
@@ -88,7 +87,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       if (!createOrder) {
         return;
       }
-    } else if (activeStep == 3) {
+    } else if (activeStep == 2) {
       Navigator.of(context).popUntil((route) {
         return route.settings.name == '/checkout';
       });

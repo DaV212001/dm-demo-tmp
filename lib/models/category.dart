@@ -1,7 +1,6 @@
 import 'package:e_commerce/models/language.dart';
 import 'package:e_commerce/models/subcategory.dart';
 import 'package:e_commerce/utils/constants.dart';
-import 'package:e_commerce/utils/filled_data.dart';
 
 class Category {
   int id;
@@ -35,9 +34,7 @@ class Category {
     return Category(
       id: json['id'],
       name: json['name'][Language.getLocaleCode()] ?? json['name']["en"],
-      image: json['image'] != null
-          ? Constants.ImageAPI + json['image']
-          : FilledData.imageCategory,
+      image: Constants.ImageAPI + json['image'].toString(),
       subcategories: (json['sub_category'] as List)
           .map((subcategory) => Subcategory.fromJson(subcategory))
           .toList(),

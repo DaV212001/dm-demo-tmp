@@ -21,6 +21,7 @@ class UserScreenFooter extends StatelessWidget {
     return Column(
       children: [
         Text(footerData.copyWriteText,
+            textAlign: TextAlign.center,
             style: TextStyle(fontSize: 15.sp)),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,

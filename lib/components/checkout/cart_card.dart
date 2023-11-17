@@ -1,3 +1,4 @@
+import 'package:e_commerce/components/cached_image.dart';
 import 'package:e_commerce/utils/cart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -36,11 +37,13 @@ class _CartCardState extends State<CartCard> {
                 borderRadius: BorderRadius.only(
                     topLeft: Radius.circular(5.r),
                     bottomLeft: Radius.circular(5.r)),
-                child: Image.network(
-                  item.thumbnail,
-                  fit: BoxFit.fill,
+                child: SizedBox(
                   height: 100,
                   width: 110,
+                  child: CachedImage(
+                    url: item.thumbnail,
+                    fit: BoxFit.fill,
+                  ),
                 ),
               ),
               SizedBox(width: 10.w),
@@ -60,20 +63,14 @@ class _CartCardState extends State<CartCard> {
                             color: theme.colorScheme.primary),
                       ),
                     ),
-                    Visibility(
-                      replacement: SizedBox(
-                        height: 10.h,
-                      ),
-                      visible: item.description != null,
-                      child: SizedBox(
-                        width: 235.w,
-                        child: Text(
-                          item.description ?? "",
-                          style: TextStyle(
-                              fontSize: 11.sp,
-                              fontWeight: FontWeight.w300,
-                              color: theme.colorScheme.tertiary),
-                        ),
+                    SizedBox(
+                      width: 235.w,
+                      child: Text(
+                        item.description,
+                        style: TextStyle(
+                            fontSize: 11.sp,
+                            fontWeight: FontWeight.w300,
+                            color: theme.colorScheme.tertiary),
                       ),
                     ),
                     Row(

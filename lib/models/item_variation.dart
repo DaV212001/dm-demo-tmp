@@ -23,7 +23,7 @@ class ItemVariation {
         ? List<String>.from(json['images'])
             .map((image) => Constants.ImageAPI + image)
             .toList()
-        : FilledData.images;
+        : [""];
     return ItemVariation(
       id: json['id'],
       images: images,

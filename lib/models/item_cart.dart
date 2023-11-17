@@ -1,4 +1,3 @@
-import '../utils/filled_data.dart';
 import 'item_variation.dart';
 import 'language.dart';
 
@@ -22,12 +21,11 @@ class ItemCart{
     var itemData = json['data'];
     final firstItemVariationJson =
     ItemVariation.fromJson(itemData['item_variation'][0]);
-    final List<dynamic> reviews = itemData['customer_reviews']["data"] as List;
     return ItemCart(
         id: itemData['id'],
         name:
         itemData['name'][Language.getLocaleCode()] ?? itemData['name']["en"],
-        thumbnailUrl: itemData['thumbnailUrl'] ?? FilledData.image,
+        thumbnailUrl: itemData['thumbnailUrl'] ?? "",
       price: firstItemVariationJson.price,
 
     );

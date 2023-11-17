@@ -28,9 +28,11 @@ class Language {
     if(selectedLanguage == languages[0]){
       return "am";
     } else if (selectedLanguage == languages[1]){
-      return "om";
+      return "or";
     } else if (selectedLanguage == languages[2]){
-      return "ti";
+      return "tr";
+    } else if (selectedLanguage == languages[3]){
+      return "tr";
     } else {
       return "en";
     }

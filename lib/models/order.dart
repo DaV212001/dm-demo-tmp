@@ -55,9 +55,7 @@ class Order {
     print(json);
     return Order(
       item_variation_id: json["item_variation_id"],
-      picture: json["product"]['image'] != null
-          ? Constants.ImageAPI + json["product"]['image']
-          : FilledData.image,
+      picture: Constants.ImageAPI + json["product"]['image'].toString(),
       itemName: json["product"]['name'][Language.getLocaleCode()] ??
           FilledData.orderName,
       price: json["discount_price"] != null

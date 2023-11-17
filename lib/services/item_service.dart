@@ -7,11 +7,11 @@ import 'package:e_commerce/utils/error_util.dart';
 import 'package:http/http.dart' as http;
 
 class ItemService {
-  Future<List<Item>> fetchItemsForSubSubcategory(int id, int pageKey) async {
+  Future<List<Item>> fetchItemsForSubcategory(int id, int pageKey) async {
     try {
       await ErrorUtil.checkConnection();
       final response = await http.get(Uri.parse(
-          '${Constants.API}/sub_sub_category/$id?page=$pageKey&populate=true&paginate=15'));
+          '${Constants.API}/sub_category/$id?page=$pageKey&populate=true&paginate=15'));
       if (response.statusCode == 200) {
         Map<String, dynamic> jsonData = json.decode(response.body);
         final List<dynamic> products = jsonData["data"]["products"];

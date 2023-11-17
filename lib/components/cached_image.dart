@@ -1,3 +1,4 @@
+import 'package:e_commerce/generated/assets.dart';
 import 'package:fast_cached_network_image/fast_cached_network_image.dart';
 import 'package:flutter/material.dart';
 
@@ -8,7 +9,6 @@ class CachedImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    ThemeData theme = Theme.of(context);
     return FastCachedImage(//works with webp
       url: url,
       fit: fit,
@@ -17,10 +17,7 @@ class CachedImage extends StatelessWidget {
         return Container(
           color: Colors.transparent,
           child: Expanded(
-            child: Icon(
-              Icons.broken_image_outlined,
-              color: theme.unselectedWidgetColor,
-            ),
+            child: Image.asset(Assets.imagesLauncherNoBg)
           ),
         );
       },

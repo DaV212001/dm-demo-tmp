@@ -75,13 +75,11 @@ class Item {
         quantity: json["quantity"] != null
             ? int.parse(json["quantity"])
             : FilledData.quantity,
-        thumbnailUrl: json['image'] != null
-            ? Constants.ImageAPI + json['image'] : FilledData.image,
+        thumbnailUrl: Constants.ImageAPI + json['image'].toString(),
         minimumOrder: json["min_order"] ?? FilledData.minOrder);
   }
 
   factory Item.fromJsonSimilar(Map<String, dynamic> json) {
-    print("hereeeeeeeeeeeeee in similars");
     double price = json["price"] != null
         ? double.parse(json["price"])
         : FilledData.price2;
@@ -93,8 +91,7 @@ class Item {
         discountPrice: json["discount_price"] != null
             ? double.parse(json["discount_price"])
             : price,
-        thumbnailUrl: json['image'] != null
-            ? Constants.ImageAPI + json['image'] : FilledData.image,
+        thumbnailUrl: Constants.ImageAPI + json['image'].toString(),
         rating: json['rating'] != null
             ? json['rating'].toDouble()
             : FilledData.rating,
@@ -113,8 +110,7 @@ class Item {
       quantity: json["quantity"] != null
           ? int.parse(json["quantity"])
           : FilledData.quantity,
-      thumbnailUrl: itemData['thumbnailUrl'] != null
-          ? Constants.ImageAPI + itemData['thumbnailUrl'] : FilledData.image,
+      thumbnailUrl: Constants.ImageAPI + itemData['thumbnailUrl'].toString(),
       minimumOrder: json["min_order"] ?? FilledData.minOrder,
       rating: itemData['rating'].toDouble(),
       description: itemData['description'][Language.getLocaleCode()] ??
@@ -125,7 +121,7 @@ class Item {
       discountPrice: firstItemVariationJson.discountPrice,
       imagesUrl: firstItemVariationJson.images.isNotEmpty
           ? firstItemVariationJson.images
-          : FilledData.images,
+          : [""],
       itemType: ItemType.fromJson(itemData['item_type']),
       itemVariations: (itemData['item_variation'] as List)
           .map((variation) => ItemVariation.fromJson(variation))

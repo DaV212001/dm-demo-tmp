@@ -14,6 +14,7 @@ class CategoryService {
 
       if (response.statusCode == 200) {
         final Map<String, dynamic> jsonData = json.decode(response.body);
+        print(response.body);
         List<Category> listOfCategories = Category.jsonToCategories(
             jsonData);
         // listOfCategories =

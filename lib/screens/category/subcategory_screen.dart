@@ -1,9 +1,10 @@
 import 'package:e_commerce/components/main_app_bar.dart';
-import 'package:e_commerce/components/subcategory_card.dart';
+import 'package:e_commerce/components/vertical_items_list.dart';
+import 'package:e_commerce/models/item.dart';
 import 'package:e_commerce/models/subcategory.dart';
-import 'package:e_commerce/utils/screen_utils.dart';
+import 'package:e_commerce/services/item_service.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 
 class SubcategoryScreen extends StatefulWidget {
   final Subcategory subcategory;
@@ -15,36 +16,50 @@ class SubcategoryScreen extends StatefulWidget {
 }
 
 class _SubcategoryScreenState extends State<SubcategoryScreen> {
+  late Future<List<Item>> items;
+  final PagingController<int, Item> _pagingController =
+      PagingController(firstPageKey: 1);
+
+  Future<List<Item>> fetchData(int id, int pageKey) async {
+    try {
+      final service = ItemService();
+      final data = await service.fetchItemsForSubcategory(id, pageKey);
+      return data;
+    } catch (error) {
+      print('Error: $error');
+      rethrow;
+    }
+  }
+
+  @override
+  void initState() {
+    _pagingController.addPageRequestListener((pageKey) {
+      fetchData(widget.subcategory.id, pageKey).then((data) {
+        if (data.length < 15) {
+          _pagingController.appendLastPage(data);
+        } else {
+          _pagingController.appendPage(data, pageKey + 1);
+        }
+      }).catchError((error) {
+        _pagingController.error = error;
+      });
+    });
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
-    final bool isTablet = ScreenUtils.isTablet(context);
-    final double desiredItemWidth = isTablet? 130.w : 150.w;
-    final double desiredItemHeight = isTablet? 150.h : 130.h;
-    final double screenWidth = ScreenUtils.width(context);
-
-    final int crossAxisCount = (screenWidth / desiredItemWidth).floor();
-    final double childAspectRatio = desiredItemWidth / desiredItemHeight;
-
     return Scaffold(
-      appBar: MainAppBar(
-        title: widget.subcategory.name,
-        hasSearchField: false,
-      ),
-      body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 10),
-        child: GridView.builder(
-            itemCount: widget.subcategory.subSubcategories.length,
-            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: crossAxisCount,
-                childAspectRatio: childAspectRatio,
-                mainAxisSpacing: isTablet ? 30 : 15,
-                crossAxisSpacing: isTablet ? 30 : 15),
-            itemBuilder: (context, j) {
-              return SubcategoryCard(
-                  isSubCategory: false,
-                  subSubcategory: widget.subcategory.subSubcategories[j]);
-            }),
-      ),
-    );
+        appBar: MainAppBar(
+          title: widget.subcategory.name,
+          hasSearchField: false,
+        ),
+        body: VerticalItemsList(pagingController: _pagingController));
+  }
+
+  @override
+  void dispose() {
+    _pagingController.dispose();
+    super.dispose();
   }
 }
