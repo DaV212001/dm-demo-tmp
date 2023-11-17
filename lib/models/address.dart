@@ -1,12 +1,12 @@
+import 'package:e_commerce/utils/filled_data.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
 class Address {
   int? id;
   int? type;
   String? country;
+  String? region;
   String? city;
-  String? subCity;
-  String? woreda;
   String? other;
   LatLng? latLng;
   String? name;
@@ -19,8 +19,7 @@ class Address {
     this.type,
     this.country,
     this.city,
-    this.subCity,
-    this.woreda,
+    this.region,
     this.other,
     this.latLng,
     this.name,
@@ -32,8 +31,7 @@ class Address {
       'id': id,
       'country': country,
       'city': city,
-      'subCity': subCity,
-      'woreda': woreda,
+      'subCity': region,
       'other': other
     };
   }
@@ -43,18 +41,17 @@ class Address {
       id: json['id'],
       country: json['country'],
       city: json['city'],
-      subCity: json['region'],
-      woreda: json['specific_address']
+      region: json['region'],
+      other: json['specific_address']
     );
   }
   factory Address.fromJson(Map<String, dynamic> json) {
     return Address(
-      type: json['type'],
+      type: json['type'] ?? FilledData.addressType,
       id: json['id'],
       country: json['country'],
       city: json['city'],
-      subCity: json['subCity'],
-      woreda: json['woreda'],
+      region: json['subCity'],
       other: json['other'],
       latLng: lotLngFromJson(json['lotLng']),
       name: json['name'],
@@ -64,5 +61,16 @@ class Address {
 
   static LatLng lotLngFromJson(Map<String, dynamic> json){
     return LatLng(json["lat"].toDouble(), json["lng"].toDouble());
+  }
+
+  static Map<String, dynamic> toAPIJson(Address address) {
+    return {
+      "country": address.country,
+      "region": address.region,
+      "city": address.city,
+      "specific_address": address.other,
+      "longitude": address.latLng?.longitude,
+      "latitude": address.latLng?.latitude,
+    };
   }
 }

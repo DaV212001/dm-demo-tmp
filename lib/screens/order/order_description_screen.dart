@@ -50,7 +50,7 @@ class _OrderDescriptionScreenState extends State<OrderDescriptionScreen> {
         "trailing": widget.order.address!.country ?? ""
       },
       {"title": "", "trailing": widget.order.address!.city ?? ""},
-      {"title": "", "trailing": widget.order.address!.subCity ?? ""},
+      {"title": "", "trailing": widget.order.address!.region ?? ""},
       // {"title": "", "trailing": widget.order.address.other?? ""}
     ];
     ThemeData theme = Theme.of(context);

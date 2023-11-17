@@ -1,9 +1,12 @@
 import 'dart:convert';
 
+import 'package:e_commerce/models/address.dart';
 import 'package:e_commerce/models/order.dart';
 import 'package:e_commerce/models/user.dart';
 import 'package:e_commerce/utils/constants.dart';
+import 'package:e_commerce/utils/filled_data.dart';
 import 'package:http/http.dart' as http;
+
 import 'authorization_service.dart';
 
 class UserService {
@@ -91,7 +94,81 @@ class UserService {
     return response;
   }
 
-  void updateAddresses(User user) {}
+  Future<List<Address>> fetchAddress(int pageKey) async {
+    final access_token = await AuthService.getAuthorizationToken();
+    print("access_token $access_token");
+    final response = await http.get(
+      Uri.parse(
+          "${Constants.API}/get_address?paginate=${pageKey}&populate=true&paginate=15"),
+      headers: {
+        "Content-type": "application/json",
+        'Authorization': 'Bearer $access_token',
+      },
+    );
+    if (response.statusCode == 200) {
+      // final jsonData = json.decode(response.body);
+      // final List<dynamic> addresses = jsonData["data"]["data"];
+      // final List<Address> listOfItems = addresses.map((address) {
+      //   return Address.fromJson(address);
+      // }).toList();
+      return FilledData.adresses;
+    } else {
+      throw Exception(response.statusCode.toString());
+    }
+  }
+
+  Future<http.Response> registerAddress(Address address) async {
+    final access_token = await AuthService.getAuthorizationToken();
+    var response = await http.post(Uri.parse("${Constants.API}/create_address"),
+        headers: {
+          "Content-type": "application/json",
+          'Authorization': 'Bearer $access_token',
+        },
+        body: json.encode([Address.toAPIJson(address)]));
+    print([Address.toAPIJson(address)]);
+    if (response.statusCode == 200) {
+      final jsonData = json.decode(response.body);
+      print(jsonData);
+      return response;
+    } else {
+      throw Exception(response.statusCode.toString());
+    }
+  }
+
+  Future<http.Response> updateAddress(Address address) async {
+    final access_token = await AuthService.getAuthorizationToken();
+    var response = await http.post(
+        Uri.parse("${Constants.API}/update_address/${address.id}"),
+        headers: {
+          "Content-type": "application/json",
+          'Authorization': 'Bearer $access_token',
+        },
+        body: json.encode(Address.toAPIJson(address)));
+    if (response.statusCode == 200) {
+      final jsonData = json.decode(response.body);
+      print(jsonData);
+      return response;
+    } else {
+      throw Exception(response.statusCode.toString());
+    }
+  }
+  Future<http.Response> deleteAddress(Address address) async {
+    final access_token = await AuthService.getAuthorizationToken();
+    var response = await http.delete(
+        Uri.parse("${Constants.API}/update_address/${address.id}"),
+        headers: {
+          "Content-type": "application/json",
+          'Authorization': 'Bearer $access_token',
+        },
+        body: json.encode(Address.toAPIJson(address)));
+    if (response.statusCode == 200) {
+      final jsonData = json.decode(response.body);
+      print(jsonData);
+      return response;
+    } else {
+      throw Exception(response.statusCode.toString());
+    }
+  }
 
   Future<http.Response> sendOrder(Map<String, dynamic> order) async {
     final requestBody = jsonEncode(order);

@@ -18,7 +18,7 @@ class AddressCard extends StatelessWidget {
     String body;
     if (address.type == Address.TEXT_ADDRESS) {
       header = "${address.city}, ${address.country}";
-      body = "${address.subCity}, ${address.woreda}";
+      body = "${address.region}, ${address.other}";
     } else {
       header = "${address.name}";
       body = address.description ?? "";
