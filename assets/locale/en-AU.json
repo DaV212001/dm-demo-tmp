@@ -172,6 +172,11 @@
   "orders": "ትእዛዛት።",
   "open_link_failed": "ሊንክ ክኸፍት ኣይከኣለን።",
   "shop": "ድኳን",
-  "added_to_cart": "{} ኣብ ሳጹን ተወሰኸ"
+  "added_to_cart": "{} ኣብ ሳጹን ተወሰኸ",
+  "decrease_quantities": "በጃኹም ነቲ ብዝሒ ናብቲ ዘሎ ከተጉድልዎ ትኽእሉ ዶ",
+  "verified_success": "ብስልኪ ተረጋጊጹ",
+  "verified_failed": "ቴለፎን ምርግጋጽ ኣይከኣለን",
+  "verify_account": "ኣካውንት ምርግጋጽ"
+
 
 }

@@ -1,3 +1,6 @@
+import 'dart:convert';
+
+import 'package:e_commerce/screens/checkout/sector/alert_quantity.dart';
 import 'package:e_commerce/screens/checkout/sector/stepper_control_buttons.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/models/address.dart';
@@ -11,7 +14,10 @@ import 'package:e_commerce/utils/cart.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../components/checkout/cart_item_list.dart';
 
 class CheckoutScreen extends StatefulWidget {
   const CheckoutScreen({super.key});
@@ -106,7 +112,21 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       activeStep--;
     });
   }
+  Future<dynamic> getQuantity(List<int> itemVariationIds) async {
 
+    try {
+      var response = await Cart.checkQuantity(itemVariationIds);
+      List<dynamic> responseData = jsonDecode(response.body)["data"];
+      var result = responseData.cast<int>().toList();
+
+      print("Response checkQuantity: $result");
+      return result;
+      // Use the `result` List<int> here
+    } catch (e) {
+      // Handle any exceptions that occur
+      print('Error: $e');
+    }
+  }
   Future<bool> composeAndSendMyOrder() async {
     setState(() {
       awaitResponse = true;
@@ -119,8 +139,57 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle,
     ));
     Map<String, dynamic> orderData = await Cart.composeOrder(addressSelected!);
+
+    // GET THE ITEMVARIATION IDS
+    print("GET THE ITEMVARIATION IDS");
+
+    List<int> itemVariationIds = Cart.getItemVariationIds(orderData);
+
+    print("GET THE ITEMVARIATION IDS done $itemVariationIds");
+
     try {
       UserService service = UserService();
+      // TODO check quantity
+      print("check quantityResponse");
+      List<int> quantityResponse = await getQuantity(itemVariationIds);
+      print("quantityResponse $quantityResponse");
+
+      List<Map<String, dynamic>> excessOrders= Cart.checkQuantities( quantityResponse , orderData);
+
+   if(excessOrders.length>0){
+     setState(() {
+       awaitResponse = false;
+       showBackButton = true;
+     });
+     print("excessOrders in if else $excessOrders");
+     await showDialog(
+       context: context,
+       builder: (context) {
+         return WillPopScope(
+           onWillPop: () async {
+             if (true) {
+             }
+             return true;
+           },
+           child: Dialog(
+             shape: RoundedRectangleBorder(
+               borderRadius: BorderRadius.circular(20.r),
+             ),
+             backgroundColor: Theme.of(context).cardColor,
+             child: AlertQuantity(
+                 quantityResponse: quantityResponse,
+                 excessOrders: excessOrders
+             ),
+           ),
+         );
+       },
+     );
+     print("navigation");
+     Navigator.of(context).pop();
+   }
+
+
+      print("excessOrders $excessOrders");
       var response = await service.sendOrder(orderData);
       print(orderData);
       if (response.statusCode == 200) {
@@ -146,5 +215,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       ScaffoldMessenger.of(context).showSnackBar(failed);
       return false;
     }
+    return false;
   }
+
 }

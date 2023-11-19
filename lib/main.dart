@@ -9,7 +9,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:fast_cached_network_image/fast_cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_inappwebview/flutter_inappwebview.dart';
+// import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_maps_flutter_android/google_maps_flutter_android.dart';
@@ -27,28 +27,28 @@ void main() async {
   // await GoogleMapsFlutterAndroid().initializeWithRenderer(
   //     AndroidMapRenderer.latest); //map crashes with out this
   //this code prevents hot reload. todo uncomment when done debuging
-
-  if (Platform.isAndroid) {
-    await AndroidInAppWebViewController.setWebContentsDebuggingEnabled(true);
-
-    var swAvailable = await AndroidWebViewFeature.isFeatureSupported(
-        AndroidWebViewFeature.SERVICE_WORKER_BASIC_USAGE);
-    var swInterceptAvailable = await AndroidWebViewFeature.isFeatureSupported(
-        AndroidWebViewFeature.SERVICE_WORKER_SHOULD_INTERCEPT_REQUEST);
-
-    if (swAvailable && swInterceptAvailable) {
-      AndroidServiceWorkerController serviceWorkerController =
-      AndroidServiceWorkerController.instance();
-
-      await serviceWorkerController
-          .setServiceWorkerClient(AndroidServiceWorkerClient(
-        shouldInterceptRequest: (request) async {
-          print(request);
-          return null;
-        },
-      ));
-    }
-  }
+  //
+  // if (Platform.isAndroid) {
+  //   await AndroidInAppWebViewController.setWebContentsDebuggingEnabled(true);
+  //
+  //   var swAvailable = await AndroidWebViewFeature.isFeatureSupported(
+  //       AndroidWebViewFeature.SERVICE_WORKER_BASIC_USAGE);
+  //   var swInterceptAvailable = await AndroidWebViewFeature.isFeatureSupported(
+  //       AndroidWebViewFeature.SERVICE_WORKER_SHOULD_INTERCEPT_REQUEST);
+  //
+  //   if (swAvailable && swInterceptAvailable) {
+  //     AndroidServiceWorkerController serviceWorkerController =
+  //     AndroidServiceWorkerController.instance();
+  //
+  //     await serviceWorkerController
+  //         .setServiceWorkerClient(AndroidServiceWorkerClient(
+  //       shouldInterceptRequest: (request) async {
+  //         print(request);
+  //         return null;
+  //       },
+  //     ));
+  //   }
+  // }
 
   runApp(
     // DevicePreview(

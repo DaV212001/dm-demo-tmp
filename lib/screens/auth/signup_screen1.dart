@@ -1,11 +1,13 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:e_commerce/components/auth/code_form_field.dart';
 import 'package:e_commerce/components/auth/password_form_field.dart';
 import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/models/user.dart';
+import 'package:e_commerce/screens/auth/verify_phone_screen.dart';
 import 'package:e_commerce/screens/user/post_login_user_screen.dart';
 import 'package:e_commerce/services/user_service.dart';
 import 'package:e_commerce/theme/app_theme.dart';
@@ -18,7 +20,7 @@ import 'package:http/http.dart' as http;
 class SignupScreen1 extends StatefulWidget {
   final User user;
 
-  const SignupScreen1({super.key, required this.user});
+  SignupScreen1({super.key, required this.user});
 
   @override
   State<SignupScreen1> createState() => _SignupScreen1State();
@@ -33,19 +35,6 @@ class _SignupScreen1State extends State<SignupScreen1> {
   int _start = 60;
   bool resend = false;
   bool awaitResponse = false;
-
-  Future apiCall() async {
-    //TODO find a better way to send code
-    http.Response response;
-    response = await http.get(Uri.parse("https://reqres.in/api/users/2"));
-    if (response.statusCode == 200) {
-      setState(() {
-        //stringResponse = response.body;
-        mapResponse = json.decode(response.body);
-        dateResponse = mapResponse['data'];
-      });
-    }
-  }
 
   void startTimer() {
     _start = 60;
@@ -103,7 +92,6 @@ class _SignupScreen1State extends State<SignupScreen1> {
 
   @override
   void initState() {
-    apiCall();
     startTimer();
     super.initState();
   }
@@ -138,20 +126,20 @@ class _SignupScreen1State extends State<SignupScreen1> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     crossAxisAlignment: CrossAxisAlignment.center,
                     children: [
-                      Text(
-                        "enter_otp_code".tr(),
-                        style: TextStyle(
-                          fontSize: isTablet ? 13.sp : 15.sp,
-                        ),
-                      ),
-                      SizedBox(
-                        height: 20.h,
-                      ),
-                      CodeFormField(controller: codeController),
-                      buildResendButtonOrCountdown(),
-                      SizedBox(
-                        height: 20.h,
-                      ),
+                      // Text(
+                      //   "enter_otp_code".tr(),
+                      //   style: TextStyle(
+                      //     fontSize: isTablet ? 13.sp : 15.sp,
+                      //   ),
+                      // ),
+                      // SizedBox(
+                      //   height: 20.h,
+                      // ),
+                      // CodeFormField(controller: codeController),
+                      // buildResendButtonOrCountdown(),
+                      // SizedBox(
+                      //   height: 20.h,
+                      // ),
                       buildPasswordInput()
                     ],
                   ),
@@ -160,61 +148,76 @@ class _SignupScreen1State extends State<SignupScreen1> {
         ));
   }
 
-  Widget buildResendButtonOrCountdown() {
-    Button submitButton = Button(
-      awaitResponse: false,
-      press: () {
-        if (formKey.currentState!.validate()) {
-          String sentCode = dateResponse['first_name'].toString();
-          if (codeController.text == sentCode) {
-            setState(() {
-              correct = true;
-            });
-          }
-          // Logging in code
-        }
-      },
-      text: 'submit'.tr(),
-    );
-    if (!correct && resend) {
-      return Column(
-        children: [
-          SizedBox(height: 20.h),
-          Button(
-            awaitResponse: false,
-            press: () {
-              apiCall();
-              setState(() {
-                startTimer();
-                resend = false;
-              });
-              print("resend".tr());
-              // Resend in code
-            },
-            text: 'resend'.tr(),
-          ),
-          SizedBox(height: 20.h),
-          submitButton
-        ],
-      );
-    } else if (!correct) {
-      return Column(
-        children: [
-          SizedBox(height: 20.h),
-          Text("_second_s".tr(args: [_start.toString()]),
-              style: TextStyle(
-                fontSize: 13.sp,
-              )),
-          submitButton
-        ],
-      );
-    } else {
-      return const SizedBox.shrink();
-    }
-  }
+  // Widget buildResendButtonOrCountdown() {
+  //   Button submitButton = Button(
+  //     awaitResponse: false,
+  //     press: () async {
+  //       print("buildResendButtonOrCountdown");
+  //       if (formKey.currentState!.validate()) {
+  //
+  //         var response = await verifyPhone(widget.user.phone!, codeController.text);
+  //         if(response?.statusCode == 200){
+  //           setState(() {
+  //             awaitResponse = false;
+  //             correct = true;
+  //           });
+  //         }
+  //         setState(() {
+  //           awaitResponse = true;
+  //         });
+  //
+  //
+  //
+  //         // Logging in code
+  //       }
+  //     },
+  //     text: 'submit'.tr(),
+  //   );
+  //   if (!correct && resend) {
+  //     return Column(
+  //       children: [
+  //         SizedBox(height: 20.h),
+  //         Button(
+  //           awaitResponse: false,
+  //           press: () async {
+  //             // if(response?.statusCode == 200){
+  //             //   setState(() {
+  //             //     correct = true;
+  //             //   });
+  //             //
+  //             // }else{
+  //             //   setState(() {
+  //             //     correct = false;
+  //             //   });
+  //             //
+  //             // }
+  //
+  //             print("resend".tr());
+  //             // Resend in code
+  //           },
+  //           text: 'resend'.tr(),
+  //         ),
+  //         SizedBox(height: 20.h),
+  //         submitButton
+  //       ],
+  //     );
+  //   } else if (!correct) {
+  //     return Column(
+  //       children: [
+  //         SizedBox(height: 20.h),
+  //         Text("_second_s".tr(args: [_start.toString()]),
+  //             style: TextStyle(
+  //               fontSize: 13.sp,
+  //             )),
+  //         submitButton
+  //       ],
+  //     );
+  //   } else {
+  //     return const SizedBox.shrink();
+  //   }
+  // }
 
   Widget buildPasswordInput() {
-    if (correct) {
       return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         PasswordFormField(
             controller: passwordController, label: "password".tr()),
@@ -234,7 +237,7 @@ class _SignupScreen1State extends State<SignupScreen1> {
             }
             if (passwordController.text != confirmPasswordController.text) {
               ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text("confirmation_is_different_error".tr())),
+                SnackBar(content: Text("confirmation_is_different_error".tr()))
               );
             }
             if (formKey.currentState!.validate() &&
@@ -243,19 +246,22 @@ class _SignupScreen1State extends State<SignupScreen1> {
                 awaitResponse = true;
               });
               await _registration();
-              PostLoginUserScreen();
-              Navigator.pushNamedAndRemoveUntil(
-                context,
-                '/main',
-                (route) => false,
-              );
+              Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(
+                      builder: (context) =>
+                          VerifyPhone()));
+              // VerifyPhone();
+              // Navigator.pushNamedAndRemoveUntil(
+              //   context,
+              //   '/main',
+              //       (route) => false,
+              // );
             }
           },
           text: 'done'.tr(),
         )
       ]);
-    } else {
-      return const SizedBox.shrink();
-    }
+
   }
 }
