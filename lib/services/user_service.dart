@@ -210,13 +210,16 @@ class UserService {
     print("access_token $access_token");
     //?paginate=${pageKey}&populate=true&order_by=asc
     final response = await http.get(
-      Uri.parse("${Constants.API}/get_orders?paginate=${pageKey}&populate=true&order_by=desc"),
+      Uri.parse("${Constants.API}/get_orders?paginate=15&page=${pageKey}&populate=true&order_by=desc"),
       headers: {
         "Content-type": "application/json",
-        'Authorization': 'Bearer ${access_token}',
+        'Authorization': 'Bearer ${access_token}'
         //Later update when create order is made
       },
     );
+    print("===================================================== =====================================================");
+    print(response.body);
+    print("===================================================== =====================================================");
     if (response.statusCode == 200) {
       Map<String, dynamic> jsonData = json.decode(response.body);
       final List<dynamic> orders = jsonData["data"]["data"];

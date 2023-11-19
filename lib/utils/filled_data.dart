@@ -7,6 +7,7 @@ class FilledData {
 
 
   static String description = "Product Description";
+  static String logo = 'assets/images/logo2.png';
 
   static List<Extra> extras = [
     Extra(

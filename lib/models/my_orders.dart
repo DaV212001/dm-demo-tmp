@@ -1,8 +1,10 @@
+import 'package:e_commerce/utils/constants.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:moment_dart/moment_dart.dart';
 
 import '../utils/filled_data.dart';
 import 'address.dart';
+import 'language.dart';
 
 class MyOrders {
   final int id;
@@ -161,7 +163,7 @@ class OrderStatus {
       isDeleted: json['is_deleted'] ?? "false",
       createdAt: json['created_at'] ?? FilledData.date,
       updatedAt: json['updated_at'] ?? FilledData.date,
-      name: json['name_en'] ?? "Pending", // TODO
+      name: json['name'][[Language.getLocaleCode()]] ?? "Pending", // TODO
     );
   }
 
@@ -199,17 +201,22 @@ class Product {
   });
 
   factory Product.fromJson(Map<String, dynamic> json) {
-
+    String image= '';
+    if(json['image'] == null){
+      image = FilledData.logo;
+    }else{
+      image = Constants.ImageAPI + json['image'];
+    }
     return Product(
       id: json['id'] ?? 0,
-      image: json['image'] ?? 'assets/images/logo2.png',
+      image: image,
       subSubCategoryId: json['sub_sub_category_id']?? "0",
       isEssential: json['is_essential'] ?? "false",
       isDeleted: json['is_deleted'] ??"false",
       createdAt: json['created_at'] ?? FilledData.date,
       updatedAt: json['updated_at']?? FilledData.date,
-      name: json['name_en'] ?? FilledData.orderName, // TODO
-      description: json['description_en']??FilledData.description, // TODO
+      name: json['name'][Language.getLocaleCode()] ?? FilledData.orderName, // TODO
+      description: json['description'][Language.getLocaleCode()]??FilledData.description, // TODO
     );
   }
 

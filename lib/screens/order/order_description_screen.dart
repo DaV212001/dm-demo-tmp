@@ -4,6 +4,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../components/cached_image.dart';
 import '../../models/my_orders.dart';
 import '../../models/order.dart';
 
@@ -82,11 +83,13 @@ class _OrderDescriptionScreenState extends State<OrderDescriptionScreen> {
                     child: Center(
                         child: ClipRRect(
                       borderRadius: BorderRadius.circular(10),
-                      child: Image.asset(
-                        widget.order.product.image,
-                        fit: BoxFit.fill,
+                      child: SizedBox(
                         height: 200.h,
                         width: 200.w,
+                        child: CachedImage(
+                          url: widget.order.product.image,
+                          fit: BoxFit.fill
+                        ),
                       ),
                     )),
                   ))

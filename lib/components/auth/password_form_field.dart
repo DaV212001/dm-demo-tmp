@@ -58,17 +58,18 @@ class _PasswordFormFieldState extends State<PasswordFormField> {
         validator: (value) {
           if (value!.isEmpty) {
             return "password_is_required".tr();
-          } else if (widget.controller.text.length < 8) {
-            return "password_length_error".tr();
-          } else if (!RegExp(r'(?=.*?[A-Z])').hasMatch(value)) {
-            return "password_capital_error".tr();
-          } else if (!RegExp(r'(?=.*?[a-z])').hasMatch(value)) {
-            return "password_small_error".tr();
-          } else if (!RegExp(r'(?=.*?[0-9])').hasMatch(value)) {
-            return "password_number_error".tr();
-          } else if (!RegExp(r'(?=.*?[!@#\\$&*~])').hasMatch(value)) {
-            return "password_symbol_error".tr();
           }
+          // } else if (widget.controller.text.length < 8) {
+          //   return "password_length_error".tr();
+          // } else if (!RegExp(r'(?=.*?[A-Z])').hasMatch(value)) {
+          //   return "password_capital_error".tr();
+          // } else if (!RegExp(r'(?=.*?[a-z])').hasMatch(value)) {
+          //   return "password_small_error".tr();
+          // } else if (!RegExp(r'(?=.*?[0-9])').hasMatch(value)) {
+          //   return "password_number_error".tr();
+          // } else if (!RegExp(r'(?=.*?[!@#\\$&*~])').hasMatch(value)) {
+          //   return "password_symbol_error".tr();
+          // }
           return null;
         });
   }
