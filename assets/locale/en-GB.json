@@ -176,6 +176,11 @@
   "decrease_quantities": "Mee baay'ina gara isa jirutti hir'isuu dandeessu",
   "verified_success": "Bilbilaan mirkanaa'e",
   "verified_failed": "Bilbila mirkaneessuu hin dandeenye",
-  "verify_account": "Herrega mirkaneessi"
-
+  "verify_account": "Herrega mirkaneessi",
+  "days": "guyyaa",
+  "hour": "sa'a",
+  "minute": "daqiiqaa",
+  "second": "lammaffaa",
+  "ago": "dura",
+  "and": "fi"
 }

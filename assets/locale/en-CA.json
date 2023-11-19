@@ -176,5 +176,12 @@
   "decrease_quantities": "E mafai fa'amolemole fa'aititia le aofa'i i le avanoa",
   "verified_success": "Telefoni fa'amaonia",
   "verified_failed": "Ua le mafai ona fa'amaonia le telefoni",
-  "verify_account": "Fa'amaonia tala"
+  "verify_account": "Fa'amaonia tala",
+  "days": "aso",
+  "hour": "itula",
+  "minute": "minute",
+  "second": "tulaga lua",
+  "ago": "ua mavae",
+  "and": "ma"
+
 }

@@ -1,5 +1,5 @@
   import 'package:e_commerce/components/main_app_bar.dart';
-import 'package:e_commerce/models/order.dart';
+import 'package:e_commerce/models/my_orders.dart';
 import 'package:e_commerce/screens/order/sections/vertical_orders_list.dart';
 import 'package:e_commerce/services/user_service.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -14,11 +14,10 @@ class OrderScreen extends StatefulWidget {
 }
 
 class _OrderScreenState extends State<OrderScreen> {
-  late Future<List<Order>> orders;
-  final PagingController<int, Order> _pagingController =
+  final PagingController<int, MyOrders> _pagingController =
       PagingController(firstPageKey: 1);
 
-  Future<List<Order>> fetchData(int pageKey) async {
+  Future<List<MyOrders>> fetchData(int pageKey) async {
     try {
       final service = UserService();
       final data = await service.fetchOrders(pageKey);

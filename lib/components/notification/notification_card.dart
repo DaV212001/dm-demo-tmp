@@ -1,5 +1,6 @@
 import 'package:e_commerce/models/notification_data.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:intl/intl.dart';
@@ -26,48 +27,61 @@ class _NotificationCardState extends State<NotificationCard> {
               : theme.colorScheme.inverseSurface),
       child: Padding(
         padding: EdgeInsets.symmetric(
-          vertical: 15.h,
+          vertical: 10.h,
           horizontal: 15.w,
         ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.start,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Container(
-              width: 8.w,
-              height: isTablet ? 8.h : 13.h,
-              decoration: widget.data.isRead
-                  ? null
-                  : BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: Colors.blue,
-                    ),
-            ),
-            SizedBox(
-              width: 10.w,
-            ),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    widget.data.title,
-                    style: TextStyle(
-                        fontSize: isTablet ? 13.sp : 15.sp,
-                        fontWeight: FontWeight.w500),
+            Row(
+              children: [
+                Container(
+                  width: 15.w,
+                  height: isTablet ? 8.h : 13.h,
+                ),Text(
+                  '${widget.data.timeDifference} ${tr('ago')}'?? "",
+                  style: TextStyle(fontSize: isTablet ? 10.sp : 12.sp),
+                )
+              ],
+            )
+            ,
+            Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                Container(
+                  width: 8.w,
+                  height: isTablet ? 8.h : 13.h,
+                  decoration: widget.data.isRead
+                      ? null
+                      : BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: Colors.blue,
                   ),
-                  SizedBox(
-                    height: 5.h,
+                ),
+                SizedBox(
+                  width: 10.w,
+                ),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        widget.data.title,
+                        style: TextStyle(
+                            fontSize: isTablet ? 13.sp : 15.sp,
+                            fontWeight: FontWeight.w500),
+                      ),
+                      SizedBox(
+                        height: 5.h,
+                      ),
+                      Text(
+                        widget.data.body,
+                        style: TextStyle(fontSize: isTablet ? 10.sp : 12.sp),
+                      )
+                    ],
                   ),
-                  Text(
-                    widget.data.body,
-                    style: TextStyle(fontSize: isTablet ? 10.sp : 12.sp),
-                  )
-                ],
-              ),
-            ),
-            Text(
-              DateFormat('yyyy-MM-dd HH:mm').format(widget.data.date),
-              style: TextStyle(fontSize: isTablet ? 10.sp : 12.sp),
+                )
+              ],
             )
           ],
         ),

@@ -177,5 +177,11 @@
   "decrease_quantities": "Can you please decrease the quantities to the available",
   "verified_success": "Phone verified",
   "verified_failed": "Failed to verify phone",
-  "verify_account": "Verify account"
+  "verify_account": "Verify account",
+  "days": "day(s)",
+  "hour": "hour(s)",
+  "minute": "minute(s)",
+  "second": "second(s)",
+  "ago": "ago",
+  "and": "and"
 }

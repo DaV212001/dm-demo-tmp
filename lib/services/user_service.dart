@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:e_commerce/models/my_orders.dart';
 import 'package:e_commerce/models/order.dart';
 import 'package:e_commerce/models/user.dart';
 import 'package:e_commerce/utils/constants.dart';
@@ -201,29 +202,30 @@ class UserService {
     return response;
   }
 
-  Future<List<Order>> fetchOrders(int pageKey) async {
+
+  Future<List<MyOrders>> fetchOrders(int pageKey) async {
     // /get_orders?paginate=10&populate=true
+    // print("fetchOrders pageKey = $pageKey");
     final access_token = await AuthService.getAuthorizationToken();
     print("access_token $access_token");
+    //?paginate=${pageKey}&populate=true&order_by=asc
     final response = await http.get(
-      Uri.parse(
-          "${Constants.API}/get_orders?paginate=${pageKey}&populate=true&paginate=15"),
+      Uri.parse("${Constants.API}/get_orders?paginate=${pageKey}&populate=true&order_by=desc"),
       headers: {
         "Content-type": "application/json",
-        'Authorization': 'Bearer $access_token',
+        'Authorization': 'Bearer ${access_token}',
+        //Later update when create order is made
       },
     );
     if (response.statusCode == 200) {
-      final jsonData = json.decode(response.body);
-      print("User Date Retrieved ${jsonData['data']['data']}");
+      Map<String, dynamic> jsonData = json.decode(response.body);
       final List<dynamic> orders = jsonData["data"]["data"];
-      final List<Order> listOfOrders = orders.map((order) {
-        return Order.fromJson(order);
+      final List<MyOrders> listOfOrders = orders.map((order) {
+        return MyOrders.fromJson(order);
       }).toList();
       return listOfOrders;
     } else {
       throw Exception(response.statusCode.toString());
     }
   }
-
 }

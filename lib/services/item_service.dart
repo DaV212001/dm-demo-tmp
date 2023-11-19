@@ -30,6 +30,7 @@ class ItemService {
 
   Future<List<Item>> fetchItemsWithBestDeals() async {
     print("Entering top deals");
+    print('fetchItemsWithBestDeals');
     try {
       await ErrorUtil.checkConnection();
       final response = await http
@@ -37,6 +38,7 @@ class ItemService {
       if (response.statusCode == 200) {
         final Map<String, dynamic> jsonData = json.decode(response.body);
         final List<dynamic> products = jsonData["data"];
+        print('products $products');
         final List<Item> listOfItems = products.map((item) {
           return Item.fromJson(item);
         }).toList();

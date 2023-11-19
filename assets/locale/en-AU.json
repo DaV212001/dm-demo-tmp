@@ -176,7 +176,11 @@
   "decrease_quantities": "በጃኹም ነቲ ብዝሒ ናብቲ ዘሎ ከተጉድልዎ ትኽእሉ ዶ",
   "verified_success": "ብስልኪ ተረጋጊጹ",
   "verified_failed": "ቴለፎን ምርግጋጽ ኣይከኣለን",
-  "verify_account": "ኣካውንት ምርግጋጽ"
-
-
+  "verify_account": "ኣካውንት ምርግጋጽ",
+  "days": "መዓልቲ",
+  "hour": "ሰዓት",
+  "minute": "ደቒቓ",
+  "second": "ካልኣይ",
+  "ago": "ቕድሚ",
+  "and": "እና"
 }

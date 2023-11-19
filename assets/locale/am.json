@@ -177,5 +177,11 @@
   "decrease_quantities": "እባክዎን መጠኑን ወደሚገኙት መጠን መቀነስ ይችላሉ።",
   "verified_success": "ስልክ ተረጋግጧል",
   "verified_failed": "ስልኩን ማረጋገጥ አልተሳካም።",
-  "verify_account": "መለያ ያረጋግጡ"
+  "verify_account": "መለያ ያረጋግጡ",
+  "days": "ቀን(ዎች)",
+  "hour": "ሰዓት(ሰዓት)",
+  "minute": "ደቂቃ(ደቂቃ)",
+  "second": "ሰከንድ(ዎች)",
+  "ago": "በፊት",
+  "and": "እና"
 }
