@@ -155,61 +155,29 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       List<Map<String, dynamic>> excessOrders= Cart.checkQuantities( quantityResponse , orderData);
       if(excessOrders == []){
         print("excessOrders $excessOrders");
+        var response = await service.sendOrder(orderData);
+        print(orderData);
+        if (response.statusCode == 200) {
+          setState(() {
+            awaitResponse = false;
+          });
+          Cart.clearCart();
+          return true;
+        } else {
+          setState(() {
+            awaitResponse = false;
+            showBackButton = true;
+          });
+          ScaffoldMessenger.of(context).showSnackBar(failed);
+          return false;
+        }
       }else{
-        print("excessOrders $excessOrders");
-        showDialog(
-            context: context,
-            builder: (context) {
-              return AlertDialog(
-                backgroundColor: Colors.white,
-                content: Padding(
-                  padding: EdgeInsets.all(50),
-                  child: ListView.builder(
-                    physics: BouncingScrollPhysics(),
-                    shrinkWrap: true,
-                    scrollDirection: Axis.vertical,
-                    itemCount: Cart.cartItems.length,
-                    itemBuilder: (context, index) {
-                      return Column(
-                          children:[
-                            for (var item in excessOrders)
-                              Container(
-                                  child: Cart.cartItems[index].itemVariation_id == item['item_variation_id'] ?
-                                  CheckoutCartItems(
-                                    item_name: Cart.cartItems[index].name,
-                                    item_quantity: Cart.cartItems[index].quantity.toString(),
-                                    item_price: Cart.cartItems[index].price.toString(),
-                                  ):SizedBox.shrink()
-                              )
-                          ]
-                      );
-                    },),
-                ),
-              );
+        print("excessOrders in if else $excessOrders");
+        buildAlertQuantity(excessOrders);
 
-            },
-        );
-
-
-        // Navigator.of(context).pop();
+        Navigator.of(context).pop();
       }
-      return false;
-      // var response = await service.sendOrder(orderData);
-      // print(orderData);
-      // if (response.statusCode == 200) {
-      //   setState(() {
-      //     awaitResponse = false;
-      //   });
-      //   Cart.clearCart();
-      //   return true;
-      // } else {
-      //   setState(() {
-      //     awaitResponse = false;
-      //     showBackButton = true;
-      //   });
-      //   ScaffoldMessenger.of(context).showSnackBar(failed);
-      //   return false;
-      // }
+
     } catch (e) {
       print(e);
       setState(() {
@@ -219,5 +187,42 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       ScaffoldMessenger.of(context).showSnackBar(failed);
       return false;
     }
+  }
+  Widget buildAlertQuantity(List<Map<String, dynamic>> excessOrders){
+    return AlertDialog(
+      backgroundColor: Colors.white,
+      content: Padding(
+        padding: EdgeInsets.all(50),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.center,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text("Decrease item quantities for "),
+            ListView.builder(
+              physics: BouncingScrollPhysics(),
+              shrinkWrap: true,
+              scrollDirection: Axis.vertical,
+              itemCount: Cart.cartItems.length,
+              itemBuilder: (context, index) {
+                return Column(
+                  children: [
+                    for (var item in excessOrders)
+                      Container(
+                        child: Cart.cartItems[index].itemVariation_id == item['item_variation_id']
+                            ? CheckoutCartItems(
+                          item_name: Cart.cartItems[index].name,
+                          item_quantity: Cart.cartItems[index].quantity.toString(),
+                          item_price: Cart.cartItems[index].price.toString(),
+                        )
+                            : SizedBox.shrink(),
+                      )
+                  ],
+                );
+              },
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }
