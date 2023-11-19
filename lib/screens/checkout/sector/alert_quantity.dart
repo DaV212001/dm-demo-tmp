@@ -45,7 +45,7 @@ class AlertQuantity extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Container(child: index == 0?
-                  Text('Can you please decrease the quantities to the available',style: _style,)
+                  Text('decrease_quantities'.tr(),style: _style,)
                       :SizedBox.shrink()),
                   Container(child: index == 0?
                   Divider(thickness: 1, height: 1,)

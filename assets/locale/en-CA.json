@@ -172,5 +172,9 @@
   "orders": "Dalabka",
   "open_link_failed": "Ma furi karo iskuxiraha",
   "shop": "Fa'atau",
-  "added_to_cart": "{} fa'aopoopo i le ta'avale"
+  "added_to_cart": "{} fa'aopoopo i le ta'avale",
+  "decrease_quantities": "E mafai fa'amolemole fa'aititia le aofa'i i le avanoa",
+  "verified_success": "Telefoni fa'amaonia",
+  "verified_failed": "Ua le mafai ona fa'amaonia le telefoni",
+  "verify_account": "Fa'amaonia tala"
 }

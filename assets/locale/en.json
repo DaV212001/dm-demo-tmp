@@ -173,5 +173,9 @@
   "orders": "Orders",
   "open_link_failed": "Could not open link.",
   "shop": "Shop",
-  "added_to_cart": "{} added to cart"
+  "added_to_cart": "{} added to cart",
+  "decrease_quantities": "Can you please decrease the quantities to the available",
+  "verified_success": "Phone verified",
+  "verified_failed": "Failed to verify phone",
+  "verify_account": "Verify account"
 }

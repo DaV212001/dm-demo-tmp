@@ -172,5 +172,10 @@
   "orders": "Ajaja",
   "open_link_failed": "Link banachuu hin dandeenye.",
   "shop": "Suuqii",
-  "added_to_cart": "{} gara gaariitti dabalameera"
+  "added_to_cart": "{} gara gaariitti dabalameera",
+  "decrease_quantities": "Mee baay'ina gara isa jirutti hir'isuu dandeessu",
+  "verified_success": "Bilbilaan mirkanaa'e",
+  "verified_failed": "Bilbila mirkaneessuu hin dandeenye",
+  "verify_account": "Herrega mirkaneessi"
+
 }
