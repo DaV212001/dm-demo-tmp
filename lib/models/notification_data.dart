@@ -33,9 +33,18 @@ class NotificationData {
     int hour = (duration.inHours % 24);
     int minute = (duration.inMinutes % 60);
     int second = (totalSeconds % 60);
-    String time_differences =
-        '${day.toString()} ${tr('days')}, ${hour.toString()} ${tr('hour')}, '
-        '${minute.toString()} ${tr('minute')}, ${tr("and")} ${second.toString()} ${tr('second')}';
+
+    String time_differences;
+
+    if (day > 0) {
+      time_differences = '${day.toString()} ${tr('days')}';
+    } else if (hour > 0) {
+      time_differences = '${hour.toString()} ${tr('hour')}';
+    } else if (minute > 0) {
+      time_differences = '${minute.toString()} ${tr('minute')}';
+    } else {
+      time_differences = '${second.toString()} ${tr('second')}';
+    }
     print(time_differences);
     return NotificationData(
         id: json["id"],
