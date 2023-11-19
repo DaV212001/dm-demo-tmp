@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:e_commerce/screens/checkout/sector/alert_quantity.dart';
 import 'package:e_commerce/screens/checkout/sector/stepper_control_buttons.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/models/address.dart';
@@ -13,6 +14,7 @@ import 'package:e_commerce/utils/cart.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../components/checkout/cart_item_list.dart';
@@ -153,31 +155,57 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       print("quantityResponse $quantityResponse");
 
       List<Map<String, dynamic>> excessOrders= Cart.checkQuantities( quantityResponse , orderData);
-      if(excessOrders == []){
-        print("excessOrders $excessOrders");
-        var response = await service.sendOrder(orderData);
-        print(orderData);
-        if (response.statusCode == 200) {
-          setState(() {
-            awaitResponse = false;
-          });
-          Cart.clearCart();
-          return true;
-        } else {
-          setState(() {
-            awaitResponse = false;
-            showBackButton = true;
-          });
-          ScaffoldMessenger.of(context).showSnackBar(failed);
-          return false;
-        }
-      }else{
-        print("excessOrders in if else $excessOrders");
-        buildAlertQuantity(excessOrders);
 
-        Navigator.of(context).pop();
+   if(excessOrders.length>0){
+     setState(() {
+       awaitResponse = false;
+       showBackButton = true;
+     });
+     print("excessOrders in if else $excessOrders");
+     await showDialog(
+       context: context,
+       builder: (context) {
+         return WillPopScope(
+           onWillPop: () async {
+             if (true) {
+             }
+             return true;
+           },
+           child: Dialog(
+             shape: RoundedRectangleBorder(
+               borderRadius: BorderRadius.circular(20.r),
+             ),
+             backgroundColor: Theme.of(context).cardColor,
+             child: AlertQuantity(
+                 quantityResponse: quantityResponse,
+                 excessOrders: excessOrders
+             ),
+           ),
+         );
+       },
+     );
+     print("navigation");
+     Navigator.of(context).pop();
+   }
+
+
+      print("excessOrders $excessOrders");
+      var response = await service.sendOrder(orderData);
+      print(orderData);
+      if (response.statusCode == 200) {
+        setState(() {
+          awaitResponse = false;
+        });
+        Cart.clearCart();
+        return true;
+      } else {
+        setState(() {
+          awaitResponse = false;
+          showBackButton = true;
+        });
+        ScaffoldMessenger.of(context).showSnackBar(failed);
+        return false;
       }
-
     } catch (e) {
       print(e);
       setState(() {
@@ -189,41 +217,5 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     }
     return false;
   }
-  Widget buildAlertQuantity(List<Map<String, dynamic>> excessOrders){
-    return AlertDialog(
-      backgroundColor: Colors.white,
-      content: Padding(
-        padding: EdgeInsets.all(50),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text("Decrease item quantities for "),
-            ListView.builder(
-              physics: BouncingScrollPhysics(),
-              shrinkWrap: true,
-              scrollDirection: Axis.vertical,
-              itemCount: Cart.cartItems.length,
-              itemBuilder: (context, index) {
-                return Column(
-                  children: [
-                    for (var item in excessOrders)
-                      Container(
-                        child: Cart.cartItems[index].itemVariation_id == item['item_variation_id']
-                            ? CheckoutCartItems(
-                          item_name: Cart.cartItems[index].name,
-                          item_quantity: Cart.cartItems[index].quantity.toString(),
-                          item_price: Cart.cartItems[index].price.toString(),
-                        )
-                            : SizedBox.shrink(),
-                      )
-                  ],
-                );
-              },
-            ),
-          ],
-        ),
-      ),
-    );
-  }
+
 }

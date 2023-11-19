@@ -193,22 +193,34 @@ class Cart {
       throw Exception('Failed to fetch quantity data');
     }
   }
+
   static List<Map<String, dynamic>> checkQuantities(List<int> quantityDatabase, Map<String, dynamic> myOrders) {
     print("quantityDatabase $quantityDatabase");
     print("myOrders $myOrders");
     List<Map<String, dynamic>> excessOrders = [];
+
     for (int i = 0; i < quantityDatabase.length; i++) {
       int orderQuantity = myOrders['orders'][i]['quantity'];
+      int itemVariationId = myOrders['orders'][i]['item_variation_id'];
+
+      String itemName = Cart.cartItems.firstWhere((item) => item.itemVariation_id == itemVariationId).name;
+      double itemPrice = Cart.cartItems.firstWhere((item) => item.itemVariation_id == itemVariationId).price;
 
       if (orderQuantity < quantityDatabase[i]) {
         print('Order ${i + 1} quantity is less than the specified quantity');
       } else if (orderQuantity > quantityDatabase[i]) {
         print('Order ${i + 1} quantity is greater than the specified quantity');
-        excessOrders.add(myOrders['orders'][i]); // Add order object to excessOrders array
+        excessOrders.add({
+          'item_name': itemName,
+          'item_price': itemPrice,
+          'item_quantity': orderQuantity,
+          'quantityInDatabase': quantityDatabase[i],
+        });
       } else {
         print('Order ${i + 1} quantity is equal to the specified quantity');
       }
     }
+
     print("excessOrders $excessOrders");
     return excessOrders;
   }
