@@ -13,7 +13,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
-import 'package:http/http.dart' as http;
 
 class AddressScreen extends StatefulWidget {
   const AddressScreen({super.key});
@@ -140,7 +139,7 @@ class _AddressScreenState extends State<AddressScreen> {
         ));
   }
 
-  Future<http.Response> deleteAddress(Address address) async {
+  void deleteAddress(Address address) async {
     var response;
     final bool isTablet = ScreenUtils.isTablet(context);
     SnackBar success = SnackBar(

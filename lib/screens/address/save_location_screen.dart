@@ -11,7 +11,6 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:http/http.dart' as http;
 
 class SaveLocationScreen extends StatefulWidget {
   final Address address;
@@ -25,17 +24,15 @@ class SaveLocationScreen extends StatefulWidget {
 class _SaveLocationScreenState extends State<SaveLocationScreen> {
   final formKey = GlobalKey<FormState>();
   final nameController = TextEditingController();
-  final descriptionController = TextEditingController();
 
   String title = "add".tr();
   bool awaitResponse = false;
 
   @override
   Widget build(BuildContext context) {
-    if (widget.address.name != null) {
+    if (widget.address.id != null) {
       title = "edit".tr();
-      nameController.text = "${widget.address.name}";
-      descriptionController.text = widget.address.description ?? "";
+      nameController.text = "${widget.address.specificAddress}";
     }
     final bool isTablet = ScreenUtils.isTablet(context);
     return Scaffold(
@@ -61,14 +58,6 @@ class _SaveLocationScreenState extends State<SaveLocationScreen> {
                       name: "Location name",
                     ),
                     SizedBox(height: 20.h),
-                    CustomFormField(
-                      controller: descriptionController,
-                      name: "Description",
-                      hint: "Description(Optional)",
-                      required: false,
-                      maxLines: 2,
-                    ),
-                    SizedBox(height: 20.h),
                     Text(
                         "Longitude: ${widget.address.latLng?.longitude}\n\nLatitude: ${widget.address.latLng?.latitude}",
                         style: TextStyle(
@@ -84,7 +73,8 @@ class _SaveLocationScreenState extends State<SaveLocationScreen> {
                           final address = Address(
                               type: Address.MAP_LOCATION,
                               latLng: LatLng(widget.address.latLng!.longitude,
-                                  widget.address.latLng!.latitude));
+                                  widget.address.latLng!.latitude),
+                              specificAddress: nameController.text);
                           if (widget.address.id == null) {
                             createAddress(address);
                           } else {
@@ -110,7 +100,7 @@ class _SaveLocationScreenState extends State<SaveLocationScreen> {
     });
   }
 
-  Future<http.Response> createAddress(Address address) async {
+  void createAddress(Address address) async {
     var response;
     final bool isTablet = ScreenUtils.isTablet(context);
     SnackBar success = SnackBar(
@@ -148,7 +138,7 @@ class _SaveLocationScreenState extends State<SaveLocationScreen> {
     return response;
   }
 
-  Future<http.Response> updateAddress(Address address) async {
+  void updateAddress(Address address) async {
     var response;
     final bool isTablet = ScreenUtils.isTablet(context);
     SnackBar success = SnackBar(

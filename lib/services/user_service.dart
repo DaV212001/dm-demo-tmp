@@ -125,10 +125,10 @@ class UserService {
           'Authorization': 'Bearer $access_token',
         },
         body: json.encode([Address.toAPIJson(address)]));
-    print([Address.toAPIJson(address)]);
+    print(json.encode([Address.toAPIJson(address)]));
     if (response.statusCode == 200) {
-      final jsonData = json.decode(response.body);
-      print(jsonData);
+      print("response: " + response.body);
+
       return response;
     } else {
       throw Exception(response.statusCode.toString());

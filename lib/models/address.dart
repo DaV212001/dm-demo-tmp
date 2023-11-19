@@ -7,10 +7,8 @@ class Address {
   String? country;
   String? region;
   String? city;
-  String? other;
+  String? specificAddress;
   LatLng? latLng;
-  String? name;
-  String? description;
 
   static final int MAP_LOCATION = 1;
   static final int TEXT_ADDRESS = 2;
@@ -20,10 +18,8 @@ class Address {
     this.country,
     this.city,
     this.region,
-    this.other,
+    this.specificAddress,
     this.latLng,
-    this.name,
-    this.description
   });
 
   Map<String, dynamic> toJson() {
@@ -32,7 +28,7 @@ class Address {
       'country': country,
       'city': city,
       'subCity': region,
-      'other': other
+      'other': specificAddress
     };
   }
   factory Address.fromOrderJson(Map<String, dynamic> json) {
@@ -42,7 +38,7 @@ class Address {
       country: json['country'],
       city: json['city'],
       region: json['region'],
-      other: json['specific_address']
+      specificAddress: json['specific_address']
     );
   }
   factory Address.fromJson(Map<String, dynamic> json) {
@@ -52,10 +48,8 @@ class Address {
       country: json['country'],
       city: json['city'],
       region: json['subCity'],
-      other: json['other'],
-      latLng: lotLngFromJson(json['lotLng']),
-      name: json['name'],
-      description: json['description'],
+      specificAddress: json['specific_address'],
+      latLng: lotLngFromJson(json['lotLng'])
     );
   }
 
@@ -65,12 +59,12 @@ class Address {
 
   static Map<String, dynamic> toAPIJson(Address address) {
     return {
-      "country": address.country,
-      "region": address.region,
-      "city": address.city,
-      "specific_address": address.other,
-      "longitude": address.latLng?.longitude,
-      "latitude": address.latLng?.latitude,
+      "country": address.country ?? "",
+      "region": address.region ?? "",
+      "city": address.city ?? "",
+      "specific_address": address.specificAddress ?? "",
+      "longitude": address.latLng?.longitude ?? "",
+      "latitude": address.latLng?.latitude ?? "",
     };
   }
 }

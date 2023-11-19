@@ -18,12 +18,16 @@ class AddressCard extends StatelessWidget {
     String body;
     if (address.type == Address.TEXT_ADDRESS) {
       header = "${address.city}, ${address.country}";
-      body = "${address.region}, ${address.other}";
+      body = "${address.region}, ${address.specificAddress}";
     } else {
-      header = "${address.name}";
-      body = address.description ?? "";
+      header = "${address.specificAddress}";
+      body = "Longitude: " +
+          address.latLng!.longitude.toString() +
+          "\n" +
+          "Latitude: " +
+          address.latLng!.latitude.toString();//Todo localization
     }
-    address.other ??= "";
+    address.specificAddress ??= "";
     final ThemeData theme = Theme.of(context);
     final bool isTablet = ScreenUtils.isTablet(context);
     return Container(
@@ -56,9 +60,10 @@ class AddressCard extends StatelessWidget {
             ),
           ),
           Visibility(
-            visible: address.other != "",
+            visible: address.type == Address.TEXT_ADDRESS &&
+                address.specificAddress != "",
             child: Text(
-              address.other!,
+              address.specificAddress!,
               style: TextStyle(
                   color: theme.colorScheme.secondaryContainer,
                   fontSize: isTablet ? 9.sp : 13.sp),
@@ -86,7 +91,7 @@ class AddressCard extends StatelessWidget {
               style: TextStyle(
                 color: theme.primaryColor,
                 fontWeight: FontWeight.normal,
-                fontSize: isTablet? 11.sp : 15.sp,
+                fontSize: isTablet ? 11.sp : 15.sp,
               ),
             ),
           ),
@@ -100,7 +105,7 @@ class AddressCard extends StatelessWidget {
               style: TextStyle(
                   color: theme.colorScheme.error,
                   fontWeight: FontWeight.normal,
-                  fontSize: isTablet? 11.sp : 15.sp),
+                  fontSize: isTablet ? 11.sp : 15.sp),
             ),
           ),
         )

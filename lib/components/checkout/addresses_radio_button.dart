@@ -1,4 +1,5 @@
 import 'package:e_commerce/screens/address/location_selection_screen.dart';
+import 'package:e_commerce/utils/filled_data.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -23,29 +24,13 @@ class AddressRadioButton extends StatefulWidget {
 class _AddressRadioButtonState extends State<AddressRadioButton> {
   Address? _radioValue;
   bool isSelected = false;
-  List<Address> addresses = [
-    Address(
-        type: Address.TEXT_ADDRESS,
-        country: 'Ethiopia',
-        city: 'Addis Ababa',
-        region: 'Bole',
-        other: '123 Main Street'),
-    Address(
-        type: Address.TEXT_ADDRESS,
-        country: 'Kenya',
-        city: 'Nairobi',
-        region: 'Westlands',
-        other: '456 Elm Street')
-  ];
-
-
 
   @override
   Widget build(BuildContext context) {
     return Column(
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
-      children: addresses.map((address) {
+      children: FilledData.adresses.map((address) {
         return buildTile(address);
       }).toList(),
     );
@@ -64,15 +49,23 @@ class _AddressRadioButtonState extends State<AddressRadioButton> {
         ),
         Text(address.city!, style: _style),
         Text(address.region!, style: _style),
-        Text(address.other!, style: _style),
+        Text(address.specificAddress!, style: _style),
       ];
     } else {
       children = [
         Text(
-          address.name!,
+          address.specificAddress!,
           style: TextStyle(fontSize: 16, color: Theme.of(context).primaryColor),
         ),
-        Text(address.description!, style: _style),
+        Text(
+            "Longitude: " +
+                address.latLng!.longitude.toString().substring(0, 10) +
+                "...\n" +
+                "Latitude: " +
+                address.latLng!.latitude.toString().substring(0, 10) +
+                "...",
+            //Todo localization
+            style: _style),
       ];
     }
 
@@ -119,7 +112,7 @@ class _AddressRadioButtonState extends State<AddressRadioButton> {
               print("edit ${address.country}");
               print(address.city);
               print(address.region);
-              print(address.other);
+              print(address.specificAddress);
             },
           )
         ],
@@ -137,7 +130,7 @@ class _AddressRadioButtonState extends State<AddressRadioButton> {
           print(address.country);
           print(address.city);
           print(address.region);
-          print(address.other);
+          print(address.specificAddress);
         });
       },
     );

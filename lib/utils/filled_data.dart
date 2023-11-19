@@ -106,7 +106,7 @@ class FilledData {
       country: "United States",
       city: "New York",
       region: "Manhattan",
-      other: "1234 Elm Street",
+      specificAddress: "1234 Elm Street",
     ),
     Address(
       type: Address.TEXT_ADDRESS,
@@ -114,25 +114,24 @@ class FilledData {
       country: "United States",
       city: "Los Angeles",
       region: "Downtown",
-      other: "Apt 567",
+      specificAddress: "Apt 567",
     ),
     Address(
       type: Address.MAP_LOCATION,
       id: 3,
-      name: "Home",
+      specificAddress: "Home",
       latLng: LatLng(8.974355921580651, 38.724621310830116),
     ),
     Address(
       type: Address.MAP_LOCATION,
       id: 4,
-      name: "Work",
-      description: "Around the building in front of lafto mall",
+      specificAddress: "Work",
       latLng: LatLng(8.988363885405334, 38.72336603701115),
     ),
     Address(
       type: Address.MAP_LOCATION,
       id: 5,
-      name: "School",
+      specificAddress: "School",
       latLng: LatLng(8.952035583445387, 38.71237266808748),
     ),
   ];

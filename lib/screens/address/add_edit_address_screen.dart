@@ -10,7 +10,6 @@ import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:http/http.dart' as http;
 
 class AddEditAddressScreen extends StatefulWidget {
   final Address? address;
@@ -42,8 +41,8 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
       selectedCity = widget.address?.city;
       selectedCountry = widget.address?.country;
       subCityController.text = widget.address!.region!;
-      if (widget.address?.other != null) {
-        otherController.text = widget.address!.other!;
+      if (widget.address?.specificAddress != null) {
+        otherController.text = widget.address!.specificAddress!;
       }
     }
     ThemeData theme = Theme.of(context);
@@ -143,7 +142,7 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
                               country: selectedCountry!,
                               city: selectedCity!,
                               region: subCityController.text,
-                              other: otherController.text);
+                              specificAddress: otherController.text);
                           if (widget.address == null) {
                             createAddress(address);
                           } else {
@@ -169,7 +168,7 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
     );
   }
 
-  Future<http.Response> createAddress(Address address) async {
+  void createAddress(Address address) async {
     var response;
     final bool isTablet = ScreenUtils.isTablet(context);
     SnackBar success = SnackBar(
@@ -204,10 +203,10 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
       });
       ScaffoldMessenger.of(context).showSnackBar(failed);
     }
-    return response;
+    print(response);
   }
 
-  Future<http.Response> updateAddress(Address address) async {
+  void updateAddress(Address address) async {
     var response;
     final bool isTablet = ScreenUtils.isTablet(context);
     SnackBar success = SnackBar(
@@ -242,6 +241,6 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
       });
       ScaffoldMessenger.of(context).showSnackBar(failed);
     }
-    return response;
+    print(response);
   }
 }
