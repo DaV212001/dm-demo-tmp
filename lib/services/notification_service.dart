@@ -42,12 +42,13 @@ class NotificationService {
       final Uri url = Uri.parse(
           '${Constants.API}/read_all_product_notifications');
       final access_token = await AuthService.getAuthorizationToken();
-      final response = await http.get(url, headers: {
+      final response = await http.post(url, headers: {
         'Content-Type': 'application/json',
         'Authorization': 'Bearer $access_token'
       });
+      print(access_token);
       if (response.statusCode == 200) {
-
+        print(response.body);
       } else {
         throw Exception(response.statusCode.toString());
       }
@@ -60,14 +61,13 @@ class NotificationService {
     try {
       await ErrorUtil.checkConnection();
       final Uri url = Uri.parse(
-          '${Constants.API}/read_all_product_notifications/$id');
+          '${Constants.API}/read_product_notifications/$id');
       final access_token = await AuthService.getAuthorizationToken();
-      final response = await http.get(url, headers: {
-        'Content-Type': 'application/json',
+      final response = await http.post(url, headers: {
         'Authorization': 'Bearer $access_token'
       });
       if (response.statusCode == 200) {
-
+        print(response.body);
       } else {
         throw Exception(response.statusCode.toString());
       }
