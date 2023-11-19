@@ -1,7 +1,11 @@
 import 'dart:convert';
 import 'package:e_commerce/models/address.dart';
 import 'package:e_commerce/models/cart_items.dart';
+import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
+
+import '../services/authorization_service.dart';
+import 'constants.dart';
 
 
 class Cart {
@@ -147,7 +151,67 @@ class Cart {
     };
     return orderData;
   }
+  static List<int> getItemVariationIds(Map<String, dynamic> data) {
 
+    List<int> itemVariationIds = [];
+    List<dynamic> orders = data['orders'];
+
+    for (var order in orders) {
+      int itemVariationId = order['item_variation_id'];
+      itemVariationIds.add(itemVariationId);
+    }
+
+    return itemVariationIds;
+
+  }
+  static Future<http.Response> checkQuantity(List<int> itemVariationIds) async {
+    // TODO check quantityResponse
+
+    print("checking $itemVariationIds");
+    String body = itemVariationIds.toString();
+    print("Body ==== $body");
+    var response = await http.post(
+
+        Uri.parse("${Constants.API}/item_varation_quantity"),
+
+        headers: {
+          'Content-Type': 'application/json'
+        },
+
+        body: jsonEncode(itemVariationIds)
+    );
+    print(response.body);
+    if (response.statusCode == 200) {
+
+      print("Response checkQuantity  == ${response.body} == Response checkQuantity");
+      // final jsonData = jsonDecode(response.body);
+      // print("jsonData $jsonData");
+      // var listOfQuantity = jsonData['data'].cast<int>();
+      // print("listOfQuantity $listOfQuantity");
+      return response;
+    } else {
+      throw Exception('Failed to fetch quantity data');
+    }
+  }
+  static List<Map<String, dynamic>> checkQuantities(List<int> quantityDatabase, Map<String, dynamic> myOrders) {
+    print("quantityDatabase $quantityDatabase");
+    print("myOrders $myOrders");
+    List<Map<String, dynamic>> excessOrders = [];
+    for (int i = 0; i < quantityDatabase.length; i++) {
+      int orderQuantity = myOrders['orders'][i]['quantity'];
+
+      if (orderQuantity < quantityDatabase[i]) {
+        print('Order ${i + 1} quantity is less than the specified quantity');
+      } else if (orderQuantity > quantityDatabase[i]) {
+        print('Order ${i + 1} quantity is greater than the specified quantity');
+        excessOrders.add(myOrders['orders'][i]); // Add order object to excessOrders array
+      } else {
+        print('Order ${i + 1} quantity is equal to the specified quantity');
+      }
+    }
+    print("excessOrders $excessOrders");
+    return excessOrders;
+  }
   static clearCart() async {
     cartItemCount = 0;
     cartItems = [];

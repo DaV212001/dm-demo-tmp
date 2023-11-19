@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:e_commerce/screens/checkout/sector/stepper_control_buttons.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/models/address.dart';
@@ -12,6 +14,8 @@ import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+import '../../components/checkout/cart_item_list.dart';
 
 class CheckoutScreen extends StatefulWidget {
   const CheckoutScreen({super.key});
@@ -106,7 +110,21 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       activeStep--;
     });
   }
+  Future<dynamic> getQuantity(List<int> itemVariationIds) async {
 
+    try {
+      var response = await Cart.checkQuantity(itemVariationIds);
+      List<dynamic> responseData = jsonDecode(response.body)["data"];
+      var result = responseData.cast<int>().toList();
+
+      print("Response checkQuantity: $result");
+      return result;
+      // Use the `result` List<int> here
+    } catch (e) {
+      // Handle any exceptions that occur
+      print('Error: $e');
+    }
+  }
   Future<bool> composeAndSendMyOrder() async {
     setState(() {
       awaitResponse = true;
@@ -119,24 +137,79 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle,
     ));
     Map<String, dynamic> orderData = await Cart.composeOrder(addressSelected!);
+
+    // GET THE ITEMVARIATION IDS
+    print("GET THE ITEMVARIATION IDS");
+
+    List<int> itemVariationIds = Cart.getItemVariationIds(orderData);
+
+    print("GET THE ITEMVARIATION IDS done $itemVariationIds");
+
     try {
       UserService service = UserService();
-      var response = await service.sendOrder(orderData);
-      print(orderData);
-      if (response.statusCode == 200) {
-        setState(() {
-          awaitResponse = false;
-        });
-        Cart.clearCart();
-        return true;
-      } else {
-        setState(() {
-          awaitResponse = false;
-          showBackButton = true;
-        });
-        ScaffoldMessenger.of(context).showSnackBar(failed);
-        return false;
+      // TODO check quantity
+      print("check quantityResponse");
+      List<int> quantityResponse = await getQuantity(itemVariationIds);
+      print("quantityResponse $quantityResponse");
+
+      List<Map<String, dynamic>> excessOrders= Cart.checkQuantities( quantityResponse , orderData);
+      if(excessOrders == []){
+        print("excessOrders $excessOrders");
+      }else{
+        print("excessOrders $excessOrders");
+        showDialog(
+            context: context,
+            builder: (context) {
+              return AlertDialog(
+                backgroundColor: Colors.white,
+                content: Padding(
+                  padding: EdgeInsets.all(50),
+                  child: ListView.builder(
+                    physics: BouncingScrollPhysics(),
+                    shrinkWrap: true,
+                    scrollDirection: Axis.vertical,
+                    itemCount: Cart.cartItems.length,
+                    itemBuilder: (context, index) {
+                      return Column(
+                          children:[
+                            for (var item in excessOrders)
+                              Container(
+                                  child: Cart.cartItems[index].itemVariation_id == item['item_variation_id'] ?
+                                  CheckoutCartItems(
+                                    item_name: Cart.cartItems[index].name,
+                                    item_quantity: Cart.cartItems[index].quantity.toString(),
+                                    item_price: Cart.cartItems[index].price.toString(),
+                                  ):SizedBox.shrink()
+                              )
+                          ]
+                      );
+                    },),
+                ),
+              );
+
+            },
+        );
+
+
+        // Navigator.of(context).pop();
       }
+      return false;
+      // var response = await service.sendOrder(orderData);
+      // print(orderData);
+      // if (response.statusCode == 200) {
+      //   setState(() {
+      //     awaitResponse = false;
+      //   });
+      //   Cart.clearCart();
+      //   return true;
+      // } else {
+      //   setState(() {
+      //     awaitResponse = false;
+      //     showBackButton = true;
+      //   });
+      //   ScaffoldMessenger.of(context).showSnackBar(failed);
+      //   return false;
+      // }
     } catch (e) {
       print(e);
       setState(() {

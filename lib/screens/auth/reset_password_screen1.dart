@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:e_commerce/components/auth/password_form_field.dart';
 import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
@@ -6,9 +8,14 @@ import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:http/http.dart' as http;
+
+import '../../services/user_service.dart';
 
 class ResetPasswordScreen1 extends StatefulWidget {
-  const ResetPasswordScreen1({super.key});
+  String phone;
+  String otp;
+  ResetPasswordScreen1({super.key, required this.phone, required this.otp});
 
   @override
   State<ResetPasswordScreen1> createState() => _ResetPasswordScreen1State();
@@ -19,7 +26,28 @@ class _ResetPasswordScreen1State extends State<ResetPasswordScreen1> {
   final passwordController = TextEditingController();
   final confirmPasswordController = TextEditingController();
   final formKey = GlobalKey<FormState>();
+  bool _isLoading = false;
+  Future<http.Response?> resetPassword(String password) async {
+    print(widget.otp);
+    final bool isTablet = ScreenUtils.isTablet(context);
 
+    try {
+      UserService service = UserService();
+      var response = await service.resetPassword(
+          widget.phone!, widget.otp, password
+      );
+      final jsonData = json.decode(response.body);
+      print("jsonData ${jsonData['message']}");
+      print(jsonData);
+      print(jsonData["message"]);
+      return response;
+    } catch (e) {
+      setState(() {
+        _isLoading = false;
+      });
+      print(e);
+    }
+  }
   @override
   Widget build(BuildContext context) {
     final bool isTablet = ScreenUtils.isTablet(context);
@@ -50,7 +78,8 @@ class _ResetPasswordScreen1State extends State<ResetPasswordScreen1> {
                           label: "confirm_password".tr()),
                       SizedBox(height: 20.h),
                       Button(
-                        press: () {
+                        awaitResponse: _isLoading,
+                        press: () async {
                           SnackBar success = SnackBar(
                               content: Text(
                             'Password reset successful', // Todo Localization
@@ -82,6 +111,61 @@ class _ResetPasswordScreen1State extends State<ResetPasswordScreen1> {
                           if (formKey.currentState!.validate() &&
                               passwordController.text ==
                                   confirmPasswordController.text) {
+                            setState(() {
+                              _isLoading = true;
+                            });
+
+                            var response = await resetPassword(passwordController.text);
+                            final jsonData = json.decode(response!.body);
+                            print("jsonData ${jsonData['message']}");
+                            print(jsonData);
+                            print(jsonData["message"]);
+                            print("response?.statusCode ${response?.statusCode}");
+                            print("jsonData = $jsonData");
+                            if(response?.statusCode == 200){
+                              setState(() {
+                                _isLoading = false;
+                              });
+
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  closeIconColor: Colors.white,
+                                  showCloseIcon: true,
+                                  duration: Duration(
+                                      seconds: 3
+                                  ),
+                                  content: Text('password_reset_success'.tr(),
+                                      style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle),
+                                ),
+                              );
+                              // Navigator.push(
+                              //   context,
+                              //   MaterialPageRoute(
+                              //       builder: (context) =>
+                              //           ResetPasswordScreen1(
+                              //             phone: phoneNumberController.text,
+                              //             otp: codeController.text,
+                              //           )),
+                              // );
+                              Navigator.of(context).pop();
+                            }else{
+                              setState(() {
+                                _isLoading = false;
+                              });
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(
+                                  closeIconColor: Colors.white,
+                                  showCloseIcon: true,
+                                  duration: Duration(
+                                      seconds: 3
+                                  ),
+                                  content: Text('password_reset_failed'.tr(),
+                                      style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle),
+                                ),
+                              );
+                              Navigator.of(context).pop();
+                            }
+
                             ScaffoldMessenger.of(context).showSnackBar(success);
                             //Todo Logging in code
                           }

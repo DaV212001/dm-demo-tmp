@@ -44,10 +44,23 @@ class UserService {
         'password': password,
       },
     );
-    var access_token = jsonDecode(response.body)['token'];
-    await AuthService.setAuthorizationToken(access_token);
-    print("Login token = ${access_token}");
-    return response;
+    print("response.body ${response.body}");
+    final jsonData = json.decode(response.body);
+    print("jsonData ${jsonData['message']}");
+    print(jsonData);
+    print(jsonData["message"]);
+    if(jsonData["message"] == "The user is not verified"){
+      return response;
+    }else if(jsonData["message"] == "The provided credentials are incorrect."){
+      return response;
+    }else if(jsonData["message"] == "Login Successfully") {
+      var access_token = jsonDecode(response.body)['token'];
+      await AuthService.setAuthorizationToken(access_token);
+      print("Login token = ${access_token}");
+      return response;
+    }else {
+      return response;
+    }
   }
 
   Future<http.Response> change_Password(
@@ -90,13 +103,91 @@ class UserService {
 
     return response;
   }
+  Future<http.Response> verifyPhone(
+      String phone, String otp) async {
 
+
+    final body = {
+      "otp" : otp,
+      "phone_number": phone
+    };
+    print(body);
+    var requestBody = jsonEncode(body);
+    print(body);
+    print(requestBody);
+    final response = await http.post(
+      Uri.parse("${Constants.API}/verify_otp"),
+      headers: {
+        'Accept': 'application/json'
+      },
+      body: {
+        "otp" : otp,
+        "phone_number": phone
+      }
+    );
+
+    return response;
+  }
+  Future<http.Response> resendOtp(
+      String phone) async {
+
+    final access_token = await AuthService.getAuthorizationToken();
+
+    final body = {
+      "phone_number": phone
+    };
+    var requestBody = jsonEncode(body);
+    print(body);
+    print(requestBody);
+    final response = await http.post(
+        Uri.parse("${Constants.API}/resend_otp"),
+        headers: {
+          'Accept': 'application/json'
+        },
+        body: {
+          "phone_number": phone
+        }
+    );
+
+    return response;
+  }
+  Future<http.Response> resetPassword(
+      String phone, String otp, String password) async {
+
+    final access_token = await AuthService.getAuthorizationToken();
+
+    final body = {
+      "phone_number": phone,
+      "otp" : otp,
+      "password" : password
+    };
+    var requestBody = jsonEncode(body);
+    print(body);
+    print(requestBody);
+    final response = await http.post(
+        Uri.parse("${Constants.API}/reset_password"),
+        headers: {
+          'Accept': 'application/json'
+        },
+        body: {
+          "phone_number": phone,
+          "otp" : otp,
+          "password" : "123456789"
+        }
+    );
+
+    return response;
+  }
   void updateAddresses(User user) {}
+
+
 
   Future<http.Response> sendOrder(Map<String, dynamic> order) async {
     final requestBody = jsonEncode(order);
 
     final access_token = await AuthService.getAuthorizationToken();
+
+
 
     print("access_token $access_token");
 
@@ -134,4 +225,5 @@ class UserService {
       throw Exception(response.statusCode.toString());
     }
   }
+
 }
