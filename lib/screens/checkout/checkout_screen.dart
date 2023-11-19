@@ -187,6 +187,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       ScaffoldMessenger.of(context).showSnackBar(failed);
       return false;
     }
+    return false;
   }
   Widget buildAlertQuantity(List<Map<String, dynamic>> excessOrders){
     return AlertDialog(
