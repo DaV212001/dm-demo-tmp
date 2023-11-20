@@ -28,7 +28,7 @@ class _AddressScreenState extends State<AddressScreen> {
   Future<List<Address>> fetchData(int pageKey) async {
     try {
       final service = UserService();
-      final data = await service.fetchAddress(pageKey);
+      final data = await service.fetchAddress(pageKey, true);
       return data;
     } catch (error) {
       print('Error: $error');
@@ -154,11 +154,12 @@ class _AddressScreenState extends State<AddressScreen> {
         ));
     try {
       UserService service = UserService();
-      response = await service.updateAddress(address);
+      response = await service.deleteAddress(address);
       // Check the response status code.
       if (response.statusCode == 200) {
         // Create address was successful.
         ScaffoldMessenger.of(context).showSnackBar(success);
+        _pagingController.refresh();
       } else {
         // The failed.
         ScaffoldMessenger.of(context).showSnackBar(failed);

@@ -1,3 +1,5 @@
+import 'package:e_commerce/components/error_card.dart';
+import 'package:e_commerce/components/loading.dart';
 import 'package:e_commerce/screens/checkout/sector/stepper_control_buttons.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/models/address.dart';
@@ -25,6 +27,26 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   int activeStep = 0;
   bool awaitResponse = false;
   bool showBackButton = true;
+  late Future<List<Address>> addresses;
+
+  Future<List<Address>> fetchData() async {
+    try {
+      final service = UserService();
+      final data = await service.fetchAddress(0, true);
+      return data;
+    } catch (error) {
+      print('Error: $error');
+      rethrow;
+    }
+  }
+
+
+  @override
+  void initState() {
+    super.initState();
+    addresses = fetchData();
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -34,46 +56,68 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         hasMainIcons: false,
       ),
       body: SafeArea(
-        child: SingleChildScrollView(
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: 15.w),
-            child: Column(
-              children: [
-                StepsHeader(activeStep: activeStep),
-                Visibility(
-                  visible: activeStep == 0,
-                  child: AddressStep(
-                    updateAddress: (address) {
+        child: FutureBuilder<List<Address>>(
+          future: addresses,
+          builder: (context, snapshot) {
+            if (snapshot.connectionState == ConnectionState.waiting) {
+              return Loading();
+            }
+            if (snapshot.hasError) {
+              return Center(
+                  child: ErrorCard(
+                    errorType: snapshot.error.toString(),
+                    refresh: () {
                       setState(() {
-                        addressSelected = address;
+                        addresses = fetchData();
                       });
                     },
-                  ),
-                ),
-                Visibility(
-                  visible: activeStep == 1,
-                  child: OrderSummaryStep(addressSelected: addressSelected),
-                ),
-                // Visibility(
-                //     visible: activeStep == 2,
-                //     child: SuccessfulOrderStep()),
-                Visibility(
-                    visible: activeStep == 2,
-                    child: PaymentStep(addressSelected: addressSelected)),
-                StepperControlButtons(
-                    showBackButton: showBackButton,
-                    awaitResponse: awaitResponse,
-                    next: incrementStep,
-                    back: decrementStep,
-                    index: activeStep)
-              ],
-            ),
-          ),
+                  ));
+            }
+            return buildScreen(snapshot.data!);
+          },
         ),
       ),
     );
   }
-
+  Widget buildScreen(List<Address> addresses) {
+    return SingleChildScrollView(
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 15.w),
+        child: Column(
+          children: [
+            StepsHeader(activeStep: activeStep),
+            Visibility(
+              visible: activeStep == 0,
+              child: AddressStep(
+                addresses: addresses,
+                updateAddress: (address) {
+                  setState(() {
+                    addressSelected = address;
+                  });
+                },
+              ),
+            ),
+            Visibility(
+              visible: activeStep == 1,
+              child: OrderSummaryStep(addressSelected: addressSelected),
+            ),
+            // Visibility(
+            //     visible: activeStep == 2,
+            //     child: SuccessfulOrderStep()),
+            Visibility(
+                visible: activeStep == 2,
+                child: PaymentStep(addressSelected: addressSelected)),
+            StepperControlButtons(
+                showBackButton: showBackButton,
+                awaitResponse: awaitResponse,
+                next: incrementStep,
+                back: decrementStep,
+                index: activeStep)
+          ],
+        ),
+      ),
+    );
+  }
   Future<void> incrementStep() async {
     if (addressSelected == null) {
       ScaffoldMessenger.of(context).showSnackBar(

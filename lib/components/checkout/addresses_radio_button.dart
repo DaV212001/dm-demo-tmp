@@ -1,5 +1,4 @@
 import 'package:e_commerce/screens/address/location_selection_screen.dart';
-import 'package:e_commerce/utils/filled_data.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -10,11 +9,15 @@ import '../../models/address.dart';
 import '../../screens/address/add_edit_address_screen.dart';
 
 class AddressRadioButton extends StatefulWidget {
+  final List<Address> addresses;
   final Function(bool) onAddressSelected;
   final Function(Address)? addressSelected;
 
   AddressRadioButton(
-      {Key? key, required this.onAddressSelected, this.addressSelected})
+      {Key? key,
+      required this.onAddressSelected,
+      this.addressSelected,
+      required this.addresses})
       : super(key: key);
 
   @override
@@ -30,7 +33,7 @@ class _AddressRadioButtonState extends State<AddressRadioButton> {
     return Column(
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
-      children: FilledData.adresses.map((address) {
+      children: widget.addresses.map((address) {
         return buildTile(address);
       }).toList(),
     );

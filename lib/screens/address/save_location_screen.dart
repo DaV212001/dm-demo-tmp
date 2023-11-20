@@ -29,11 +29,17 @@ class _SaveLocationScreenState extends State<SaveLocationScreen> {
   bool awaitResponse = false;
 
   @override
-  Widget build(BuildContext context) {
+  void initState() {
+    // TODO: implement initState
+    super.initState();
     if (widget.address.id != null) {
       title = "edit".tr();
       nameController.text = "${widget.address.specificAddress}";
     }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final bool isTablet = ScreenUtils.isTablet(context);
     return Scaffold(
         appBar: MainAppBar(
@@ -55,22 +61,26 @@ class _SaveLocationScreenState extends State<SaveLocationScreen> {
                   children: [
                     CustomFormField(
                       controller: nameController,
-                      name: "Location name",
+                      name: "Location name", //todo localization
                     ),
                     SizedBox(height: 20.h),
                     Text(
-                        "Longitude: ${widget.address.latLng?.longitude}\n\nLatitude: ${widget.address.latLng?.latitude}",
+                        "Longitude: ${widget.address.latLng?.longitude}\n\n" +
+                            "Latitude: ${widget.address.latLng?.latitude}", //todo localization
                         style: TextStyle(
                           fontSize: isTablet ? 10.sp : null,
                         )),
                     SizedBox(height: 20.h),
                     Button(
+                      awaitResponse: awaitResponse,
                       press: () async {
                         if (formKey.currentState!.validate()) {
                           setState(() {
                             awaitResponse = true;
                           });
                           final address = Address(
+                              id: widget.address.id,
+                              country: "-------------",
                               type: Address.MAP_LOCATION,
                               latLng: LatLng(widget.address.latLng!.longitude,
                                   widget.address.latLng!.latitude),
@@ -105,7 +115,7 @@ class _SaveLocationScreenState extends State<SaveLocationScreen> {
     final bool isTablet = ScreenUtils.isTablet(context);
     SnackBar success = SnackBar(
         content: Text(
-      'Create address successful',
+      'Create address successful', //todo localization
       style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle,
     ));
     SnackBar failed = SnackBar(
@@ -143,7 +153,7 @@ class _SaveLocationScreenState extends State<SaveLocationScreen> {
     final bool isTablet = ScreenUtils.isTablet(context);
     SnackBar success = SnackBar(
         content: Text(
-      'Update address successful',
+      'Update address successful', //Todo localization
       style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle,
     ));
     SnackBar failed = SnackBar(

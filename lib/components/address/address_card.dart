@@ -17,15 +17,17 @@ class AddressCard extends StatelessWidget {
     String header;
     String body;
     if (address.type == Address.TEXT_ADDRESS) {
+      String specific =
+          address.specificAddress != null ? ", ${address.specificAddress}" : "";
       header = "${address.city}, ${address.country}";
-      body = "${address.region}, ${address.specificAddress}";
+      body = "${address.region}${specific}";
     } else {
       header = "${address.specificAddress}";
       body = "Longitude: " +
           address.latLng!.longitude.toString() +
           "\n" +
           "Latitude: " +
-          address.latLng!.latitude.toString();//Todo localization
+          address.latLng!.latitude.toString(); //Todo localization
     }
     address.specificAddress ??= "";
     final ThemeData theme = Theme.of(context);

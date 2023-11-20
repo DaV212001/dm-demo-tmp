@@ -1,4 +1,3 @@
-import 'package:e_commerce/utils/filled_data.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
 class Address {
@@ -13,7 +12,8 @@ class Address {
   static final int MAP_LOCATION = 1;
   static final int TEXT_ADDRESS = 2;
 
-  Address({this.id,
+  Address({
+    this.id,
     this.type,
     this.country,
     this.city,
@@ -31,30 +31,31 @@ class Address {
       'other': specificAddress
     };
   }
+
   factory Address.fromOrderJson(Map<String, dynamic> json) {
     print("fromOrderJson $json");
     return Address(
-      id: json['id'],
-      country: json['country'],
-      city: json['city'],
-      region: json['region'],
-      specificAddress: json['specific_address']
-    );
-  }
-  factory Address.fromJson(Map<String, dynamic> json) {
-    return Address(
-      type: json['type'] ?? FilledData.addressType,
-      id: json['id'],
-      country: json['country'],
-      city: json['city'],
-      region: json['subCity'],
-      specificAddress: json['specific_address'],
-      latLng: lotLngFromJson(json['lotLng'])
-    );
+        id: json['id'],
+        country: json['country'],
+        city: json['city'],
+        region: json['region'],
+        specificAddress: json['specific_address']);
   }
 
-  static LatLng lotLngFromJson(Map<String, dynamic> json){
-    return LatLng(json["lat"].toDouble(), json["lng"].toDouble());
+  factory Address.fromJson(Map<String, dynamic> json) {
+    print(json);
+    int type = json['city'] != null ? TEXT_ADDRESS : MAP_LOCATION;
+    double? longitude = double.parse(json["longitude"] ?? "1");
+    double? latitude = double.parse(json["latitude"] ?? "1");
+    print(type);
+    return Address(
+        type: type,
+        id: json['id'],
+        country: json['country'],
+        city: json['city'],
+        region: json['region'],
+        specificAddress: json['specific_address'],
+        latLng: json["longitude"] != null ? LatLng(longitude, latitude) : null);
   }
 
   static Map<String, dynamic> toAPIJson(Address address) {
@@ -63,8 +64,12 @@ class Address {
       "region": address.region ?? "",
       "city": address.city ?? "",
       "specific_address": address.specificAddress ?? "",
-      "longitude": address.latLng?.longitude ?? "",
-      "latitude": address.latLng?.latitude ?? "",
+      "longitude": address.latLng?.longitude != null
+          ? address.latLng?.longitude.toString()
+          : "",
+      "latitude": address.latLng?.latitude != null
+          ? address.latLng?.latitude.toString()
+          : ""
     };
   }
 }

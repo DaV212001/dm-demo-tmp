@@ -35,7 +35,7 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
   bool awaitResponse = false;
 
   @override
-  Widget build(BuildContext context) {
+  void initState() {
     if (widget.address != null) {
       title = "edit".tr();
       selectedCity = widget.address?.city;
@@ -45,6 +45,12 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
         otherController.text = widget.address!.specificAddress!;
       }
     }
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+
     ThemeData theme = Theme.of(context);
     final bool isTablet = ScreenUtils.isTablet(context);
     return Scaffold(
@@ -132,12 +138,14 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
                     ),
                     gap(context),
                     Button(
+                      awaitResponse: awaitResponse,
                       press: () async {
                         if (formKey.currentState!.validate()) {
                           setState(() {
                             awaitResponse = true;
                           });
                           final address = Address(
+                              id: widget.address?.id,
                               type: Address.TEXT_ADDRESS,
                               country: selectedCountry!,
                               city: selectedCity!,

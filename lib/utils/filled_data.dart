@@ -99,7 +99,7 @@ class FilledData {
     }
   };
 
-  static List<Address> adresses = [
+  static List<Address> addresses = [
     Address(
       type: Address.TEXT_ADDRESS,
       id: 1,
