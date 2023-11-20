@@ -31,6 +31,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   bool awaitResponse = false;
   bool showBackButton = true;
   late Future<List<Address>> addresses;
+  String url = "";
 
   Future<List<Address>> fetchData() async {
     try {
@@ -108,7 +109,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
             //     child: SuccessfulOrderStep()),
             Visibility(
                 visible: activeStep == 2,
-                child: PaymentStep(addressSelected: addressSelected)),
+                child: PaymentStep(url: url, addressSelected: addressSelected)),
             StepperControlButtons(
                 showBackButton: showBackButton,
                 awaitResponse: awaitResponse,
@@ -235,6 +236,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       if (response.statusCode == 200) {
         setState(() {
           awaitResponse = false;
+          url = jsonDecode(response.body)["payment"]["data"]["checkout_url"];
         });
         Cart.clearCart();
         return true;
@@ -255,6 +257,5 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       ScaffoldMessenger.of(context).showSnackBar(failed);
       return false;
     }
-    return false;
   }
 }

@@ -52,7 +52,7 @@ class _AddressRadioButtonState extends State<AddressRadioButton> {
         ),
         Text(address.city!, style: _style),
         Text(address.region!, style: _style),
-        Text(address.specificAddress!, style: _style),
+        Text(address.specificAddress ?? "", style: _style),
       ];
     } else {
       children = [

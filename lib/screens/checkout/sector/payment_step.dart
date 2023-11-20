@@ -6,24 +6,31 @@ import 'package:flutter/material.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
 
 class PaymentStep extends StatefulWidget {
+  final String url;
   final Address? addressSelected;
 
-  PaymentStep({super.key, this.addressSelected});
+  PaymentStep({super.key, this.addressSelected, required this.url});
 
   @override
   State<PaymentStep> createState() => _PaymentStepState();
 }
 
 class _PaymentStepState extends State<PaymentStep> {
-  final List<Map<String, dynamic>> methods = [
-    {
-      "payment_name": "Chapa",
-      "image_url": Assets.paymentsChapa,
-      "payment_instruction":
-          "Pay using Chapa and you will have finalized your payment. After you finish payment just close the tab and you will be able to find the order in my orders screen",
-      "url": "http://checkout.chapa.co/checkout/web/payment/PL-ueFSJ9MF623g"
-    }
-  ];
+  late List<Map<String, dynamic>> methods;
+
+  @override
+  void initState() {
+    methods = [
+      {
+        "payment_name": "Chapa",
+        "image_url": Assets.paymentsChapa,
+        "payment_instruction":
+        "Pay using Chapa and you will have finalized your payment. After you finish payment just close the tab and you will be able to find the order in my orders screen",
+        "url": widget.url
+      }
+    ];
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
