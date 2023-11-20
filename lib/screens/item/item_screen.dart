@@ -33,7 +33,6 @@ class _ItemScreenState extends State<ItemScreen> {
   Future<Item> fetchData() async {
     print("fetchData");
     try {
-      print("here");
       final itemService = ItemService();
       final itemData = await itemService.fetchItemById(widget.item.id);
       print("itemData = $itemData");

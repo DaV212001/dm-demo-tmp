@@ -3,11 +3,9 @@ import 'package:e_commerce/components/star_rating.dart';
 import 'package:e_commerce/generated/assets.dart';
 import 'package:e_commerce/models/review.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:intl/intl.dart';
 
 class ReviewCard extends StatelessWidget {
   final Review review;
@@ -61,22 +59,22 @@ class ReviewCard extends StatelessWidget {
               StarRating(rating: review.rating.toDouble()),
             ],
           ),
-          SizedBox(
-            height: 7.h,
-          ),
-          Text(
-            '${review.createdAt!.format('MMMM')} ${review.createdAt!.day}-${review.createdAt!.year} '
-                '${review.createdAt!.format('HH:mm')}' ?? "",
-            style: TextStyle(
-                color: theme.colorScheme.secondaryContainer,
-                fontSize: isTablet ? 11.sp : 13.sp),
-          ),
-          Text(
-            "${review.timeDifference!} ${tr('ago')}"??"",
-            style: TextStyle(
-                color: theme.colorScheme.secondaryContainer,
-          fontSize: isTablet ? 11.sp : 13.sp),
-          ),
+          // SizedBox(
+          //   height: 7.h,
+          // ),
+          // Text(
+          //   '${review.createdAt!.format('MMMM')} ${review.createdAt!.day}-${review.createdAt!.year} '
+          //       '${review.createdAt!.format('HH:mm')}' ?? "",
+          //   style: TextStyle(
+          //       color: theme.colorScheme.secondaryContainer,
+          //       fontSize: isTablet ? 11.sp : 13.sp),
+          // ),
+          // Text(
+          //   "${review.timeDifference!} ${tr('ago')}"??"",
+          //   style: TextStyle(
+          //       color: theme.colorScheme.secondaryContainer,
+          // fontSize: isTablet ? 11.sp : 13.sp),
+          // ),
           SizedBox(
             height: 7.h,
           ),

@@ -25,17 +25,19 @@ class CategorySideBarCard extends StatelessWidget {
           splashColor: theme.colorScheme.secondaryContainer,
           child: Column(children: [
             SizedBox(
-              height: 100.h,
+              height: 80.h,
               child: CachedImage(
                 url: category.image,
                 fit: BoxFit.fill,
               ),
             ),
-            Text(
-              category.name,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 10.sp
+            FittedBox(
+              child: Text(
+                category.name,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 10.sp
+                ),
               ),
             ),
             Divider(
