@@ -66,7 +66,7 @@ class Order {
       address: json["location_id"] != null
           ? Address.fromOrderJson(json["location_id"])
           : Address(
-              name: json["location"],
+              specificAddress: json["location"],
               type: Address.TEXT_ADDRESS,
             ),
       date: DateTime.parse(json['created_at'] ?? FilledData.date),

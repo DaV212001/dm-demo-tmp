@@ -92,7 +92,7 @@ class MyOrders {
       lastName: json['last_name'] ?? "lastName",
       location: json['location'] ?? "Ethiopia",
       address: json["location_id"]!=null? Address.fromOrderJson(json["location_id"]) : Address(
-        name: json["location"] ?? "Ethiopia",
+        specificAddress: json["location"] ?? "Ethiopia",
         type: Address.TEXT_ADDRESS,
       ),
       orderStatusId: json['order_status_id'] ?? "1",

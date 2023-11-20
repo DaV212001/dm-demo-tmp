@@ -3,7 +3,6 @@ import 'package:e_commerce/components/error_card.dart';
 import 'package:e_commerce/components/loading.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/models/item.dart';
-import 'package:e_commerce/screens/checkout/cart_screen.dart';
 import 'package:e_commerce/screens/item/sections/image_carousel.dart';
 import 'package:e_commerce/screens/item/sections/item_info.dart';
 import 'package:e_commerce/screens/item/sections/other_info.dart';
@@ -16,7 +15,6 @@ import 'package:e_commerce/utils/cart.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
 
 class ItemScreen extends StatefulWidget {
   final Item item;
@@ -87,7 +85,6 @@ class _ItemScreenState extends State<ItemScreen> {
   }
 
   Widget buildItemScreenBody(Item item) {
-    ThemeData theme = Theme.of(context);
     final bool isTablet = ScreenUtils.isTablet(context);
     return Scaffold(
       body: SingleChildScrollView(
@@ -135,22 +132,25 @@ class _ItemScreenState extends State<ItemScreen> {
               item.description ?? '');
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
+              duration: Duration(seconds: 1),
               content: Text('added_to_cart'.tr(),
-              style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle),
-              action: SnackBarAction(
-                label: 'View Cart',//Todo localization
-                textColor: theme.primaryColor,
-                backgroundColor: theme.cardColor,
-                onPressed: () {
-                  // Navigate to the cart screen
-                  pushNewScreen(
-                    context,
-                    screen: CartScreen(),
-                    withNavBar: false,
-                    pageTransitionAnimation: PageTransitionAnimation.cupertino,
-                  );
-                },
-              ),
+                  style: isTablet
+                      ? AppTheme.snackBarStyleTablet
+                      : AppTheme.snackBarStyle),
+              // action: SnackBarAction(
+              //   label: 'View Cart',//Todo localization
+              //   textColor: theme.primaryColor,
+              //   backgroundColor: theme.cardColor,
+              //   onPressed: () {
+              //     // Navigate to the cart screen
+              //     pushNewScreen(
+              //       context,
+              //       screen: CartScreen(),
+              //       withNavBar: false,
+              //       pageTransitionAnimation: PageTransitionAnimation.cupertino,
+              //     );
+              //   },
+              // ),
             ),
           );
         },

@@ -1,5 +1,4 @@
 import 'package:e_commerce/components/main_app_bar.dart';
-import 'package:e_commerce/generated/assets.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -39,12 +38,14 @@ class _OrderDescriptionScreenState extends State<OrderDescriptionScreen> {
       {
         "title": "Ordered date",
         "leadingIcon": Icons.calendar_month,
-        "trailing": '${widget.order.createdAt.format('MMMM')} ${widget.order.createdAt.day}-${widget.order.createdAt.year}'
-            ' ${widget.order.createdAt.format('HH:mm')}'??""
+        "trailing":
+            '${widget.order.createdAt.format('MMMM')} ${widget.order.createdAt.day}-${widget.order.createdAt.year}'
+                    ' ${widget.order.createdAt.format('HH:mm')}' ??
+                ""
       },
       {
-      "title": "",
-      "trailing": "${widget.order.timeDifference} ${tr('ago')}" ?? ""
+        "title": "",
+        "trailing": "${widget.order.timeDifference} ${tr('ago')}" ?? ""
       },
       {
         "title": "Delivery",
@@ -58,7 +59,7 @@ class _OrderDescriptionScreenState extends State<OrderDescriptionScreen> {
       },
       {"title": "", "trailing": widget.order.address!.city ?? ""},
       {"title": "", "trailing": widget.order.address!.region ?? ""},
-      {"title": "", "trailing": widget.order.address!.specific_address?? ""}
+      {"title": "", "trailing": widget.order.address!.specificAddress ?? ""}
     ];
     ThemeData theme = Theme.of(context);
     return Scaffold(
@@ -87,9 +88,7 @@ class _OrderDescriptionScreenState extends State<OrderDescriptionScreen> {
                         height: 200.h,
                         width: 200.w,
                         child: CachedImage(
-                          url: widget.order.product.image,
-                          fit: BoxFit.fill
-                        ),
+                            url: widget.order.product.image, fit: BoxFit.fill),
                       ),
                     )),
                   ))
@@ -134,7 +133,8 @@ class _OrderDescriptionScreenState extends State<OrderDescriptionScreen> {
       return "Delivered";
     } else if (widget.order.orderStatusId == Order.StatusShipped.toString()) {
       return "In Travel";
-    } else if (widget.order.orderStatusId == Order.StatusProcessing.toString()) {
+    } else if (widget.order.orderStatusId ==
+        Order.StatusProcessing.toString()) {
       return "In Warehouse";
     } else {
       return "Unknown";

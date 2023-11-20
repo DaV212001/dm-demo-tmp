@@ -8,10 +8,11 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
 
 class AddressStep extends StatefulWidget {
+  final List<Address> addresses;
   final Function(Address) updateAddress;
 
   const AddressStep(
-      {super.key, required this.updateAddress});
+      {super.key, required this.updateAddress, required this.addresses});
 
   @override
   State<AddressStep> createState() => _AddressStepState();
@@ -24,6 +25,7 @@ class _AddressStepState extends State<AddressStep> {
       child: Column(
         children: [
           AddressRadioButton(
+            addresses: widget.addresses,
             onAddressSelected: (value) {},
             addressSelected: (value) {
               widget.updateAddress(value);

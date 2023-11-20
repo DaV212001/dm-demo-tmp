@@ -1,6 +1,8 @@
+import 'package:e_commerce/models/address.dart';
 import 'package:e_commerce/models/extra.dart';
 import 'package:e_commerce/models/review.dart';
 import 'package:e_commerce/models/user.dart';
+import 'package:google_maps_flutter_platform_interface/google_maps_flutter_platform_interface.dart';
 
 class FilledData {
   //Later remove all filled data
@@ -97,4 +99,42 @@ class FilledData {
       "linkedin": "https://www.digitalmerkato.co/"
     }
   };
+
+  static List<Address> addresses = [
+    Address(
+      type: Address.TEXT_ADDRESS,
+      id: 1,
+      country: "United States",
+      city: "New York",
+      region: "Manhattan",
+      specificAddress: "1234 Elm Street",
+    ),
+    Address(
+      type: Address.TEXT_ADDRESS,
+      id: 2,
+      country: "United States",
+      city: "Los Angeles",
+      region: "Downtown",
+      specificAddress: "Apt 567",
+    ),
+    Address(
+      type: Address.MAP_LOCATION,
+      id: 3,
+      specificAddress: "Home",
+      latLng: LatLng(8.974355921580651, 38.724621310830116),
+    ),
+    Address(
+      type: Address.MAP_LOCATION,
+      id: 4,
+      specificAddress: "Work",
+      latLng: LatLng(8.988363885405334, 38.72336603701115),
+    ),
+    Address(
+      type: Address.MAP_LOCATION,
+      id: 5,
+      specificAddress: "School",
+      latLng: LatLng(8.952035583445387, 38.71237266808748),
+    ),
+  ];
+  static int addressType = 1;
 }
