@@ -19,6 +19,8 @@ class ItemVariation {
       required this.discountPrice});
 
   factory ItemVariation.fromJson(Map<String, dynamic> json) {
+    print(json);
+    print(json['in_stock']);
     List<String> images = json['images'] != null && json['images'].isNotEmpty
         ? List<String>.from(json['images'])
             .map((image) => Constants.ImageAPI + image)
@@ -33,7 +35,7 @@ class ItemVariation {
       price: double.parse(json['price']),
       discountPrice: double.parse(json['discount_price'] ?? json['price']),
       quantity:
-          json['quantity'] != null ? json['quantity'] : FilledData.quantity,
+          json['in_stock'] != null ? json['in_stock'] : FilledData.quantity,
     );
   }
 

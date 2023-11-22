@@ -21,7 +21,7 @@ class ItemInfo extends StatelessWidget {
     final bool isTablet = ScreenUtils.isTablet(context);
     final ThemeData theme = Theme.of(context);
     return Container(
-      margin: EdgeInsets.only(bottom: 10.h, top: 10.h),
+      margin: EdgeInsets.only(bottom: 5.h, top: 10.h),
       padding: EdgeInsets.symmetric(
           horizontal: isTablet ? 20.w : 10.w),
       child: Column(

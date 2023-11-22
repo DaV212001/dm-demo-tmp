@@ -38,9 +38,8 @@ class VerticalItemsList extends StatelessWidget {
         noItemsFoundIndicatorBuilder: (_) => ErrorCard(
             errorType: isSearchList ? "empty_search_list" : "empty_list"),
         firstPageErrorIndicatorBuilder: (_) => ErrorCard(
-          refresh: () => pagingController.refresh(),
-          errorType: pagingController.error.toString(),
-        ),
+            refresh: () => pagingController.refresh(),
+            errorType: isSearchList ? "empty_search_list" : "empty_list"),
         // newPageErrorIndicatorBuilder: (_) => NewPageErrorIndicator(
         //   error: _pagingController.error,
         //   onTryAgain: () => _pagingController.retryLastFailedRequest(),

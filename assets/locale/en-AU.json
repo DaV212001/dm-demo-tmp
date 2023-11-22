@@ -167,7 +167,7 @@
   "empty_order_list_title": "ዝኾነ ትእዛዝ የብልካን።",
   "empty_order_list_body": "ምስዚ ኣካውንት ዝተኣሳሰር ዝኾነ ትእዛዝ ኣይረኸብናን።",
   "empty_search_list_title": "ንዝገበርካዮ ምድላይ ዝኾነ ውጽኢት ኣይተረኽበን።",
-  "empty_search_list_body": "ዝተፈለየ ናይ ምድላይ ቃል ፈትኑ ወይ ድማ ፍልትራትኩም መርምሩ።",
+  "empty_search_list_body": "ዝተፈለየ ናይ ምድላይ ቃል ፈትኑ።",
   "top_deals": "ብሉጻት ውዕላት",
   "orders": "ትእዛዛት።",
   "open_link_failed": "ሊንክ ክኸፍት ኣይከኣለን።",
@@ -182,5 +182,7 @@
   "minute": "ደቒቓ",
   "second": "ካልኣይ",
   "ago": "ቕድሚ",
-  "and": "እና"
+  "and": "እና",
+  "empty_search_query_title": "ዝደለኹሞ ኣቕሓ ድለዩ።",
+  "unavailable_message_2": "ፍርያት ኣብዚ እዋን እዚ ኣይርከብን።"
 }

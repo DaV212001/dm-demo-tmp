@@ -59,7 +59,7 @@ class Item {
         ? json["rating"].toDouble()
         : FilledData.rating;
     double price =
-        json["price"] != null ? double.parse(json["price"]) : FilledData.price2;
+    json["price"] != null ? double.parse(json["price"]) : FilledData.price2;
     double discountPrice = json["discount_price"] != null
         ? double.parse(json["discount_price"])
         : price;
@@ -100,13 +100,20 @@ class Item {
 
   factory Item.fullFromJson(Map<String, dynamic> json) {
     var itemData = json['data'];
-    final firstItemVariationJson =
-        ItemVariation.fromJson(itemData['item_variation'][0]);
+    print(itemData['item_variation'].toString() != "[]");
+    final firstItemVariationJson = itemData['item_variation'].toString() != "[]" ?
+    ItemVariation.fromJson(itemData['item_variation'][0]) :
+    ItemVariation(id: -1,
+        measurements: [],
+        price: 0,
+        quantity: 0,
+        images: [],
+        discountPrice: 0);
     final List<dynamic> reviews = itemData['customer_reviews']["data"] as List;
     return Item(
       id: itemData['id'],
       name:
-          itemData['name'][Language.getLocaleCode()] ?? itemData['name']["en"],
+      itemData['name'][Language.getLocaleCode()] ?? itemData['name']["en"],
       quantity: json["quantity"] != null
           ? int.parse(json["quantity"])
           : FilledData.quantity,
