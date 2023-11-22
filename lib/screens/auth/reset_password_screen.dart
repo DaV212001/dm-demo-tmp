@@ -12,42 +12,21 @@ import 'package:http/http.dart' as http;
 
 import '../../services/user_service.dart';
 
-class ResetPasswordScreen1 extends StatefulWidget {
+class ResetPasswordScreen extends StatefulWidget {
   String phone;
   String otp;
-  ResetPasswordScreen1({super.key, required this.phone, required this.otp});
+  ResetPasswordScreen({super.key, required this.phone, required this.otp});
 
   @override
-  State<ResetPasswordScreen1> createState() => _ResetPasswordScreen1State();
+  State<ResetPasswordScreen> createState() => _ResetPasswordScreenState();
 }
 
-class _ResetPasswordScreen1State extends State<ResetPasswordScreen1> {
-  final emailController = TextEditingController();
+class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
   final passwordController = TextEditingController();
   final confirmPasswordController = TextEditingController();
   final formKey = GlobalKey<FormState>();
   bool _isLoading = false;
-  Future<http.Response?> resetPassword(String password) async {
-    print(widget.otp);
-    final bool isTablet = ScreenUtils.isTablet(context);
 
-    try {
-      UserService service = UserService();
-      var response = await service.resetPassword(
-          widget.phone!, widget.otp, password
-      );
-      final jsonData = json.decode(response.body);
-      print("jsonData ${jsonData['message']}");
-      print(jsonData);
-      print(jsonData["message"]);
-      return response;
-    } catch (e) {
-      setState(() {
-        _isLoading = false;
-      });
-      print(e);
-    }
-  }
   @override
   Widget build(BuildContext context) {
     final bool isTablet = ScreenUtils.isTablet(context);
@@ -82,25 +61,25 @@ class _ResetPasswordScreen1State extends State<ResetPasswordScreen1> {
                         press: () async {
                           SnackBar success = SnackBar(
                               content: Text(
-                            'Password reset successful', // Todo Localization
-                            style: isTablet
-                                ? AppTheme.snackBarStyleTablet
-                                : AppTheme.snackBarStyle,
-                          ));
+                                'Password reset successful', // Todo Localization
+                                style: isTablet
+                                    ? AppTheme.snackBarStyleTablet
+                                    : AppTheme.snackBarStyle,
+                              ));
                           SnackBar failed = SnackBar(
                               content: Text(
-                            "confirm_your_password_error".tr(),
-                            style: isTablet
-                                ? AppTheme.snackBarStyleTablet
-                                : AppTheme.snackBarStyle,
-                          ));
+                                "confirm_your_password_error".tr(),
+                                style: isTablet
+                                    ? AppTheme.snackBarStyleTablet
+                                    : AppTheme.snackBarStyle,
+                              ));
                           SnackBar failed2 = SnackBar(
                               content: Text(
-                            "confirmation_is_different_error".tr(),
-                            style: isTablet
-                                ? AppTheme.snackBarStyleTablet
-                                : AppTheme.snackBarStyle,
-                          ));
+                                "confirmation_is_different_error".tr(),
+                                style: isTablet
+                                    ? AppTheme.snackBarStyleTablet
+                                    : AppTheme.snackBarStyle,
+                              ));
                           if (confirmPasswordController.text.length == 0) {
                             ScaffoldMessenger.of(context).showSnackBar(failed);
                           }
@@ -114,8 +93,9 @@ class _ResetPasswordScreen1State extends State<ResetPasswordScreen1> {
                             setState(() {
                               _isLoading = true;
                             });
-
-                            var response = await resetPassword(passwordController.text);
+                                var response = await UserService.resetPassword(
+                                    widget.phone!, widget.otp, passwordController.text
+                                );
                             final jsonData = json.decode(response!.body);
                             print("jsonData ${jsonData['message']}");
                             print(jsonData);

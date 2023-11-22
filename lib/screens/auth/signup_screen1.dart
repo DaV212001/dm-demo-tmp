@@ -7,7 +7,7 @@ import 'package:e_commerce/components/auth/password_form_field.dart';
 import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/models/user.dart';
-import 'package:e_commerce/screens/auth/verify_phone_screen.dart';
+import 'package:e_commerce/screens/auth/verify_phone_screen1.dart';
 import 'package:e_commerce/screens/user/post_login_user_screen.dart';
 import 'package:e_commerce/services/user_service.dart';
 import 'package:e_commerce/theme/app_theme.dart';
@@ -73,6 +73,11 @@ class _SignupScreen1State extends State<SignupScreen1> {
       UserService service = UserService();
       var response = await service.registerUser(widget.user);
       if (response.statusCode == 200) {
+        Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(
+                builder: (context) =>
+                    VerifyPhone1(phone: widget.user.phone.toString(), resetPassword: false,)));
         await ScaffoldMessenger.of(context).showSnackBar(success);
       } else {
         setState(() {
@@ -246,17 +251,6 @@ class _SignupScreen1State extends State<SignupScreen1> {
                 awaitResponse = true;
               });
               await _registration();
-              Navigator.pushReplacement(
-                  context,
-                  MaterialPageRoute(
-                      builder: (context) =>
-                          VerifyPhone()));
-              // VerifyPhone();
-              // Navigator.pushNamedAndRemoveUntil(
-              //   context,
-              //   '/main',
-              //       (route) => false,
-              // );
             }
           },
           text: 'done'.tr(),

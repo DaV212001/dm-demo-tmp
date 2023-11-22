@@ -187,7 +187,7 @@ class UserService {
       throw Exception(response.statusCode.toString());
     }
   }
-  Future<http.Response> verifyPhone(
+  static Future<http.Response> verifyPhone(
       String phone, String otp) async {
 
 
@@ -212,7 +212,7 @@ class UserService {
 
     return response;
   }
-  Future<http.Response> resendOtp(
+  static Future<http.Response> resendOtp(
       String phone) async {
 
     final access_token = await AuthService.getAuthorizationToken();
@@ -235,7 +235,7 @@ class UserService {
 
     return response;
   }
-  Future<http.Response> resetPassword(
+  static Future<http.Response> resetPassword(
       String phone, String otp, String password) async {
 
     final access_token = await AuthService.getAuthorizationToken();
@@ -300,9 +300,6 @@ class UserService {
         //Later update when create order is made
       },
     );
-    print("===================================================== =====================================================");
-    print(response.body);
-    print("===================================================== =====================================================");
     if (response.statusCode == 200) {
       Map<String, dynamic> jsonData = json.decode(response.body);
       final List<dynamic> orders = jsonData["data"]["data"];

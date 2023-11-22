@@ -4,9 +4,8 @@ import 'package:e_commerce/components/auth/email_phone_number_form_field.dart';
 import 'package:e_commerce/components/auth/password_form_field.dart';
 import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
-import 'package:e_commerce/screens/auth/reset_password_screen0.dart';
 import 'package:e_commerce/screens/auth/signup_screen0.dart';
-import 'package:e_commerce/screens/auth/verify_phone_screen.dart';
+import 'package:e_commerce/screens/auth/verify_phone_screen0.dart';
 import 'package:e_commerce/services/user_service.dart';
 import 'package:e_commerce/theme/app_theme.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
@@ -78,7 +77,7 @@ class _LoginScreenState extends State<LoginScreen> {
               onPressed: () {
                 pushNewScreen(
                   context,
-                  screen: VerifyPhone(),
+                  screen: VerifyPhone0(resetPassword: true),
                   withNavBar: false,
                   pageTransitionAnimation: PageTransitionAnimation.cupertino,
                 );
@@ -164,11 +163,11 @@ class _LoginScreenState extends State<LoginScreen> {
                       children: [
                         TextButton(
                           onPressed: () {
-                            Navigator.push(
+                            pushNewScreen(
                               context,
-                              MaterialPageRoute(
-                                  builder: (context) =>
-                                      const ResetPasswordScreen0()),
+                              screen: VerifyPhone0(resetPassword: false),
+                              withNavBar: false,
+                              pageTransitionAnimation: PageTransitionAnimation.cupertino,
                             );
                           },
                           child: Text(

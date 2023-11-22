@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:e_commerce/screens/auth/reset_password_screen.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -15,65 +16,23 @@ import '../../theme/app_theme.dart';
 import '../../utils/screen_utils.dart';
 import '../user/post_login_user_screen.dart';
 
-class VerifyPhone extends StatefulWidget {
-  const VerifyPhone({super.key});
+class VerifyPhone1 extends StatefulWidget {
+  String phone;
+  bool resetPassword;
+  VerifyPhone1({super.key, required this.phone, required this.resetPassword});
 
   @override
-  State<VerifyPhone> createState() => _VerifyPhoneState();
+  State<VerifyPhone1> createState() => _VerifyPhone1State();
 }
 
-class _VerifyPhoneState extends State<VerifyPhone> {
+class _VerifyPhone1State extends State<VerifyPhone1> {
   final formKey = GlobalKey<FormState>();
   final codeController = TextEditingController();
-  final phoneNumberController = TextEditingController();
   bool incorrect = false;
   late Timer _timer;
   int _start = 60;
   bool resend = false;
   bool awaitResponse = false;
-  Future<http.Response?> resendOTP(String phone) async {
-    print(phone);
-    final bool isTablet = ScreenUtils.isTablet(context);
-
-    try {
-      UserService service = UserService();
-      var response = await service.resendOtp(
-          phone!
-      );
-      print(response.body);
-      return response;
-    } catch (e) {
-      setState(() {
-        awaitResponse = false;
-        incorrect = true;
-        resend = true;
-      });
-      print(e);
-    }
-  }
-  Future<http.Response?> verifyPhone(String phone,String otp) async {
-    print(otp);
-    final bool isTablet = ScreenUtils.isTablet(context);
-
-    try {
-      UserService service = UserService();
-      var response = await service.verifyPhone(
-          phone!, otp
-      );
-      final jsonData = json.decode(response.body);
-      print("jsonData ${jsonData['message']}");
-      print(jsonData);
-      print(jsonData["message"]);
-      return response;
-    } catch (e) {
-      setState(() {
-        awaitResponse = true;
-        incorrect = false;
-        resend = false;
-      });
-      print(e);
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -100,9 +59,8 @@ class _VerifyPhoneState extends State<VerifyPhone> {
                           fontSize: isTablet ? 13.sp : 15.sp,
                         ),
                       ),
-                      PhoneFormField(controller: phoneNumberController),
                       SizedBox(
-                        height: 20.h
+                          height: 20.h
                       ),
                       CodeFormField(controller: codeController),
                       SizedBox(
@@ -111,12 +69,6 @@ class _VerifyPhoneState extends State<VerifyPhone> {
                       buildResendButtonOrCountdown(),
                       SizedBox(
                           height: 20.h
-                      ),
-                      Button(
-                        text: "Verify later",
-                        press: (){
-                          Navigator.of(context).pop();
-                        },
                       )
                     ],
                   ),
@@ -137,13 +89,12 @@ class _VerifyPhoneState extends State<VerifyPhone> {
             setState(() {
               awaitResponse = true;
             });
-
-            var response = await verifyPhone(phoneNumberController.text!, codeController.text);
+            var response = await UserService.verifyPhone(widget.phone!, codeController.text);
             final jsonData = json.decode(response!.body);
             print("jsonData ${jsonData['message']}");
             print(jsonData);
             print(jsonData["message"]);
-            if(response?.statusCode == 200 && jsonData["message"] == "User verified successfully"){
+            if(jsonData["message"] == "User verified successfully"){
               setState(() {
                 awaitResponse = false;
                 incorrect = false;
@@ -160,6 +111,14 @@ class _VerifyPhoneState extends State<VerifyPhone> {
                       style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle),
                 ),
               );
+              if(widget.resetPassword){
+                Navigator.pushReplacement(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) =>
+                            ResetPasswordScreen(phone: widget.phone,
+                                otp: codeController.text)));
+              }
               Navigator.of(context).pop();
             }else{
               setState(() {
@@ -196,12 +155,12 @@ class _VerifyPhoneState extends State<VerifyPhone> {
               setState(() {
                 awaitResponse = true;
               });
-              var response = await resendOTP(phoneNumberController.text);
+              var response = await UserService.resendOtp(widget.phone);
               final jsonData = json.decode(response!.body);
               print("jsonData ${jsonData['message']}");
               print(jsonData);
               print(jsonData["message"]);
-              if(response?.statusCode == 200 && jsonData["message"] == "OTP has been sent"){
+              if(jsonData["message"] == "OTP has been sent"){
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
                     closeIconColor: Colors.white,
