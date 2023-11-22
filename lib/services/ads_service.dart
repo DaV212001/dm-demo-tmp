@@ -4,6 +4,7 @@ import 'package:e_commerce/models/ads.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 
+import '../utils/constants.dart';
 import '../utils/error_util.dart';
 class PromotionService{
   Future<List<Promotions>> fetchPromotions() async {
@@ -12,7 +13,7 @@ class PromotionService{
       await ErrorUtil.checkConnection();
 
       final response = await http
-          .get(Uri.parse('https://digitalmerkato.bhwethiopia.com/api/promotions?paginate=10&populate=true'));
+          .get(Uri.parse('${Constants.API}/promotions'));
       if (response.statusCode == 200) {
         final Map<String, dynamic> jsonData = json.decode(response.body);
         final List<dynamic> promotionsData = jsonData["data"]["data"];

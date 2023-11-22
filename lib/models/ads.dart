@@ -1,3 +1,6 @@
+import 'package:e_commerce/utils/filled_data.dart';
+
+import '../utils/constants.dart';
 import 'language.dart';
 class Promotions {
   int id;
@@ -5,7 +8,7 @@ class Promotions {
   String title;
   String productId;
   bool? isDeleted;
-  Product product;
+  // Product product;
 
   Promotions({
     required this.id,
@@ -13,22 +16,22 @@ class Promotions {
     required this.title,
     required this.productId,
     required this.isDeleted,
-    required this.product,
+    // required this.product,
   });
   factory Promotions.fromJson(Map<String, dynamic> json) {
+    String image = "${Constants.ImageAPI}" +
+        json['image'];
     return Promotions(
-      id: json['id'],
-      image: "https://digitalmerkato.bhwethiopia.com/public/storage/" +
-          json['image'] ?? "assets/images/MERKATO_WEB_09.jpg",
-      title: json['title'],
-      productId: json['product_id'],
-      isDeleted: json['is_deleted'],
-      product: Product.fromJson(json['product']),
+      id: json['id'] ?? 0,
+      image: json['image'] != null? image : FilledData.logo,
+      title: json['title'] ?? "Promotions",
+      productId: json['product_id'] ?? "0",
+      isDeleted: json['is_deleted'] ?? false,
+      // product: Product.fromJson(json['product']),
     );
   }
 
   static List<Promotions> fromJsonList(List<dynamic> json) {
-    print("fromJsonList json $json");
     return json.map((promotion) => Promotions.fromJson(promotion)).toList();
   }
 }
