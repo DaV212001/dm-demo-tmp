@@ -2,6 +2,7 @@
 class Assets {
   Assets._();
 
+  static const String assetsImagesLauncherNoBg = 'assets/images/launcher-no-bg.png';
   static const String assetsImagesMERKATOWEB09 = 'assets/images/MERKATO_WEB_09.jpg';
   static const String assetsImagesPerson = 'assets/images/person.svg';
   static const String assetsLauncher = 'assets/launcher.png';

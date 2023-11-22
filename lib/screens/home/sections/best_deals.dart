@@ -18,25 +18,29 @@ class BestDeals extends StatelessWidget {
     final double desiredItemHeight = isTablet ? 230.h : 260.h;
     final double childAspectRatio = desiredItemHeight / desiredItemWidth;
 
-    return Column(
-      children: [
-        Header(title: "top_deals".tr()),
-        SizedBox(
-          width: double.infinity,
-          height: desiredItemHeight * 2,
-          child: GridView.builder(
-              scrollDirection: Axis.horizontal,
-              shrinkWrap: true,
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                childAspectRatio:  childAspectRatio,// increasing will make it thinner while decreasing will make it wider
-                crossAxisCount: 2,
-              ),
-              itemCount: items.length,
-              itemBuilder: (context, index) {
-                return ItemCard(item: items[index]);
-              }),
-        ),
-      ],
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 10.0),
+      child: Column(
+        children: [
+          Header(title: "top_deals".tr()),
+          SizedBox(
+            width: double.infinity,
+            height: desiredItemHeight * 2,
+            child: GridView.builder(
+              physics: BouncingScrollPhysics(),
+                scrollDirection: Axis.horizontal,
+                shrinkWrap: true,
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  childAspectRatio:  childAspectRatio,// increasing will make it thinner while decreasing will make it wider
+                  crossAxisCount: 2,
+                ),
+                itemCount: items.length,
+                itemBuilder: (context, index) {
+                  return ItemCard(item: items[index]);
+                }),
+          ),
+        ],
+      ),
     );
   }
 }
