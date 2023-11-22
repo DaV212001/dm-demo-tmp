@@ -2,7 +2,6 @@ import 'dart:convert';
 
 import 'package:e_commerce/models/my_orders.dart';
 import 'package:e_commerce/models/address.dart';
-import 'package:e_commerce/models/order.dart';
 import 'package:e_commerce/models/user.dart';
 import 'package:e_commerce/utils/constants.dart';
 import 'package:http/http.dart' as http;
@@ -215,7 +214,6 @@ class UserService {
   Future<http.Response> resendOtp(
       String phone) async {
 
-    final access_token = await AuthService.getAuthorizationToken();
 
     final body = {
       "phone_number": phone
@@ -237,8 +235,6 @@ class UserService {
   }
   Future<http.Response> resetPassword(
       String phone, String otp, String password) async {
-
-    final access_token = await AuthService.getAuthorizationToken();
 
     final body = {
       "phone_number": phone,
@@ -262,9 +258,6 @@ class UserService {
 
     return response;
   }
-  void updateAddresses(User user) {}
-
-
 
   Future<http.Response> sendOrder(Map<String, dynamic> order) async {
     final requestBody = jsonEncode(order);

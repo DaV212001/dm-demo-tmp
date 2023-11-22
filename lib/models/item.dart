@@ -130,8 +130,9 @@ class Item {
           ? firstItemVariationJson.images
           : [""],
       itemType: ItemType.fromJson(itemData['item_type']),
-      itemVariations: (itemData['item_variation'] as List)
+      itemVariations:(itemData['item_variation'] as List)
           .map((variation) => ItemVariation.fromJson(variation))
+          .where((itemVariation) => itemVariation.measurements.length > 0)
           .toList(),
       extras: (itemData['product_notes'] as List)
           .map((extra) => Extra.fromJson(extra))
