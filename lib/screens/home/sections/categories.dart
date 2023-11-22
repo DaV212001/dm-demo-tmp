@@ -18,7 +18,7 @@ class CategoriesScreen extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.only(top: 10, left: 12,right: 12),
       child: GridView.builder(
-        physics: BouncingScrollPhysics(),
+        physics: NeverScrollableScrollPhysics(),
           scrollDirection: Axis.vertical,
           shrinkWrap: true,
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
