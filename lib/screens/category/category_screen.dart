@@ -111,16 +111,23 @@ class _CategoryScreenState extends State<CategoryScreen> {
               }),
         ),
         Expanded(
-          child: GridView.builder(
-              itemCount: categories[selectedIndex].subcategories.length,
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: crossAxisCount,
-                childAspectRatio: childAspectRatio,
-              ),
-              itemBuilder: (context, j) {
-                return SubcategoryCircularCard(
-                    subcategory: categories[selectedIndex].subcategories[j]);
-              }),
+          child: Visibility(
+            visible: categories[selectedIndex].subcategories.length == 0,
+            child: Center(
+                child: ErrorCard(
+                    errorType: "empty_list")
+            ),
+            replacement: GridView.builder(
+                itemCount: categories[selectedIndex].subcategories.length,
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: crossAxisCount,
+                  childAspectRatio: childAspectRatio,
+                ),
+                itemBuilder: (context, j) {
+                  return SubcategoryCircularCard(
+                      subcategory: categories[selectedIndex].subcategories[j]);
+                }),
+          ),
         )
       ],
     );

@@ -120,8 +120,6 @@ class _ItemScreenState extends State<ItemScreen> {
         errorText: "unavailable_message".tr(),
         showErrorText: selectedAvailableIndex == -1,
         onClick: () {
-          print("Add from item screen");
-          //TODO CHECK THE AMOUNT AVAILABLE IN STOCK
           Cart.AddToCart(
               selectedAvailableIndex,
               item.id,

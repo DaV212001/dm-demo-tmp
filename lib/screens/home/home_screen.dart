@@ -6,6 +6,7 @@ import 'package:e_commerce/models/category.dart';
 import 'package:e_commerce/models/item.dart';
 import 'package:e_commerce/screens/home/sections/ads_carousel.dart';
 import 'package:e_commerce/screens/home/sections/best_deals.dart';
+import 'package:e_commerce/screens/home/sections/categories.dart';
 import 'package:e_commerce/screens/home/sections/three_categories.dart';
 import 'package:e_commerce/services/ads_service.dart';
 import 'package:e_commerce/services/category_service.dart';
@@ -82,11 +83,12 @@ class _HomeScreenState extends State<HomeScreen> {
         child: Column(
       children: [
         AdsCarousel(promotions: promotions),
+        CategoriesScreen(categories: categories),
+        // ThreeCategories(
+        //   categories: categories,
+        // ),
         BestDeals(
           items: bestDealItems,
-        ),
-        ThreeCategories(
-          categories: categories,
         ),
       ],
     ));
