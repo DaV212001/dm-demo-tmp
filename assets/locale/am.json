@@ -184,5 +184,6 @@
   "second": "ሰከንድ(ዎች)",
   "ago": "በፊት",
   "and": "እና",
-  "empty_search_query_title": "የሚፈልጉትን ማንኛውንም ንጥል ይፈልጉ።"
+  "empty_search_query_title": "የሚፈልጉትን ማንኛውንም ንጥል ይፈልጉ።",
+  "unavailable_message_2": "ምርት በአሁኑ ጊዜ አይገኝም።\n"
 }

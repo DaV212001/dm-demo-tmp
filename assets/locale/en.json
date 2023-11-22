@@ -184,5 +184,6 @@
   "second": "second(s)",
   "ago": "ago",
   "and": "and",
-  "empty_search_query_title": "Search for any item you want."
+  "empty_search_query_title": "Search for any item you want.",
+  "unavailable_message_2": "Product currently unavailable."
 }

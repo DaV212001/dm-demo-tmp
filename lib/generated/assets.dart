@@ -2,7 +2,6 @@
 class Assets {
   Assets._();
 
-  static const String assetsImagesLauncherNoBg = 'assets/images/launcher-no-bg.png';
   static const String assetsImagesMERKATOWEB09 = 'assets/images/MERKATO_WEB_09.jpg';
   static const String assetsImagesPerson = 'assets/images/person.svg';
   static const String assetsLauncher = 'assets/launcher.png';
@@ -11,7 +10,6 @@ class Assets {
   static const String errorsBadRequest = 'assets/images/errors/bad_request.svg';
   static const String errorsEmptyCart = 'assets/images/errors/empty_cart.svg';
   static const String errorsEmptyList = 'assets/images/errors/empty_list.svg';
-  static const String errorsEmptySearchQuery = 'assets/images/errors/empty_search_query.svg';
   static const String errorsForbidden = 'assets/images/errors/forbidden.svg';
   static const String errorsGatewayTimeout = 'assets/images/errors/gateway_timeout.svg';
   static const String errorsInternalServer = 'assets/images/errors/internal_server.svg';

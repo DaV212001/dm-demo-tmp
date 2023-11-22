@@ -68,6 +68,9 @@ class _ItemScreenState extends State<ItemScreen> {
               },
             ));
           }
+          if(snapshot.data!.itemVariations!.isEmpty){
+            selectedAvailableIndex = -1;
+          }
           return buildItemScreenBody(snapshot.data!);
         },
       ),
@@ -96,7 +99,9 @@ class _ItemScreenState extends State<ItemScreen> {
               rating: item.rating,
               noOfRating: item.noOfRating!,
             ),
+            if(selectedAvailableIndex != -1)
             ItemImageCarousel(imageList: item.imagesUrl!),
+            if(selectedAvailableIndex != -1)
             VariationList(
               itemType: item.itemType!,
               itemVariations: item.itemVariations!,
@@ -112,12 +117,12 @@ class _ItemScreenState extends State<ItemScreen> {
         ),
       ),
       bottomNavigationBar: BottomCostBar(
-        price: item.itemVariations![selectedAvailableIndex].price,
-        discountPrice:
-            item.itemVariations![selectedAvailableIndex].discountPrice,
+        price: selectedAvailableIndex == -1 ? 0 : item.itemVariations![selectedAvailableIndex].price,
+        discountPrice:selectedAvailableIndex == -1 ? 0 :
+        item.itemVariations![selectedAvailableIndex].discountPrice,
         buttonLabel: "add_to_cart".tr(),
         deliveryText: "delivery_estimate".tr(args: ["Date"]),
-        errorText: "unavailable_message".tr(),
+        errorText: "unavailable_message_2".tr(),
         showErrorText: selectedAvailableIndex == -1,
         onClick: () {
           print("Add from item screen");
