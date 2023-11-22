@@ -68,7 +68,7 @@ class _ItemScreenState extends State<ItemScreen> {
               },
             ));
           }
-          if(snapshot.data!.itemVariations!.isEmpty){
+          if (snapshot.data!.itemVariations!.isEmpty) {
             selectedAvailableIndex = -1;
           }
           return buildItemScreenBody(snapshot.data!);
@@ -78,14 +78,7 @@ class _ItemScreenState extends State<ItemScreen> {
   }
 
   int selectedAvailableIndex = 0;
-
-  void updateSelectedData(int newData) {
-    setState(() {
-      selectedAvailableIndex = newData;
-      widget.item.imagesUrl =
-          widget.item.itemVariations?[selectedAvailableIndex].images;
-    });
-  }
+  bool variationOutOfStock = false;
 
   Widget buildItemScreenBody(Item item) {
     final bool isTablet = ScreenUtils.isTablet(context);
@@ -99,14 +92,26 @@ class _ItemScreenState extends State<ItemScreen> {
               rating: item.rating,
               noOfRating: item.noOfRating!,
             ),
-            if(selectedAvailableIndex != -1)
-            ItemImageCarousel(imageList: item.imagesUrl!),
-            if(selectedAvailableIndex != -1)
-            VariationList(
-              itemType: item.itemType!,
-              itemVariations: item.itemVariations!,
-              onChanged: updateSelectedData,
-            ),
+            if (selectedAvailableIndex != -1)
+              ItemImageCarousel(imageList: item.imagesUrl!),
+            if (selectedAvailableIndex != -1)
+              VariationList(
+                itemType: item.itemType!,
+                itemVariations: item.itemVariations!,
+                onChanged: (int newData) {
+                  setState(() {
+                    selectedAvailableIndex = newData;
+                    item.imagesUrl =
+                        item.itemVariations?[selectedAvailableIndex].images;
+                    variationOutOfStock =
+                        item.itemVariations?[selectedAvailableIndex].quantity == 0;
+                    print(selectedAvailableIndex);
+                    print(variationOutOfStock);
+                    print(item.itemVariations?[selectedAvailableIndex].measurements.length);
+                    print(item.itemVariations?[selectedAvailableIndex].measurements);
+                  });
+                },
+              ),
             OtherInfo(extras: item.extras!),
             SimilarItemsCarousel(items: item.similarProducts!),
             Reviews(
@@ -117,13 +122,18 @@ class _ItemScreenState extends State<ItemScreen> {
         ),
       ),
       bottomNavigationBar: BottomCostBar(
-        price: selectedAvailableIndex == -1 ? 0 : item.itemVariations![selectedAvailableIndex].price,
-        discountPrice:selectedAvailableIndex == -1 ? 0 :
-        item.itemVariations![selectedAvailableIndex].discountPrice,
+        price: selectedAvailableIndex == -1
+            ? 0
+            : item.itemVariations![selectedAvailableIndex].price,
+        discountPrice: selectedAvailableIndex == -1
+            ? 0
+            : item.itemVariations![selectedAvailableIndex].discountPrice,
         buttonLabel: "add_to_cart".tr(),
         deliveryText: "delivery_estimate".tr(args: ["Date"]),
-        errorText: "unavailable_message_2".tr(),
-        showErrorText: selectedAvailableIndex == -1,
+        errorText: variationOutOfStock
+            ? "unavailable_message".tr()
+            : "unavailable_message_2".tr(),
+        showErrorText: variationOutOfStock || selectedAvailableIndex == -1,
         onClick: () {
           print("Add from item screen");
           //TODO CHECK THE AMOUNT AVAILABLE IN STOCK
