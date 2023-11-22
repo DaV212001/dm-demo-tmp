@@ -61,13 +61,14 @@ class _AddressRadioButtonState extends State<AddressRadioButton> {
           style: TextStyle(fontSize: 16, color: Theme.of(context).primaryColor),
         ),
         Text(
-            "Longitude: " +
-                address.latLng!.longitude.toString().substring(0, 10) +
+            "longitude".tr(args: [
+                  address.latLng!.longitude.toString().substring(0, 10)
+                ]) +
                 "...\n" +
-                "Latitude: " +
-                address.latLng!.latitude.toString().substring(0, 10) +
+                "latitude".tr(args: [
+                  address.latLng!.latitude.toString().substring(0, 10)
+                ]) +
                 "...",
-            //Todo localization
             style: _style),
       ];
     }
@@ -127,13 +128,8 @@ class _AddressRadioButtonState extends State<AddressRadioButton> {
           _radioValue = value;
           widget.addressSelected!(_radioValue!);
           widget.onAddressSelected(true);
-
-          //TODO send the address to the api
           print(value);
-          print(address.country);
-          print(address.city);
-          print(address.region);
-          print(address.specificAddress);
+
         });
       },
     );

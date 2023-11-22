@@ -82,7 +82,7 @@ class _ResetPasswordScreen1State extends State<ResetPasswordScreen1> {
                         press: () async {
                           SnackBar success = SnackBar(
                               content: Text(
-                            'Password reset successful', // Todo Localization
+                            'password_reset_successful'.tr(),
                             style: isTablet
                                 ? AppTheme.snackBarStyleTablet
                                 : AppTheme.snackBarStyle,

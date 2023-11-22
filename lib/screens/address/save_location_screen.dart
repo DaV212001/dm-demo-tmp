@@ -61,12 +61,17 @@ class _SaveLocationScreenState extends State<SaveLocationScreen> {
                   children: [
                     CustomFormField(
                       controller: nameController,
-                      name: "Location name", //todo localization
+                      name: "location_name".tr(),
                     ),
                     SizedBox(height: 20.h),
                     Text(
-                        "Longitude: ${widget.address.latLng?.longitude}\n\n" +
-                            "Latitude: ${widget.address.latLng?.latitude}", //todo localization
+                        "longitude".tr(args: [
+                              widget.address.latLng!.longitude.toString()
+                            ]) +
+                            "\n" +
+                            "latitude".tr(args: [
+                              widget.address.latLng!.latitude.toString()
+                            ]),
                         style: TextStyle(
                           fontSize: isTablet ? 10.sp : null,
                         )),
@@ -115,12 +120,12 @@ class _SaveLocationScreenState extends State<SaveLocationScreen> {
     final bool isTablet = ScreenUtils.isTablet(context);
     SnackBar success = SnackBar(
         content: Text(
-      'Create address successful', //todo localization
+      'create_address_successful'.tr(),
       style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle,
     ));
     SnackBar failed = SnackBar(
         content: Text(
-      'Create address failed',
+      'create_address_failed'.tr(),
       style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle,
     ));
     try {
@@ -153,12 +158,12 @@ class _SaveLocationScreenState extends State<SaveLocationScreen> {
     final bool isTablet = ScreenUtils.isTablet(context);
     SnackBar success = SnackBar(
         content: Text(
-      'Update address successful', //Todo localization
+      'update_address_successful'.tr(),
       style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle,
     ));
     SnackBar failed = SnackBar(
         content: Text(
-      'Update address failed',
+      'update_address_failed'.tr(),
       style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle,
     ));
     try {

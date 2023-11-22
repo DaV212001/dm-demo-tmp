@@ -82,6 +82,11 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
                       },
                     ),
                     gap(context),
+                    CustomFormField(
+                      controller: subCityController,
+                      name: "region".tr(),
+                    ),
+                    gap(context),
                     CustomDropdownFormField(
                       labelText: "city".tr(),
                       value: selectedCity,
@@ -94,13 +99,8 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
                     ),
                     gap(context),
                     CustomFormField(
-                      controller: subCityController,
-                      name: "Region", //Todo localization
-                    ),
-                    gap(context),
-                    CustomFormField(
                       controller: otherController,
-                      name: "Specific address", //todo localization
+                      name: "specific_address".tr(),
                       required: false,
                     ),
                     if (widget.address == null && isTablet) gap(context),
@@ -126,7 +126,7 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
                               size: isTablet ? 18.sp : null,
                             ),
                             Text(
-                              "Use location instead.", //Todo localization
+                              "use_location_instead".tr(),
                               style: TextStyle(
                                   fontWeight: FontWeight.w400,
                                   fontSize: 14.sp,
@@ -181,12 +181,12 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
     final bool isTablet = ScreenUtils.isTablet(context);
     SnackBar success = SnackBar(
         content: Text(
-      'Create address successful',
+      'create_address_successful'.tr(),
       style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle,
     ));
     SnackBar failed = SnackBar(
         content: Text(
-      'Create address failed',
+      'create_address_failed'.tr(),
       style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle,
     ));
     try {
@@ -219,12 +219,12 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
     final bool isTablet = ScreenUtils.isTablet(context);
     SnackBar success = SnackBar(
         content: Text(
-      'Update address successful',
+      'update_address_successful'.tr(),
       style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle,
     ));
     SnackBar failed = SnackBar(
         content: Text(
-      'Update address failed',
+      'update_address_failed'.tr(),
       style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle,
     ));
     try {

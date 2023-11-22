@@ -23,11 +23,9 @@ class AddressCard extends StatelessWidget {
       body = "${address.region}${specific}";
     } else {
       header = "${address.specificAddress}";
-      body = "Longitude: " +
-          address.latLng!.longitude.toString() +
+      body = "longitude".tr(args: [address.latLng!.longitude.toString()]) +
           "\n" +
-          "Latitude: " +
-          address.latLng!.latitude.toString(); //Todo localization
+          "latitude".tr(args: [address.latLng!.latitude.toString()]);
     }
     address.specificAddress ??= "";
     final ThemeData theme = Theme.of(context);

@@ -184,5 +184,19 @@
   "ago": "ua mavae",
   "and": "ma",
   "empty_search_query_title": "Raadi shay kasta oo aad rabto.",
-  "unavailable_message_2": "Alaabta hadda lama heli karo"
+  "unavailable_message_2": "Alaabta hadda lama heli karo",
+  "longitude": "Longitude: {}",
+  "latitude": "Latitu: {}",
+  "pending": "Faatalitali",
+  "region": "Itulagi",
+  "specific_address": "Tulaga patino",
+  "use_location_instead": "Fa'aaoga le nofoaga.",
+  "create_address_successful": "Fausia se tuatusi manuia",
+  "create_address_failed": "Ua le faia le tuatusi",
+  "update_address_failed": "Le manuia le fa'afouga o le tuatusi",
+  "update_address_successful": "Fa'afou le tuatusi manuia",
+  "select_location": "Filifili Nofoaga",
+  "location_name": "Igoa nofoaga",
+  "password_reset_successful": "Ua manuia le setiina o upu faataga",
+  "order_was_created": "E le'i faia se fa'atonuga"
 }

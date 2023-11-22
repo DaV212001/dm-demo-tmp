@@ -163,7 +163,7 @@ class OrderStatus {
       isDeleted: json['is_deleted'] ?? "false",
       createdAt: json['created_at'] ?? FilledData.date,
       updatedAt: json['updated_at'] ?? FilledData.date,
-      name: json['name'][[Language.getLocaleCode()]] ?? "Pending", // TODO
+      name: json['name'][[Language.getLocaleCode()]] ?? "pending".tr(),
     );
   }
 
@@ -215,8 +215,8 @@ class Product {
       isDeleted: json['is_deleted'] ??"false",
       createdAt: json['created_at'] ?? FilledData.date,
       updatedAt: json['updated_at']?? FilledData.date,
-      name: json['name'][Language.getLocaleCode()] ?? FilledData.orderName, // TODO
-      description: json['description'][Language.getLocaleCode()]??FilledData.description, // TODO
+      name: json['name'][Language.getLocaleCode()] ?? FilledData.orderName,
+      description: json['description'][Language.getLocaleCode()]??FilledData.description,
     );
   }
 

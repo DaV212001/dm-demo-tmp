@@ -184,5 +184,19 @@
   "ago": "dura",
   "and": "fi",
   "empty_search_query_title": "Meeshaa barbaaddan kamiyyuu barbaadaa.",
-  "unavailable_message_2": "Omishni yeroo ammaa hin jiru."
+  "unavailable_message_2": "Omishni yeroo ammaa hin jiru.",
+  "longitude": "Dheerinni isaa: {}",
+  "latitude": "Laatituudii: {}",
+  "pending": "Eeggataa kan jiru",
+  "region": "Naannoo",
+  "specific_address": "Teessoo addaa",
+  "use_location_instead": "Bakka isaa bakka fayyadami.",
+  "create_address_successful": "Teessoo uumuu milkaa'aa",
+  "create_address_failed": "Teessoo uumuun hin milkoofne",
+  "update_address_failed": "Teessoo fooyya'iinsaa hin milkoofne",
+  "update_address_successful": "Teessoo fooyya'iinsaa milkaa'eera",
+  "select_location": "Bakka filadhu",
+  "location_name": "Maqaa iddoo",
+  "password_reset_successful": "Password reset milkaa'eera",
+  "order_was_created": "Sirni hin uumamne"
 }

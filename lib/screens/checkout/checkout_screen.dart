@@ -178,7 +178,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     final bool isTablet = ScreenUtils.isTablet(context);
     SnackBar failed = SnackBar(
         content: Text(
-      "Order was not created", //Todo localization
+          "order_was_created".tr(),
       style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle,
     ));
     Map<String, dynamic> orderData = await Cart.composeOrder(addressSelected!);

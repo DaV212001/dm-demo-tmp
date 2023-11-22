@@ -184,5 +184,19 @@
   "ago": "ቕድሚ",
   "and": "እና",
   "empty_search_query_title": "ዝደለኹሞ ኣቕሓ ድለዩ።",
-  "unavailable_message_2": "ፍርያት ኣብዚ እዋን እዚ ኣይርከብን።"
+  "unavailable_message_2": "ፍርያት ኣብዚ እዋን እዚ ኣይርከብን።",
+  "longitude": "ሎንጊቱድ፡ {}",
+  "latitude": "ላቲቱድ፡ {}",
+  "pending": "ኣብ ከይዲ",
+  "region": "ክልል",
+  "specific_address": "ፍሉይ ኣድራሻ",
+  "use_location_instead": "ኣብ ክንድኡ ቦታ ተጠቐም።",
+  "create_address_successful": "ኣድራሻ ምፍጣር ዕዉት እዩ።",
+  "create_address_failed": "ኣድራሻ ምፍጣር ኣይተዓወተን",
+  "update_address_failed": "ናይ ምዕባለ ኣድራሻ ኣይተዓወተን",
+  "update_address_successful": "ኣድራሻ ምዕባለ ዕዉት ኮይኑ",
+  "select_location": "ቦታ ምረጽ",
+  "location_name": "ስም ቦታ",
+  "password_reset_successful": "ፓስዎርድ ሪሰት ዕዉት ኮይኑ",
+  "order_was_created": "ስርዓት ኣይተፈጥረን።"
 }

@@ -4,6 +4,7 @@ import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/models/address.dart';
 import 'package:e_commerce/screens/address/save_location_screen.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -81,7 +82,7 @@ class _LocationSelectionScreenState extends State<LocationSelectionScreen> {
               child: Padding(
                 padding: EdgeInsets.only(bottom: 15.h),
                 child: Button(
-                  text: "Select Location",//Todo localization
+                  text: "select_location".tr(),
                   enabled: !isLocating,
                   press: () {
                     widget.address?.latLng = markerPosition;

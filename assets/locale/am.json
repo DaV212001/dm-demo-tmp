@@ -185,5 +185,19 @@
   "ago": "በፊት",
   "and": "እና",
   "empty_search_query_title": "የሚፈልጉትን ማንኛውንም ንጥል ይፈልጉ።",
-  "unavailable_message_2": "ምርት በአሁኑ ጊዜ አይገኝም።\n"
+  "unavailable_message_2": "ምርት በአሁኑ ጊዜ አይገኝም።\n",
+  "longitude": "ኬንትሮስ፡ {}",
+  "latitude": "ኬክሮስ፡ {}",
+  "pending": "በመጠባበቅ ላይ",
+  "region": "ክልል",
+  "specific_address": "የተወሰነ አድራሻ",
+  "use_location_instead": "በምትኩ አካባቢን ተጠቀም።",
+  "create_address_successful": "አድራሻ ፍጠር ተሳክቷል።",
+  "create_address_failed": "አድራሻ መፍጠር አልተሳካም።",
+  "update_address_failed": "አድራሻ ማዘመን አልተሳካም።",
+  "update_address_successful": "አድራሻውን ማዘመን ተሳክቷል።",
+  "select_location": "አካባቢን ይምረጡ",
+  "location_name": "የአካባቢ ስም",
+  "password_reset_successful": "የይለፍ ቃል ዳግም ማስጀመር ተሳክቷል።",
+  "order_was_created": "ትዕዛዝ አልተፈጠረም።"
 }

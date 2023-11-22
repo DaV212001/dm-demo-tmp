@@ -185,5 +185,19 @@
   "ago": "ago",
   "and": "and",
   "empty_search_query_title": "Search for any item you want.",
-  "unavailable_message_2": "Product currently unavailable."
+  "unavailable_message_2": "Product currently unavailable.",
+  "longitude": "Longitude: {}",
+  "latitude": "Latitude: {}",
+  "pending": "Pending",
+  "region": "Region",
+  "specific_address": "Specific address",
+  "use_location_instead": "Use location instead.",
+  "create_address_successful": "Create address successful",
+  "create_address_failed": "Create address failed",
+  "update_address_failed": "Update address failed",
+  "update_address_successful": "Update address successful",
+  "select_location": "Select Location",
+  "location_name": "Location name",
+  "password_reset_successful": "Password reset successful",
+  "order_was_created": "Order was not created"
 }
