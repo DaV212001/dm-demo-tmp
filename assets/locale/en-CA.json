@@ -167,7 +167,7 @@
   "empty_order_list_title": "Wax amar ah ma haysatid",
   "empty_order_list_body": "Maanu helin wax amarro ah oo ku xidhan akoonkan.",
   "empty_search_list_title": "Natiijooyin looma helin raadintaada",
-  "empty_search_list_body": "Isku day eray raadin oo ka duwan ama hubi filtarradaada.",
+  "empty_search_list_body": "Isku day eray raadin.",
   "top_deals": "Heshiisyada ugu sarreeya",
   "orders": "Dalabka",
   "open_link_failed": "Ma furi karo iskuxiraha",
@@ -182,6 +182,6 @@
   "minute": "minute",
   "second": "tulaga lua",
   "ago": "ua mavae",
-  "and": "ma"
-
+  "and": "ma",
+  "empty_search_query_title": "Raadi shay kasta oo aad rabto."
 }

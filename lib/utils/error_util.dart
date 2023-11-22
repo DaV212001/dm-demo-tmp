@@ -58,9 +58,14 @@ class ErrorUtil {
     buttonText: "refresh".tr(),
   );
   static ErrorData emptySearchListError = ErrorData(
-    title: "empty_order_list_title".tr(),
-    body: "empty_order_list_body".tr(),
+    title: "empty_search_list_title".tr(),
+    body: "empty_search_list_body".tr(),
     image: "assets/images/errors/empty_list.svg",
+  );
+  static ErrorData emptySearchQueryError = ErrorData(
+    title: "empty_search_query_title".tr(),
+    body: "",
+    image: "assets/images/errors/empty_search_query.svg",
   );
   static ErrorData emptyCartError = ErrorData(
     title: "empty_cart_title".tr(),
@@ -106,6 +111,8 @@ class ErrorUtil {
         return emptyOrderListError;
       case "empty_search_list":
         return emptySearchListError;
+      case "empty_search_query":
+        return emptySearchQueryError;
       case "no_internet":
         return noConnectionError;
       default:

@@ -168,7 +168,7 @@
   "empty_order_list_title":  "You don't have any orders.",
   "empty_order_list_body":  "We did not find any orders linked to this account.",
   "empty_search_list_title": "No results found for your search.",
-  "empty_search_list_body": "Try a different search term or check your filters.",
+  "empty_search_list_body": "Try a different search term.",
   "top_deals": "Top Deals",
   "orders": "Orders",
   "open_link_failed": "Could not open link.",
@@ -183,5 +183,6 @@
   "minute": "minute(s)",
   "second": "second(s)",
   "ago": "ago",
-  "and": "and"
+  "and": "and",
+  "empty_search_query_title": "Search for any item you want."
 }

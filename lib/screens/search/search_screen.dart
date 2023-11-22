@@ -1,3 +1,4 @@
+import 'package:e_commerce/components/error_card.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/components/vertical_items_list.dart';
 import 'package:e_commerce/models/item.dart';
@@ -18,20 +19,10 @@ class _SearchScreenState extends State<SearchScreen> {
       PagingController(firstPageKey: 1);
   late FocusNode _searchFieldFocusNode;
   late String currentQuery = '';
+  bool searchedOnce = false;
 
   @override
   void initState() {
-    _pagingController.addPageRequestListener((pageKey) {
-      fetchData(currentQuery, pageKey).then((data) {
-        if (data.length < 15) {
-          _pagingController.appendLastPage(data);
-        } else {
-          _pagingController.appendPage(data, pageKey + 1);
-        }
-      }).catchError((error) {
-        _pagingController.error = error;
-      });
-    });
     super.initState();
     _searchFieldFocusNode = FocusNode();
     _searchFieldFocusNode.requestFocus();
@@ -41,7 +32,7 @@ class _SearchScreenState extends State<SearchScreen> {
   Future<List<Item>> fetchData(String query, int pageKey) async {
     try {
       final service = ItemService();
-      final data = await service.fetchItemBySearch(query,pageKey);
+      final data = await service.fetchItemBySearch(query, pageKey);
       return data;
     } catch (error) {
       rethrow;
@@ -56,7 +47,14 @@ class _SearchScreenState extends State<SearchScreen> {
         onSearchQueryChange: onChange,
         focusNode: _searchFieldFocusNode,
       ),
-      body: VerticalItemsList(pagingController: _pagingController),
+      body: searchedOnce
+          ? VerticalItemsList(
+              pagingController: _pagingController, isSearchList: true)
+          : Center(
+            child: ErrorCard(
+                errorType: "empty_search_query",
+              ),
+          )
     );
   }
 
@@ -64,15 +62,34 @@ class _SearchScreenState extends State<SearchScreen> {
     EasyDebounce.debounce(
       'search_debounce',
       Duration(milliseconds: 500),
-          () {
-        if (currentQuery != query && query != "") {
+      () {
+        if (query == "") {
+          setState(() {
+            searchedOnce = false;
+          });
+        } else if (currentQuery != query && query != "") {
+          if (!searchedOnce) {
+            _pagingController.addPageRequestListener((pageKey) {
+              fetchData(currentQuery, pageKey).then((data) {
+                if (data.length < 15) {
+                  _pagingController.appendLastPage(data);
+                } else {
+                  _pagingController.appendPage(data, pageKey + 1);
+                }
+              }).catchError((error) {
+                _pagingController.error = error;
+              });
+            });
+            setState(() {
+              searchedOnce = true;
+            });
+          }
           currentQuery = query;
           _pagingController.refresh();
         }
       },
     );
   }
-
 
   @override
   void dispose() {
