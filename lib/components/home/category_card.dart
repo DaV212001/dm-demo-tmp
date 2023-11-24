@@ -35,7 +35,8 @@ class _CategoryCardState extends State<CategoryCard> {
             context,
             screen: SubCategories(
                 categoryName: widget.category.name,
-                subCategories: widget.category.subcategories),
+                subCategories: widget.category.subcategories
+            ),
             withNavBar: false,
             pageTransitionAnimation: PageTransitionAnimation.cupertino,
           );

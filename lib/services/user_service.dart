@@ -236,18 +236,28 @@ class UserService {
     print(requestBody);
     final response = await http.post(
         Uri.parse("${Constants.API}/reset_password"),
-        headers: {'Accept': 'application/json'},
-        body: {"phone_number": phone, "otp": otp, "password": "123456789"});
+        headers: {
+          'Accept': 'application/json'
+        },
+        body: {
+          "phone_number": phone,
+          "otp" : otp,
+          "password" : password
+        }
+    );
 
     return response;
   }
 
-  void updateAddresses(User user) {}
+
+
 
   Future<http.Response> sendOrder(Map<String, dynamic> order) async {
     final requestBody = jsonEncode(order);
 
     final access_token = await AuthService.getAuthorizationToken();
+
+
 
     print("access_token $access_token");
 

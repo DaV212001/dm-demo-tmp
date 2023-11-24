@@ -234,6 +234,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       var response = await service.sendOrder(orderData);
       print(orderData);
       if (response.statusCode == 200) {
+        print("response.statusCode ${response.statusCode}");
         setState(() {
           awaitResponse = false;
           url = jsonDecode(response.body)["payment"]["data"]["checkout_url"];

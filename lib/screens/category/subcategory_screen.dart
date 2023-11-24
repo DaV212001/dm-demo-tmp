@@ -51,8 +51,8 @@ class _SubcategoryScreenState extends State<SubcategoryScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: MainAppBar(
-          title: widget.subcategory.name,
-          hasSearchField: false,
+          // title: widget.subcategory.name,
+          hasSearchField: true
         ),
         body: VerticalItemsList(pagingController: _pagingController));
   }

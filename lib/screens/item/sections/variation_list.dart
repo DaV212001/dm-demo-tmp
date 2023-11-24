@@ -40,38 +40,43 @@ class _VariationListState extends State<VariationList> {
         heightForOne;
     final double childAspectRatio = desiredItemHeight / desiredItemWidth;
     final double mainAxisSpacing = isTablet ? 5 : 0;
-    return Column(
-      children: [
-        Header(title: "product_variation".tr(), showMore: false),
-        SizedBox(
-          width: double.infinity,
-          height: desiredItemHeight * 2,
-          child: GridView.builder(
-              scrollDirection: Axis.horizontal,
-              shrinkWrap: true,
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                childAspectRatio: childAspectRatio,
-                crossAxisCount: 2,
-                mainAxisSpacing: mainAxisSpacing,
-              ),
-              itemCount: widget.itemVariations.length,
-              itemBuilder: (context, index) {
-                return GestureDetector(
-                  onTap: () {
-                    setState(() {
-                      selectedButton = index;
-                      widget.onChanged(selectedButton);
-                    });
-                  },
-                  child: VariationCard(
-                    variation: widget.itemVariations[index],
-                    itemType: widget.itemType,
-                    isSelected: selectedButton == index,
-                  ),
-                );
-              }),
-        )
-      ],
+
+    return Visibility(
+      visible: widget.itemVariations.length == 0,
+      child: Center(child: Text("No item variations"),),//todo localization
+      replacement: Column(
+        children: [
+          Header(title: "product_variation".tr(), showMore: false),
+          SizedBox(
+            width: double.infinity,
+            height: desiredItemHeight * 2,
+            child: GridView.builder(
+                scrollDirection: Axis.horizontal,
+                shrinkWrap: true,
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  childAspectRatio: childAspectRatio,
+                  crossAxisCount: 2,
+                  mainAxisSpacing: mainAxisSpacing,
+                ),
+                itemCount: widget.itemVariations.length,
+                itemBuilder: (context, index) {
+                  return GestureDetector(
+                    onTap: () {
+                      setState(() {
+                        selectedButton = index;
+                        widget.onChanged(selectedButton);
+                      });
+                    },
+                    child: VariationCard(
+                      variation: widget.itemVariations[index],
+                      itemType: widget.itemType,
+                      isSelected: selectedButton == index,
+                    ),
+                  );
+                }),
+          )
+        ],
+      ),
     );
   }
 }
