@@ -82,6 +82,7 @@ class _ItemScreenState extends State<ItemScreen> {
 
   Widget buildItemScreenBody(Item item) {
     final bool isTablet = ScreenUtils.isTablet(context);
+    print(item.itemVariations.toString());
     return Scaffold(
       body: SingleChildScrollView(
         child: Column(

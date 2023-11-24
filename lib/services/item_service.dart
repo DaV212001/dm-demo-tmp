@@ -38,7 +38,6 @@ class ItemService {
       if (response.statusCode == 200) {
         final Map<String, dynamic> jsonData = json.decode(response.body);
         final List<dynamic> products = jsonData["data"];
-        print('products $products');
         final List<Item> listOfItems = products.map((item) {
           return Item.fromJson(item);
         }).toList();
@@ -59,7 +58,6 @@ class ItemService {
           '${Constants.API}/product/$id?populate=true'));
       if (response.statusCode == 200) {
         dynamic jsonData = json.decode(response.body);
-        print("jsonData = $jsonData");
         final Item itemData = Item.fullFromJson(jsonData);
         return itemData;
       } else {

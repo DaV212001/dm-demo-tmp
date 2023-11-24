@@ -35,12 +35,11 @@ class _VariationListState extends State<VariationList> {
     final bool isTablet = ScreenUtils.isTablet(context);
     final double desiredItemWidth = isTablet ? 185.w : 220.w;
     //Todo remove temp solution for card height
-    final double heightForOne = 6.h;
+    final double heightForOne = 30.h;
     final double desiredItemHeight = widget.itemVariations.length *
         heightForOne;
     final double childAspectRatio = desiredItemHeight / desiredItemWidth;
     final double mainAxisSpacing = isTablet ? 5 : 0;
-
     return Column(
       children: [
         Header(title: "product_variation".tr(), showMore: false),
