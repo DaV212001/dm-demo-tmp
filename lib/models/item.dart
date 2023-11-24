@@ -56,7 +56,7 @@ class Item {
 
   factory Item.fromJson(Map<String, dynamic> json) {
     double rating = json["rating"] != null
-        ? json["rating"].toDouble()
+        ? double.parse(json["rating"].toString())
         : FilledData.rating;
     double price =
     json["price"] != null ? double.parse(json["price"]) : FilledData.price2;
@@ -100,7 +100,6 @@ class Item {
 
   factory Item.fullFromJson(Map<String, dynamic> json) {
     var itemData = json['data'];
-    print(itemData['item_variation'].toString() != "[]");
     final firstItemVariationJson = itemData['item_variation'].toString() != "[]" ?
     ItemVariation.fromJson(itemData['item_variation'][0]) :
     ItemVariation(id: -1,
@@ -138,7 +137,7 @@ class Item {
           .toList(),
       reviews: reviews.isNotEmpty
           ? (reviews).map((review) => Review.fromJson(review)).toList()
-          : FilledData.reviews,
+          : [],
       similarProducts: (itemData['similar_products'] as List)
           .map((product) => Item.fromJsonSimilar(product))
           .toList(),

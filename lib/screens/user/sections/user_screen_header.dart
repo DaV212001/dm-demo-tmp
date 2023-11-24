@@ -2,6 +2,9 @@ import 'dart:io';
 
 import 'package:e_commerce/components/profile_widget.dart';
 import 'package:e_commerce/models/user.dart';
+import 'package:e_commerce/services/user_service.dart';
+import 'package:e_commerce/theme/app_theme.dart';
+import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -67,6 +70,7 @@ class _UserScreenHeaderState extends State<UserScreenHeader> {
       if (pickedFile != null) {
         profilePicture = File(pickedFile.path);
         isFile = true;
+        updatePicture();
       }
     });
   }
@@ -79,6 +83,7 @@ class _UserScreenHeaderState extends State<UserScreenHeader> {
       if (pickedFile != null) {
         profilePicture = File(pickedFile.path);
         isFile = true;
+        updatePicture();
       }
     });
   }
@@ -91,7 +96,7 @@ class _UserScreenHeaderState extends State<UserScreenHeader> {
         actions: [
           CupertinoActionSheetAction(
             child: Text(
-              'Photo Gallery',
+              'Photo Gallery',//todo localization
               style: TextStyle(fontSize: 20.sp),
             ),
             onPressed: () {
@@ -116,5 +121,35 @@ class _UserScreenHeaderState extends State<UserScreenHeader> {
         ],
       ),
     );
+  }
+
+
+  Future updatePicture() async {
+    var response;
+    final bool isTablet = ScreenUtils.isTablet(context);
+    SnackBar success = SnackBar(
+        content: Text(
+          "Profile picture updated successfully",//todo localization
+          style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle,
+        ));
+    SnackBar failed = SnackBar(
+        content: Text(
+          "Profile picture updated failed",
+          style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle,
+        ));
+    try {
+      UserService service = UserService();
+      response = await service.updateProfile(widget.user, profilePicture);
+      print("==========response1 ==== ${response.statusCode}");
+      if (response.statusCode == 200) {
+        ScaffoldMessenger.of(context).showSnackBar(success);
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(failed);
+      }
+    } catch (e) {
+      print(e);
+      ScaffoldMessenger.of(context).showSnackBar(failed);
+    }
+    return response;
   }
 }

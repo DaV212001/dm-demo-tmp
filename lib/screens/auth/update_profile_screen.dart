@@ -1,5 +1,5 @@
-import 'dart:convert';
 import 'dart:io';
+
 import 'package:e_commerce/components/auth/email_from_field.dart';
 import 'package:e_commerce/components/auth/name_form_field.dart';
 import 'package:e_commerce/components/button.dart';
@@ -7,14 +7,14 @@ import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/components/phone_form_field.dart';
 import 'package:e_commerce/components/profile_widget.dart';
 import 'package:e_commerce/models/user.dart';
+import 'package:e_commerce/services/user_service.dart';
+import 'package:e_commerce/theme/app_theme.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:http/http.dart' as http;
 import 'package:image_picker/image_picker.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 class UpdateProfileScreen extends StatefulWidget {
   final User user;
@@ -61,9 +61,9 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
             padding: EdgeInsets.only(
                 left: isTablet ? 80.w : 40.w,
                 right: isTablet ? 80.w : 40.w,
-                top: isTablet ? 50.h : 10.h
-            ),
+                top: isTablet ? 50.h : 10.h),
             child: ListView(
+              physics: NeverScrollableScrollPhysics(),
               scrollDirection: Axis.vertical,
               children: [
                 ProfileWidget(
@@ -96,20 +96,24 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                 Button(
                   awaitResponse: awaitResponse,
                   press: () async {
-                    if (formKey.currentState!.validate()) {
+                    setState(() {
                       awaitResponse = true;
+                    });
+                    if (formKey.currentState!.validate()) {
+                      widget.user.firstName = firstNameController.text;
+                      widget.user.lastName = lastNameController.text;
 
-                      final response = await updateUserAccount(
-                          firstNameController.text, lastNameController.text);
+                      final response = await updateAccount();
 
                       if (response.statusCode == 200) {
                         // The update was successful.
                         print("The update was successful.");
-                        awaitResponse = true;
+                        awaitResponse = false;
+                        Navigator.pop(context);
                       } else {
                         // The update failed.
                         print("The update failed.");
-                        awaitResponse = true;
+                        awaitResponse = false;
                       }
                     }
                   },
@@ -134,38 +138,6 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
           )
         ],
       );
-
-  Future<http.Response> updateUserAccount(
-      String first_name, String last_name) async {
-    //TODO: MOVE TO USER SERVICE
-    // Set the API endpoint
-    final Uri url = Uri.https("api.digitalmerkato.co", "/api/update_account");
-    // Get the access token from shared preferences
-    final SharedPreferences shared = await SharedPreferences.getInstance();
-    var access_token = shared.getString('access_token');
-
-    // Create the request body
-    final body = {
-      'first_name': first_name,
-      'last_name': last_name,
-      'profile_picture': "profile_picture"
-    };
-
-    // Add the access token to the request headers
-    final headers = {
-      'Content-Type': 'application/json',
-      'Authorization': 'Bearer $access_token'
-    };
-
-    // Make the POST request
-    final response = await http.post(
-      url,
-      headers: headers,
-      body: jsonEncode(body),
-    );
-
-    return response;
-  }
 
   //Image Picker function to get image from gallery
   Future getImageFromGallery() async {
@@ -198,7 +170,9 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
       builder: (context) => CupertinoActionSheet(
         actions: [
           CupertinoActionSheetAction(
-            child: Text('Photo Gallery',),
+            child: Text(
+              'Photo Gallery',
+            ), //todo localization
             onPressed: () {
               // close the options modal
               Navigator.of(context).pop();
@@ -218,5 +192,34 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
         ],
       ),
     );
+  }
+
+  Future updateAccount() async {
+    var response;
+    final bool isTablet = ScreenUtils.isTablet(context);
+    SnackBar success = SnackBar(
+        content: Text(
+      "Profile updated successfully", //todo localization
+      style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle,
+    ));
+    SnackBar failed = SnackBar(
+        content: Text(
+      "Profile updated failed",
+      style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle,
+    ));
+    try {
+      UserService service = UserService();
+      response = await service.updateProfile(widget.user, profilePicture);
+      print("==========response1 ==== ${response.statusCode}");
+      if (response.statusCode == 200) {
+        ScaffoldMessenger.of(context).showSnackBar(success);
+      } else {
+        ScaffoldMessenger.of(context).showSnackBar(failed);
+      }
+    } catch (e) {
+      print(e);
+      ScaffoldMessenger.of(context).showSnackBar(failed);
+    }
+    return response;
   }
 }

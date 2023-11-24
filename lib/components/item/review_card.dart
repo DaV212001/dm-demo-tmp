@@ -1,11 +1,9 @@
 import 'package:e_commerce/components/cached_image.dart';
 import 'package:e_commerce/components/star_rating.dart';
-import 'package:e_commerce/generated/assets.dart';
 import 'package:e_commerce/models/review.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:flutter_svg/svg.dart';
 
 class ReviewCard extends StatelessWidget {
   final Review review;
@@ -26,18 +24,16 @@ class ReviewCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.center,
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
-              CircleAvatar(
-                backgroundColor: theme.cardColor,
-                radius: isTablet ? 16.sp : 18.sp,
-                child: ClipOval(
-                  child: review.user.profilePicture != null
-                      ? CachedImage(
-                          url: review.user.profilePicture!,
-                          fit: BoxFit.cover,
-                        )
-                      : SvgPicture.asset(
-                          Assets.imagesPerson,
-                        ),
+              ClipOval(
+                child: CircleAvatar(
+                  backgroundColor: theme.cardColor,
+                  radius: isTablet ? 16.sp : 18.sp,
+                  child: CachedImage(
+                  url: review.user.profilePicture != null
+                      ? review.user.profilePicture!
+                      : "",
+                  fit: BoxFit.cover,
+                ),
                 ),
               ),
               SizedBox(

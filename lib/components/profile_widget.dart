@@ -56,12 +56,12 @@ class ProfileWidget extends StatelessWidget {
               child: isFile
                   ? Image.file(
                       imagePath,
-                      fit: BoxFit.fill,
+                      fit: BoxFit.cover,
                     )
                   : imagePath != null
                       ? CachedImage(
                           url: imagePath!,
-                          fit: BoxFit.fill,
+                          fit: BoxFit.cover,
                         )
                       : IconButton(
                           onPressed: onClicked,
