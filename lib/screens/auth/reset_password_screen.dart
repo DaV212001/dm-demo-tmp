@@ -8,46 +8,25 @@ import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:http/http.dart' as http;
 
 import '../../services/user_service.dart';
 
-class ResetPasswordScreen1 extends StatefulWidget {
-  String phone;
-  String otp;
-  ResetPasswordScreen1({super.key, required this.phone, required this.otp});
+class ResetPasswordScreen extends StatefulWidget {
+  final String phone;
+  final String otp;
+
+  ResetPasswordScreen({super.key, required this.phone, required this.otp});
 
   @override
-  State<ResetPasswordScreen1> createState() => _ResetPasswordScreen1State();
+  State<ResetPasswordScreen> createState() => _ResetPasswordScreenState();
 }
 
-class _ResetPasswordScreen1State extends State<ResetPasswordScreen1> {
-  final emailController = TextEditingController();
+class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
   final passwordController = TextEditingController();
   final confirmPasswordController = TextEditingController();
   final formKey = GlobalKey<FormState>();
   bool _isLoading = false;
-  Future<http.Response?> resetPassword(String password) async {
-    print(widget.otp);
-    final bool isTablet = ScreenUtils.isTablet(context);
 
-    try {
-      UserService service = UserService();
-      var response = await service.resetPassword(
-          widget.phone!, widget.otp, password
-      );
-      final jsonData = json.decode(response.body);
-      print("jsonData ${jsonData['message']}");
-      print(jsonData);
-      print(jsonData["message"]);
-      return response;
-    } catch (e) {
-      setState(() {
-        _isLoading = false;
-      });
-      print(e);
-    }
-  }
   @override
   Widget build(BuildContext context) {
     final bool isTablet = ScreenUtils.isTablet(context);
@@ -82,7 +61,8 @@ class _ResetPasswordScreen1State extends State<ResetPasswordScreen1> {
                         press: () async {
                           SnackBar success = SnackBar(
                               content: Text(
-                            'password_reset_successful'.tr(),
+                            'Password reset successful',
+                            // Todo Localization
                             style: isTablet
                                 ? AppTheme.snackBarStyleTablet
                                 : AppTheme.snackBarStyle,
@@ -114,15 +94,18 @@ class _ResetPasswordScreen1State extends State<ResetPasswordScreen1> {
                             setState(() {
                               _isLoading = true;
                             });
-
-                            var response = await resetPassword(passwordController.text);
-                            final jsonData = json.decode(response!.body);
+                            var response = await UserService.resetPassword(
+                                widget.phone,
+                                widget.otp,
+                                passwordController.text);
+                            final jsonData = json.decode(response.body);
                             print("jsonData ${jsonData['message']}");
                             print(jsonData);
                             print(jsonData["message"]);
-                            print("response?.statusCode ${response?.statusCode}");
+                            print(
+                                "response?.statusCode ${response.statusCode}");
                             print("jsonData = $jsonData");
-                            if(response?.statusCode == 200){
+                            if (response.statusCode == 200) {
                               setState(() {
                                 _isLoading = false;
                               });
@@ -131,11 +114,11 @@ class _ResetPasswordScreen1State extends State<ResetPasswordScreen1> {
                                 SnackBar(
                                   closeIconColor: Colors.white,
                                   showCloseIcon: true,
-                                  duration: Duration(
-                                      seconds: 3
-                                  ),
+                                  duration: Duration(seconds: 3),
                                   content: Text('password_reset_success'.tr(),
-                                      style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle),
+                                      style: isTablet
+                                          ? AppTheme.snackBarStyleTablet
+                                          : AppTheme.snackBarStyle),
                                 ),
                               );
                               // Navigator.push(
@@ -148,7 +131,7 @@ class _ResetPasswordScreen1State extends State<ResetPasswordScreen1> {
                               //           )),
                               // );
                               Navigator.of(context).pop();
-                            }else{
+                            } else {
                               setState(() {
                                 _isLoading = false;
                               });
@@ -156,11 +139,11 @@ class _ResetPasswordScreen1State extends State<ResetPasswordScreen1> {
                                 SnackBar(
                                   closeIconColor: Colors.white,
                                   showCloseIcon: true,
-                                  duration: Duration(
-                                      seconds: 3
-                                  ),
+                                  duration: Duration(seconds: 3),
                                   content: Text('password_reset_failed'.tr(),
-                                      style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle),
+                                      style: isTablet
+                                          ? AppTheme.snackBarStyleTablet
+                                          : AppTheme.snackBarStyle),
                                 ),
                               );
                               Navigator.of(context).pop();

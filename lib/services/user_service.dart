@@ -189,22 +189,33 @@ class UserService {
       throw Exception(response.statusCode.toString());
     }
   }
+  static Future<http.Response> verifyPhone(
+      String phone, String otp) async {
 
-  Future<http.Response> verifyPhone(String phone, String otp) async {
-    final body = {"otp": otp, "phone_number": phone};
+
+    final body = {
+      "otp" : otp,
+      "phone_number": phone
+    };
     print(body);
     var requestBody = jsonEncode(body);
     print(body);
     print(requestBody);
-    final response = await http.post(Uri.parse("${Constants.API}/verify_otp"),
-        headers: {'Accept': 'application/json'},
-        body: {"otp": otp, "phone_number": phone});
+    final response = await http.post(
+      Uri.parse("${Constants.API}/verify_otp"),
+      headers: {
+        'Accept': 'application/json'
+      },
+      body: {
+        "otp" : otp,
+        "phone_number": phone
+      }
+    );
 
     return response;
   }
-
-  Future<http.Response> resendOtp(String phone) async {
-    final access_token = await AuthService.getAuthorizationToken();
+  static Future<http.Response> resendOtp(
+      String phone) async {
 
     final body = {"phone_number": phone};
     var requestBody = jsonEncode(body);
@@ -216,9 +227,8 @@ class UserService {
     return response;
   }
 
-  Future<http.Response> resetPassword(
+  static Future<http.Response> resetPassword(
       String phone, String otp, String password) async {
-    final access_token = await AuthService.getAuthorizationToken();
 
     final body = {"phone_number": phone, "otp": otp, "password": password};
     var requestBody = jsonEncode(body);

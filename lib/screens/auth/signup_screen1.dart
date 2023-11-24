@@ -1,14 +1,10 @@
 import 'dart:async';
-import 'dart:convert';
-import 'dart:math';
 
-import 'package:e_commerce/components/auth/code_form_field.dart';
 import 'package:e_commerce/components/auth/password_form_field.dart';
 import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/models/user.dart';
-import 'package:e_commerce/screens/auth/verify_phone_screen.dart';
-import 'package:e_commerce/screens/user/post_login_user_screen.dart';
+import 'package:e_commerce/screens/auth/verify_phone_screen1.dart';
 import 'package:e_commerce/services/user_service.dart';
 import 'package:e_commerce/theme/app_theme.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
@@ -73,6 +69,13 @@ class _SignupScreen1State extends State<SignupScreen1> {
       UserService service = UserService();
       var response = await service.registerUser(widget.user);
       if (response.statusCode == 200) {
+        Navigator.pushReplacement(
+            context,
+            MaterialPageRoute(
+                builder: (context) => VerifyPhone1(
+                      phone: widget.user.phone.toString(),
+                      resetPassword: false,
+                    )));
         await ScaffoldMessenger.of(context).showSnackBar(success);
       } else {
         setState(() {
@@ -218,50 +221,36 @@ class _SignupScreen1State extends State<SignupScreen1> {
   // }
 
   Widget buildPasswordInput() {
-      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        PasswordFormField(
-            controller: passwordController, label: "password".tr()),
-        SizedBox(height: 20.h),
-        PasswordFormField(
-            controller: confirmPasswordController,
-            label: "confirm_password".tr()),
-        SizedBox(height: 20.h),
-        Button(
-          awaitResponse: awaitResponse,
-          press: () async {
-            if (confirmPasswordController.text.length == 0) {
-              //Todo this logic is implemented everywhere make DRY
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text("confirm_your_password_error".tr())),
-              );
-            }
-            if (passwordController.text != confirmPasswordController.text) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text("confirmation_is_different_error".tr()))
-              );
-            }
-            if (formKey.currentState!.validate() &&
-                passwordController.text == confirmPasswordController.text) {
-              setState(() {
-                awaitResponse = true;
-              });
-              await _registration();
-              Navigator.pushReplacement(
-                  context,
-                  MaterialPageRoute(
-                      builder: (context) =>
-                          VerifyPhone()));
-              // VerifyPhone();
-              // Navigator.pushNamedAndRemoveUntil(
-              //   context,
-              //   '/main',
-              //       (route) => false,
-              // );
-            }
-          },
-          text: 'done'.tr(),
-        )
-      ]);
-
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      PasswordFormField(controller: passwordController, label: "password".tr()),
+      SizedBox(height: 20.h),
+      PasswordFormField(
+          controller: confirmPasswordController,
+          label: "confirm_password".tr()),
+      SizedBox(height: 20.h),
+      Button(
+        awaitResponse: awaitResponse,
+        press: () async {
+          if (confirmPasswordController.text.length == 0) {
+            //Todo this logic is implemented everywhere make DRY
+            ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(content: Text("confirm_your_password_error".tr())),
+            );
+          }
+          if (passwordController.text != confirmPasswordController.text) {
+            ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                content: Text("confirmation_is_different_error".tr())));
+          }
+          if (formKey.currentState!.validate() &&
+              passwordController.text == confirmPasswordController.text) {
+            setState(() {
+              awaitResponse = true;
+            });
+            await _registration();
+          }
+        },
+        text: 'done'.tr(),
+      )
+    ]);
   }
 }
