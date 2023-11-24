@@ -25,6 +25,7 @@ class VerticalItemsList extends StatelessWidget {
     final double childAspectRatio = desiredItemWidth / desiredItemHeight;
 
     return PagedGridView<int, Item>(
+      shrinkWrap: true,
       pagingController: pagingController,
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: crossAxisCount,

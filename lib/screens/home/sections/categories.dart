@@ -24,8 +24,8 @@ class CategoriesScreen extends StatelessWidget {
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
               childAspectRatio:  childAspectRatio,// increasing will make it thinner while decreasing will make it wider
               crossAxisCount: 2,
-              mainAxisSpacing: isTablet ? 15.h : 10.h,
-              crossAxisSpacing: isTablet ? 15.w : 10.w
+              mainAxisSpacing: isTablet ? 10.h : 5.h,
+              crossAxisSpacing: isTablet ? 10.w : 5.w
           ),
           itemCount: categories.length,
           itemBuilder: (context, index) {

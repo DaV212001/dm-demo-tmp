@@ -6,6 +6,8 @@ import 'package:e_commerce/utils/constants.dart';
 import 'package:e_commerce/utils/error_util.dart';
 import 'package:http/http.dart' as http;
 
+import '../models/category.dart';
+
 class ItemService {
   Future<List<Item>> fetchItemsForSubcategory(int id, int pageKey) async {
     try {
@@ -102,6 +104,9 @@ class ItemService {
         "title": review.title,
         "body": review.body,
       });
+      print("=================================================");
+      print("requestBody $requestBody");
+      print("=================================================");
       final response = await http.post(
         Uri.parse('${Constants.API}/create_review_rate'),
         headers: {
@@ -110,6 +115,10 @@ class ItemService {
         },
         body: requestBody,
       );
+      print("=================================================");
+      print("response ${response.body}");
+      print("=================================================");
+
       if (response.statusCode == 200) {
         return true;
       } else {

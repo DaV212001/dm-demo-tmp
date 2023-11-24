@@ -19,10 +19,11 @@ class SubCategories extends StatelessWidget {
     final double desiredItemHeight = isTablet ? 230.h : 260.h;
     final double childAspectRatio = desiredItemHeight / desiredItemWidth;
     return Scaffold(
-      appBar: MainAppBar(
-        title: categoryName,
-        hasBackButton: true
-      ),
+        appBar: const MainAppBar(
+          hasBackButton: true,
+          hasCartIcon: false,
+
+        ),
       body: Visibility(
         visible: subCategories.length == 0,
         child: Center(

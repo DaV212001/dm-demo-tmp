@@ -38,7 +38,7 @@ class _AdsCarouselState extends State<AdsCarousel> {
                         width: MediaQuery.of(context).size.width,
                         child: CachedImage(
                           url: promotion.image,
-                          fit: BoxFit.fitHeight,
+                          fit: BoxFit.contain,
                         ),
                       );
                     },
@@ -83,7 +83,7 @@ class _AdsCarouselState extends State<AdsCarousel> {
                                     borderRadius: BorderRadius.circular(10.r),
                                     color: currentIndex == entry.key
                                         ? theme.colorScheme.inversePrimary
-                                        : theme.cardColor),
+                                        : theme.colorScheme.primary),
                               ),
                             );
                           }).toList(),

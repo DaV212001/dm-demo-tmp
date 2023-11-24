@@ -71,21 +71,16 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    CustomDropdownFormField(
-                      labelText: "country".tr(),
-                      value: selectedCountry,
-                      items: country,
-                      onChanged: (val) {
-                        setState(() {
-                          selectedCountry = val as String;
-                        });
-                      },
-                    ),
-                    gap(context),
-                    CustomFormField(
-                      controller: subCityController,
-                      name: "region".tr(),
-                    ),
+                    // CustomDropdownFormField(
+                    //   labelText: "country".tr(),
+                    //   value: selectedCountry,
+                    //   items: country,
+                    //   onChanged: (val) {
+                    //     setState(() {
+                    //       selectedCountry = val as String;
+                    //     });
+                    //   },
+                    // )
                     gap(context),
                     CustomDropdownFormField(
                       labelText: "city".tr(),
@@ -96,6 +91,11 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
                           selectedCity = val as String;
                         });
                       },
+                    ),
+                    gap(context),
+                    CustomFormField(
+                      controller: subCityController,
+                      name: "sub_city".tr(),
                     ),
                     gap(context),
                     CustomFormField(
@@ -147,7 +147,7 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
                           final address = Address(
                               id: widget.address?.id,
                               type: Address.TEXT_ADDRESS,
-                              country: selectedCountry!,
+                              country: "Ethiopia",
                               city: selectedCity!,
                               region: subCityController.text,
                               specificAddress: otherController.text);
@@ -167,7 +167,8 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
               ),
             ),
           ),
-        ));
+        )
+    );
   }
 
   Widget gap(BuildContext context) {

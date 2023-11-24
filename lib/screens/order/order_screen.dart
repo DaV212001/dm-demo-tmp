@@ -33,11 +33,6 @@ class _OrderScreenState extends State<OrderScreen> {
     print("fetch order");
     _pagingController.addPageRequestListener((pageKey) {
       fetchData(pageKey).then((data) {
-        print("datadata==================================");
-        print(data[0].product.name);
-        print(data[0].price);
-        print(data[0].discountPrice);
-        print("==================================");
         if (data.length < 15) {
           _pagingController.appendLastPage(data);
         } else {
