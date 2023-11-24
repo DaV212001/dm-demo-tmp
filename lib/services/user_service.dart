@@ -1,11 +1,12 @@
 import 'dart:convert';
+import 'dart:io';
 
-import 'package:e_commerce/models/my_orders.dart';
 import 'package:e_commerce/models/address.dart';
-import 'package:e_commerce/models/order.dart';
+import 'package:e_commerce/models/my_orders.dart';
 import 'package:e_commerce/models/user.dart';
 import 'package:e_commerce/utils/constants.dart';
 import 'package:http/http.dart' as http;
+
 import 'authorization_service.dart';
 
 class UserService {
@@ -51,16 +52,17 @@ class UserService {
     print("jsonData ${jsonData['message']}");
     print(jsonData);
     print(jsonData["message"]);
-    if(jsonData["message"] == "The user is not verified"){
+    if (jsonData["message"] == "The user is not verified") {
       return response;
-    }else if(jsonData["message"] == "The provided credentials are incorrect."){
+    } else if (jsonData["message"] ==
+        "The provided credentials are incorrect.") {
       return response;
-    }else if(jsonData["message"] == "Login Successfully") {
+    } else if (jsonData["message"] == "Login Successfully") {
       var access_token = jsonDecode(response.body)['token'];
       await AuthService.setAuthorizationToken(access_token);
       print("Login token = ${access_token}");
       return response;
-    }else {
+    } else {
       return response;
     }
   }
@@ -187,91 +189,55 @@ class UserService {
       throw Exception(response.statusCode.toString());
     }
   }
-  Future<http.Response> verifyPhone(
-      String phone, String otp) async {
 
-
-    final body = {
-      "otp" : otp,
-      "phone_number": phone
-    };
+  Future<http.Response> verifyPhone(String phone, String otp) async {
+    final body = {"otp": otp, "phone_number": phone};
     print(body);
     var requestBody = jsonEncode(body);
     print(body);
     print(requestBody);
-    final response = await http.post(
-      Uri.parse("${Constants.API}/verify_otp"),
-      headers: {
-        'Accept': 'application/json'
-      },
-      body: {
-        "otp" : otp,
-        "phone_number": phone
-      }
-    );
+    final response = await http.post(Uri.parse("${Constants.API}/verify_otp"),
+        headers: {'Accept': 'application/json'},
+        body: {"otp": otp, "phone_number": phone});
 
     return response;
   }
-  Future<http.Response> resendOtp(
-      String phone) async {
 
+  Future<http.Response> resendOtp(String phone) async {
     final access_token = await AuthService.getAuthorizationToken();
 
-    final body = {
-      "phone_number": phone
-    };
+    final body = {"phone_number": phone};
     var requestBody = jsonEncode(body);
     print(body);
     print(requestBody);
-    final response = await http.post(
-        Uri.parse("${Constants.API}/resend_otp"),
-        headers: {
-          'Accept': 'application/json'
-        },
-        body: {
-          "phone_number": phone
-        }
-    );
+    final response = await http.post(Uri.parse("${Constants.API}/resend_otp"),
+        headers: {'Accept': 'application/json'}, body: {"phone_number": phone});
 
     return response;
   }
+
   Future<http.Response> resetPassword(
       String phone, String otp, String password) async {
-
     final access_token = await AuthService.getAuthorizationToken();
 
-    final body = {
-      "phone_number": phone,
-      "otp" : otp,
-      "password" : password
-    };
+    final body = {"phone_number": phone, "otp": otp, "password": password};
     var requestBody = jsonEncode(body);
     print(body);
     print(requestBody);
     final response = await http.post(
         Uri.parse("${Constants.API}/reset_password"),
-        headers: {
-          'Accept': 'application/json'
-        },
-        body: {
-          "phone_number": phone,
-          "otp" : otp,
-          "password" : "123456789"
-        }
-    );
+        headers: {'Accept': 'application/json'},
+        body: {"phone_number": phone, "otp": otp, "password": "123456789"});
 
     return response;
   }
+
   void updateAddresses(User user) {}
-
-
 
   Future<http.Response> sendOrder(Map<String, dynamic> order) async {
     final requestBody = jsonEncode(order);
 
     final access_token = await AuthService.getAuthorizationToken();
-
-
 
     print("access_token $access_token");
 
@@ -285,7 +251,6 @@ class UserService {
     return response;
   }
 
-
   Future<List<MyOrders>> fetchOrders(int pageKey) async {
     // /get_orders?paginate=10&populate=true
     // print("fetchOrders pageKey = $pageKey");
@@ -293,16 +258,19 @@ class UserService {
     print("access_token $access_token");
     //?paginate=${pageKey}&populate=true&order_by=asc
     final response = await http.get(
-      Uri.parse("${Constants.API}/get_orders?paginate=15&page=${pageKey}&populate=true&order_by=desc"),
+      Uri.parse(
+          "${Constants.API}/get_orders?paginate=15&page=${pageKey}&populate=true&order_by=desc"),
       headers: {
         "Content-type": "application/json",
         'Authorization': 'Bearer ${access_token}'
         //Later update when create order is made
       },
     );
-    print("===================================================== =====================================================");
+    print(
+        "===================================================== =====================================================");
     print(response.body);
-    print("===================================================== =====================================================");
+    print(
+        "===================================================== =====================================================");
     if (response.statusCode == 200) {
       Map<String, dynamic> jsonData = json.decode(response.body);
       final List<dynamic> orders = jsonData["data"]["data"];
@@ -313,5 +281,40 @@ class UserService {
     } else {
       throw Exception(response.statusCode.toString());
     }
+  }
+
+  Future<http.Response> updateProfile(User user, File? image) async {
+    var request = http.MultipartRequest(
+      'POST',
+      Uri.parse("${Constants.API}/update_account"),
+    );
+
+    final access_token = await AuthService.getAuthorizationToken();
+    request.headers['Authorization'] = 'Bearer $access_token';
+
+    request.fields['first_name'] = user.firstName;
+    request.fields['last_name'] = user.lastName;
+
+    if (image != null) {
+      var fileStream = http.ByteStream(image.openRead());
+      var length = await image.length();
+
+      var multipartFile = http.MultipartFile(
+        'profile_picture',
+        fileStream,
+        length,
+        filename: image.path.split('/').last,
+      );
+
+      request.files.add(multipartFile);
+    }
+
+    var response = await request.send();
+
+    var responseString = await response.stream.bytesToString();
+
+    print("Response Body  == $responseString == Response Body");
+
+    return http.Response(responseString, response.statusCode);
   }
 }

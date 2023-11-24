@@ -79,6 +79,7 @@ class _ChangePasswordState extends State<ChangePassword> {
           hasMainIcons: false,
         ),
         body: SingleChildScrollView(
+          physics: NeverScrollableScrollPhysics(),
           child: Container(
               padding: EdgeInsets.only(
                 left: isTablet ? 80.w : 40.w,

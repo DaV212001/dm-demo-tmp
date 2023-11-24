@@ -12,7 +12,7 @@ User _$UserFromJson(Map<String, dynamic> json) => User(
       email: json['email'] as String,
       phone: json['phone'] as String,
       id: json['id'] as int,
-      profilePicture: json['profile_picture'],
+      profilePicture: Constants.ImageAPI + json['profile_picture'],
       emailVerifiedAt: json['email_verified_at'],
       role: json['role'],
       createdAt: json['created_at'],

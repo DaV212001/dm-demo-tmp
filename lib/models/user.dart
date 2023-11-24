@@ -38,7 +38,7 @@ class User {
   Map<String, dynamic> toJson() => _$UserToJson(this);
 
   factory User.fromReviewJson(Map<String, dynamic> json) {
-    print("here in user");
+    print("here in user" + Constants.ImageAPI + json['profile_picture'].toString());
     return User(
       id: json['id'],
       firstName: json['first_name'],
