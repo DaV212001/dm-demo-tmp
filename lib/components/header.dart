@@ -7,13 +7,14 @@ class Header extends StatelessWidget {
   final bool showMore;
   final Function()? smLink;
   final String? showMoreText;
+  final bool awaitResponse;
 
   const Header(
       {super.key,
       required this.title,
       this.showMore = false,
       this.smLink,
-      this.showMoreText});
+      this.showMoreText, this.awaitResponse = false});
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +36,7 @@ class Header extends StatelessWidget {
                 color: theme.colorScheme.tertiary),
           ),
           Visibility(
-              visible: showMore,
+              visible: showMore && !awaitResponse,
               child: TextButton(
                 onPressed: smLink,
                 child: Text(showMoreText ?? "",
@@ -44,6 +45,13 @@ class Header extends StatelessWidget {
                         fontWeight: FontWeight.w500,
                         color: theme.colorScheme.primary)),
               )),
+          if (awaitResponse)
+          SizedBox(
+              width: 20.0.w,
+              height: 20.0.h,
+              child: CircularProgressIndicator(
+                  color: theme.colorScheme.primary,
+                  strokeWidth: 2.0)),
         ],
       ),
     );

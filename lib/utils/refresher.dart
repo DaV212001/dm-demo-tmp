@@ -29,4 +29,18 @@ class Refresher with ChangeNotifier {
     notifyListeners();
   }
 
+  bool _shouldRefreshItem = false;
+
+  bool get shouldRefreshItem => _shouldRefreshItem;
+
+  void triggerItemRefresh() {
+    _shouldRefreshItem = true;
+    notifyListeners();
+  }
+
+  void resetItemRefresh() {
+    _shouldRefreshItem = false;
+    notifyListeners();
+  }
+
 }

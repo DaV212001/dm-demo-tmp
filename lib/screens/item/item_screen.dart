@@ -12,9 +12,11 @@ import 'package:e_commerce/screens/item/sections/variation_list.dart';
 import 'package:e_commerce/services/item_service.dart';
 import 'package:e_commerce/theme/app_theme.dart';
 import 'package:e_commerce/utils/cart.dart';
+import 'package:e_commerce/utils/refresher.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 class ItemScreen extends StatefulWidget {
   final Item item;
@@ -50,30 +52,37 @@ class _ItemScreenState extends State<ItemScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: const MainAppBar(),
-      body: FutureBuilder<Item>(
-        future: item,
-        builder: (context, snapshot) {
-          if (snapshot.connectionState == ConnectionState.waiting) {
-            return Loading();
-          }
-          if (snapshot.hasError) {
-            return Center(
-                child: ErrorCard(
-              errorType: snapshot.error.toString(),
-              refresh: () {
-                setState(() {
-                  item = fetchData();
-                });
-              },
-            ));
-          }
-          if (snapshot.data!.itemVariations!.isEmpty) {
-            selectedAvailableIndex = -1;
-          }
-          return buildItemScreenBody(snapshot.data!);
-        },
-      ),
+        appBar: const MainAppBar(),
+        body: Consumer<Refresher>(
+            builder: (context, notifier, child) {
+              if (notifier.shouldRefreshItem) {
+                item = fetchData();
+                notifier.resetItemRefresh();
+              }
+              return FutureBuilder<Item>(
+                future: item,
+                builder: (context, snapshot) {
+                  if (snapshot.connectionState == ConnectionState.waiting) {
+                    return Loading();
+                  }
+                  if (snapshot.hasError) {
+                    return Center(
+                        child: ErrorCard(
+                          errorType: snapshot.error.toString(),
+                          refresh: () {
+                            setState(() {
+                              item = fetchData();
+                            });
+                          },
+                        ));
+                  }
+                  if (snapshot.data!.itemVariations!.isEmpty) {
+                    selectedAvailableIndex = -1;
+                  }
+                  return buildItemScreenBody(snapshot.data!);
+                },
+              );
+            })
     );
   }
 
@@ -105,11 +114,14 @@ class _ItemScreenState extends State<ItemScreen> {
                     item.imagesUrl =
                         item.itemVariations?[selectedAvailableIndex].images;
                     variationOutOfStock =
-                        item.itemVariations?[selectedAvailableIndex].quantity == 0;
+                        item.itemVariations?[selectedAvailableIndex].quantity ==
+                            0;
                     print(selectedAvailableIndex);
                     print(variationOutOfStock);
-                    print(item.itemVariations?[selectedAvailableIndex].measurements.length);
-                    print(item.itemVariations?[selectedAvailableIndex].measurements);
+                    print(item.itemVariations?[selectedAvailableIndex]
+                        .measurements.length);
+                    print(item.itemVariations?[selectedAvailableIndex]
+                        .measurements);
                   });
                 },
               ),

@@ -1,35 +1,57 @@
+import 'package:e_commerce/components/header.dart';
 import 'package:e_commerce/components/item/review_card.dart';
 import 'package:e_commerce/models/review.dart';
-import 'package:e_commerce/components/header.dart';
 import 'package:e_commerce/models/user.dart';
 import 'package:e_commerce/screens/auth/login_screen.dart';
-import 'package:e_commerce/screens/review/add_review.dart';
+import 'package:e_commerce/screens/review/add_edit_review.dart';
 import 'package:e_commerce/services/authorization_service.dart';
 import 'package:e_commerce/services/user_service.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
 
-class Reviews extends StatelessWidget {
+class Reviews extends StatefulWidget {
   final int itemId;
   final List<Review> reviews;
 
   const Reviews({super.key, required this.reviews, required this.itemId});
 
   @override
+  State<Reviews> createState() => _ReviewsState();
+}
+
+class _ReviewsState extends State<Reviews> {
+  bool awaitResponse = false;
+  @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Header(title: "reviews".tr(),
+        Header(
+          title: "reviews".tr(),
           showMore: true,
           showMoreText: "add_review".tr(),
+          awaitResponse: awaitResponse,
           smLink: () async {
             if (await AuthService.isUserLoggedIn()) {
+              setState(() {
+                awaitResponse = true;
+              });
               UserService service = UserService();
               User user = await service.fetchLoggedInUser();
+              Review? userReview;
+              for (Review review in widget.reviews) {
+                if (review.user.id == user.id) {
+                  userReview = review;
+                  break;
+                }
+              }
+              setState(() {
+                awaitResponse = false;
+              });
               pushNewScreenWithRouteSettings(
                 context,
-                screen: AddReview(itemId: itemId, user: user),
+                screen: AddEditReview(
+                    itemId: widget.itemId, user: user, review: userReview),
                 withNavBar: false,
                 settings: RouteSettings(name: '/add_review'),
                 pageTransitionAnimation: PageTransitionAnimation.cupertino,
@@ -47,17 +69,16 @@ class Reviews extends StatelessWidget {
                 ),
               );
             }
-          },),
+          },
+        ),
         ListView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
-            itemCount: reviews.length,
+            itemCount: widget.reviews.length,
             itemBuilder: (BuildContext context, int index) {
-              return ReviewCard(review: reviews[index]);
-            }
-        )
+              return ReviewCard(review: widget.reviews[index]);
+            })
       ],
     );
   }
-
 }

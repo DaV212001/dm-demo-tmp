@@ -4,28 +4,42 @@ import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/models/review.dart';
 import 'package:e_commerce/models/user.dart';
 import 'package:e_commerce/services/item_service.dart';
+import 'package:e_commerce/utils/refresher.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:provider/provider.dart';
 
-class AddReview extends StatefulWidget {
+class AddEditReview extends StatefulWidget {
   final int itemId;
   final User user;
+  final Review? review;
 
-  const AddReview({super.key, required this.user, required this.itemId});
+  const AddEditReview(
+      {super.key, required this.user, required this.itemId, this.review});
 
   @override
-  State<AddReview> createState() => _AddReviewState();
+  State<AddEditReview> createState() => _AddEditReviewState();
 }
 
-class _AddReviewState extends State<AddReview> {
+class _AddEditReviewState extends State<AddEditReview> {
   final formKey = GlobalKey<FormState>();
   final titleController = TextEditingController();
   final bodyController = TextEditingController();
   int ratingController = 3;
   bool awaitResponse = false;
+
+  @override
+  void initState() {
+    if(widget.review != null) {
+      titleController.text = widget.review!.title;
+      bodyController.text = widget.review!.body;
+      ratingController = widget.review!.rating.round();
+    }
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -42,8 +56,7 @@ class _AddReviewState extends State<AddReview> {
               padding: EdgeInsets.only(
                   left: isTablet ? 80.w : 40.w,
                   right: isTablet ? 80.w : 40.w,
-                  top: isTablet ? 50.h : 10.h
-              ),
+                  top: isTablet ? 50.h : 10.h),
               child: Form(
                 key: formKey,
                 child: Column(
@@ -71,7 +84,6 @@ class _AddReviewState extends State<AddReview> {
                             color: theme.colorScheme.inversePrimary,
                           ),
                           onRatingUpdate: (rating) {
-                            print(rating);
                             setState(() {
                               ratingController = rating.round();
                             });
@@ -79,9 +91,7 @@ class _AddReviewState extends State<AddReview> {
                         ),
                         Text(
                           ratingController.toString(),
-                          style: TextStyle(
-                            fontSize: 15.sp
-                          ),
+                          style: TextStyle(fontSize: 15.sp),
                         )
                       ],
                     ),
@@ -99,7 +109,7 @@ class _AddReviewState extends State<AddReview> {
                     ),
                     gap(context),
                     Button(
-                    awaitResponse: awaitResponse,
+                        awaitResponse: awaitResponse,
                         press: addReview,
                         text: "add_review".tr()),
                   ],
@@ -125,17 +135,21 @@ class _AddReviewState extends State<AddReview> {
       ItemService service = ItemService();
       String msg = "add_review_successful".tr();
       try {
-        await service.addReview(review, widget.itemId);
-        Navigator.of(context).popUntil((route) {
-          return route.settings.name == '/item_screen';
-        });
-      } catch(e){
+        bool addedReview = await service.addReview(review, widget.itemId);
+        if (addedReview) {
+          context.read<Refresher>().triggerItemRefresh();
+          Navigator.of(context).popUntil((route) {
+            return route.settings.name == '/item_screen';
+          });
+        } else {
+          throw Exception();
+        }
+      } catch (e) {
         print(e);
         msg = "add_review_failed".tr();
       }
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-            content: Text(msg)),
+        SnackBar(content: Text(msg)),
       );
       setState(() {
         awaitResponse = false;
