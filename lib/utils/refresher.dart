@@ -42,5 +42,18 @@ class Refresher with ChangeNotifier {
     _shouldRefreshItem = false;
     notifyListeners();
   }
+  bool _shouldRefreshCart = false;
+
+  bool get shouldRefreshCart => _shouldRefreshCart;
+
+  void triggerCartRefresh() {
+    _shouldRefreshCart = true;
+    notifyListeners();
+  }
+
+  void resetCartRefresh() {
+    _shouldRefreshCart = false;
+    notifyListeners();
+  }
 
 }

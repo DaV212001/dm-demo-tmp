@@ -156,6 +156,7 @@ class _ItemScreenState extends State<ItemScreen> {
               item.name,
               item.thumbnailUrl,
               item.description ?? '');
+          context.read<Refresher>().triggerCartRefresh();
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               duration: Duration(seconds: 1),
