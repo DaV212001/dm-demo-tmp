@@ -5,6 +5,7 @@ import 'package:e_commerce/screens/main_layout_screen.dart';
 import 'package:e_commerce/screens/splash/splash_screen.dart';
 import 'package:e_commerce/theme/app_theme.dart';
 import 'package:e_commerce/theme/model_theme.dart';
+import 'package:e_commerce/utils/refresher.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:fast_cached_network_image/fast_cached_network_image.dart';
 import 'package:flutter/material.dart';
@@ -24,10 +25,10 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await FastCachedImageConfig.init(clearCacheAfter: const Duration(days: 15));
   await EasyLocalization.ensureInitialized();
-  await GoogleMapsFlutterAndroid().initializeWithRenderer(
-      AndroidMapRenderer.latest); //map crashes with out this
+  // await GoogleMapsFlutterAndroid().initializeWithRenderer(
+  //     AndroidMapRenderer.latest); //map crashes with out this
   //this code prevents hot reload. todo uncomment when done debuging
-  //
+
   if (Platform.isAndroid) {
     await AndroidInAppWebViewController.setWebContentsDebuggingEnabled(true);
 
@@ -38,7 +39,7 @@ void main() async {
 
     if (swAvailable && swInterceptAvailable) {
       AndroidServiceWorkerController serviceWorkerController =
-      AndroidServiceWorkerController.instance();
+          AndroidServiceWorkerController.instance();
 
       await serviceWorkerController
           .setServiceWorkerClient(AndroidServiceWorkerClient(
@@ -76,8 +77,8 @@ class DigitalMerkato extends StatefulWidget {
 }
 
 class _DigitalMerkatoState extends State<DigitalMerkato> {
-
   bool isFirstTimeUser = true;
+
   @override
   void initState() {
     // TODO: implement initState
@@ -88,7 +89,8 @@ class _DigitalMerkatoState extends State<DigitalMerkato> {
   Future<void> _checkFirstTimeUser() async {
     print("Checking First TimeUser");
     final prefs = await SharedPreferences.getInstance();
-    final hasLaunchedBefore = prefs.getBool('hasLaunchedDigitalMerkatoBefore') ?? false;
+    final hasLaunchedBefore =
+        prefs.getBool('hasLaunchedDigitalMerkatoBefore') ?? false;
     if (hasLaunchedBefore) {
       setState(() {
         isFirstTimeUser = false;
@@ -101,20 +103,23 @@ class _DigitalMerkatoState extends State<DigitalMerkato> {
   @override
   Widget build(BuildContext context) {
     Language.selectedLanguage = Language.getSelectedLanguage(context);
-    return ChangeNotifierProvider(
-      create: (_) => ModelTheme(),
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => ModelTheme()),
+        ChangeNotifierProvider(create: (_) => Refresher())
+      ],
       child: Consumer<ModelTheme>(
           builder: (context, ModelTheme themeNotifier, child) {
         // themeNotifier.isDark = true; // using to check dark theme
-            Widget homeScreen;
-            print("First Time User status $isFirstTimeUser");
-            if (isFirstTimeUser) {
-              print("To SplashScreen $isFirstTimeUser");
-              homeScreen = SplashScreen();
-            } else {
-              print("To SignupScreen $isFirstTimeUser");
-              homeScreen = MainLayoutScreen();
-            }
+        Widget homeScreen;
+        print("First Time User status $isFirstTimeUser");
+        if (isFirstTimeUser) {
+          print("To SplashScreen $isFirstTimeUser");
+          homeScreen = SplashScreen();
+        } else {
+          print("To SignupScreen $isFirstTimeUser");
+          homeScreen = MainLayoutScreen();
+        }
         return ScreenUtilInit(
           designSize: const Size(412, 883), //Never change this value
           child: MaterialApp(

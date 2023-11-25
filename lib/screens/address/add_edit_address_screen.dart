@@ -6,10 +6,12 @@ import 'package:e_commerce/models/address.dart';
 import 'package:e_commerce/screens/address/location_selection_screen.dart';
 import 'package:e_commerce/services/user_service.dart';
 import 'package:e_commerce/theme/app_theme.dart';
+import 'package:e_commerce/utils/refresher.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:provider/provider.dart';
 
 class AddEditAddressScreen extends StatefulWidget {
   final Address? address;
@@ -197,6 +199,7 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
       if (response.statusCode == 200) {
         // Create address was successful.
         ScaffoldMessenger.of(context).showSnackBar(success);
+        context.read<Refresher>().triggerAddressRefresh();
         Navigator.pop(context);
       } else {
         // The login failed.
@@ -235,6 +238,7 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
       if (response.statusCode == 200) {
         // Create address was successful.
         ScaffoldMessenger.of(context).showSnackBar(success);
+        context.read<Refresher>().triggerAddressRefresh();
         Navigator.pop(context);
       } else {
         // The login failed.
