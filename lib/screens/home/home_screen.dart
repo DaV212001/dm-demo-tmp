@@ -84,9 +84,9 @@ class _HomeScreenState extends State<HomeScreen> {
       children: [
         AdsCarousel(promotions: promotions),
         CategoriesScreen(categories: categories),
-        // ThreeCategories(
-        //   categories: categories,
-        // ),
+        ThreeCategories(
+          categories: categories,
+        ),
         BestDeals(
           items: bestDealItems,
         ),
