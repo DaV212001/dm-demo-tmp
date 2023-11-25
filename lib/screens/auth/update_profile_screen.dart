@@ -9,12 +9,14 @@ import 'package:e_commerce/components/profile_widget.dart';
 import 'package:e_commerce/models/user.dart';
 import 'package:e_commerce/services/user_service.dart';
 import 'package:e_commerce/theme/app_theme.dart';
+import 'package:e_commerce/utils/refresher.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:provider/provider.dart';
 
 class UpdateProfileScreen extends StatefulWidget {
   final User user;
@@ -32,7 +34,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
   final phoneNumberController = TextEditingController();
   final formKey = GlobalKey<FormState>();
   final picker = ImagePicker();
-  late var profilePicture;
+  late var profilePicture = null;
   bool isFile = false;
   bool awaitResponse = false;
 
@@ -209,15 +211,23 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
     ));
     try {
       UserService service = UserService();
-      response = await service.updateProfile(widget.user, profilePicture);
+      response = await service.updateProfile(
+          widget.user, isFile ? profilePicture : null);
       print("==========response1 ==== ${response.statusCode}");
       if (response.statusCode == 200) {
         ScaffoldMessenger.of(context).showSnackBar(success);
+        context.read<Refresher>().triggerUserRefresh();
       } else {
         ScaffoldMessenger.of(context).showSnackBar(failed);
+        setState(() {
+          awaitResponse = false;
+        });
       }
     } catch (e) {
       print(e);
+      setState(() {
+        awaitResponse = false;
+      });
       ScaffoldMessenger.of(context).showSnackBar(failed);
     }
     return response;

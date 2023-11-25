@@ -15,4 +15,18 @@ class Refresher with ChangeNotifier {
     notifyListeners();
   }
 
+  bool _shouldRefreshUser = false;
+
+  bool get shouldRefreshUser => _shouldRefreshUser;
+
+  void triggerUserRefresh() {
+    _shouldRefreshUser = true;
+    notifyListeners();
+  }
+
+  void resetUserRefresh() {
+    _shouldRefreshUser = false;
+    notifyListeners();
+  }
+
 }

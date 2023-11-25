@@ -304,6 +304,7 @@ class UserService {
   }
 
   Future<http.Response> updateProfile(User user, File? image) async {
+    print("hereeeeeeeeeee 2122222222222222222222222");
     var request = http.MultipartRequest(
       'POST',
       Uri.parse("${Constants.API}/update_account"),
