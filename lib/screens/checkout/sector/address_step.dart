@@ -1,13 +1,16 @@
+import 'package:e_commerce/components/address/custom_dropdown_form_field.dart';
 import 'package:e_commerce/components/checkout/addresses_radio_button.dart';
+import 'package:e_commerce/components/custom_form_field.dart';
 import 'package:e_commerce/models/address.dart';
+import 'package:e_commerce/screens/address/add_edit_address_screen.dart';
+import 'package:e_commerce/screens/address/location_selection_screen.dart';
+import 'package:e_commerce/utils/refresher.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:e_commerce/components/address/custom_dropdown_form_field.dart';
-import 'package:e_commerce/components/button.dart';
-import 'package:e_commerce/components/custom_form_field.dart';
-import 'package:e_commerce/screens/address/location_selection_screen.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
+import 'package:provider/provider.dart';
 
 import '../../../components/error_card.dart';
 import '../../../components/loading.dart';
@@ -40,6 +43,7 @@ class _AddressStepState extends State<AddressStep> {
       rethrow;
     }
   }
+
   final country = ["Ethiopia"]; //Later get dropdown form api
   final city = [
     "Addis Ababa",
@@ -49,6 +53,7 @@ class _AddressStepState extends State<AddressStep> {
   final subCityController = TextEditingController();
   final otherController = TextEditingController();
   String title = "add".tr();
+
   // bool awaitResponse = false;
   bool isLoading = false;
 
@@ -57,76 +62,85 @@ class _AddressStepState extends State<AddressStep> {
     _future = fetchData(1);
     super.initState();
   }
+
   @override
   Widget build(BuildContext context) {
-    ThemeData theme = Theme.of(context);
-    final bool isTablet = ScreenUtils.isTablet(context);
     return FutureBuilder(
-          future: _future,
-          builder: (context, AsyncSnapshot<dynamic> snapshot) {
-            if (snapshot.connectionState == ConnectionState.waiting) {
-              return Loading();
-            }
-            if (snapshot.hasError) {
-              return Center(
-                  child: ErrorCard(
-                    errorType: snapshot.error.toString(),
-                    refresh: () {
-                      setState(() {
-                        _future = fetchData(1);
-                      });
-                    },
-                  ));
-            }
-            return buildCheckout(snapshot.data as List<Address>);
-          });
+        future: _future,
+        builder: (context, AsyncSnapshot<dynamic> snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return Loading();
+          }
+          if (snapshot.hasError) {
+            return Center(
+                child: ErrorCard(
+              errorType: snapshot.error.toString(),
+              refresh: () {
+                setState(() {
+                  _future = fetchData(1);
+                });
+              },
+            ));
+          }
+          return buildCheckout(snapshot.data as List<Address>);
+        });
   }
 
-  Widget buildCheckout(List<Address> address){
-    ThemeData theme = Theme.of(context);
-    final bool isTablet = ScreenUtils.isTablet(context);
+  Widget buildCheckout(List<Address> address) {
     return Visibility(
-      visible: address.length == 0,
-      child: buildAddressForm(context),
-      replacement: Center(
-      child: ListView(
-        shrinkWrap: true,
-        scrollDirection: Axis.vertical,
-        physics: BouncingScrollPhysics(),
-        children: [
-          AddressRadioButton(
-            addresses: widget.addresses,
-            onAddressSelected: (value) {},
-            addressSelected: (value) {
-              widget.updateAddress(value);
-            },
+        visible: address.length == 0,
+        child: buildAddressForm(context),
+        replacement: Center(
+          child: ListView(
+            shrinkWrap: true,
+            scrollDirection: Axis.vertical,
+            physics: BouncingScrollPhysics(),
+            children: [
+              AddressRadioButton(
+                addresses: widget.addresses,
+                onAddressSelected: (value) {},
+                addressSelected: (value) {
+                  widget.updateAddress(value);
+                },
+              ),
+              Divider(
+                thickness: 1,
+                height: 1,
+                color: Colors.grey,
+              ),
+              shipping()
+            ],
           ),
-          Divider(
-            thickness: 1,
-            height: 1,
-            color: Colors.grey,
-          ),
-          // shipping(),
-          gap(context),
-
-        ],
-      ),
-    ));
+        ));
   }
+
   Widget shipping() {
     ThemeData theme = Theme.of(context);
     final bool isTablet = ScreenUtils.isTablet(context);
     return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      mainAxisAlignment: MainAxisAlignment.end,
       children: [
-        Text(
-          'shipping_billing'.tr(),
-          style: TextStyle(
-            fontSize: isTablet ? 12.sp : 15.sp,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-
+        // Text(
+        //   'shipping_billing'.tr(),
+        //   style: TextStyle(
+        //     fontSize: isTablet ? 12.sp : 15.sp,
+        //     fontWeight: FontWeight.bold,
+        //   ),
+        // ),
+        TextButton(
+            child: Text("add_address".tr(),
+                style: TextStyle(
+                    color: theme.primaryColor,
+                    fontSize: isTablet ? 12.sp : 14.sp)),
+            onPressed: () {
+              pushNewScreenWithRouteSettings(
+                context,
+                settings: RouteSettings(name: '/add_edit_address'),
+                screen: AddEditAddressScreen(),
+                withNavBar: false,
+                pageTransitionAnimation: PageTransitionAnimation.cupertino,
+              );
+            })
       ],
     );
   }
@@ -136,14 +150,14 @@ class _AddressStepState extends State<AddressStep> {
     final bool isTablet = ScreenUtils.isTablet(context);
     SnackBar success = SnackBar(
         content: Text(
-          'create_address_successful'.tr(),
-          style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle,
-        ));
+      'create_address_successful'.tr(),
+      style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle,
+    ));
     SnackBar failed = SnackBar(
         content: Text(
-          'create_address_failed'.tr(),
-          style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle,
-        ));
+      'create_address_failed'.tr(),
+      style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle,
+    ));
     try {
       UserService service = UserService();
       response = await service.registerAddress(address);
@@ -151,7 +165,7 @@ class _AddressStepState extends State<AddressStep> {
       if (response.statusCode == 200) {
         // Create address was successful.
         ScaffoldMessenger.of(context).showSnackBar(success);
-        Navigator.pop(context);
+        context.read<Refresher>().triggerAddressRefresh();
       } else {
         // The login failed.
         setState(() {
@@ -168,15 +182,17 @@ class _AddressStepState extends State<AddressStep> {
     }
     print(response);
   }
+
   Widget gap(BuildContext context) {
     return SizedBox(
       height: 20.h,
     );
   }
-  Widget buildAddressForm(BuildContext context){
+
+  Widget buildAddressForm(BuildContext context) {
     ThemeData theme = Theme.of(context);
     final bool isTablet = ScreenUtils.isTablet(context);
-   return ListView(
+    return ListView(
       shrinkWrap: true,
       physics: BouncingScrollPhysics(),
       scrollDirection: Axis.vertical,
@@ -222,8 +238,7 @@ class _AddressStepState extends State<AddressStep> {
                     context,
                     MaterialPageRoute(
                       builder: (context) => LocationSelectionScreen(),
-                      settings:
-                      RouteSettings(name: '/location_selector'),
+                      settings: RouteSettings(name: '/location_selector'),
                     ),
                   );
                 },
@@ -246,7 +261,7 @@ class _AddressStepState extends State<AddressStep> {
                 ),
               ),
               TextButton(
-                  onPressed: ()async {
+                  onPressed: () async {
                     if (formKey.currentState!.validate()) {
                       setState(() {
                         isLoading = true;
@@ -265,11 +280,12 @@ class _AddressStepState extends State<AddressStep> {
                       // widget.user?.addEditAddress(address);
                       // print(widget.user?.toJson());
                     }
-                  }, child: Visibility(
-                visible: isLoading == true,
-                child: CircularProgressIndicator(),
-                replacement: Text("_address".tr(args: [title])),
-              ))
+                  },
+                  child: Visibility(
+                    visible: isLoading == true,
+                    child: CircularProgressIndicator(),
+                    replacement: Text("_address".tr(args: [title])),
+                  ))
             ],
           ),
         )

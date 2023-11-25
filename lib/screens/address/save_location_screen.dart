@@ -6,11 +6,13 @@ import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/models/address.dart';
 import 'package:e_commerce/services/user_service.dart';
 import 'package:e_commerce/theme/app_theme.dart';
+import 'package:e_commerce/utils/refresher.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:provider/provider.dart';
 
 class SaveLocationScreen extends StatefulWidget {
   final Address address;
@@ -135,6 +137,7 @@ class _SaveLocationScreenState extends State<SaveLocationScreen> {
       if (response.statusCode == 200) {
         // Create address was successful.
         ScaffoldMessenger.of(context).showSnackBar(success);
+        context.read<Refresher>().triggerAddressRefresh();
         _delayedPop(context);
       } else {
         // The login failed.
@@ -173,6 +176,7 @@ class _SaveLocationScreenState extends State<SaveLocationScreen> {
       if (response.statusCode == 200) {
         // Create address was successful.
         ScaffoldMessenger.of(context).showSnackBar(success);
+        context.read<Refresher>().triggerAddressRefresh();
         _delayedPop(context);
       } else {
         // The login failed.
