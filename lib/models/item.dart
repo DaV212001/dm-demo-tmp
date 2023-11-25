@@ -156,7 +156,7 @@ class Item {
               .toList(),
           reviews: reviews.isNotEmpty
               ? (reviews).map((review) => Review.fromJson(review)).toList()
-              : FilledData.reviews,
+              : [],
           similarProducts: (itemData['similar_products'] as List)
               .map((product) => Item.fromJsonSimilar(product))
               .toList(),
