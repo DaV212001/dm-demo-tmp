@@ -12,6 +12,8 @@ import 'package:flutter/material.dart';
 import 'package:e_commerce/utils/update_manager.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../components/pull_to_refresh.dart';
+
 class CategoryScreen extends StatefulWidget {
   final Category? category;
 
@@ -45,36 +47,35 @@ class _CategoryScreenState extends State<CategoryScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: const MainAppBar(
-          hasBackButton: false,
-          hasCartIcon: false,
-
-        ),
-        body: FutureBuilder<List<Category>>(
-          future: categories,
-          builder: (context, snapshot) {
-            if (snapshot.connectionState == ConnectionState.waiting) {
-              return Loading();
-            }
-            if (snapshot.hasError) {
-              return Center(
-                  child: ErrorCard(
-                errorType: snapshot.error.toString(),
-                refresh: () {
-                  setState(() {
-                    categories = fetchData();
-                  });
-                },
-              ));
-            }
-            return buildCategoryScreen(snapshot.data!);
-          },
-        ));
+          appBar: const MainAppBar(
+            hasBackButton: false,
+            hasCartIcon: false,
+          ),
+          body: FutureBuilder<List<Category>>(
+            future: categories,
+            builder: (context, snapshot) {
+              if (snapshot.connectionState == ConnectionState.waiting) {
+                return Loading();
+              }
+              if (snapshot.hasError) {
+                return Center(
+                    child: ErrorCard(
+                      errorType: snapshot.error.toString(),
+                      refresh: () {
+                        setState(() {
+                          categories = fetchData();
+                        });
+                      },
+                    ));
+              }
+              return buildCategoryScreen(snapshot.data!);
+            },
+          ));
   }
 
   int selectedIndex = 0;
 
-  Widget buildCategoryScreen(List<Category> categories) {
+  Widget buildCategoryScreen(List<Category> category) {
     final bool isTablet = ScreenUtils.isTablet(context);
     final double desiredItemWidth = isTablet? 135.w : 150.w;
     final double desiredItemHeight = isTablet? 160.h : 150.h;
@@ -90,44 +91,58 @@ class _CategoryScreenState extends State<CategoryScreen> {
           width: 100.w,
           height: double.infinity,
           decoration: BoxDecoration(color: theme.cardColor),
-          child: ListView.builder(
-              scrollDirection: Axis.vertical,
-              itemCount: categories.length,
-              itemExtent: isTablet ? 150.h : 140.h,
-              itemBuilder: (BuildContext context, i) {
-                return Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    CategorySideBarCard(
-                      category: categories[i],
-                      isSelected: i == selectedIndex,
-                      onTap: () {
-                        setState(() {
-                          selectedIndex = i;
-                        });
-                      },
-                    ),
-                  ],
-                );
-              }),
+          child: RefreshWidget(
+            child: ListView.builder(
+                scrollDirection: Axis.vertical,
+                itemCount: category.length,
+                itemExtent: isTablet ? 150.h : 140.h,
+                itemBuilder: (BuildContext context, i) {
+                  return Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      CategorySideBarCard(
+                        category: category[i],
+                        isSelected: i == selectedIndex,
+                        onTap: () {
+                          setState(() {
+                            selectedIndex = i;
+                          });
+                        },
+                      ),
+                    ],
+                  );
+                }),
+            onRefresh: () async {
+              setState(() {
+                categories = fetchData();
+              });
+            },
+          ),
         ),
         Expanded(
           child: Visibility(
-            visible: categories[selectedIndex].subcategories.length == 0,
+            visible: category[selectedIndex].subcategories.length == 0,
             child: Center(
                 child: ErrorCard(
                     errorType: "empty_list")
             ),
-            replacement: GridView.builder(
-                itemCount: categories[selectedIndex].subcategories.length,
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: crossAxisCount,
-                  childAspectRatio: childAspectRatio,
-                ),
-                itemBuilder: (context, j) {
-                  return SubcategoryCircularCard(
-                      subcategory: categories[selectedIndex].subcategories[j]);
-                }),
+            replacement: RefreshWidget(
+              child: GridView.builder(
+                  itemCount: category[selectedIndex].subcategories.length,
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: crossAxisCount,
+                    childAspectRatio: childAspectRatio,
+                  ),
+                  itemBuilder: (context, j) {
+                    return SubcategoryCircularCard(
+                        subcategory: category[selectedIndex].subcategories[j]);
+                  }),
+              onRefresh: () async {
+                setState(() {
+                  categories = fetchData();
+                });
+              },
+            ),
           ),
         )
       ],
