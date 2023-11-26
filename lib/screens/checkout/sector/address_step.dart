@@ -4,13 +4,11 @@ import 'package:e_commerce/components/custom_form_field.dart';
 import 'package:e_commerce/models/address.dart';
 import 'package:e_commerce/screens/address/add_edit_address_screen.dart';
 import 'package:e_commerce/screens/address/location_selection_screen.dart';
-import 'package:e_commerce/utils/refresher.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
-import 'package:provider/provider.dart';
 
 import '../../../components/error_card.dart';
 import '../../../components/loading.dart';
@@ -20,9 +18,13 @@ import '../../../theme/app_theme.dart';
 class AddressStep extends StatefulWidget {
   final List<Address> addresses;
   final Function(Address) updateAddress;
+  final Function() refresh;
 
   const AddressStep(
-      {super.key, required this.updateAddress, required this.addresses});
+      {super.key,
+      required this.updateAddress,
+      required this.addresses,
+      required this.refresh});
 
   @override
   State<AddressStep> createState() => _AddressStepState();
@@ -102,6 +104,7 @@ class _AddressStepState extends State<AddressStep> {
                 addressSelected: (value) {
                   widget.updateAddress(value);
                 },
+                refresh: widget.refresh,
               ),
               Divider(
                 thickness: 1,
@@ -136,7 +139,9 @@ class _AddressStepState extends State<AddressStep> {
               pushNewScreenWithRouteSettings(
                 context,
                 settings: RouteSettings(name: '/add_edit_address'),
-                screen: AddEditAddressScreen(),
+                screen: AddEditAddressScreen(
+                  refresh: widget.refresh,
+                ),
                 withNavBar: false,
                 pageTransitionAnimation: PageTransitionAnimation.cupertino,
               );
@@ -165,7 +170,7 @@ class _AddressStepState extends State<AddressStep> {
       if (response.statusCode == 200) {
         // Create address was successful.
         ScaffoldMessenger.of(context).showSnackBar(success);
-        context.read<Refresher>().triggerAddressRefresh();
+        widget.refresh();
       } else {
         // The login failed.
         setState(() {
@@ -237,7 +242,9 @@ class _AddressStepState extends State<AddressStep> {
                   Navigator.push(
                     context,
                     MaterialPageRoute(
-                      builder: (context) => LocationSelectionScreen(),
+                      builder: (context) => LocationSelectionScreen(
+                        refresh: widget.refresh,
+                      ),
                       settings: RouteSettings(name: '/location_selector'),
                     ),
                   );

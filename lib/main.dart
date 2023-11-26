@@ -5,7 +5,6 @@ import 'package:e_commerce/screens/main_layout_screen.dart';
 import 'package:e_commerce/screens/splash/splash_screen.dart';
 import 'package:e_commerce/theme/app_theme.dart';
 import 'package:e_commerce/theme/model_theme.dart';
-import 'package:e_commerce/utils/refresher.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:fast_cached_network_image/fast_cached_network_image.dart';
 import 'package:flutter/material.dart';
@@ -25,8 +24,8 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await FastCachedImageConfig.init(clearCacheAfter: const Duration(days: 15));
   await EasyLocalization.ensureInitialized();
-  // await GoogleMapsFlutterAndroid().initializeWithRenderer(
-  //     AndroidMapRenderer.latest); //map crashes with out this
+  await GoogleMapsFlutterAndroid().initializeWithRenderer(
+      AndroidMapRenderer.latest); //map crashes with out this
   //this code prevents hot reload. todo uncomment when done debuging
 
   if (Platform.isAndroid) {
@@ -105,8 +104,7 @@ class _DigitalMerkatoState extends State<DigitalMerkato> {
     Language.selectedLanguage = Language.getSelectedLanguage(context);
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (_) => ModelTheme()),
-        ChangeNotifierProvider(create: (_) => Refresher())
+        ChangeNotifierProvider(create: (_) => ModelTheme())
       ],
       child: Consumer<ModelTheme>(
           builder: (context, ModelTheme themeNotifier, child) {

@@ -13,8 +13,13 @@ import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
 class Reviews extends StatefulWidget {
   final int itemId;
   final List<Review> reviews;
+  final Function() refresh;
 
-  const Reviews({super.key, required this.reviews, required this.itemId});
+  const Reviews(
+      {super.key,
+      required this.reviews,
+      required this.itemId,
+      required this.refresh});
 
   @override
   State<Reviews> createState() => _ReviewsState();
@@ -22,6 +27,7 @@ class Reviews extends StatefulWidget {
 
 class _ReviewsState extends State<Reviews> {
   bool awaitResponse = false;
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -51,7 +57,11 @@ class _ReviewsState extends State<Reviews> {
               pushNewScreenWithRouteSettings(
                 context,
                 screen: AddEditReview(
-                    itemId: widget.itemId, user: user, review: userReview),
+                  itemId: widget.itemId,
+                  user: user,
+                  review: userReview,
+                  refresh: widget.refresh
+                ),
                 withNavBar: false,
                 settings: RouteSettings(name: '/add_review'),
                 pageTransitionAnimation: PageTransitionAnimation.cupertino,

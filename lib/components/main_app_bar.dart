@@ -1,18 +1,18 @@
+import 'dart:async';
+
 import 'package:e_commerce/components/app_bar_icon.dart';
 import 'package:e_commerce/components/app_bar_search_bar.dart';
 import 'package:e_commerce/components/svg_icon.dart';
 import 'package:e_commerce/generated/assets.dart';
+import 'package:e_commerce/utils/cart.dart';
 import 'package:e_commerce/screens/checkout/cart_screen.dart';
 import 'package:e_commerce/screens/notification/notification_screen.dart';
 import 'package:e_commerce/screens/search/search_screen.dart';
 import 'package:e_commerce/services/notification_service.dart';
-import 'package:e_commerce/utils/cart.dart';
-import 'package:e_commerce/utils/refresher.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
-import 'package:provider/provider.dart';
 
 class MainAppBar extends StatefulWidget implements PreferredSizeWidget {
   final String title;
@@ -28,16 +28,16 @@ class MainAppBar extends StatefulWidget implements PreferredSizeWidget {
 
   const MainAppBar(
       {Key? key,
-      this.title = "",
-      this.specialAction,
-      this.hasMainIcons = true,
-      this.hasBackButton = true,
-      this.hasSearchField = true,
-      this.hasCartIcon = true,
-      this.onSearchQueryChange,
-      this.focusNode,
-      this.color,
-      this.specialBackButton})
+        this.title = "",
+        this.specialAction,
+        this.hasMainIcons = true,
+        this.hasBackButton = true,
+        this.hasSearchField = true,
+        this.hasCartIcon = true,
+        this.onSearchQueryChange,
+        this.focusNode,
+        this.color,
+        this.specialBackButton})
       : super(key: key);
 
   @override
@@ -50,18 +50,25 @@ class MainAppBar extends StatefulWidget implements PreferredSizeWidget {
 class _MainAppBarState extends State<MainAppBar> {
   var cartNum = 0;
   var notificationNum = 0;
+  late Timer timer;
 
   void getCartItemCounts() async {
-    NotificationService service = NotificationService();
-    int newNotificationNum = await service.getNumberOfUnreadNotification();
-    Cart.updateItemCount();
-    if (cartNum == Cart.cartItemCount &&
-        notificationNum == newNotificationNum) {
-      return;
-    }
-    setState(() {
-      cartNum = Cart.cartItemCount;
-      notificationNum = newNotificationNum;
+    //Later find a better way
+    timer = Timer.periodic(const Duration(milliseconds: 100), (timer) async {
+      if (!mounted) {
+        timer.cancel();
+        // Stop the timer if the widget is not mounted
+        return;
+      }
+      NotificationService service = NotificationService();
+      int newNotificationNum = await service.getNumberOfUnreadNotification();
+      if (cartNum == Cart.cartItemCount && notificationNum == newNotificationNum) {
+        return;
+      }
+      setState(() {
+        cartNum = Cart.cartItemCount;
+        notificationNum = newNotificationNum;
+      });
     });
   }
 
@@ -72,32 +79,32 @@ class _MainAppBarState extends State<MainAppBar> {
   }
 
   @override
+  void dispose() {
+    timer.cancel();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
-    return Consumer<Refresher>(builder: (context, notifier, child) {
-      if (notifier.shouldRefreshCart) {
-        getCartItemCounts();
-        notifier.resetCartRefresh();
-      }
-      return AppBar(
-        iconTheme: const IconThemeData(
-          color: Colors.black,
-        ),
-        backgroundColor: widget.color ?? Colors.transparent,
-        elevation: 0,
-        title: buildTitle(theme),
-        leading: buildLeading(context, theme),
-        actions: buildActionsList(context),
-        automaticallyImplyLeading: widget.specialAction == null,
-      );
-    });
+    return AppBar(
+      iconTheme: const IconThemeData(
+        color: Colors.black,
+      ),
+      backgroundColor: widget.color ?? Colors.transparent,
+      elevation: 0,
+      title: buildTitle(theme),
+      leading: buildLeading(context, theme),
+      actions: buildActionsList(context),
+      automaticallyImplyLeading: widget.specialAction == null,
+    );
   }
 
   Widget? buildLeading(BuildContext context, ThemeData theme) {
     final bool isTablet = ScreenUtils.isTablet(context);
-    if (isTablet && widget.hasBackButton) {
+    if(isTablet && widget.hasBackButton) {
       return IconButton(
-        icon: Padding(
+        icon:  Padding(
           padding: EdgeInsets.symmetric(horizontal: 5),
           child: SvgIcon(
             image: Assets.iconsArrow,
@@ -117,10 +124,11 @@ class _MainAppBarState extends State<MainAppBar> {
     }
     if (widget.hasBackButton) {
       return BackButton(
-        style: ButtonStyle(iconSize: MaterialStateProperty.resolveWith<double?>(
-            (Set<MaterialState> states) {
-          return isTablet ? 40.sp : 10.sp;
-        })),
+        style: ButtonStyle(
+            iconSize:MaterialStateProperty.resolveWith<double?>((Set<MaterialState> states) {
+              return isTablet? 40.sp : 10.sp;
+            })
+        ),
         onPressed: () {
           if (widget.specialBackButton == null) {
             Navigator.of(context).pop();

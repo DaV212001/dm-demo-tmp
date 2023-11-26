@@ -12,8 +12,10 @@ import 'package:location/location.dart';
 
 class LocationSelectionScreen extends StatefulWidget {
   final Address? address;
+  final Function() refresh;
 
-  const LocationSelectionScreen({super.key, this.address});
+  const LocationSelectionScreen(
+      {super.key, this.address, required this.refresh});
 
   @override
   State<LocationSelectionScreen> createState() =>
@@ -90,6 +92,7 @@ class _LocationSelectionScreenState extends State<LocationSelectionScreen> {
                       context,
                       MaterialPageRoute(
                         builder: (context) => SaveLocationScreen(
+                          refresh: widget.refresh,
                           address: widget.address ??
                               Address(
                                 latLng: markerPosition,

@@ -20,8 +20,9 @@ import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
 
 class RouteList extends StatefulWidget {
   final User user;
+  final Function() refresh;
 
-  const RouteList({super.key, required this.user});
+  const RouteList({super.key, required this.user, required this.refresh});
 
   @override
   State<RouteList> createState() => _RouteListState();
@@ -44,6 +45,7 @@ class _RouteListState extends State<RouteList> {
             context,
             screen: UpdateProfileScreen(
               user: widget.user,
+              refresh: widget.refresh,
             ),
             withNavBar: false,
             pageTransitionAnimation: PageTransitionAnimation.cupertino,

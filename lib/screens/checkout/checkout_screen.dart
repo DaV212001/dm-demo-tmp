@@ -13,12 +13,10 @@ import 'package:e_commerce/screens/checkout/sector/steps_header.dart';
 import 'package:e_commerce/services/user_service.dart';
 import 'package:e_commerce/theme/app_theme.dart';
 import 'package:e_commerce/utils/cart.dart';
-import 'package:e_commerce/utils/refresher.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:provider/provider.dart';
 
 class CheckoutScreen extends StatefulWidget {
   const CheckoutScreen({super.key});
@@ -60,32 +58,26 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           hasMainIcons: false,
         ),
         body: SafeArea(
-            child: Consumer<Refresher>(builder: (context, notifier, child) {
-              if (notifier.shouldRefreshAddress) {
-                addresses = fetchData();
-                notifier.resetAddressRefresh();
-              }
-              return FutureBuilder<List<Address>>(
-                future: addresses,
-                builder: (context, snapshot) {
-                  if (snapshot.connectionState == ConnectionState.waiting) {
-                    return Loading();
-                  }
-                  if (snapshot.hasError) {
-                    return Center(
-                        child: ErrorCard(
-                      errorType: snapshot.error.toString(),
-                      refresh: () {
-                        setState(() {
-                          addresses = fetchData();
-                        });
-                      },
-                    ));
-                  }
-                  return buildScreen(snapshot.data!);
+            child: FutureBuilder<List<Address>>(
+          future: addresses,
+          builder: (context, snapshot) {
+            if (snapshot.connectionState == ConnectionState.waiting) {
+              return Loading();
+            }
+            if (snapshot.hasError) {
+              return Center(
+                  child: ErrorCard(
+                errorType: snapshot.error.toString(),
+                refresh: () {
+                  setState(() {
+                    addresses = fetchData();
+                  });
                 },
-              );
-        })));
+              ));
+            }
+            return buildScreen(snapshot.data!);
+          },
+        )));
   }
 
   Widget buildScreen(List<Address> addresses) {
@@ -102,6 +94,11 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                 updateAddress: (address) {
                   setState(() {
                     addressSelected = address;
+                  });
+                },
+                refresh: () {
+                  setState(() {
+                    this.addresses = fetchData();
                   });
                 },
               ),
