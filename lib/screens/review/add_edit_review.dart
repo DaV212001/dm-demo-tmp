@@ -4,21 +4,24 @@ import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/models/review.dart';
 import 'package:e_commerce/models/user.dart';
 import 'package:e_commerce/services/item_service.dart';
-import 'package:e_commerce/utils/refresher.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:provider/provider.dart';
 
 class AddEditReview extends StatefulWidget {
   final int itemId;
   final User user;
   final Review? review;
+  final Function() refresh;
 
   const AddEditReview(
-      {super.key, required this.user, required this.itemId, this.review});
+      {super.key,
+      required this.user,
+      required this.itemId,
+      this.review,
+      required this.refresh});
 
   @override
   State<AddEditReview> createState() => _AddEditReviewState();
@@ -33,7 +36,7 @@ class _AddEditReviewState extends State<AddEditReview> {
 
   @override
   void initState() {
-    if(widget.review != null) {
+    if (widget.review != null) {
       titleController.text = widget.review!.title;
       bodyController.text = widget.review!.body;
       ratingController = widget.review!.rating.round();
@@ -73,7 +76,9 @@ class _AddEditReviewState extends State<AddEditReview> {
                               color: theme.colorScheme.primary),
                         ),
                         RatingBar.builder(
-                          initialRating: 3,
+                          initialRating: widget.review != null
+                              ? widget.review!.rating.round().toDouble()
+                              : 3,
                           minRating: 1,
                           direction: Axis.horizontal,
                           itemCount: 5,
@@ -137,7 +142,7 @@ class _AddEditReviewState extends State<AddEditReview> {
       try {
         bool addedReview = await service.addReview(review, widget.itemId);
         if (addedReview) {
-          context.read<Refresher>().triggerItemRefresh();
+          widget.refresh();
           Navigator.of(context).popUntil((route) {
             return route.settings.name == '/item_screen';
           });

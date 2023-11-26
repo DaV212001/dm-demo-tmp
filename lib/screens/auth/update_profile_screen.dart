@@ -9,19 +9,19 @@ import 'package:e_commerce/components/profile_widget.dart';
 import 'package:e_commerce/models/user.dart';
 import 'package:e_commerce/services/user_service.dart';
 import 'package:e_commerce/theme/app_theme.dart';
-import 'package:e_commerce/utils/refresher.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:provider/provider.dart';
 
 class UpdateProfileScreen extends StatefulWidget {
   final User user;
+  final Function() refresh;
 
-  const UpdateProfileScreen({super.key, required this.user});
+  const UpdateProfileScreen(
+      {super.key, required this.user, required this.refresh});
 
   @override
   State<UpdateProfileScreen> createState() => _UpdateProfileScreenState();
@@ -216,7 +216,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
       print("==========response1 ==== ${response.statusCode}");
       if (response.statusCode == 200) {
         ScaffoldMessenger.of(context).showSnackBar(success);
-        context.read<Refresher>().triggerUserRefresh();
+        widget.refresh();
       } else {
         ScaffoldMessenger.of(context).showSnackBar(failed);
         setState(() {

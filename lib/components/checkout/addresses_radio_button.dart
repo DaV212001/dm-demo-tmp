@@ -12,12 +12,14 @@ class AddressRadioButton extends StatefulWidget {
   final List<Address> addresses;
   final Function(bool) onAddressSelected;
   final Function(Address)? addressSelected;
+  final Function() refresh;
 
   AddressRadioButton(
       {Key? key,
       required this.onAddressSelected,
       this.addressSelected,
-      required this.addresses})
+      required this.addresses,
+      required this.refresh})
       : super(key: key);
 
   @override
@@ -98,6 +100,7 @@ class _AddressRadioButtonState extends State<AddressRadioButton> {
                   settings: RouteSettings(name: '/add_edit_address'),
                   screen: AddEditAddressScreen(
                     address: address,
+                    refresh: widget.refresh,
                   ),
                   withNavBar: false,
                   pageTransitionAnimation: PageTransitionAnimation.cupertino,
@@ -106,7 +109,10 @@ class _AddressRadioButtonState extends State<AddressRadioButton> {
                 pushNewScreenWithRouteSettings(
                   context,
                   settings: RouteSettings(name: '/location_selector'),
-                  screen: LocationSelectionScreen(address: address),
+                  screen: LocationSelectionScreen(
+                    address: address,
+                    refresh: widget.refresh,
+                  ),
                   withNavBar: false,
                   pageTransitionAnimation: PageTransitionAnimation.cupertino,
                 );
@@ -129,7 +135,6 @@ class _AddressRadioButtonState extends State<AddressRadioButton> {
           widget.addressSelected!(_radioValue!);
           widget.onAddressSelected(true);
           print(value);
-
         });
       },
     );
