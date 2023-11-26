@@ -1,5 +1,6 @@
 import 'dart:io';
-
+import 'package:e_commerce/utils/firebase_options.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:e_commerce/models/language.dart';
 import 'package:e_commerce/screens/main_layout_screen.dart';
 import 'package:e_commerce/screens/splash/splash_screen.dart';
@@ -50,6 +51,9 @@ void main() async {
     }
   }
 
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
   runApp(
     // DevicePreview(
     //   enabled: !kReleaseMode,
