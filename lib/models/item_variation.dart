@@ -19,6 +19,7 @@ class ItemVariation {
       required this.discountPrice});
 
   factory ItemVariation.fromJson(Map<String, dynamic> json) {
+    print("ItemVariation.fromJson $json");
     print(json);
     print(json['in_stock']);
     List<String> images = json['images'] != null && json['images'].isNotEmpty
@@ -38,7 +39,20 @@ class ItemVariation {
           json['in_stock'] != null ? json['in_stock'] : FilledData.quantity,
     );
   }
-
+  factory ItemVariation.fromCategoryJson(Map<String, dynamic> json) {
+    print("ItemVariation.fromJson $json");
+    List<String> images = [""];
+    Measurement measurement = Measurement(value: 2);
+    List<Measurement> measurementList = [measurement];
+    return ItemVariation(
+      id: json['id'],
+      images: images,
+      price: double.parse(json['price']),
+      measurements: measurementList,
+      discountPrice: double.parse(json['discount_price'] ?? json['price']),
+      quantity: FilledData.quantity
+    );
+  }
   @override
   String toString() {
     return 'ItemVariation{'

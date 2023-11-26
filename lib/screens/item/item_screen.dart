@@ -60,13 +60,13 @@ class _ItemScreenState extends State<ItemScreen> {
           if (snapshot.hasError) {
             return Center(
                 child: ErrorCard(
-              errorType: snapshot.error.toString(),
-              refresh: () {
-                setState(() {
-                  item = fetchData();
-                });
-              },
-            ));
+                  errorType: snapshot.error.toString(),
+                  refresh: () {
+                    setState(() {
+                      item = fetchData();
+                    });
+                  },
+                ));
           }
           if (snapshot.data!.itemVariations!.isEmpty) {
             selectedAvailableIndex = -1;
@@ -82,6 +82,7 @@ class _ItemScreenState extends State<ItemScreen> {
 
   Widget buildItemScreenBody(Item item) {
     final bool isTablet = ScreenUtils.isTablet(context);
+    print(item.itemVariations.toString());
     return Scaffold(
       body: SingleChildScrollView(
         child: Column(

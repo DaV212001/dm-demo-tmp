@@ -28,5 +28,21 @@ class CategoryService {
       rethrow;
     }
   }
-
+  Future<Category> fetchItemByCategoryId(int categoryId) async {
+    try {
+      await ErrorUtil.checkConnection();
+      final response = await http.get(Uri.parse(
+          '${Constants.API}/product_by_category/${categoryId}'));
+      if (response.statusCode == 200) {
+        dynamic jsonData = json.decode(response.body);
+        print("jsonData = ${jsonData['data']}");
+        final Category itemData = Category.fromCategoryJson(jsonData['data']);
+        return itemData;
+      } else {
+        throw Exception(response.statusCode.toString());
+      }
+    } catch (error) {
+      rethrow;
+    }
+  }
 }
