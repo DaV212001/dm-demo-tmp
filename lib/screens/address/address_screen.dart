@@ -2,6 +2,7 @@ import 'package:e_commerce/components/address/address_card.dart';
 import 'package:e_commerce/components/error_card.dart';
 import 'package:e_commerce/components/loading.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
+import 'package:e_commerce/components/pull_to_refresh.dart';
 import 'package:e_commerce/models/address.dart';
 import 'package:e_commerce/screens/address/add_edit_address_screen.dart';
 import 'package:e_commerce/screens/address/location_selection_screen.dart';
@@ -64,93 +65,97 @@ class _AddressScreenState extends State<AddressScreen> {
         (ScreenUtils.width(context) / desiredItemWidth).floor();
     final double childAspectRatio = desiredItemWidth / desiredItemHeight;
     return Scaffold(
-        appBar: MainAppBar(
-          title: "your_addresses".tr(),
-          specialAction: [
-            IconButton(
-              onPressed: () {
-                pushNewScreenWithRouteSettings(
-                  context,
-                  settings: RouteSettings(name: '/add_edit_address'),
-                  screen: AddEditAddressScreen(
-                    refresh: () {
-                      _pagingController.refresh();
-                    },
-                  ),
-                  withNavBar: false,
-                  pageTransitionAnimation: PageTransitionAnimation.cupertino,
-                );
-              },
-              iconSize: isTablet ? 20.sp : 30.sp,
-              icon: Icon(
-                Icons.add,
-                color: theme.primaryColor,
-              ),
-            ),
-            SizedBox(width: isTablet ? 5.w : null)
-          ],
-        ),
-        body: PagedGridView<int, Address>(
-          pagingController: _pagingController,
-          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: crossAxisCount,
-            childAspectRatio: childAspectRatio,
-          ),
-          builderDelegate: PagedChildBuilderDelegate<Address>(
-            firstPageProgressIndicatorBuilder: (_) => Loading(),
-            newPageProgressIndicatorBuilder: (_) => Loading(),
-            noMoreItemsIndicatorBuilder: (_) => SizedBox.shrink(),
-            noItemsFoundIndicatorBuilder: (_) =>
-                ErrorCard(errorType: "empty_list"),
-            firstPageErrorIndicatorBuilder: (_) => ErrorCard(
-              refresh: () => _pagingController.refresh(),
-              errorType: _pagingController.error.toString(),
-            ),
-            // newPageErrorIndicatorBuilder: (_) => NewPageErrorIndicator(
-            //   error: _pagingController.error,
-            //   onTryAgain: () => _pagingController.retryLastFailedRequest(),
-            // ),
-            itemBuilder: (context, address, index) {
-              return Padding(
-                padding: EdgeInsets.symmetric(vertical: 5.h, horizontal: 5.w),
-                child: AddressCard(
-                  address: address,
-                  onTapEdit: () {
-                    if (address.type == Address.TEXT_ADDRESS) {
-                      Navigator.push(
-                          context,
-                          MaterialPageRoute(
-                            builder: (context) => AddEditAddressScreen(
-                              address: address,
-                              refresh: () {
-                                _pagingController.refresh();
-                              },
-                            ),
-                          ));
-                    } else {
-                      pushNewScreenWithRouteSettings(
-                        context,
-                        settings: RouteSettings(name: '/location_selector'),
-                        screen: LocationSelectionScreen(
-                          address: address,
-                          refresh: () {
-                            _pagingController.refresh();
-                          },
-                        ),
-                        withNavBar: false,
-                        pageTransitionAnimation:
-                            PageTransitionAnimation.cupertino,
-                      );
-                    }
+            appBar: MainAppBar(
+              title: "your_addresses".tr(),
+              specialAction: [
+                IconButton(
+                  onPressed: () {
+                    pushNewScreenWithRouteSettings(
+                      context,
+                      settings: RouteSettings(name: '/add_edit_address'),
+                      screen: AddEditAddressScreen(
+                        refresh: () {
+                          _pagingController.refresh();
+                        },
+                      ),
+                      withNavBar: false,
+                      pageTransitionAnimation: PageTransitionAnimation.cupertino,
+                    );
                   },
-                  onTapRemove: () {
-                    deleteAddress(address);
+                  iconSize: isTablet ? 20.sp : 30.sp,
+                  icon: Icon(
+                    Icons.add,
+                    color: theme.primaryColor,
+                  ),
+                ),
+                SizedBox(width: isTablet ? 5.w : null)
+              ],
+            ),
+            body: RefreshWidget(
+              child: PagedGridView<int, Address>(
+                pagingController: _pagingController,
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: crossAxisCount,
+                  childAspectRatio: childAspectRatio,
+                ),
+                builderDelegate: PagedChildBuilderDelegate<Address>(
+                  firstPageProgressIndicatorBuilder: (_) => Loading(),
+                  newPageProgressIndicatorBuilder: (_) => Loading(),
+                  noMoreItemsIndicatorBuilder: (_) => SizedBox.shrink(),
+                  noItemsFoundIndicatorBuilder: (_) =>
+                      ErrorCard(errorType: "empty_list"),
+                  firstPageErrorIndicatorBuilder: (_) => ErrorCard(
+                    refresh: () => _pagingController.refresh(),
+                    errorType: _pagingController.error.toString(),
+                  ),
+                  // newPageErrorIndicatorBuilder: (_) => NewPageErrorIndicator(
+                  //   error: _pagingController.error,
+                  //   onTryAgain: () => _pagingController.retryLastFailedRequest(),
+                  // ),
+                  itemBuilder: (context, address, index) {
+                    return Padding(
+                      padding: EdgeInsets.symmetric(vertical: 5.h, horizontal: 5.w),
+                      child: AddressCard(
+                        address: address,
+                        onTapEdit: () {
+                          if (address.type == Address.TEXT_ADDRESS) {
+                            Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => AddEditAddressScreen(
+                                    address: address,
+                                    refresh: () {
+                                      _pagingController.refresh();
+                                    },
+                                  ),
+                                ));
+                          } else {
+                            pushNewScreenWithRouteSettings(
+                              context,
+                              settings: RouteSettings(name: '/location_selector'),
+                              screen: LocationSelectionScreen(
+                                address: address,
+                                refresh: () {
+                                  _pagingController.refresh();
+                                },
+                              ),
+                              withNavBar: false,
+                              pageTransitionAnimation:
+                              PageTransitionAnimation.cupertino,
+                            );
+                          }
+                        },
+                        onTapRemove: () {
+                          deleteAddress(address);
+                        },
+                      ),
+                    );
                   },
                 ),
-              );
-            },
-          ),
-        ));
+              ),onRefresh: () async {
+              _pagingController.refresh();
+            }
+            ));
   }
 
   void deleteAddress(Address address) async {

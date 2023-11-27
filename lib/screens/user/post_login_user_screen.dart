@@ -1,6 +1,7 @@
 import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/components/error_card.dart';
 import 'package:e_commerce/components/loading.dart';
+import 'package:e_commerce/components/pull_to_refresh.dart';
 import 'package:e_commerce/components/svg_icon.dart';
 import 'package:e_commerce/generated/assets.dart';
 import 'package:e_commerce/models/footer_data.dart';
@@ -85,43 +86,50 @@ class _PostLoginUserScreenState extends State<PostLoginUserScreen> {
       ModelTheme themeNotifier) {
     final bool isTablet = ScreenUtils.isTablet(context);
     return Center(
-        child: ListView(scrollDirection: Axis.vertical, children: [
+        child: RefreshWidget(
+          onRefresh: () async{
+            setState(() {
+              _future = fetchData();
+            });
+          },
+          child: ListView(scrollDirection: Axis.vertical, children: [
       buildAppBar(context, themeNotifier),
       UserScreenHeader(
-        user: user,
+          user: user,
       ),
       RouteList(
-        user: user,
-        refresh: () {
-          setState(() {
-            _future = fetchData();
-          });
-        },
+          user: user,
+          refresh: () {
+            setState(() {
+              _future = fetchData();
+            });
+          },
       ),
       SizedBox(height: 10.h),
       Container(
-        padding: EdgeInsets.only(
-            left: isTablet ? 100.w : 12.w,
-            right: isTablet ? 100.w : 12.w,
-            bottom: 10.h),
-        height: 50.h,
-        child: Button(
-          awaitResponse: awaitResponse,
-          press: () async {
-            setState(() {
-              awaitResponse = true;
-            });
-            AuthService.logout();
-            Navigator.pushReplacement(
-              context,
-              MaterialPageRoute(builder: (context) => PreLoginUserScreen()),
-            );
-          },
-          text: 'logout'.tr(),
-        ),
+          padding: EdgeInsets.only(
+              left: isTablet ? 100.w : 12.w,
+              right: isTablet ? 100.w : 12.w,
+              bottom: 10.h),
+          height: 50.h,
+          child: Button(
+            awaitResponse: awaitResponse,
+            press: () async {
+              setState(() {
+                awaitResponse = true;
+              });
+              AuthService.logout();
+              Navigator.pushReplacement(
+                context,
+                MaterialPageRoute(builder: (context) => PreLoginUserScreen()),
+              );
+            },
+            text: 'logout'.tr(),
+          ),
       ),
       UserScreenFooter(footerData: footerData)
-    ]));
+    ]),
+        ));
   }
 
   Widget buildAppBar(BuildContext context, ModelTheme themeNotifier) {

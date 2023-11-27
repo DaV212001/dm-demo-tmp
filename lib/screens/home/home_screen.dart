@@ -1,6 +1,7 @@
 import 'package:e_commerce/components/error_card.dart';
 import 'package:e_commerce/components/loading.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
+import 'package:e_commerce/components/pull_to_refresh.dart';
 import 'package:e_commerce/models/ads.dart';
 import 'package:e_commerce/models/category.dart';
 import 'package:e_commerce/models/item.dart';
@@ -50,8 +51,8 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: const MainAppBar(
-          hasBackButton: false,
-          hasCartIcon: false
+            hasBackButton: false,
+            hasCartIcon: false
         ),
         body: FutureBuilder(
             future: _future,
@@ -62,13 +63,13 @@ class _HomeScreenState extends State<HomeScreen> {
               if (snapshot.hasError) {
                 return Center(
                     child: ErrorCard(
-                  errorType: snapshot.error.toString(),
-                  refresh: () {
-                    setState(() {
-                      _future = fetchData();
-                    });
-                  },
-                ));
+                      errorType: snapshot.error.toString(),
+                      refresh: () {
+                        setState(() {
+                          _future = fetchData();
+                        });
+                      },
+                    ));
               }
               return buildHomePage(
                   snapshot.data[0] as List<Item>,
@@ -79,18 +80,25 @@ class _HomeScreenState extends State<HomeScreen> {
 
   Widget buildHomePage(List<Item> bestDealItems, List<Category> categories,
       List<Promotions> promotions) {
-    return SingleChildScrollView(
-        child: Column(
-      children: [
-        AdsCarousel(promotions: promotions),
-        CategoriesScreen(categories: categories),
-        ThreeCategories(
-          categories: categories,
-        ),
-        BestDeals(
-          items: bestDealItems,
-        ),
-      ],
-    ));
+    return RefreshWidget(
+     child: SingleChildScrollView(
+         child: Column(
+           children: [
+             AdsCarousel(promotions: promotions),
+             CategoriesScreen(categories: categories),
+             ThreeCategories(
+               categories: categories,
+             ),
+             BestDeals(
+               items: bestDealItems,
+             ),
+           ],
+         )),
+      onRefresh: () async {
+        setState(() {
+          _future = fetchData();
+        });
+      },
+    );
   }
 }

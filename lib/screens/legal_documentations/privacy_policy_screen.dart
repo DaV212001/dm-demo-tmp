@@ -1,3 +1,4 @@
+import 'package:e_commerce/components/pull_to_refresh.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -52,13 +53,13 @@ class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
               if (snapshot.hasError) {
                 return Center(
                     child: ErrorCard(
-                  errorType: snapshot.error.toString(),
-                  refresh: () {
-                    setState(() {
-                      _future = fetchPrivacyPolicy();
-                    });
-                  },
-                ));
+                      errorType: snapshot.error.toString(),
+                      refresh: () {
+                        setState(() {
+                          _future = fetchPrivacyPolicy();
+                        });
+                      },
+                    ));
               }
               return buildScreen(snapshot.data as PrivacyPolicy);
             }));
@@ -66,25 +67,32 @@ class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
 
   Widget buildScreen(PrivacyPolicy privacy_policy) {
     ThemeData theme = Theme.of(context);
-    return SingleChildScrollView(
-      child: Container(
-        padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 8.h),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(privacy_policy.title.toString(),
-                style: TextStyle(
-                    fontSize: 15.sp,
-                    fontWeight: FontWeight.w500,
-                    color: theme.primaryColor)),
-            SizedBox(
-              height: 5.h,
-            ),
-            Text(privacy_policy.body.toString(),
-                style: TextStyle(fontSize: 13.sp))
-          ],
+    return RefreshWidget(
+      child: SingleChildScrollView(
+        child: Container(
+          padding: EdgeInsets.symmetric(horizontal: 8.w, vertical: 8.h),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(privacy_policy.title.toString(),
+                  style: TextStyle(
+                      fontSize: 15.sp,
+                      fontWeight: FontWeight.w500,
+                      color: theme.primaryColor)),
+              SizedBox(
+                height: 5.h,
+              ),
+              Text(privacy_policy.body.toString(),
+                  style: TextStyle(fontSize: 13.sp))
+            ],
+          ),
         ),
       ),
+        onRefresh: ()async{
+      setState(() {
+        _future = fetchPrivacyPolicy();
+      });
+    }
     );
   }
 }

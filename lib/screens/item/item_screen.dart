@@ -2,6 +2,7 @@ import 'package:e_commerce/components/bottom_cost_bar.dart';
 import 'package:e_commerce/components/error_card.dart';
 import 'package:e_commerce/components/loading.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
+import 'package:e_commerce/components/pull_to_refresh.dart';
 import 'package:e_commerce/models/item.dart';
 import 'package:e_commerce/screens/item/sections/image_carousel.dart';
 import 'package:e_commerce/screens/item/sections/item_info.dart';
@@ -60,13 +61,13 @@ class _ItemScreenState extends State<ItemScreen> {
             if (snapshot.hasError) {
               return Center(
                   child: ErrorCard(
-                errorType: snapshot.error.toString(),
-                refresh: () {
-                  setState(() {
-                    item = fetchData();
-                  });
-                },
-              ));
+                    errorType: snapshot.error.toString(),
+                    refresh: () {
+                      setState(() {
+                        item = fetchData();
+                      });
+                    },
+                  ));
             }
             if (snapshot.data!.itemVariations!.isEmpty) {
               selectedAvailableIndex = -1;
@@ -83,51 +84,58 @@ class _ItemScreenState extends State<ItemScreen> {
     final bool isTablet = ScreenUtils.isTablet(context);
     print(item.itemVariations.toString());
     return Scaffold(
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            ItemInfo(
-              title: item.name,
-              description: item.description,
-              rating: item.rating,
-              noOfRating: item.noOfRating!,
-            ),
-            if (selectedAvailableIndex != -1)
-              ItemImageCarousel(imageList: item.imagesUrl!),
-            if (selectedAvailableIndex != -1)
-              VariationList(
-                itemType: item.itemType!,
-                itemVariations: item.itemVariations!,
-                onChanged: (int newData) {
+      body: RefreshWidget(
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              ItemInfo(
+                title: item.name,
+                description: item.description,
+                rating: item.rating,
+                noOfRating: item.noOfRating!,
+              ),
+              if (selectedAvailableIndex != -1)
+                ItemImageCarousel(imageList: item.imagesUrl!),
+              if (selectedAvailableIndex != -1)
+                VariationList(
+                  itemType: item.itemType!,
+                  itemVariations: item.itemVariations!,
+                  onChanged: (int newData) {
+                    setState(() {
+                      selectedAvailableIndex = newData;
+                      item.imagesUrl =
+                          item.itemVariations?[selectedAvailableIndex].images;
+                      variationOutOfStock =
+                          item.itemVariations?[selectedAvailableIndex].quantity ==
+                              0;
+                      print(selectedAvailableIndex);
+                      print(variationOutOfStock);
+                      print(item.itemVariations?[selectedAvailableIndex]
+                          .measurements.length);
+                      print(item
+                          .itemVariations?[selectedAvailableIndex].measurements);
+                    });
+                  },
+                ),
+              OtherInfo(extras: item.extras!),
+              SimilarItemsCarousel(items: item.similarProducts!),
+              Reviews(
+                reviews: item.reviews!,
+                itemId: item.id,
+                refresh: () {
                   setState(() {
-                    selectedAvailableIndex = newData;
-                    item.imagesUrl =
-                        item.itemVariations?[selectedAvailableIndex].images;
-                    variationOutOfStock =
-                        item.itemVariations?[selectedAvailableIndex].quantity ==
-                            0;
-                    print(selectedAvailableIndex);
-                    print(variationOutOfStock);
-                    print(item.itemVariations?[selectedAvailableIndex]
-                        .measurements.length);
-                    print(item
-                        .itemVariations?[selectedAvailableIndex]);
+                    this.item = fetchData();
                   });
                 },
               ),
-            OtherInfo(extras: item.extras!),
-            SimilarItemsCarousel(items: item.similarProducts!),
-            Reviews(
-              reviews: item.reviews!,
-              itemId: item.id,
-              refresh: () {
-                setState(() {
-                  this.item = fetchData();
-                });
-              },
-            ),
-          ],
+            ],
+          ),
         ),
+          onRefresh: () async {
+    setState(() {
+    this.item = fetchData();
+    });
+    }
       ),
       bottomNavigationBar: BottomCostBar(
         price: selectedAvailableIndex == -1
