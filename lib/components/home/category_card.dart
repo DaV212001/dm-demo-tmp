@@ -6,6 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
 
 import '../../models/category.dart';
+import '../../screens/home/sections/all_products.dart';
 import '../../screens/home/sections/sub_categories.dart';
 
 class CategoryCard extends StatefulWidget {
@@ -33,10 +34,7 @@ class _CategoryCardState extends State<CategoryCard> {
           print(widget.category.subcategories);
           pushNewScreen(
             context,
-            screen: SubCategories(
-                categoryName: widget.category.name,
-                subCategories: widget.category.subcategories
-            ),
+            screen: AllProducts(categoryId: widget.category.id),
             withNavBar: false,
             pageTransitionAnimation: PageTransitionAnimation.cupertino,
           );

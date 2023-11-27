@@ -26,7 +26,7 @@ class Review {
       });
 
   factory Review.fromJson(Map<String, dynamic> json) {
-    // print("hereeeeeeeeeeeeeeeee at review");
+    print("hereeeeeeeeeeeeeeeee at review");
     Moment createdAtMoment = Moment.parse(json['created_at']);
     // print('Review.fromJson ${json['created_at']}');
     // print('Review.fromJson $createdAtMoment');

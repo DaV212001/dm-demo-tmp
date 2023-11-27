@@ -111,7 +111,7 @@ class _ItemScreenState extends State<ItemScreen> {
                     print(item.itemVariations?[selectedAvailableIndex]
                         .measurements.length);
                     print(item
-                        .itemVariations?[selectedAvailableIndex].measurements);
+                        .itemVariations?[selectedAvailableIndex]);
                   });
                 },
               ),
