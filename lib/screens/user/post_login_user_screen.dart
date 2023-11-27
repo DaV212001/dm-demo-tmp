@@ -57,28 +57,28 @@ class _PostLoginUserScreenState extends State<PostLoginUserScreen> {
   Widget build(BuildContext context) {
     return Consumer<ModelTheme>(
         builder: (context, ModelTheme themeNotifier, child) {
-      return Scaffold(
-          body: FutureBuilder(
-              future: _future,
-              builder: (context, snapshot) {
-                if (snapshot.connectionState == ConnectionState.waiting) {
-                  return Loading();
-                }
-                if (snapshot.hasError) {
-                  return Center(
-                      child: ErrorCard(
-                    errorType: snapshot.error.toString(),
-                    refresh: () {
-                      setState(() {
-                        _future = fetchData();
-                      });
-                    },
-                  ));
-                }
-                return buildUserScreen(snapshot.data[0]! as User,
-                    snapshot.data[1]! as FooterData, context, themeNotifier);
-              }));
-    });
+          return Scaffold(
+              body: FutureBuilder(
+                  future: _future,
+                  builder: (context, snapshot) {
+                    if (snapshot.connectionState == ConnectionState.waiting) {
+                      return Loading();
+                    }
+                    if (snapshot.hasError) {
+                      return Center(
+                          child: ErrorCard(
+                            errorType: snapshot.error.toString(),
+                            refresh: () {
+                              setState(() {
+                                _future = fetchData();
+                              });
+                            },
+                          ));
+                    }
+                    return buildUserScreen(snapshot.data[0]! as User,
+                        snapshot.data[1]! as FooterData, context, themeNotifier);
+                  }));
+        });
   }
 
   Widget buildUserScreen(User user, FooterData footerData, BuildContext context,
@@ -86,42 +86,42 @@ class _PostLoginUserScreenState extends State<PostLoginUserScreen> {
     final bool isTablet = ScreenUtils.isTablet(context);
     return Center(
         child: ListView(scrollDirection: Axis.vertical, children: [
-      buildAppBar(context, themeNotifier),
-      UserScreenHeader(
-        user: user,
-      ),
-      RouteList(
-        user: user,
-        refresh: () {
-          setState(() {
-            _future = fetchData();
-          });
-        },
-      ),
-      SizedBox(height: 10.h),
-      Container(
-        padding: EdgeInsets.only(
-            left: isTablet ? 100.w : 12.w,
-            right: isTablet ? 100.w : 12.w,
-            bottom: 10.h),
-        height: 50.h,
-        child: Button(
-          awaitResponse: awaitResponse,
-          press: () async {
-            setState(() {
-              awaitResponse = true;
-            });
-            AuthService.logout();
-            Navigator.pushReplacement(
-              context,
-              MaterialPageRoute(builder: (context) => PreLoginUserScreen()),
-            );
-          },
-          text: 'logout'.tr(),
-        ),
-      ),
-      UserScreenFooter(footerData: footerData)
-    ]));
+          buildAppBar(context, themeNotifier),
+          UserScreenHeader(
+            user: user,
+          ),
+          RouteList(
+            user: user,
+            refresh: () {
+              setState(() {
+                _future = fetchData();
+              });
+            },
+          ),
+          SizedBox(height: 10.h),
+          Container(
+            padding: EdgeInsets.only(
+                left: isTablet ? 100.w : 12.w,
+                right: isTablet ? 100.w : 12.w,
+                bottom: 10.h),
+            height: 50.h,
+            child: Button(
+              awaitResponse: awaitResponse,
+              press: () async {
+                setState(() {
+                  awaitResponse = true;
+                });
+                AuthService.logout();
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(builder: (context) => PreLoginUserScreen()),
+                );
+              },
+              text: 'logout'.tr(),
+            ),
+          ),
+          UserScreenFooter(footerData: footerData)
+        ]));
   }
 
   Widget buildAppBar(BuildContext context, ModelTheme themeNotifier) {

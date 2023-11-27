@@ -63,7 +63,9 @@ class _SearchScreenState extends State<SearchScreen> {
       ),
       body: searchedOnce
           ? VerticalItemsList(
-          pagingController: _pagingController, isSearchList: true)
+          pagingController: _pagingController,
+          isSearchList: true
+      )
           : Center(
           child: ErrorCard(
             errorType: "empty_search_query",

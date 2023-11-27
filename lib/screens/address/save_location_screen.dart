@@ -86,7 +86,7 @@ class _SaveLocationScreenState extends State<SaveLocationScreen> {
                           });
                           final address = Address(
                               id: widget.address.id,
-                              country: "-------------",
+                              country: "Ethiopia",
                               type: Address.MAP_LOCATION,
                               latLng: LatLng(widget.address.latLng!.longitude,
                                   widget.address.latLng!.latitude),

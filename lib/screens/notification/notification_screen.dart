@@ -2,6 +2,7 @@ import 'package:e_commerce/components/error_card.dart';
 import 'package:e_commerce/components/loading.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/components/notification/notification_card.dart';
+import 'package:e_commerce/components/pull_to_refresh.dart';
 import 'package:e_commerce/models/notification_data.dart';
 import 'package:e_commerce/services/notification_service.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
@@ -52,7 +53,8 @@ class _NotificationScreenState extends State<NotificationScreen> {
   Widget build(BuildContext context) {
     final bool isTablet = ScreenUtils.isTablet(context);
     final ThemeData theme = Theme.of(context);
-    return Scaffold(
+    return RefreshWidget(
+        child: Scaffold(
         appBar: MainAppBar(
           title: "notifications".tr(),
           hasSearchField: false,
@@ -83,7 +85,9 @@ class _NotificationScreenState extends State<NotificationScreen> {
               noMoreItemsIndicatorBuilder: (_) => SizedBox.shrink(),
               itemBuilder: (context, notification, index) =>
                   buildSlidableCards(notification, index, theme)),
-        ));
+        )), onRefresh: () async {
+      _pagingController.refresh();
+    });
   }
 
   Widget buildSlidableCards(
