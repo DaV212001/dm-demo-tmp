@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "668759926421",
+    "project_id": "digitalmerkato-a1aa8",
+    "storage_bucket": "digitalmerkato-a1aa8.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:668759926421:android:5c40533bb398c145321d9c",
+        "android_client_info": {
+          "package_name": "co.digitalmerkato"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDb-JiexqJLTVEd8QehwMTkYl6F0koRI-M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

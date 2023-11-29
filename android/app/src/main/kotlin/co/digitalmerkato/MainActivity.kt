@@ -1,4 +1,4 @@
-package com.e_commerce.e_commerce
+package co.digitalmerkato
 
 import io.flutter.embedding.android.FlutterActivity
 

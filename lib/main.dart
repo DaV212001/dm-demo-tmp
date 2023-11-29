@@ -1,5 +1,7 @@
 import 'dart:io';
-
+import 'package:e_commerce/services/firebase_service.dart';
+import 'package:e_commerce/utils/firebase_options.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:e_commerce/models/language.dart';
 import 'package:e_commerce/screens/main_layout_screen.dart';
 import 'package:e_commerce/screens/splash/splash_screen.dart';
@@ -15,6 +17,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_maps_flutter_android/google_maps_flutter_android.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:e_commerce/screens/notification/notification_screen.dart';
+
+final navigatorKey = GlobalKey<NavigatorState>();
 
 void main() async {
   //this changes the status bar color
@@ -50,6 +55,10 @@ void main() async {
     }
   }
 
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+  await FirebaseService().initNotification();
   runApp(
     // DevicePreview(
     //   enabled: !kReleaseMode,
@@ -137,6 +146,7 @@ class _DigitalMerkatoState extends State<DigitalMerkato> {
               routes: {
                 '/': (context) => homeScreen,
                 '/main': (context) => const MainLayoutScreen(),
+                '/notification': (context) => const NotificationScreen(),
               }),
         );
       }),
