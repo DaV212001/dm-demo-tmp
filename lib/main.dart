@@ -17,6 +17,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_maps_flutter_android/google_maps_flutter_android.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:e_commerce/screens/notification/notification_screen.dart';
 
 final navigatorKey = GlobalKey<NavigatorState>();
 
@@ -145,6 +146,7 @@ class _DigitalMerkatoState extends State<DigitalMerkato> {
               routes: {
                 '/': (context) => homeScreen,
                 '/main': (context) => const MainLayoutScreen(),
+                '/notification': (context) => const NotificationScreen(),
               }),
         );
       }),
