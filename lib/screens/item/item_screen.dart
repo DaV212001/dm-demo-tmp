@@ -1,4 +1,5 @@
 import 'package:e_commerce/components/bottom_cost_bar.dart';
+import 'package:e_commerce/components/cached_image.dart';
 import 'package:e_commerce/components/error_card.dart';
 import 'package:e_commerce/components/loading.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
@@ -16,6 +17,7 @@ import 'package:e_commerce/utils/cart.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class ItemScreen extends StatefulWidget {
   final Item item;
@@ -61,13 +63,13 @@ class _ItemScreenState extends State<ItemScreen> {
             if (snapshot.hasError) {
               return Center(
                   child: ErrorCard(
-                    errorType: snapshot.error.toString(),
-                    refresh: () {
-                      setState(() {
-                        item = fetchData();
-                      });
-                    },
-                  ));
+                errorType: snapshot.error.toString(),
+                refresh: () {
+                  setState(() {
+                    item = fetchData();
+                  });
+                },
+              ));
             }
             if (snapshot.data!.itemVariations!.isEmpty) {
               selectedAvailableIndex = -1;
@@ -85,58 +87,61 @@ class _ItemScreenState extends State<ItemScreen> {
     print(item.itemVariations.toString());
     return Scaffold(
       body: RefreshWidget(
-        child: SingleChildScrollView(
-          child: Column(
-            children: [
-              ItemInfo(
-                title: item.name,
-                description: item.description,
-                rating: item.rating,
-                noOfRating: item.noOfRating!,
-              ),
-              if (selectedAvailableIndex != -1)
-                ItemImageCarousel(imageList: item.imagesUrl!),
-              if (selectedAvailableIndex != -1)
-                VariationList(
-                  itemType: item.itemType!,
-                  itemVariations: item.itemVariations!,
-                  onChanged: (int newData) {
+          child: SingleChildScrollView(
+            child: Column(
+              children: [
+                ItemInfo(
+                  title: item.name,
+                  description: item.description,
+                  rating: item.rating,
+                  noOfRating: item.noOfRating!,
+                ),
+                if (selectedAvailableIndex == -1)
+                  Container(
+                      width: double.infinity,
+                      height: isTablet ? 205.h : 210.h,
+                      child: CachedImage(
+                        url: widget.item.thumbnailUrl,
+                        fit: BoxFit.fill,
+                      )),
+                if (selectedAvailableIndex != -1)
+                  ItemImageCarousel(imageList: item.imagesUrl!),
+                if (selectedAvailableIndex != -1)
+                  VariationList(
+                    itemType: item.itemType!,
+                    itemVariations: item.itemVariations!,
+                    onChanged: (int newData) {
+                      setState(() {
+                        selectedAvailableIndex = newData;
+                        item.imagesUrl =
+                            item.itemVariations?[selectedAvailableIndex].images;
+                        variationOutOfStock = item
+                                .itemVariations?[selectedAvailableIndex]
+                                .quantity ==
+                            0;
+                        print(item.thumbnailUrl);
+                      });
+                    },
+                  ),
+                OtherInfo(extras: item.extras!),
+                Reviews(
+                  reviews: item.reviews!,
+                  itemId: item.id,
+                  refresh: () {
                     setState(() {
-                      selectedAvailableIndex = newData;
-                      item.imagesUrl =
-                          item.itemVariations?[selectedAvailableIndex].images;
-                      variationOutOfStock =
-                          item.itemVariations?[selectedAvailableIndex].quantity ==
-                              0;
-                      print(selectedAvailableIndex);
-                      print(variationOutOfStock);
-                      print(item.itemVariations?[selectedAvailableIndex]
-                          .measurements.length);
-                      print(item
-                          .itemVariations?[selectedAvailableIndex].measurements);
+                      this.item = fetchData();
                     });
                   },
                 ),
-              OtherInfo(extras: item.extras!),
-              SimilarItemsCarousel(items: item.similarProducts!),
-              Reviews(
-                reviews: item.reviews!,
-                itemId: item.id,
-                refresh: () {
-                  setState(() {
-                    this.item = fetchData();
-                  });
-                },
-              ),
-            ],
+                SimilarItemsCarousel(items: item.similarProducts!),
+              ],
+            ),
           ),
-        ),
           onRefresh: () async {
-    setState(() {
-    this.item = fetchData();
-    });
-    }
-      ),
+            setState(() {
+              this.item = fetchData();
+            });
+          }),
       bottomNavigationBar: BottomCostBar(
         price: selectedAvailableIndex == -1
             ? 0

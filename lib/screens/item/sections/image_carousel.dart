@@ -6,7 +6,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 class ItemImageCarousel extends StatefulWidget {
   final List<String> imageList;
 
-  const ItemImageCarousel({Key? key, required this.imageList})
+  const   ItemImageCarousel({Key? key, required this.imageList})
       : super(key: key);
 
   @override
