@@ -4,7 +4,6 @@ import 'package:e_commerce/components/auth/email_from_field.dart';
 import 'package:e_commerce/components/auth/name_form_field.dart';
 import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
-import 'package:e_commerce/components/phone_form_field.dart';
 import 'package:e_commerce/components/profile_widget.dart';
 import 'package:e_commerce/models/user.dart';
 import 'package:e_commerce/services/user_service.dart';
@@ -31,7 +30,6 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
   final firstNameController = TextEditingController();
   final lastNameController = TextEditingController();
   final emailController = TextEditingController();
-  final phoneNumberController = TextEditingController();
   final formKey = GlobalKey<FormState>();
   final picker = ImagePicker();
   late var profilePicture = null;
@@ -44,7 +42,6 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
     firstNameController.text = widget.user.firstName;
     lastNameController.text = widget.user.lastName;
     emailController.text = widget.user.email!;
-    phoneNumberController.text = widget.user.phone!;
     super.initState();
   }
 
@@ -93,8 +90,6 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                   controller: emailController,
                 ),
                 SizedBox(height: 20.h),
-                PhoneFormField(controller: phoneNumberController),
-                SizedBox(height: 20.h),
                 Button(
                   awaitResponse: awaitResponse,
                   press: () async {
@@ -104,6 +99,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                     if (formKey.currentState!.validate()) {
                       widget.user.firstName = firstNameController.text;
                       widget.user.lastName = lastNameController.text;
+                      widget.user.email = emailController.text;
 
                       final response = await updateAccount();
 

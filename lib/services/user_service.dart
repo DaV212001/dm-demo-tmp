@@ -304,7 +304,6 @@ class UserService {
   }
 
   Future<http.Response> updateProfile(User user, File? image) async {
-    print("hereeeeeeeeeee 2122222222222222222222222");
     var request = http.MultipartRequest(
       'POST',
       Uri.parse("${Constants.API}/update_account"),
@@ -315,6 +314,7 @@ class UserService {
 
     request.fields['first_name'] = user.firstName;
     request.fields['last_name'] = user.lastName;
+    // request.fields['email'] = user.lastName;
 
     if (image != null) {
       var fileStream = http.ByteStream(image.openRead());

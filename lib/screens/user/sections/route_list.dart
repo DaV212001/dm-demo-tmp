@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:e_commerce/components/svg_icon.dart';
 import 'package:e_commerce/generated/assets.dart';
 import 'package:e_commerce/models/language.dart';
@@ -16,7 +18,6 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
-
 
 class RouteList extends StatefulWidget {
   final User user;
@@ -180,16 +181,18 @@ class _RouteListState extends State<RouteList> {
           );
         },
         "trailing": arrowIcon
-      },
-      {
+      }
+    ];
+    if (!Platform.isAndroid) {
+      itemList.add({
         "title": "delete_account".tr(),
         "leadingIcon": Icons.delete_outline,
         "onTap": () {},
         "trailing": arrowIcon
-      },
-    ];
+      });
+    }
     return Padding(
-      padding: EdgeInsets.symmetric(horizontal: isTablet ? 20.w :12.w),
+      padding: EdgeInsets.symmetric(horizontal: isTablet ? 20.w : 12.w),
       child: Container(
         decoration: BoxDecoration(
             color: theme.buttonTheme.colorScheme?.primaryContainer,
@@ -208,8 +211,8 @@ class _RouteListState extends State<RouteList> {
                 children: [
                   Flexible(
                     child: ListTile(
-                      contentPadding:
-                          EdgeInsets.symmetric(vertical: isTablet ? 10.h : 0, horizontal: 16.w),
+                      contentPadding: EdgeInsets.symmetric(
+                          vertical: isTablet ? 10.h : 0, horizontal: 16.w),
                       onTap: item["onTap"],
                       leading: specialIcon != null
                           ? specialIcon
@@ -218,7 +221,8 @@ class _RouteListState extends State<RouteList> {
                               color: theme.primaryColor,
                               size: 25.sp,
                             ),
-                      title: Text(item["title"], style: TextStyle(fontSize: isTablet? 13.sp : 16.sp)),
+                      title: Text(item["title"],
+                          style: TextStyle(fontSize: isTablet ? 13.sp : 16.sp)),
                       trailing: item["trailing"],
                     ),
                   ),
