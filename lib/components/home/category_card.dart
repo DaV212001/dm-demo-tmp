@@ -1,13 +1,11 @@
 import 'package:e_commerce/components/cached_image.dart';
+import 'package:e_commerce/screens/category/category_full_screen.dart';
 import 'package:e_commerce/theme/app_theme.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
-
 import '../../models/category.dart';
-import '../../screens/home/sections/all_products.dart';
-import '../../screens/home/sections/sub_categories.dart';
 
 class CategoryCard extends StatefulWidget {
   final Category category;
@@ -34,7 +32,7 @@ class _CategoryCardState extends State<CategoryCard> {
           print(widget.category.subcategories);
           pushNewScreen(
             context,
-            screen: AllProducts(categoryId: widget.category.id),
+            screen: CategoryFullScreen(categoryId: widget.category.id),
             withNavBar: false,
             pageTransitionAnimation: PageTransitionAnimation.cupertino,
           );
