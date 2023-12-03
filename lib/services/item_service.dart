@@ -53,6 +53,51 @@ class ItemService {
     }
   }
 
+  Future<List<Item>> fetchItemsWithPopularity() async {
+    print("Entering popularity deals");
+    print('fetchItemsWithPopularity');
+    try {
+      await ErrorUtil.checkConnection();
+      final response = await http
+          .get(Uri.parse('${Constants.API}/popular'));
+      if (response.statusCode == 200) {
+        final Map<String, dynamic> jsonData = json.decode(response.body);
+        final List<dynamic> products = jsonData["data"];
+        final List<Item> listOfItems = products.map((item) {
+          return Item.fromPopularJson(item);
+        }).toList();
+        print("Going out of popularity deals");
+        return listOfItems;
+      } else {
+        throw Exception(response.statusCode.toString());
+      }
+    } catch (error) {
+      rethrow;
+    }
+  }
+
+  Future<List<Item>> fetchItemsWithEssentials() async {
+    print("Entering essentials deals");
+    print('fetchItemsWithEssentials');
+    try {
+      await ErrorUtil.checkConnection();
+      final response = await http
+          .get(Uri.parse('${Constants.API}/essentials'));
+      if (response.statusCode == 200) {
+        final Map<String, dynamic> jsonData = json.decode(response.body);
+        final List<dynamic> products = jsonData["data"]["data"];
+        final List<Item> listOfItems = products.map((item) {
+          return Item.fromJson(item);
+        }).toList();
+        print("Going out of essentials deals");
+        return listOfItems;
+      } else {
+        throw Exception(response.statusCode.toString());
+      }
+    } catch (error) {
+      rethrow;
+    }
+  }
   Future<Item> fetchItemById(int id) async {
     try {
       await ErrorUtil.checkConnection();

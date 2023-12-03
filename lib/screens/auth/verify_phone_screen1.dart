@@ -73,6 +73,7 @@ class _VerifyPhone1State extends State<VerifyPhone1> {
     final bool isTablet = ScreenUtils.isTablet(context);
     if (incorrect == false && resend == false) {
       return Button(
+          text: 'submit'.tr(),
         awaitResponse: awaitResponse,
         press: () async {
           print("buildResendButtonOrCountdown");
@@ -103,14 +104,19 @@ class _VerifyPhone1State extends State<VerifyPhone1> {
                           : AppTheme.snackBarStyle),
                 ),
               );
-              if (widget.resetPassword) {
+              if (widget.resetPassword == true) {
+                print("is Reset Password ${widget.resetPassword}");
                 Navigator.pushReplacement(
                     context,
                     MaterialPageRoute(
                         builder: (context) => ResetPasswordScreen(
                             phone: widget.phone, otp: codeController.text)));
+              }else{
+                Navigator.of(context).popUntil((route) {
+                  return route.settings.name == '/profile';
+                });
+                Navigator.of(context).pop();
               }
-              Navigator.of(context).pop();
             } else {
               setState(() {
                 awaitResponse = false;
@@ -132,8 +138,7 @@ class _VerifyPhone1State extends State<VerifyPhone1> {
 
             // Logging in code
           }
-        },
-        text: 'submit'.tr(),
+        }
       );
     } else if (incorrect == true && resend == true) {
       return Column(

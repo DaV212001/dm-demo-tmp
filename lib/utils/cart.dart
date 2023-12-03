@@ -1,15 +1,14 @@
 import 'dart:convert';
+
 import 'package:e_commerce/models/address.dart';
 import 'package:e_commerce/models/cart_items.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../services/authorization_service.dart';
+import '../models/payment.dart';
 import 'constants.dart';
 
-
 class Cart {
-
   static List<CartItems> cartItems = [];
   static var cartItemCount = 0;
 
@@ -65,9 +64,7 @@ class Cart {
       double price,
       String name,
       String thumbnail,
-      String description
-      ) async{
-
+      String description) async {
     CartItems toDisplay = CartItems(
         price: price,
         name: name,
@@ -75,15 +72,14 @@ class Cart {
         itemVariation_id: itemVariation_id,
         selectedItemVariation: selectedItemVariation,
         thumbnail: thumbnail,
-        description: description
-    );
+        description: description);
 
     final sharedPreferences = await SharedPreferences.getInstance();
     final jsonString = sharedPreferences.getString('cartItems') ?? '[]';
 
     cartItems = decodeCartItems(jsonString);
     int index = cartItems.indexWhere((itemInCart) =>
-    itemInCart.itemVariation_id == toDisplay.itemVariation_id);
+        itemInCart.itemVariation_id == toDisplay.itemVariation_id);
     // If the item already exists in the cart, increment its quantity.
     if (index >= 0) {
       cartItems[index].quantity++;
@@ -94,9 +90,7 @@ class Cart {
     }
     updateItemCount();
     updateSharedPreference();
-
   }
-
 
   static CartItems getItemAtIndex(int index) {
     return cartItems[index];
@@ -123,14 +117,15 @@ class Cart {
     updateSharedPreference();
   }
 
-  static updateSharedPreference() async{
+  static updateSharedPreference() async {
     final sharedPreferences = await SharedPreferences.getInstance();
     final jsonString0 = encodeCartItems(cartItems);
     print("updateSharedPreference $jsonString0");
     await sharedPreferences.setString('cartItems', jsonString0);
   }
 
-  static Future<Map<String, dynamic>> composeOrder(Address address) async {
+  static Future<Map<String, dynamic>> composeOrder(
+      Address address, Payment payment) async {
     final sharedPreferences = await SharedPreferences.getInstance();
     final jsonString = sharedPreferences.getString('cartItems') ?? '[]';
     List<dynamic> cartItemsList = jsonDecode(jsonString);
@@ -147,12 +142,14 @@ class Cart {
 
     Map<String, dynamic> orderData = {
       "total_price": Cart.getToBeDisplayedTotalPrice,
+      "bank_id": 1,
+      // TODO CHECK IF THE BANK ID IS AVAILABLE IN POSTMAN CREATE ORDER
       "orders": myOrders,
     };
     return orderData;
   }
-  static List<int> getItemVariationIds(Map<String, dynamic> data) {
 
+  static List<int> getItemVariationIds(Map<String, dynamic> data) {
     List<int> itemVariationIds = [];
     List<dynamic> orders = data['orders'];
 
@@ -162,8 +159,8 @@ class Cart {
     }
 
     return itemVariationIds;
-
   }
+
   static Future<http.Response> checkQuantity(List<int> itemVariationIds) async {
     // TODO check quantityResponse
 
@@ -171,19 +168,13 @@ class Cart {
     String body = itemVariationIds.toString();
     print("Body ==== $body");
     var response = await http.post(
-
         Uri.parse("${Constants.API}/item_varation_quantity"),
-
-        headers: {
-          'Content-Type': 'application/json'
-        },
-
-        body: jsonEncode(itemVariationIds)
-    );
+        headers: {'Content-Type': 'application/json'},
+        body: jsonEncode(itemVariationIds));
     print(response.body);
     if (response.statusCode == 200) {
-
-      print("Response checkQuantity  == ${response.body} == Response checkQuantity");
+      print(
+          "Response checkQuantity  == ${response.body} == Response checkQuantity");
       // final jsonData = jsonDecode(response.body);
       // print("jsonData $jsonData");
       // var listOfQuantity = jsonData['data'].cast<int>();
@@ -194,7 +185,8 @@ class Cart {
     }
   }
 
-  static List<Map<String, dynamic>> checkQuantities(List<int> quantityDatabase, Map<String, dynamic> myOrders) {
+  static List<Map<String, dynamic>> checkQuantities(
+      List<int> quantityDatabase, Map<String, dynamic> myOrders) {
     print("quantityDatabase $quantityDatabase");
     print("myOrders $myOrders");
     List<Map<String, dynamic>> excessOrders = [];
@@ -203,8 +195,12 @@ class Cart {
       int orderQuantity = myOrders['orders'][i]['quantity'];
       int itemVariationId = myOrders['orders'][i]['item_variation_id'];
 
-      String itemName = Cart.cartItems.firstWhere((item) => item.itemVariation_id == itemVariationId).name;
-      double itemPrice = Cart.cartItems.firstWhere((item) => item.itemVariation_id == itemVariationId).price;
+      String itemName = Cart.cartItems
+          .firstWhere((item) => item.itemVariation_id == itemVariationId)
+          .name;
+      double itemPrice = Cart.cartItems
+          .firstWhere((item) => item.itemVariation_id == itemVariationId)
+          .price;
 
       if (orderQuantity < quantityDatabase[i]) {
         print('Order ${i + 1} quantity is less than the specified quantity');
@@ -224,11 +220,10 @@ class Cart {
     print("excessOrders $excessOrders");
     return excessOrders;
   }
+
   static clearCart() async {
     cartItemCount = 0;
     cartItems = [];
     updateSharedPreference();
   }
-
 }
-

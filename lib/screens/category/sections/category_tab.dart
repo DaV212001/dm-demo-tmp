@@ -65,6 +65,7 @@ class _CategoryTabState extends State<CategoryTab> {
                     setState(() {
                       selectedIndex = i;
                     });
+                    Future.delayed(Duration(seconds: 0));
                     _pagingController.refresh();
                   },
                 );

@@ -22,7 +22,7 @@ class StepperControlButtons extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
-        if (showBackButton && index != 0 && index != 2)
+        if (showBackButton && index != 0 && index != 3)
           Button(width: 175, press: back!, text: 'back'.tr()),
         Spacer(),
         Button(
@@ -39,9 +39,9 @@ class StepperControlButtons extends StatelessWidget {
     if (index == 0) {
       return 'continue'.tr();
     } else if (index == 1) {
-      return 'Create order'; //Todo localization
+      return 'continue'.tr(); //Todo localization
     } else {
-      return 'continue'.tr();
+      return 'Create order'; //Todo localization
     }
   }
 }

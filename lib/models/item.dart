@@ -80,6 +80,31 @@ class Item {
         minimumOrder: json["min_order"] ?? FilledData.minOrder);
   }
 
+  factory Item.fromPopularJson(Map<String, dynamic> json) {
+    // double rating = json["rating"] != null
+    //     ? double.parse(json["rating"].toString())
+    //     : FilledData.rating;
+    var product = json['product'];
+    double price =
+    json["price"] != null ? double.parse(json["price"]) : FilledData.price2;
+    double discountPrice = json["discount_price"] != null
+        ? double.parse(json["discount_price"])
+        : price;
+    return Item(
+        id: product["id"],
+        name: product["name"][Language.getLocaleCode()] ?? product['name']["en"],
+        price: price,
+        discountPrice: discountPrice,
+        description: product["description"][Language.getLocaleCode()] ??
+            product['description']["en"] ??
+            FilledData.description,
+        rating: FilledData.rating,
+        quantity: json["quantity"] != null
+            ? int.parse(json["quantity"])
+            : FilledData.quantity,
+        thumbnailUrl: Constants.ImageAPI + product['image'].toString(),
+        minimumOrder: json["min_order"] ?? FilledData.minOrder);
+  }
   factory Item.fromJsonSimilar(Map<String, dynamic> json) {
     print("here at similar");
     double price = json["price"] != null
