@@ -4,12 +4,16 @@ import 'package:e_commerce/components/error_card.dart';
 import 'package:e_commerce/components/loading.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/models/address.dart';
+import 'package:e_commerce/screens/checkout/payment_screen.dart';
 import 'package:e_commerce/screens/checkout/sector/address_step.dart';
 import 'package:e_commerce/screens/checkout/sector/alert_quantity.dart';
+import 'package:e_commerce/screens/checkout/sector/choose_payment_step.dart';
+import 'package:e_commerce/screens/checkout/sector/failed_purchase.dart';
 import 'package:e_commerce/screens/checkout/sector/order_summary_step.dart';
 import 'package:e_commerce/screens/checkout/sector/payment_step.dart';
 import 'package:e_commerce/screens/checkout/sector/stepper_control_buttons.dart';
 import 'package:e_commerce/screens/checkout/sector/steps_header.dart';
+import 'package:e_commerce/screens/checkout/sector/successful_order_step.dart';
 import 'package:e_commerce/services/user_service.dart';
 import 'package:e_commerce/theme/app_theme.dart';
 import 'package:e_commerce/utils/cart.dart';
@@ -17,6 +21,10 @@ import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
+
+import '../../models/payment.dart';
+import '../../services/payment_service.dart';
 
 class CheckoutScreen extends StatefulWidget {
   const CheckoutScreen({super.key});
@@ -27,17 +35,21 @@ class CheckoutScreen extends StatefulWidget {
 
 class _CheckoutScreenState extends State<CheckoutScreen> {
   Address? addressSelected;
+  Payment? paymentSelected;
   int activeStep = 0;
   bool awaitResponse = false;
   bool showBackButton = true;
-  late Future<List<Address>> addresses;
+  bool isPaymentSuccessful = true;
+  Future? _future;
   String url = "";
 
-  Future<List<Address>> fetchData() async {
+  Future<dynamic> fetchData() async {
     try {
-      final service = UserService();
-      final data = await service.fetchAddress(0, true);
-      return data;
+      final addressService = UserService();
+      final addressData = await addressService.fetchAddress(0, true);
+      final paymentService = PaymentService();
+      final paymentData = await paymentService.fetchPayment();
+      return [addressData, paymentData];
     } catch (error) {
       print('Error: $error');
       rethrow;
@@ -47,7 +59,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   @override
   void initState() {
     super.initState();
-    addresses = fetchData();
+    _future = fetchData();
   }
 
   @override
@@ -58,8 +70,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           hasMainIcons: false,
         ),
         body: SafeArea(
-            child: FutureBuilder<List<Address>>(
-          future: addresses,
+            child: FutureBuilder(
+          future: _future,
           builder: (context, snapshot) {
             if (snapshot.connectionState == ConnectionState.waiting) {
               return Loading();
@@ -70,17 +82,17 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                 errorType: snapshot.error.toString(),
                 refresh: () {
                   setState(() {
-                    addresses = fetchData();
+                    _future = fetchData();
                   });
                 },
               ));
             }
-            return buildScreen(snapshot.data!);
+            return buildScreen(snapshot.data[0] as List<Address>, snapshot.data[1] as List<Payment>);
           },
         )));
   }
 
-  Widget buildScreen(List<Address> addresses) {
+  Widget buildScreen(List<Address> addresses, List<Payment> payment) {
     return SingleChildScrollView(
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: 15.w),
@@ -98,21 +110,39 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                 },
                 refresh: () {
                   setState(() {
-                    this.addresses = fetchData();
+                    _future = fetchData();
+                  });
+                },
+              ),
+            ),
+            // TODO IF WALLET IS CREATED THEN ADD IT HERE WITH THE ChoosePaymentStep
+            Visibility(
+              visible: activeStep == 1,
+              child: ChoosePaymentStep(
+                payment: payment,
+                refresh: () {
+                  setState(() {
+                    _future = fetchData();
+                  });
+                },
+                updatePayment: (payment) {
+                  setState(() {
+                    paymentSelected = payment;
+                    print("payment");
+                    print(payment?.id);
+                    print(payment?.name);
+                    print("paymentSelected");
+                    print(paymentSelected?.id);
+                    print(paymentSelected?.name);
                   });
                 },
               ),
             ),
             Visibility(
-              visible: activeStep == 1,
-              child: OrderSummaryStep(addressSelected: addressSelected),
+              visible: activeStep == 2,
+              child: OrderSummaryStep(addressSelected: addressSelected, paymentSelected: paymentSelected),
             ),
-            // Visibility(
-            //     visible: activeStep == 2,
-            //     child: SuccessfulOrderStep()),
-            Visibility(
-                visible: activeStep == 2,
-                child: PaymentStep(url: url, addressSelected: addressSelected)),
+
             StepperControlButtons(
                 showBackButton: showBackButton,
                 awaitResponse: awaitResponse,
@@ -124,34 +154,47 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       ),
     );
   }
-
   Future<void> incrementStep() async {
-    if (addressSelected == null) {
+    if (activeStep == 0 && addressSelected == null) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('please_select_an_address'.tr())),
       );
       return;
     }
-    if (activeStep == 1) {
-      // right when create order is clicked in order summary screen
+    if (activeStep == 1 && paymentSelected == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('please_select_a_payment_method'.tr())),
+      );
+      return;
+    }
+    if (activeStep == 2) {
       bool createOrder = await composeAndSendMyOrder();
-      if (!createOrder) {
-        return;
-      }
-    } else if (activeStep == 2) {
+      if (createOrder) {
+      await pushNewScreen(
+        context,
+        screen: PaymentScreen(url: url),
+        pageTransitionAnimation: PageTransitionAnimation.cupertino,
+      );
       Navigator.of(context).popUntil((route) {
         return route.settings.name == '/checkout';
       });
       Navigator.of(context).pop();
     }
-    setState(() {
-      activeStep++;
-    });
+
+    }
+    if(activeStep!=2){
+      setState(() {
+        activeStep++;
+      });
+    }
   }
 
   void decrementStep() {
     if (activeStep == 1) {
       addressSelected = null;
+    }
+    if (activeStep == 2) {
+      paymentSelected = null;
     }
     setState(() {
       activeStep--;
@@ -166,9 +209,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
 
       print("Response checkQuantity: $result");
       return result;
-      // Use the `result` List<int> here
     } catch (e) {
-      // Handle any exceptions that occur
       print('Error: $e');
     }
   }
@@ -184,22 +225,12 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       "order_was_created".tr(),
       style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle,
     ));
-    Map<String, dynamic> orderData = await Cart.composeOrder(addressSelected!);
-
-    // GET THE ITEMVARIATION IDS
-    print("GET THE ITEMVARIATION IDS");
-
+    Map<String, dynamic> orderData = await Cart.composeOrder(addressSelected!, paymentSelected!);
     List<int> itemVariationIds = Cart.getItemVariationIds(orderData);
-
-    print("GET THE ITEMVARIATION IDS done $itemVariationIds");
 
     try {
       UserService service = UserService();
-      // TODO check quantity
-      print("check quantityResponse");
       List<int> quantityResponse = await getQuantity(itemVariationIds);
-      print("quantityResponse $quantityResponse");
-
       List<Map<String, dynamic>> excessOrders =
           Cart.checkQuantities(quantityResponse, orderData);
 
@@ -208,7 +239,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           awaitResponse = false;
           showBackButton = true;
         });
-        print("excessOrders in if else $excessOrders");
+        print("excessOrders $excessOrders");
         await showDialog(
           context: context,
           builder: (context) {
@@ -229,21 +260,25 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
             );
           },
         );
-        print("navigation");
         Navigator.of(context).pop();
       }
 
       print("excessOrders $excessOrders");
       var response = await service.sendOrder(orderData);
-      print(orderData);
+      print("status code ${response.statusCode}");
       if (response.statusCode == 200) {
-        print("response.statusCode ${response.statusCode}");
         setState(() {
           awaitResponse = false;
-          url = jsonDecode(response.body)["payment"]["data"]["checkout_url"];
+          // TODO THE PAYMENT JSON BODY MIGHT CHANGE SO HEADS UP HERE
+          if(jsonDecode(response.body)["payment"]["data"]["checkout_url"] != null){
+            url = jsonDecode(response.body)["payment"]["data"]["checkout_url"];
+          }
+          Cart.clearCart();
         });
-        Cart.clearCart();
-        return true;
+        if(jsonDecode(response.body)["payment"]["data"]["checkout_url"] != null){
+          return true;
+        }
+        return false;
       } else {
         setState(() {
           awaitResponse = false;

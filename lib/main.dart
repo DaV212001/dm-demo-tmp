@@ -70,7 +70,7 @@ void main() async {
           Locale('en', 'AU'),
           Locale('en', 'CA'),
           Locale('am'),
-          Locale('en', 'GB'),
+          Locale('en', 'GB')
         ],
         path: 'assets/locale',
         fallbackLocale: Locale('en'),

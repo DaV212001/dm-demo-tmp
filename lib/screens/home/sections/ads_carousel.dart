@@ -48,7 +48,7 @@ class _AdsCarouselState extends State<AdsCarousel> {
                 options: CarouselOptions(
                   scrollPhysics: const BouncingScrollPhysics(),
                   autoPlay: true,
-                  aspectRatio: 2,
+                  aspectRatio: 2.5, // TODO Modify this to increase or decrease the height of the promotion carousel
                   viewportFraction: 1,
                   onPageChanged: (index, reason) {
                     setState(() {
@@ -58,7 +58,7 @@ class _AdsCarouselState extends State<AdsCarousel> {
                 ),
               ),
               Positioned(
-                  bottom: 10.h,
+                  bottom: 0,
                   right: 0,
                   child: Padding(
                     padding: EdgeInsets.symmetric(horizontal: 17.w),

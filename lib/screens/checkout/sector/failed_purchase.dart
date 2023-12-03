@@ -18,22 +18,14 @@ class _FailedPurchaseState extends State<FailedPurchase> {
   @override
   Widget build(BuildContext context) {
     ThemeData theme = Theme.of(context);
-    return Scaffold(
-      appBar: MainAppBar(
-        title: 'failed'.tr(),
-        hasSearchField: false,
-        hasMainIcons: false,
-        hasBackButton: true,
-      ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Text('failed'.tr(), style: _style,),
-            Icon(Icons.error,color: theme.primaryColor,size: 200),
-            Text('your_purchase_failed'.tr(), style: _style,)
-          ],
-        ),
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Text('failed'.tr(), style: _style,),
+          Icon(Icons.error,color: theme.primaryColor,size: 200),
+          Text('your_purchase_failed'.tr(), style: _style,)
+        ],
       ),
     );
   }

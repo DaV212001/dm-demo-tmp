@@ -4,6 +4,7 @@ import 'package:e_commerce/models/cart_items.dart';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../models/payment.dart';
 import '../services/authorization_service.dart';
 import 'constants.dart';
 
@@ -130,7 +131,7 @@ class Cart {
     await sharedPreferences.setString('cartItems', jsonString0);
   }
 
-  static Future<Map<String, dynamic>> composeOrder(Address address) async {
+  static Future<Map<String, dynamic>> composeOrder(Address address, Payment payment) async {
     final sharedPreferences = await SharedPreferences.getInstance();
     final jsonString = sharedPreferences.getString('cartItems') ?? '[]';
     List<dynamic> cartItemsList = jsonDecode(jsonString);
@@ -147,6 +148,7 @@ class Cart {
 
     Map<String, dynamic> orderData = {
       "total_price": Cart.getToBeDisplayedTotalPrice,
+      "bank_id": payment.id, // TODO CHECK IF THE BANK ID IS AVAILABLE IN POSTMAN CREATE ORDER
       "orders": myOrders,
     };
     return orderData;
