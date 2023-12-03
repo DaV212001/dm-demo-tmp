@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:e_commerce/models/category.dart';
+import 'package:e_commerce/models/item.dart';
 import 'package:e_commerce/utils/constants.dart';
 import 'package:e_commerce/utils/error_util.dart';
 import 'package:http/http.dart' as http;
@@ -28,15 +29,18 @@ class CategoryService {
       rethrow;
     }
   }
-  Future<Category> fetchItemByCategoryId(int categoryId) async {
+  Future<List<Item>> fetchItemByCategoryId(int categoryId) async {
     try {
       await ErrorUtil.checkConnection();
       final response = await http.get(Uri.parse(
           '${Constants.API}/product_by_category/${categoryId}'));
       if (response.statusCode == 200) {
         dynamic jsonData = json.decode(response.body);
-        final Category itemData = Category.fromCategoryJson(jsonData['data']);
-        return itemData;
+        final List<dynamic> products = jsonData["data"]['products'];
+        final List<Item> listOfItems = products.map((item) {
+          return Item.fullFromCategoryJson(item);
+        }).toList();
+        return listOfItems;
       } else {
         throw Exception(response.statusCode.toString());
       }

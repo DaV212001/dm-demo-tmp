@@ -4,17 +4,12 @@ import 'package:e_commerce/components/vertical_items_list.dart';
 import 'package:e_commerce/models/item.dart';
 import 'package:e_commerce/services/item_service.dart';
 import 'package:easy_debounce/easy_debounce.dart';
-import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
-import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
 
-import '../../components/svg_icon.dart';
-import '../../generated/assets.dart';
 import '../../models/language.dart';
 import '../../utils/screen_utils.dart';
-import '../language/change_language_screen.dart';
 
 class SearchScreen extends StatefulWidget {
   const SearchScreen({Key? key}) : super(key: key);
@@ -51,27 +46,25 @@ class _SearchScreenState extends State<SearchScreen> {
   @override
   Widget build(BuildContext context) {
     ThemeData theme = Theme.of(context);
-    String selectedLanguage = Language.getSelectedLanguage(context).name;
-    Icon arrowIcon = Icon(Icons.chevron_right_outlined,
-        color: theme.colorScheme.primary, size: 25.sp);
-    final bool isTablet = ScreenUtils.isTablet(context);
+    // String selectedLanguage = Language.getSelectedLanguage(context).name;
+    // Icon arrowIcon = Icon(Icons.chevron_right_outlined,
+    //     color: theme.colorScheme.primary, size: 25.sp);
+    // final bool isTablet = ScreenUtils.isTablet(context);
     return Scaffold(
-      appBar: MainAppBar(
-        hasBackButton: true,
-        onSearchQueryChange: onChange,
-        focusNode: _searchFieldFocusNode,
-      ),
-      body: searchedOnce
-          ? VerticalItemsList(
-          pagingController: _pagingController,
-          isSearchList: true
-      )
-          : Center(
-          child: ErrorCard(
-            errorType: "empty_search_query",
-          )
-      )
-    );
+        appBar: MainAppBar(
+          hasBackButton: true,
+          onSearchQueryChange: onChange,
+          focusNode: _searchFieldFocusNode,
+        ),
+        body: searchedOnce
+            ? Center(
+                child: VerticalItemsList(
+                    pagingController: _pagingController, isSearchList: true),
+              )
+            : Center(
+                child: ErrorCard(
+                errorType: "empty_search_query",
+              )));
   }
 
   void onChange(String query) {

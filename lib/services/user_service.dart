@@ -191,8 +191,6 @@ class UserService {
   }
   static Future<http.Response> verifyPhone(
       String phone, String otp) async {
-
-
     final body = {
       "otp" : otp,
       "phone_number": phone
