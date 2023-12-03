@@ -40,10 +40,8 @@ class StepperControlButtons extends StatelessWidget {
       return 'continue'.tr();
     } else if (index == 1) {
       return 'continue'.tr(); //Todo localization
-    } else if (index == 2) {
-      return 'Create order'; //Todo localization
     } else {
-      return 'continue'.tr();
+      return 'Create order'; //Todo localization
     }
   }
 }

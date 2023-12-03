@@ -95,24 +95,6 @@ class _StepsHeaderState extends State<StepsHeader> {
           grade: 1.1,
           color: theme.primaryColor,
         )
-    ),
-    EasyStep(
-        title:'Status',
-        activeIcon: Icon(
-          Icons.check_circle,
-          grade: 1.1,
-          color: theme.primaryColor,
-        ),
-        icon: Icon(
-          Icons.check_circle,
-          grade: 1.1,
-          color: theme.unselectedWidgetColor,
-        ),
-        finishIcon: Icon(
-          Icons.check_circle,
-          grade: 1.1,
-          color: theme.primaryColor,
-        )
-    ),
+    )
   ];
 }

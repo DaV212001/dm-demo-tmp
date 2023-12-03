@@ -115,6 +115,7 @@ class _VerifyPhone1State extends State<VerifyPhone1> {
                 Navigator.of(context).popUntil((route) {
                   return route.settings.name == '/profile';
                 });
+                Navigator.of(context).pop();
               }
             } else {
               setState(() {

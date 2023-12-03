@@ -142,17 +142,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               visible: activeStep == 2,
               child: OrderSummaryStep(addressSelected: addressSelected, paymentSelected: paymentSelected),
             ),
-            Visibility(
-                visible: activeStep == 3 && isPaymentSuccessful,
-                child: SuccessfulOrderStep()),
-            Visibility(
-                visible: activeStep == 3 && isPaymentSuccessful == false,
-                child: FailedPurchase()),
-            // Visibility(
-            //     visible: activeStep == 3,
-            //     child: PaymentScreen(url: url, isPaymentSuccessful: (value){
-            //       isPaymentSuccessful = value;
-            //     })),
+
             StepperControlButtons(
                 showBackButton: showBackButton,
                 awaitResponse: awaitResponse,
@@ -163,12 +153,6 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         ),
       ),
     );
-  }
-  void setPayment(bool value){
-    print("setPayment to $value");
-    setState(() {
-      isPaymentSuccessful = value;
-    });
   }
   Future<void> incrementStep() async {
     if (activeStep == 0 && addressSelected == null) {
@@ -184,38 +168,25 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       return;
     }
     if (activeStep == 2) {
-      // right when create order is clicked in order summary screen
       bool createOrder = await composeAndSendMyOrder();
       if (createOrder) {
       await pushNewScreen(
         context,
-        screen: PaymentScreen(url: url, isPaymentSuccessful: (value){
-          setPayment(value);
-        }),
+        screen: PaymentScreen(url: url),
         pageTransitionAnimation: PageTransitionAnimation.cupertino,
       );
-      print("WEB VIEW COMPLETE");
-      print("isPaymentSuccessful $isPaymentSuccessful");
-      // TODO CHECK WHETHER PAYMENT IS SUCCESSFUL OR NOT
-      if(isPaymentSuccessful){
-        // TODO if payment is successful clear the cart
-        Cart.clearCart();
-      }else{
-        // TODO if payment failed show failed screen
-      }
-    }else{
-        return;
-      }
-    }
-    if(activeStep == 3){
       Navigator.of(context).popUntil((route) {
         return route.settings.name == '/checkout';
       });
       Navigator.of(context).pop();
     }
-    setState(() {
-      activeStep++;
-    });
+
+    }
+    if(activeStep!=2){
+      setState(() {
+        activeStep++;
+      });
+    }
   }
 
   void decrementStep() {
@@ -254,18 +225,12 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       "order_was_created".tr(),
       style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle,
     ));
-    print("Order Creation started");
     Map<String, dynamic> orderData = await Cart.composeOrder(addressSelected!, paymentSelected!);
-    print("Order Created");
     List<int> itemVariationIds = Cart.getItemVariationIds(orderData);
 
     try {
       UserService service = UserService();
-      // TODO check quantity
-      print("check quantityResponse");
       List<int> quantityResponse = await getQuantity(itemVariationIds);
-      print("quantityResponse $quantityResponse");
-
       List<Map<String, dynamic>> excessOrders =
           Cart.checkQuantities(quantityResponse, orderData);
 
@@ -274,7 +239,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           awaitResponse = false;
           showBackButton = true;
         });
-        print("excessOrders in if else $excessOrders");
+        print("excessOrders $excessOrders");
         await showDialog(
           context: context,
           builder: (context) {
@@ -295,7 +260,6 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
             );
           },
         );
-        print("navigation");
         Navigator.of(context).pop();
       }
 
@@ -306,10 +270,15 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         setState(() {
           awaitResponse = false;
           // TODO THE PAYMENT JSON BODY MIGHT CHANGE SO HEADS UP HERE
-          url = jsonDecode(response.body)["payment"]["data"]["checkout_url"];
+          if(jsonDecode(response.body)["payment"]["data"]["checkout_url"] != null){
+            url = jsonDecode(response.body)["payment"]["data"]["checkout_url"];
+          }
+          Cart.clearCart();
         });
-
-        return true;
+        if(jsonDecode(response.body)["payment"]["data"]["checkout_url"] != null){
+          return true;
+        }
+        return false;
       } else {
         setState(() {
           awaitResponse = false;
