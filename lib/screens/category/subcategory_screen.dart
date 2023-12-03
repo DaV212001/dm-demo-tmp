@@ -1,5 +1,4 @@
 import 'package:e_commerce/components/main_app_bar.dart';
-import 'package:e_commerce/components/pull_to_refresh.dart';
 import 'package:e_commerce/components/vertical_items_list.dart';
 import 'package:e_commerce/models/item.dart';
 import 'package:e_commerce/models/subcategory.dart';

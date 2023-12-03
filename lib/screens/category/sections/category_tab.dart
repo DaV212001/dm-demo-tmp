@@ -36,11 +36,8 @@ class _CategoryTabState extends State<CategoryTab> {
   void initState() {
     _pagingController.addPageRequestListener((pageKey) {
       fetchData(widget.categories[selectedIndex].id, pageKey).then((data) {
-        if (data.length < 15) {
-          _pagingController.appendLastPage(data);
-        } else {
-          _pagingController.appendPage(data, pageKey + 1);
-        }
+        //Later fix last page when pagination is done
+        _pagingController.appendLastPage(data);
       }).catchError((error) {
         _pagingController.error = error;
       });
