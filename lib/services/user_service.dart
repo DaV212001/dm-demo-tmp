@@ -223,7 +223,7 @@ class UserService {
     print(requestBody);
     final response = await http.post(Uri.parse("${Constants.API}/resend_otp"),
         headers: {'Accept': 'application/json'}, body: {"phone_number": phone});
-
+    print(response.body);
     return response;
   }
 
@@ -254,17 +254,17 @@ class UserService {
 
   Future<http.Response> sendOrder(Map<String, dynamic> order) async {
     final requestBody = jsonEncode(order);
-
+    print("requestBody =========== $requestBody");
     final access_token = await AuthService.getAuthorizationToken();
-
 
 
     print("access_token $access_token");
 
-    var response = await http.post(Uri.parse("${Constants.API}/create_order"),
+    var response = await http.post(
+        Uri.parse("${Constants.API}/create_order"),
         headers: {
           "Content-type": "application/json",
-          'Authorization': 'Bearer $access_token',
+          'Authorization': 'Bearer $access_token'
         },
         body: requestBody);
     print("Response Body  == ${response.body} == Response Body");

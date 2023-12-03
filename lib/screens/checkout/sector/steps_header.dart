@@ -61,6 +61,24 @@ class _StepsHeaderState extends State<StepsHeader> {
         )
     ),
     EasyStep(
+        title:'payment'.tr(),
+        activeIcon: Icon(
+          Icons.payment,
+          grade: 1.1,
+          color: theme.primaryColor,
+        ),
+        icon: Icon(
+          Icons.payment,
+          grade: 1.1,
+          color: theme.unselectedWidgetColor,
+        ),
+        finishIcon: Icon(
+          Icons.check_circle,
+          grade: 1.1,
+          color: theme.primaryColor,
+        )
+    ),
+    EasyStep(
         title:'summary'.tr(),
         activeIcon: Icon(
           Icons.list,
@@ -96,23 +114,5 @@ class _StepsHeaderState extends State<StepsHeader> {
           color: theme.primaryColor,
         )
     ),
-    EasyStep(
-        title:'payment'.tr(),
-        activeIcon: Icon(
-          Icons.payment,
-          grade: 1.1,
-          color: theme.primaryColor,
-        ),
-        icon: Icon(
-          Icons.payment,
-          grade: 1.1,
-          color: theme.unselectedWidgetColor,
-        ),
-        finishIcon: Icon(
-          Icons.check_circle,
-          grade: 1.1,
-          color: theme.primaryColor,
-        )
-    )
   ];
 }

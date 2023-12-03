@@ -165,7 +165,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           onPressed: () {
                             pushNewScreen(
                               context,
-                              screen: VerifyPhone0(resetPassword: false),
+                              screen: VerifyPhone0(resetPassword: true),
                               withNavBar: false,
                               pageTransitionAnimation: PageTransitionAnimation.cupertino,
                             );

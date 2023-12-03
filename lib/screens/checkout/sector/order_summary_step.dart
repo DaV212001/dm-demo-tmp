@@ -5,10 +5,13 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../models/payment.dart';
+
 class OrderSummaryStep extends StatefulWidget {
   final Address? addressSelected;
+  final Payment? paymentSelected;
 
-  OrderSummaryStep({super.key, this.addressSelected});
+  OrderSummaryStep({super.key, this.addressSelected, this.paymentSelected});
 
   @override
   State<OrderSummaryStep> createState() => _OrderSummaryStepState();
@@ -38,6 +41,15 @@ class _OrderSummaryStepState extends State<OrderSummaryStep> {
         SizedBox(height: 5.h),
         Text(
           '${widget.addressSelected?.region}, ${widget.addressSelected?.city}, ${widget.addressSelected?.country}',
+          style: styleOther,
+        ),
+        Text(
+          'payment_method'.tr(),
+          style: styleTitle,
+        ),
+        SizedBox(height: 5.h),
+        Text(
+          widget.paymentSelected!.name,
           style: styleOther,
         ),
         customDivider(),

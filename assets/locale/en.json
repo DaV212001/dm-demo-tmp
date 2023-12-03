@@ -199,5 +199,7 @@
   "select_location": "Select Location",
   "location_name": "Location name",
   "password_reset_successful": "Password reset successful",
-  "order_was_created": "Order was not created"
+  "order_was_created": "Order was not created",
+  "popular": "Popular",
+  "essential": "Essential"
 }

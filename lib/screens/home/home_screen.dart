@@ -8,6 +8,8 @@ import 'package:e_commerce/models/item.dart';
 import 'package:e_commerce/screens/home/sections/ads_carousel.dart';
 import 'package:e_commerce/screens/home/sections/best_deals.dart';
 import 'package:e_commerce/screens/home/sections/categories.dart';
+import 'package:e_commerce/screens/home/sections/essential.dart';
+import 'package:e_commerce/screens/home/sections/populars.dart';
 import 'package:e_commerce/screens/home/sections/three_categories.dart';
 import 'package:e_commerce/services/ads_service.dart';
 import 'package:e_commerce/services/category_service.dart';
@@ -39,9 +41,11 @@ class _HomeScreenState extends State<HomeScreen> {
       final itemService = ItemService();
       final categoryService = CategoryService();
       final promotionsData = await promotionService.fetchPromotions();
-      final itemData = await itemService.fetchItemsWithBestDeals();
+      final itemTopDeals = await itemService.fetchItemsWithBestDeals();
+      final itemPopular = await itemService.fetchItemsWithPopularity();
+      final itemEssential = await itemService.fetchItemsWithEssentials();
       final categoryData = await categoryService.fetchCategories();
-      return [itemData, categoryData, promotionsData];
+      return [itemTopDeals, itemPopular, itemEssential,categoryData, promotionsData];
     } catch (error) {
       rethrow;
     }
@@ -73,25 +77,29 @@ class _HomeScreenState extends State<HomeScreen> {
               }
               return buildHomePage(
                   snapshot.data[0] as List<Item>,
-                  snapshot.data[1] as List<Category>,
-                  snapshot.data[2] as List<Promotions>);
+                  snapshot.data[1] as List<Item>,
+                  snapshot.data[2] as List<Item>,
+                  snapshot.data[3] as List<Category>,
+                  snapshot.data[4] as List<Promotions>);
             }));
   }
 
-  Widget buildHomePage(List<Item> bestDealItems, List<Category> categories,
-      List<Promotions> promotions) {
+  Widget buildHomePage(List<Item> bestDealItems, List<Item> popularItems
+      ,List<Item> essentialItems, List<Category> categories, List<Promotions> promotions) {
     return RefreshWidget(
      child: SingleChildScrollView(
          child: Column(
            children: [
              AdsCarousel(promotions: promotions),
              CategoriesScreen(categories: categories),
-             ThreeCategories(
-               categories: categories,
-             ),
+             // ThreeCategories(
+             //   categories: categories,
+             // ),// TODO I am not sure whether this subcategory carousel is here or not
              BestDeals(
                items: bestDealItems,
              ),
+             Popular(items: popularItems),
+             Essential(items: essentialItems)
            ],
          )),
       onRefresh: () async {
