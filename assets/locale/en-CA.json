@@ -198,5 +198,13 @@
   "select_location": "Filifili Nofoaga",
   "location_name": "Igoa nofoaga",
   "password_reset_successful": "Ua manuia le setiina o upu faataga",
-  "order_was_created": "E le'i faia se fa'atonuga"
+  "order_was_created": "E le'i faia se fa'atonuga",
+  "popular": "caanka ah",
+  "essential": "Muhiim",
+  "empty_notifications_title": "Ogeysiisyo ma jiro",
+  "empty_notifications_body": "Ma haysatid wax ogeysiis ah hadda.",
+  "empty_addresses_title": "Ciwaanka Malaha",
+  "empty_addresses_body": "Weli wax ciwaan ah kuma aadan darin",
+  "empty_reviews_title": "Wali faallooyin ma jiraan",
+  "empty_reviews_body": "Noqo kuwa ugu horreeya ee ku dara faallooyin"
 }

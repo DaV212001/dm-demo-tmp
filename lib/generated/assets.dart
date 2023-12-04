@@ -9,8 +9,12 @@ class Assets {
   static const String assetsMerkatoGif = 'assets/merkato_gif.gif';
   static const String eCommerceMobileAssetsMerkatoGif = 'assets/merkato_gif.gif';
   static const String errorsBadRequest = 'assets/images/errors/bad_request.svg';
+  static const String errorsEmptyAddress = 'assets/images/errors/empty_address.svg';
   static const String errorsEmptyCart = 'assets/images/errors/empty_cart.svg';
   static const String errorsEmptyList = 'assets/images/errors/empty_list.svg';
+  static const String errorsEmptyNotification = 'assets/images/errors/empty_notification.svg';
+  static const String errorsEmptyOrder = 'assets/images/errors/empty_order.svg';
+  static const String errorsEmptySearchQuery = 'assets/images/errors/empty_search_query.svg';
   static const String errorsForbidden = 'assets/images/errors/forbidden.svg';
   static const String errorsGatewayTimeout = 'assets/images/errors/gateway_timeout.svg';
   static const String errorsInternalServer = 'assets/images/errors/internal_server.svg';

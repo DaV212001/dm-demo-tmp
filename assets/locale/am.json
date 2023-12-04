@@ -199,5 +199,13 @@
   "select_location": "አካባቢን ይምረጡ",
   "location_name": "የአካባቢ ስም",
   "password_reset_successful": "የይለፍ ቃል ዳግም ማስጀመር ተሳክቷል።",
-  "order_was_created": "ትዕዛዝ አልተፈጠረም።"
+  "order_was_created": "ትዕዛዝ አልተፈጠረም።",
+  "popular": "ታዋቂ",
+  "essential": "አስፈላጊ",
+  "empty_notifications_title": "ምንም ማሳወቂያዎች የሉም",
+  "empty_notifications_body": "በአሁኑ ጊዜ ምንም ማሳወቂያዎች የሉዎትም።",
+  "empty_addresses_title": "አድራሻዎች የሉም",
+  "empty_addresses_body": "እስካሁን ምንም አድራሻ አላከሉም።",
+  "empty_reviews_title": "እስካሁን ምንም ግምገማዎች የሉም",
+  "empty_reviews_body": "ግምገማ ለማከል የመጀመሪያው ይሁኑ"
 }

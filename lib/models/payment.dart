@@ -16,7 +16,7 @@ class Payment {
   factory Payment.fromJson(Map<String, dynamic> json) {
     return Payment(
       id: json['id'] ?? -1,
-      isActive: json['is_active'] ?? false,
+      isActive: json['is_active'] != null ? json['is_active'] == 1 : false,
       image: Constants.ImageAPI + json['image'].toString(),
       name: json['name']['en'] ?? 'Payment Unavailable',
     );

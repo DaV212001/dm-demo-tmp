@@ -78,6 +78,8 @@ class _NotificationScreenState extends State<NotificationScreen> {
           builderDelegate: PagedChildBuilderDelegate<NotificationData>(
               firstPageProgressIndicatorBuilder: (_) => Loading(),
               newPageProgressIndicatorBuilder: (_) => Loading(),
+              noItemsFoundIndicatorBuilder: (_) =>
+                  ErrorCard(errorType: "empty_notification_list"),
               firstPageErrorIndicatorBuilder: (_) => ErrorCard(
                 refresh: () => _pagingController.refresh(),
                 errorType: _pagingController.error.toString(),

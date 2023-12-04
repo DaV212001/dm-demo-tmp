@@ -133,17 +133,16 @@ class Cart {
       return {
         "item_variation_id": item["itemVariation_id"],
         "quantity": item["quantity"],
-        "location": "My Location",
+        "location": "${address.country.toString() + address.region.toString() + address.city.toString() + address.specificAddress.toString()}",
         "location_id": 0,
-        "latitude": "1.2222222222222",
-        "longitude": "2.22222222222"
+        "latitude": address.latLng?.latitude ?? "",
+        "longitude": address.latLng?.latitude ?? ""
       };
     }).toList();
 
     Map<String, dynamic> orderData = {
       "total_price": Cart.getToBeDisplayedTotalPrice,
-      "bank_id": 1,
-      // TODO CHECK IF THE BANK ID IS AVAILABLE IN POSTMAN CREATE ORDER
+      "bank_id": payment.id,
       "orders": myOrders,
     };
     return orderData;

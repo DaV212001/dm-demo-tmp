@@ -198,5 +198,13 @@
   "select_location": "Bakka filadhu",
   "location_name": "Maqaa iddoo",
   "password_reset_successful": "Password reset milkaa'eera",
-  "order_was_created": "Sirni hin uumamne"
+  "order_was_created": "Sirni hin uumamne",
+  "popular": "Beekamaa",
+  "essential": "Murteessaa",
+  "empty_notifications_title": "Beeksisa Hin Qabu",
+  "empty_notifications_body": "Yeroo ammaa kana beeksisa tokkollee hin qabdan.",
+  "empty_addresses_title": "Teessoo Hin Qabu",
+  "empty_addresses_body": "Hanga ammaatti teessoo tokkollee hin daballe.",
+  "empty_reviews_title": "Ammatti gamaaggama hin qabu",
+  "empty_reviews_body": "Jalqaba gamaaggama itti dabali"
 }

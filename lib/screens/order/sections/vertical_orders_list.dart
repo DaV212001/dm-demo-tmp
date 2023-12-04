@@ -17,8 +17,8 @@ class VerticalOrdersList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bool isTablet = ScreenUtils.isTablet(context);
-    final double desiredItemWidth = isTablet? 200.w : 250.w;
-    final double desiredItemHeight = isTablet? 150.h : 120.h;
+    final double desiredItemWidth = isTablet ? 200.w : 250.w;
+    final double desiredItemHeight = isTablet ? 150.h : 120.h;
     final double screenWidth = ScreenUtils.width(context);
 
     final int crossAxisCount = (screenWidth / desiredItemWidth).floor();
@@ -38,10 +38,11 @@ class VerticalOrdersList extends StatelessWidget {
         builderDelegate: PagedChildBuilderDelegate<MyOrders>(
           firstPageProgressIndicatorBuilder: (context) => Loading(),
           newPageProgressIndicatorBuilder: (_) => Loading(),
-          noMoreItemsIndicatorBuilder:  (context) {
+          noMoreItemsIndicatorBuilder: (context) {
             return SizedBox.shrink();
           },
-          noItemsFoundIndicatorBuilder: (_) => ErrorCard(errorType: "empty_order_list"),
+          noItemsFoundIndicatorBuilder: (_) =>
+              ErrorCard(errorType: "empty_order_list"),
           firstPageErrorIndicatorBuilder: (_) => ErrorCard(
             refresh: () => pagingController.refresh(),
             errorType: pagingController.error.toString(),

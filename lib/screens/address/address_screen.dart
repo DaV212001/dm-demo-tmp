@@ -103,7 +103,7 @@ class _AddressScreenState extends State<AddressScreen> {
                   newPageProgressIndicatorBuilder: (_) => Loading(),
                   noMoreItemsIndicatorBuilder: (_) => SizedBox.shrink(),
                   noItemsFoundIndicatorBuilder: (_) =>
-                      ErrorCard(errorType: "empty_list"),
+                      ErrorCard(errorType: "empty_address_list"),
                   firstPageErrorIndicatorBuilder: (_) => ErrorCard(
                     refresh: () => _pagingController.refresh(),
                     errorType: _pagingController.error.toString(),

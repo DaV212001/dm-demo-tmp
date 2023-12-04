@@ -198,5 +198,13 @@
   "select_location": "ቦታ ምረጽ",
   "location_name": "ስም ቦታ",
   "password_reset_successful": "ፓስዎርድ ሪሰት ዕዉት ኮይኑ",
-  "order_was_created": "ስርዓት ኣይተፈጥረን።"
+  "order_was_created": "ስርዓት ኣይተፈጥረን።",
+  "popular": "ህቡብ",
+  "essential": "ኣገዳሲ",
+  "empty_notifications_title": "መፍለጢ የለን",
+  "empty_notifications_body": "ኣብዚ ሕጂ እዋን ዝኾነ መፍለጢ የብልኩምን።",
+  "empty_addresses_title": "ኣድራሻ የለን",
+  "empty_addresses_body": "ክሳብ ሕጂ ዝኾነ ኣድራሻ ኣይወሰኽካን።",
+  "empty_reviews_title": "ገና ሪቪው የለን",
+  "empty_reviews_body": "መጀመርታ ሪኢቶ ክትውስኽ ኩን።"
 }
