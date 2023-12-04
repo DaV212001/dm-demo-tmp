@@ -30,15 +30,15 @@ class _SuccessfulOrderStepState extends State<SuccessfulOrderStep> {
               color: Theme.of(context).colorScheme.secondaryContainer,
               size: 200),
           Text(
-            'Your order has been created', //Todo localization
+            'your_order_has_been_created'.tr(), //Todo localization IS THIS SCREEN NEEDED
             style: _style,
           ),
           SizedBox(
             height: 15.h,
           ),
           Text(
-            'This order will expire if payment is not processed with in 24 hours',
-            //Todo localization
+            'this_order_will_expire'.tr(),
+            //Todo localization IS THIS SCREEN NEEDED
             style: TextStyle(fontSize: 14, fontWeight: FontWeight.w400),
             textAlign: TextAlign.center,
           ),
@@ -46,8 +46,8 @@ class _SuccessfulOrderStepState extends State<SuccessfulOrderStep> {
             height: 15.h,
           ),
           Text(
-            'You can process payment now or latter in your profile page\'s my orders page.',
-            //Todo localization
+            'you_can_process_payment_now_or_latter'.tr(),
+            //Todo localization IS THIS SCREEN NEEDED
             style: TextStyle(fontSize: 13, fontWeight: FontWeight.w400),
             textAlign: TextAlign.center,
           ),

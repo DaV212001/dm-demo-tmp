@@ -78,8 +78,7 @@ class _VerifyPhone0State extends State<VerifyPhone0> {
                                 closeIconColor: Colors.white,
                                 showCloseIcon: true,
                                 duration: Duration(seconds: 3),
-                                content: Text('OTP has been sent'.tr(),
-                                    //todo localization
+                                content: Text('otp_has_been_sent'.tr(),
                                     style: isTablet
                                         ? AppTheme.snackBarStyleTablet
                                         : AppTheme.snackBarStyle),
@@ -105,7 +104,7 @@ class _VerifyPhone0State extends State<VerifyPhone0> {
                                 closeIconColor: Colors.white,
                                 showCloseIcon: true,
                                 duration: Duration(seconds: 3),
-                                content: Text('Error'.tr(),
+                                content: Text('error'.tr(),
                                     style: isTablet
                                         ? AppTheme.snackBarStyleTablet
                                         : AppTheme.snackBarStyle),

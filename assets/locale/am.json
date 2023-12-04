@@ -199,5 +199,17 @@
   "select_location": "አካባቢን ይምረጡ",
   "location_name": "የአካባቢ ስም",
   "password_reset_successful": "የይለፍ ቃል ዳግም ማስጀመር ተሳክቷል።",
-  "order_was_created": "ትዕዛዝ አልተፈጠረም።"
+  "order_was_created": "ትዕዛዝ አልተፈጠረም።",
+  "popular": "ታዋቂ",
+  "essential": "አስፈላጊ",
+
+
+  "reset": "ዳግም አስጀምር",
+  "otp_has_been_sent": "የአንድ ጊዜ የይለፍ ቃል ተልኳል።",
+  "payment_methods": "የመክፈያ ዘዴዎች",
+  "create_order": "ትዕዛዝ ይፍጠሩ",
+  "please_select_a_payment_method": "እባክዎ የመክፈያ ዘዴ ይምረጡ",
+  "your_order_has_been_created": "ትዕዛዝህ ተፈጥሯል።",
+  "this_order_will_expire": "ክፍያ በ24 ሰአታት ውስጥ ካልተፈጸመ ይህ ትዕዛዝ ጊዜው ያልፍበታል።",
+  "you_can_process_payment_now_or_latter.": "ክፍያውን አሁን ወይም በኋላ ማካሄድ ይችላሉ።"
 }

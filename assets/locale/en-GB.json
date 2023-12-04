@@ -198,5 +198,16 @@
   "select_location": "Bakka filadhu",
   "location_name": "Maqaa iddoo",
   "password_reset_successful": "Password reset milkaa'eera",
-  "order_was_created": "Sirni hin uumamne"
+  "order_was_created": "Sirni hin uumamne",
+
+  "popular": "Beekamaa",
+  "essential": "Murteessaa",
+  "reset": "Reset gochuu",
+  "otp_has_been_sent": "OTP ergamee jira",
+  "payment_methods": "Mala kaffaltii",
+  "create_order": "Tartiiba uumuu",
+  "please_select_a_payment_method": "Mee mala kaffaltii filadhaa",
+  "your_order_has_been_created": "Ajajni keessan uumameera",
+  "this_order_will_expire": "Ajajni kun yoo kaffaltiin sa'aatii 24 keessatti waliin hin adeemsifamne ni xumurama",
+  "you_can_process_payment_now_or_latter.": "Kaffaltii amma ykn booda fuula piroofaayilii keessanii fuula ajaja koo keessatti adeemsisuu dandeessu."
 }

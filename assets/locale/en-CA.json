@@ -198,5 +198,15 @@
   "select_location": "Filifili Nofoaga",
   "location_name": "Igoa nofoaga",
   "password_reset_successful": "Ua manuia le setiina o upu faataga",
-  "order_was_created": "E le'i faia se fa'atonuga"
+  "order_was_created": "E le'i faia se fa'atonuga",
+  "popular": "Ta'uta'ua",
+  "essential": "Taua",
+  "reset": "Toe setiina",
+  "otp_has_been_sent": "OTP ua lafo",
+  "payment_methods": "Auala totogi",
+  "create_order": "Fausia le fa'atonuga",
+  "please_select_a_payment_method": "Fa'amolemole filifili se auala totogi",
+  "your_order_has_been_created": "Ua faia lau oka",
+  "this_order_will_expire": "O le a fa'amutaina lenei oka pe a le fa'agaoioia le totogiina i totonu ole 24 itula",
+  "you_can_process_payment_now_or_latter.": "E mafai ona e fa'agasolo le totogiina i le taimi nei po'o le mulimuli i lau itulau fa'amatalaga o la'u itulau oka."
 }

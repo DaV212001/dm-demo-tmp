@@ -40,9 +40,9 @@ class _PaymentStepState extends State<PaymentStep> {
     );
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Text(
-        "Payment methods",
+        "payment_methods",
         style: _style,
-      ), //Todo localization
+      ),
       SizedBox(height: 5),
       Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,

@@ -1,8 +1,8 @@
 {
-  "home": "ገዛ",
-  "category": "ምደባ",
-  "cart": "ዓረብያ",
-  "profile": "መግለፂ",
+  "home": "ዋና ገፅ",
+  "category": "ኩሎም ምድባት",
+  "cart": "ዓረቢያይ",
+  "profile": "ዋና መግለፂ",
   "add_to_cart": "ናብ ዕዳጋ ወስኹ",
   "etb": "ኢቲቢ {}",
   "personal_details": "ውልቃዊ ዝርዝር ሓበሬታ",
@@ -22,7 +22,7 @@
   "total": "ድምር: ",
   "delivery_charges": "ናይ ምብጻሕ ክፍሊት፤ ",
   "continue": "ቀፃሊ",
-  "checkout": "ምውጻእ ገንዘብ",
+  "checkout": "መቐመጢ ቦታ",
   "login_before_checking_out": "ቅድሚ ምውጻእካ እቶ",
   "login_before_adding_review": "ቅድሚ ሪቪው ምውሳኽካ እቶ",
   "delivery_estimate": "ግምት ኣወሃህባ: {}",
@@ -30,7 +30,7 @@
   "login_to_continue": "ንኽትቅጽል እቶ",
   "forgot_password": "Password ረሲዕካዮ?",
   "password": "መሕለፊ ቓል",
-  "login": "መእተዊ",
+  "login": "ናብ ኣካውንት ይእተው",
   "create_account": "ኣካውንት ምፍጣር",
   "login_successful": "ምእታው ዕዉት!",
   "login_failed": "ምእታው ኣይተዓወተን!",
@@ -198,5 +198,16 @@
   "select_location": "ቦታ ምረጽ",
   "location_name": "ስም ቦታ",
   "password_reset_successful": "ፓስዎርድ ሪሰት ዕዉት ኮይኑ",
-  "order_was_created": "ስርዓት ኣይተፈጥረን።"
+  "order_was_created": "ስርዓት ኣይተፈጥረን።",
+  "popular": "ህቡብ",
+  "essential": "ኣገዳሲ",
+
+  "reset": "ዳግማይ ምትካል",
+  "otp_has_been_sent": "ናይ ሓደ ግዜ ፓስዎርድ ተላኢኹ ኣሎ።",
+  "payment_methods": "ኣገባብ ክፍሊት",
+  "create_order": "ስርዓት ምፍጣር",
+  "please_select_a_payment_method": "በጃኹም ኣገባብ ክፍሊት ምረጹ",
+  "your_order_has_been_created": "ትእዛዝኩም ተፈጢሩ ኣሎ።",
+  "this_order_will_expire": "እዚ ትእዛዝ ድሕሪ 24 ሰዓታት ክፍሊት እንተዘይተሰሪሑ ክውዳእ እዩ።",
+  "you_can_process_payment_now_or_latter.": "ሕጂ ወይ ድሒሩ ኣብ ናይ ፕሮፋይል ገጽኩም\\'s my orders page ክፍሊት ከተሰላስልዎ ትኽእሉ ኢኹም።"
 }
