@@ -64,7 +64,8 @@ class _ItemCardState extends State<ItemCard> {
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
             Text(
-              "Min Order " + widget.item.minimumOrder.toString(),
+
+              "min_order".tr(args: [widget.item.minimumOrder.toString()]),
               textAlign: TextAlign.start,
               style: TextStyle(
                   fontSize: isTablet ? 8.sp : 12.sp,

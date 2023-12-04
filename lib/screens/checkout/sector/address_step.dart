@@ -123,13 +123,6 @@ class _AddressStepState extends State<AddressStep> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.end,
       children: [
-        // Text(
-        //   'shipping_billing'.tr(),
-        //   style: TextStyle(
-        //     fontSize: isTablet ? 12.sp : 15.sp,
-        //     fontWeight: FontWeight.bold,
-        //   ),
-        // ),
         TextButton(
             child: Text("add_address".tr(),
                 style: TextStyle(
@@ -203,7 +196,7 @@ class _AddressStepState extends State<AddressStep> {
       scrollDirection: Axis.vertical,
       children: [
         Text(
-          'Add your address'.tr(),
+          'add_your_address'.tr(),
           style: TextStyle(
             fontSize: isTablet ? 12.sp : 15.sp,
             fontWeight: FontWeight.bold,
@@ -279,10 +272,6 @@ class _AddressStepState extends State<AddressStep> {
                           city: selectedCity!,
                           region: subCityController.text,
                           specificAddress: otherController.text);
-                      print(address.country);
-                      print(address.city);
-                      print(address.region);
-                      print(address.specificAddress);
                       createAddress(address);
                       // widget.user?.addEditAddress(address);
                       // print(widget.user?.toJson());
