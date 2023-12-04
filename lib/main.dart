@@ -96,7 +96,7 @@ class _DigitalMerkatoState extends State<DigitalMerkato> {
 
   Future<void> _checkFirstTimeUser() async {
     print("Checking First TimeUser");
-    await FirebaseService().checkTokenRegistration();
+    await FirebaseService().checkTokenRegistration(false);
     final prefs = await SharedPreferences.getInstance();
     final hasLaunchedBefore =
         prefs.getBool('hasLaunchedDigitalMerkatoBefore') ?? false;

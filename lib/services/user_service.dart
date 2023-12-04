@@ -61,7 +61,7 @@ class UserService {
     } else if (jsonData["message"] == "Login Successfully") {
       var access_token = jsonDecode(response.body)['token'];
       await AuthService.setAuthorizationToken(access_token);
-      await FirebaseService().checkTokenRegistration();
+      await FirebaseService().checkTokenRegistration(true);
       print("Login token = ${access_token}");
       return response;
     } else {

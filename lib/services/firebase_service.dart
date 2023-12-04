@@ -69,11 +69,11 @@ class FirebaseService {
     });
   }
 
-  Future<void> checkTokenRegistration() async {
+  Future<void> checkTokenRegistration(bool login) async {
     print("hereeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee");
     final prefs = await SharedPreferences.getInstance();
     final tokenRegistered = prefs.getBool('firebase_token_registered') ?? false;
-    if (tokenRegistered) {
+    if (tokenRegistered && !login) {
       print("heeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeerrrrrrrrrrrrrrrrrrrrrr");
     } else {
       final access_token = await AuthService.getAuthorizationToken();
