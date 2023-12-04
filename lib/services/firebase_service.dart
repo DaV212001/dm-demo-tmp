@@ -1,8 +1,12 @@
 import 'dart:convert';
 
 import 'package:e_commerce/main.dart';
+import 'package:e_commerce/services/authorization_service.dart';
+import 'package:e_commerce/utils/constants.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:http/http.dart' as http;
 
 class FirebaseService {
   final _firebaseMessaging = FirebaseMessaging.instance;
@@ -34,13 +38,12 @@ class FirebaseService {
           notification.title,
           notification.body,
           NotificationDetails(
-              android: AndroidNotificationDetails(
-                  _androidChannel.id, _androidChannel.name,
-                  channelDescription: _androidChannel.description,
-                  icon: '@drawable/ic_launcher'),
+            android: AndroidNotificationDetails(
+                _androidChannel.id, _androidChannel.name,
+                channelDescription: _androidChannel.description,
+                icon: '@drawable/ic_launcher'),
           ),
-        payload: jsonEncode(message.toMap())
-      );
+          payload: jsonEncode(message.toMap()));
     });
   }
 
@@ -58,14 +61,41 @@ class FirebaseService {
       android: android,
       iOS: iOS,
     );
-    await _localNotifications.initialize(
-      setting,
-      onDidReceiveNotificationResponse: (payload) {
-        print(payload);
-        final message = RemoteMessage.fromMap(jsonDecode(payload as String));
-        handleMessage(message);
+    await _localNotifications.initialize(setting,
+        onDidReceiveNotificationResponse: (payload) {
+      print(payload);
+      final message = RemoteMessage.fromMap(jsonDecode(payload as String));
+      handleMessage(message);
+    });
+  }
+
+  Future<void> checkTokenRegistration() async {
+    print("hereeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee");
+    final prefs = await SharedPreferences.getInstance();
+    final tokenRegistered = prefs.getBool('firebase_token_registered') ?? false;
+    if (tokenRegistered) {
+      print("heeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeerrrrrrrrrrrrrrrrrrrrrr");
+    } else {
+      final access_token = await AuthService.getAuthorizationToken();
+      if(access_token == null){
+        print("not logged in");
+        return;
       }
-    );
+      final fCMToken = await _firebaseMessaging.getToken();
+      final body = {"token": fCMToken};
+      var response =
+          await http.post(Uri.parse("${Constants.API}/register_token"),
+              headers: {
+                "Content-type": "application/json",
+                'Authorization': 'Bearer $access_token',
+              },
+              body: json.encode(body));
+      print("=======================================");
+      print(response.body);
+      if (response.statusCode == 200) {
+        await prefs.setBool('firebase_token_registered', true);
+      }
+    }
   }
 }
 

@@ -29,8 +29,8 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await FastCachedImageConfig.init(clearCacheAfter: const Duration(days: 15));
   await EasyLocalization.ensureInitialized();
-  // await GoogleMapsFlutterAndroid().initializeWithRenderer(
-  //     AndroidMapRenderer.latest); //map crashes with out this
+  await GoogleMapsFlutterAndroid().initializeWithRenderer(
+      AndroidMapRenderer.latest); //map crashes with out this
   //this code prevents hot reload. todo uncomment when done debuging
 
   if (Platform.isAndroid) {
@@ -96,6 +96,7 @@ class _DigitalMerkatoState extends State<DigitalMerkato> {
 
   Future<void> _checkFirstTimeUser() async {
     print("Checking First TimeUser");
+    await FirebaseService().checkTokenRegistration();
     final prefs = await SharedPreferences.getInstance();
     final hasLaunchedBefore =
         prefs.getBool('hasLaunchedDigitalMerkatoBefore') ?? false;
@@ -112,12 +113,11 @@ class _DigitalMerkatoState extends State<DigitalMerkato> {
   Widget build(BuildContext context) {
     Language.selectedLanguage = Language.getSelectedLanguage(context);
     return MultiProvider(
-      providers: [
-        ChangeNotifierProvider(create: (_) => ModelTheme())
-      ],
+      providers: [ChangeNotifierProvider(create: (_) => ModelTheme())],
       child: Consumer<ModelTheme>(
           builder: (context, ModelTheme themeNotifier, child) {
         // themeNotifier.isDark = true; // using to check dark theme
+
         Widget homeScreen;
         print("First Time User status $isFirstTimeUser");
         if (isFirstTimeUser) {

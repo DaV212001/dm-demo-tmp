@@ -8,6 +8,7 @@ import 'package:e_commerce/utils/constants.dart';
 import 'package:http/http.dart' as http;
 
 import 'authorization_service.dart';
+import 'firebase_service.dart';
 
 class UserService {
   Future<http.Response> registerUser(User user) async {
@@ -60,6 +61,7 @@ class UserService {
     } else if (jsonData["message"] == "Login Successfully") {
       var access_token = jsonDecode(response.body)['token'];
       await AuthService.setAuthorizationToken(access_token);
+      await FirebaseService().checkTokenRegistration();
       print("Login token = ${access_token}");
       return response;
     } else {
