@@ -34,7 +34,7 @@ class _CategoryFullScreenState extends State<CategoryFullScreen> {
   void initState() {
     _pagingController.addPageRequestListener((pageKey) {
       fetchData(widget.categoryId, pageKey).then((data) {
-          //Later fix last page when pagination is done
+          //TODO Later fix last page when pagination is done
           _pagingController.appendLastPage(data);
       }).catchError((error) {
         _pagingController.error = error;

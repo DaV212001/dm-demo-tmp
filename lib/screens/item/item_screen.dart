@@ -36,7 +36,6 @@ class _ItemScreenState extends State<ItemScreen> {
     try {
       final itemService = ItemService();
       final itemData = await itemService.fetchItemById(widget.item.id);
-      print("itemData = $itemData");
       return itemData;
     } catch (error) {
       print('Error: $error');
@@ -172,7 +171,7 @@ class _ItemScreenState extends State<ItemScreen> {
                       ? AppTheme.snackBarStyleTablet
                       : AppTheme.snackBarStyle),
               // action: SnackBarAction(
-              //   label: 'View Cart',//Todo localization
+              //   label: 'view_cart'.tr(),//Todo localization
               //   textColor: theme.primaryColor,
               //   backgroundColor: theme.cardColor,
               //   onPressed: () {

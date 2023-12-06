@@ -71,7 +71,7 @@ class _LoginScreenState extends State<LoginScreen> {
             content: Text('verify_account'.tr(),
                 style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle),
             action: SnackBarAction(
-              label: 'verify_account'.tr(),//Todo localization
+              label: 'verify_account'.tr(),
               textColor: theme.primaryColor,
               backgroundColor: theme.cardColor,
               onPressed: () {

@@ -73,7 +73,7 @@ class _PaymentRadioButtonState extends State<PaymentRadioButton> {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisAlignment: MainAxisAlignment.start,
-              children: children,////////TODO
+              children: children,
             ),
           )
         ],
@@ -85,7 +85,6 @@ class _PaymentRadioButtonState extends State<PaymentRadioButton> {
           _radioValue = value;
           widget.paymentSelected!(_radioValue!);
           widget.onPaymentSelected(true);
-          print("radio button");
           print(value?.id);
           print(value?.name);
         });

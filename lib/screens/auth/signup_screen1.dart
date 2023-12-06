@@ -151,74 +151,7 @@ class _SignupScreen1State extends State<SignupScreen1> {
         ));
   }
 
-  // Widget buildResendButtonOrCountdown() {
-  //   Button submitButton = Button(
-  //     awaitResponse: false,
-  //     press: () async {
-  //       print("buildResendButtonOrCountdown");
-  //       if (formKey.currentState!.validate()) {
-  //
-  //         var response = await verifyPhone(widget.user.phone!, codeController.text);
-  //         if(response?.statusCode == 200){
-  //           setState(() {
-  //             awaitResponse = false;
-  //             correct = true;
-  //           });
-  //         }
-  //         setState(() {
-  //           awaitResponse = true;
-  //         });
-  //
-  //
-  //
-  //         // Logging in code
-  //       }
-  //     },
-  //     text: 'submit'.tr(),
-  //   );
-  //   if (!correct && resend) {
-  //     return Column(
-  //       children: [
-  //         SizedBox(height: 20.h),
-  //         Button(
-  //           awaitResponse: false,
-  //           press: () async {
-  //             // if(response?.statusCode == 200){
-  //             //   setState(() {
-  //             //     correct = true;
-  //             //   });
-  //             //
-  //             // }else{
-  //             //   setState(() {
-  //             //     correct = false;
-  //             //   });
-  //             //
-  //             // }
-  //
-  //             print("resend".tr());
-  //             // Resend in code
-  //           },
-  //           text: 'resend'.tr(),
-  //         ),
-  //         SizedBox(height: 20.h),
-  //         submitButton
-  //       ],
-  //     );
-  //   } else if (!correct) {
-  //     return Column(
-  //       children: [
-  //         SizedBox(height: 20.h),
-  //         Text("_second_s".tr(args: [_start.toString()]),
-  //             style: TextStyle(
-  //               fontSize: 13.sp,
-  //             )),
-  //         submitButton
-  //       ],
-  //     );
-  //   } else {
-  //     return const SizedBox.shrink();
-  //   }
-  // }
+
 
   Widget buildPasswordInput() {
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [

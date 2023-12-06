@@ -126,12 +126,6 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                 updatePayment: (payment) {
                   setState(() {
                     paymentSelected = payment;
-                    print("payment");
-                    print(payment.id);
-                    print(payment.name);
-                    print("paymentSelected");
-                    print(paymentSelected?.id);
-                    print(paymentSelected?.name);
                   });
                 },
               ),
@@ -205,8 +199,6 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       var response = await Cart.checkQuantity(itemVariationIds);
       List<dynamic> responseData = jsonDecode(response.body)["data"];
       var result = responseData.cast<int>().toList();
-
-      print("Response checkQuantity: $result");
       return result;
     } catch (e) {
       print('Error: $e');
