@@ -217,5 +217,13 @@
   "empty_addresses_title": "ኣድራሻ የለን",
   "empty_addresses_body": "ክሳብ ሕጂ ዝኾነ ኣድራሻ ኣይወሰኽካን።",
   "empty_reviews_title": "ገና ሪቪው የለን",
-  "empty_reviews_body": "መጀመርታ ሪኢቶ ክትውስኽ ኩን።"
+  "empty_reviews_body": "መጀመርታ ሪኢቶ ክትውስኽ ኩን።",
+  "amount_to_deposit": "ንኽትቅመጥ ዝግበኦ መጠን ገንዘብ",
+  "please_enter_amount_to_deposit": "ክትቅመጥ እትደሊ መጠን ገንዘብ ኣእትዉ",
+  "make_deposit_failed": "ዲፖዚት ምግባር ፈሺሉ።",
+  "make_deposit_successful": "ዲፖዚት ዕዉት ግበሮ",
+  "deposit": "ኣታዊ",
+  "from_my_wallet": "ካብ ቦርሳይ",
+  "insufficient_balance": "እኹል ሚዛን የብልካን ወይ ኣብ ቦርሳኻ ተቐማጢ ገንዘብ ግበር ወይ ድማ ብዝሒ ትእዛዝ ምጉዳል",
+  "please_enter_a_valid_amount": "በጃኹም ቅኑዕ መጠን ገንዘብ ኣእትዉ"
 }

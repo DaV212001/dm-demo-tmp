@@ -338,4 +338,18 @@ class UserService {
 
     return http.Response(responseString, response.statusCode);
   }
+  Future<http.Response> make_deposit(int bank_id, String amount) async {
+    final access_token = await AuthService.getAuthorizationToken();
+    print("access_token $access_token");
+    int deposit_amount = int.parse(amount);
+    var response = await http.post(Uri.parse("${Constants.API}/make_deposit"),
+        headers: {"Content-type": "application/json",
+        'Authorization': 'Bearer ${access_token}'},
+        body: json.encode({
+          "bank_id": bank_id,
+          "amount": deposit_amount
+        }));
+    print("Response Body  == ${response.body} == Response Body");
+    return response;
+  }
 }

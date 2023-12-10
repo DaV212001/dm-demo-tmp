@@ -7,6 +7,7 @@ import 'package:e_commerce/models/address.dart';
 import 'package:e_commerce/screens/checkout/payment_screen.dart';
 import 'package:e_commerce/screens/checkout/sector/address_step.dart';
 import 'package:e_commerce/screens/checkout/sector/alert_quantity.dart';
+import 'package:e_commerce/screens/checkout/sector/alert_wallet.dart';
 import 'package:e_commerce/screens/checkout/sector/choose_payment_step.dart';
 import 'package:e_commerce/screens/checkout/sector/order_summary_step.dart';
 import 'package:e_commerce/screens/checkout/sector/stepper_control_buttons.dart';
@@ -91,12 +92,17 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   }
 
   Widget buildScreen(List<Address> addresses, List<Payment> payment) {
+    // TODO CHANGE MY WALLETS ID AND ADD IMAGE FOR MY WALLET
+    Payment wallet = Payment(id: -1000, isActive: true, image: '', name: 'from_my_wallet'.tr());
+    if (!payment.any((payment) => payment.id == wallet.id)) {
+      payment.insert(0, wallet);
+    }
     return SingleChildScrollView(
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: 15.w),
         child: Column(
           children: [
-            StepsHeader(activeStep: activeStep),
+            StepsHeader(activeStep: activeStep, isWallet: false),
             Visibility(
               visible: activeStep == 0,
               child: AddressStep(
@@ -113,7 +119,6 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                 },
               ),
             ),
-            // TODO IF WALLET IS CREATED THEN ADD IT HERE WITH THE ChoosePaymentStep
             Visibility(
               visible: activeStep == 1,
               child: ChoosePaymentStep(
@@ -254,7 +259,28 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         );
         Navigator.of(context).pop();
       }
-
+      // TODO CHECK WHETHER Wallet balance is less than Cart.getToBeDisplayedTotalPrice
+      // if(Wallet balance is less than Cart.getToBeDisplayedTotalPrice){
+      //   await showDialog(
+      //     context: context,
+      //     builder: (context) {
+      //       return WillPopScope(
+      //         onWillPop: () async {
+      //           if (true) {}
+      //           return true;
+      //         },
+      //         child: Dialog(
+      //             shape: RoundedRectangleBorder(
+      //               borderRadius: BorderRadius.circular(20.r),
+      //             ),
+      //             backgroundColor: Theme.of(context).cardColor,
+      //             child: AlertWallet()
+      //         ),
+      //       );
+      //     },
+      //   );
+      // Navigator.of(context).pop();
+      // }
       print("excessOrders $excessOrders");
       var response = await service.sendOrder(orderData);
       print("status code ${response.statusCode}");

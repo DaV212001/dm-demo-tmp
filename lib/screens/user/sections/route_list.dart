@@ -19,6 +19,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
 
+import '../../wallet/make_deposit.dart';
+
 class RouteList extends StatefulWidget {
   final User user;
   final Function() refresh;
@@ -176,6 +178,19 @@ class _RouteListState extends State<RouteList> {
           pushNewScreen(
             context,
             screen: AboutScreen(),
+            withNavBar: false,
+            pageTransitionAnimation: PageTransitionAnimation.cupertino,
+          );
+        },
+        "trailing": arrowIcon
+      },
+      {
+        "title": "deposit".tr(),
+        "leadingIcon": Icons.info_outline_rounded,
+        "onTap": () {
+          pushNewScreen(
+            context,
+            screen: MakeDeposit(),
             withNavBar: false,
             pageTransitionAnimation: PageTransitionAnimation.cupertino,
           );

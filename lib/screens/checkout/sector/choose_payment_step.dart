@@ -26,55 +26,10 @@ class ChoosePaymentStep extends StatefulWidget {
 class _ChoosePaymentStepState extends State<ChoosePaymentStep> {
   final formKey = GlobalKey<FormState>();
 
-  Future? _future;
-
-  Future<List<Payment>> fetchData() async {
-    try {
-      final service = PaymentService();
-      final data = await service.fetchPayment();
-      return data;
-    } catch (error) {
-      print('Error: $error');
-      rethrow;
-    }
-  }
-
-
-  // bool awaitResponse = false;
-  bool isLoading = false;
-
-  @override
-  void initState() {
-    _future = fetchData();
-    super.initState();
-  }
-
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder(
-        future: _future,
-        builder: (context, AsyncSnapshot<dynamic> snapshot) {
-          if (snapshot.connectionState == ConnectionState.waiting) {
-            return Loading();
-          }
-          if (snapshot.hasError) {
-            return Center(
-                child: ErrorCard(
-                  errorType: snapshot.error.toString(),
-                  refresh: () {
-                    setState(() {
-                      _future = fetchData();
-                    });
-                  },
-                ));
-          }
-          return buildCheckout(snapshot.data as List<Payment>);
-        });
-  }
-
-  Widget buildCheckout(List<Payment> payment) {
     return Visibility(
-        visible: payment.length == 0,
+        visible: widget.payment.length == 0,
         child: Center(
             child: Text("No Banks")), //TODO USE SVG
         replacement: Padding(
