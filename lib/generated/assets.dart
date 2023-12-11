@@ -15,6 +15,7 @@ class Assets {
   static const String errorsEmptyNotification = 'assets/images/errors/empty_notification.svg';
   static const String errorsEmptyOrder = 'assets/images/errors/empty_order.svg';
   static const String errorsEmptySearchQuery = 'assets/images/errors/empty_search_query.svg';
+  static const String errorsEmptyWalletTransaction = 'assets/images/errors/empty_wallet_transaction.svg';
   static const String errorsForbidden = 'assets/images/errors/forbidden.svg';
   static const String errorsGatewayTimeout = 'assets/images/errors/gateway_timeout.svg';
   static const String errorsInternalServer = 'assets/images/errors/internal_server.svg';

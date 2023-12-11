@@ -97,19 +97,6 @@ class _RouteListState extends State<RouteList> {
         )
       },
       {
-        "title": "deposit".tr(),
-        "leadingIcon": Icons.info_outline_rounded,
-        "onTap": () {
-          pushNewScreen(
-            context,
-            screen: MakeDeposit(),
-            withNavBar: false,
-            pageTransitionAnimation: PageTransitionAnimation.cupertino,
-          );
-        },
-        "trailing": arrowIcon
-      },
-      {
         "title": "My wallet",
         "leadingIcon": Icons.wallet_outlined,
         "onTap": () {
