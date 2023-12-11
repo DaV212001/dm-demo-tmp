@@ -217,5 +217,13 @@
   "empty_addresses_title": "አድራሻዎች የሉም",
   "empty_addresses_body": "እስካሁን ምንም አድራሻ አላከሉም።",
   "empty_reviews_title": "እስካሁን ምንም ግምገማዎች የሉም",
-  "empty_reviews_body": "ግምገማ ለማከል የመጀመሪያው ይሁኑ"
+  "empty_reviews_body": "ግምገማ ለማከል የመጀመሪያው ይሁኑ",
+  "amount_to_deposit": "የማስቀመጫ መጠን",
+  "please_enter_amount_to_deposit": "እባክዎ የሚያስቀምጡትን መጠን ያስገቡ",
+  "make_deposit_failed": "ተቀማጭ ገንዘብ አልተሳካም።",
+  "make_deposit_successful": "ተቀማጭ ገንዘብ ስኬታማ ያድርጉት",
+  "deposit": "ተቀማጭ ገንዘብ",
+  "from_my_wallet": "ከተቀማጭ ገንዘብ",
+  "insufficient_balance": "በቂ ቀሪ ሂሳብ የለዎትም ወይ ወደ ቦርሳዎ ተቀማጭ ያድርጉ ወይም የትዕዛዝ መጠን ይቀንሱ",
+  "please_enter_a_valid_amount": "እባክዎ ትክክለኛ መጠን ያስገቡ"
 }

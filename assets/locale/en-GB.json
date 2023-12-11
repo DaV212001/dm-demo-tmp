@@ -217,5 +217,14 @@
   "empty_addresses_title": "Teessoo Hin Qabu",
   "empty_addresses_body": "Hanga ammaatti teessoo tokkollee hin daballe.",
   "empty_reviews_title": "Ammatti gamaaggama hin qabu",
-  "empty_reviews_body": "Jalqaba gamaaggama itti dabali"
+  "empty_reviews_body": "Jalqaba gamaaggama itti dabali",
+  "amount_to_deposit": "Maallaqa kuufama",
+  "please_enter_amount_to_deposit": "Mee maallaqa galchuuf galchaa",
+  "make_deposit_failed": "Kuufamni akka hin milkoofne gochuu",
+  "make_deposit_successful": "Kuufamni akka milkaa’u gochuu",
+  "deposit": "Kuusuu",
+  "from_my_wallet": "Borsaa koo irraa",
+  "insufficient_balance": "Hafnaan gahaa hin qabdu yookaan boorsaa keessanitti maallaqa galchuu yookaan baay’ina ajaja hir’isuu",
+  "please_enter_a_valid_amount": "Mee maallaqa sirrii ta'e galchi"
+
 }

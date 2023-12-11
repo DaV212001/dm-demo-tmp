@@ -210,5 +210,13 @@
   "empty_addresses_title": "Ciwaanka Malaha",
   "empty_addresses_body": "Weli wax ciwaan ah kuma aadan darin",
   "empty_reviews_title": "Wali faallooyin ma jiraan",
-  "empty_reviews_body": "Noqo kuwa ugu horreeya ee ku dara faallooyin"
+  "empty_reviews_body": "Noqo kuwa ugu horreeya ee ku dara faallooyin",
+  "amount_to_deposit": "Aofaiga e teu ai",
+  "please_enter_amount_to_deposit": "Fa'amolemole tu'u le aofa'i e teu",
+  "make_deposit_failed": "Le faia o tupe teu",
+  "make_deposit_successful": "Faia manuia tupe teu",
+  "deposit": "Teugatupe",
+  "from_my_wallet": "Mai la'u atotupe",
+  "insufficient_balance": "E le lava lau paleni a le faia se tupe teu i lau atotupe pe fa'aititia le aofa'i o oka",
+  "please_enter_a_valid_amount": "Fa'amolemole tu'u mai se aofa'iga talafeagai"
 }

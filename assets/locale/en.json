@@ -213,5 +213,13 @@
   "empty_addresses_title": "No Addresses",
   "empty_addresses_body": "You haven't added any addresses yet.",
   "empty_reviews_title": "No reviews yet",
-  "empty_reviews_body": "Be the first to add a review"
+  "empty_reviews_body": "Be the first to add a review",
+  "amount_to_deposit": "Amount to deposit",
+  "please_enter_amount_to_deposit": "Please enter amount to deposit",
+  "make_deposit_failed": "Make deposit failed",
+  "make_deposit_successful": "Make deposit successful",
+  "deposit": "Deposit",
+  "from_my_wallet": "From My Wallet",
+  "insufficient_balance": "You have insufficient balance either make a deposit to your wallet or decrease order quantity",
+  "please_enter_a_valid_amount": "Please enter a valid amount"
 }

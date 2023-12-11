@@ -4,8 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class StepsHeader extends StatefulWidget {
+  final bool isWallet;
   final int activeStep;
-  const StepsHeader({super.key, required this.activeStep});
+  const StepsHeader({super.key, required this.activeStep,required this.isWallet});
 
   @override
   State<StepsHeader> createState() => _StepsHeaderState();
@@ -42,7 +43,24 @@ class _StepsHeaderState extends State<StepsHeader> {
   }
 
   List<EasyStep> steps(ThemeData theme) => [
-    EasyStep(
+    widget.isWallet==true?EasyStep(
+        title:'amount'.tr(),
+        activeIcon: Icon(
+          Icons.money,
+          grade: 1.1,
+          color: theme.primaryColor,
+        ),
+        icon: Icon(
+          Icons.money,
+          grade: 1.1,
+          color: theme.unselectedWidgetColor,
+        ),
+        finishIcon: Icon(
+          Icons.check_circle,
+          grade: 1.1,
+          color: theme.primaryColor,
+        )
+    ):EasyStep(
         title:'delivery'.tr(),
         activeIcon: Icon(
           Icons.local_shipping,
