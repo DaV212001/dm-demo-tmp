@@ -13,6 +13,7 @@ import 'package:e_commerce/screens/legal_documentations/faq_screen.dart';
 import 'package:e_commerce/screens/legal_documentations/privacy_policy_screen.dart';
 import 'package:e_commerce/screens/legal_documentations/terms_and_conditions_screen.dart';
 import 'package:e_commerce/screens/order/order_screen.dart';
+import 'package:e_commerce/screens/wallet/wallet_screen.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -94,6 +95,19 @@ class _RouteListState extends State<RouteList> {
           color: theme.colorScheme.primary,
           size: 25.sp,
         )
+      },
+      {
+        "title": "My wallet",
+        "leadingIcon": Icons.wallet_outlined,
+        "onTap": () {
+          pushNewScreen(
+            context,
+            screen: WalletScreen(),
+            withNavBar: false,
+            pageTransitionAnimation: PageTransitionAnimation.cupertino,
+          );
+        },
+        "trailing": arrowIcon
       },
       {
         "title": "my_orders".tr(),
@@ -178,19 +192,6 @@ class _RouteListState extends State<RouteList> {
           pushNewScreen(
             context,
             screen: AboutScreen(),
-            withNavBar: false,
-            pageTransitionAnimation: PageTransitionAnimation.cupertino,
-          );
-        },
-        "trailing": arrowIcon
-      },
-      {
-        "title": "deposit".tr(),
-        "leadingIcon": Icons.info_outline_rounded,
-        "onTap": () {
-          pushNewScreen(
-            context,
-            screen: MakeDeposit(),
             withNavBar: false,
             pageTransitionAnimation: PageTransitionAnimation.cupertino,
           );

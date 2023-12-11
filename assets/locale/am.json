@@ -225,5 +225,11 @@
   "deposit": "ተቀማጭ ገንዘብ",
   "from_my_wallet": "ከተቀማጭ ገንዘብ",
   "insufficient_balance": "በቂ ቀሪ ሂሳብ የለዎትም ወይ ወደ ቦርሳዎ ተቀማጭ ያድርጉ ወይም የትዕዛዝ መጠን ይቀንሱ",
-  "please_enter_a_valid_amount": "እባክዎ ትክክለኛ መጠን ያስገቡ"
+  "please_enter_a_valid_amount": "እባክዎ ትክክለኛ መጠን ያስገቡ",
+  "your_wallet": "የኪስ ቦርሳዎ",
+  "total_balance": "ጠቅላላ ሚዛን",
+  "your_wallet_history": "የኪስ ቦርሳ ታሪክህ",
+  "empty_wallet_title": "ምንም የኪስ ቦርሳ ግብይቶች የሉም",
+  "empty_wallet_body": "እስካሁን ድረስ ምንም ግብይቶች አልፈጸሙም።",
+  "wallet": "የኪስ ቦርሳ"
 }

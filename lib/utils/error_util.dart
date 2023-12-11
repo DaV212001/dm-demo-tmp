@@ -81,6 +81,12 @@ class ErrorUtil {
           body: "empty_search_list_body".tr(),
           image: "assets/images/errors/empty_list.svg",
         );
+      case "empty_transaction_list":
+        return ErrorData(
+          title: "empty_wallet_title".tr(),
+          body: "empty_wallet_body".tr(),
+          image: "assets/images/errors/empty_wallet_transaction.svg",
+        );
       case "empty_search_query":
         return ErrorData(
           title: "empty_search_query_title".tr(),

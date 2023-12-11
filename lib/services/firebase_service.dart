@@ -13,7 +13,7 @@ class FirebaseService {
   final _androidChannel = const AndroidNotificationChannel(
       'high_importance_channel', 'High Importance Notifications',
       description: "This channel is used for important notifications",
-      importance: Importance.defaultImportance);
+      importance: Importance.high);
   final _localNotifications = FlutterLocalNotificationsPlugin();
 
   void handleMessage(RemoteMessage? message) {
@@ -26,7 +26,11 @@ class FirebaseService {
     await FirebaseMessaging.instance
         .setForegroundNotificationPresentationOptions(
             alert: true, badge: true, sound: true);
-
+    await FirebaseMessaging.instance.requestPermission(
+      announcement: true,
+      carPlay: true,
+      criticalAlert: true,
+    );
     FirebaseMessaging.instance.getInitialMessage().then(handleMessage);
     FirebaseMessaging.onMessageOpenedApp.listen(handleMessage);
     FirebaseMessaging.onBackgroundMessage(handleBackgroundMessage);
@@ -41,6 +45,7 @@ class FirebaseService {
             android: AndroidNotificationDetails(
                 _androidChannel.id, _androidChannel.name,
                 channelDescription: _androidChannel.description,
+                priority: Priority.max,
                 icon: '@drawable/ic_launcher'),
           ),
           payload: jsonEncode(message.toMap()));

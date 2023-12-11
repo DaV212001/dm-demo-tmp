@@ -221,5 +221,11 @@
   "deposit": "Deposit",
   "from_my_wallet": "From My Wallet",
   "insufficient_balance": "You have insufficient balance either make a deposit to your wallet or decrease order quantity",
-  "please_enter_a_valid_amount": "Please enter a valid amount"
+  "please_enter_a_valid_amount": "Please enter a valid amount",
+  "your_wallet": "Your Wallet",
+  "total_balance": "Total Balance",
+  "your_wallet_history": "Your wallet history",
+  "empty_wallet_title": "No wallet transactions",
+  "empty_wallet_body": "You haven't had any transactions on your yet.",
+  "wallet": "Wallet"
 }

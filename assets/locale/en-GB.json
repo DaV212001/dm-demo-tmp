@@ -225,6 +225,11 @@
   "deposit": "Kuusuu",
   "from_my_wallet": "Borsaa koo irraa",
   "insufficient_balance": "Hafnaan gahaa hin qabdu yookaan boorsaa keessanitti maallaqa galchuu yookaan baay’ina ajaja hir’isuu",
-  "please_enter_a_valid_amount": "Mee maallaqa sirrii ta'e galchi"
-
+  "please_enter_a_valid_amount": "Mee maallaqa sirrii ta'e galchi",
+  "your_wallet": "Wallet Keessan",
+  "total_balance": "Hafnaan Waliigalaa",
+  "your_wallet_history": "Seenaa boorsaa keessanii",
+  "empty_wallet_title": "Daldalli boorsaa hin jiru",
+  "empty_wallet_body": "Hanga ammaatti kee irratti daldala tokkollee hin qabdu.",
+  "wallet": "Boorsaa xiqqoo"
 }

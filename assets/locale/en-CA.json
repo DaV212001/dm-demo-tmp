@@ -218,5 +218,11 @@
   "deposit": "Teugatupe",
   "from_my_wallet": "Mai la'u atotupe",
   "insufficient_balance": "E le lava lau paleni a le faia se tupe teu i lau atotupe pe fa'aititia le aofa'i o oka",
-  "please_enter_a_valid_amount": "Fa'amolemole tu'u mai se aofa'iga talafeagai"
+  "please_enter_a_valid_amount": "Fa'amolemole tu'u mai se aofa'iga talafeagai",
+  "your_wallet": "Walletkaaga",
+  "total_balance": "Isku-dheellitirka guud",
+  "your_wallet_history": "Taariikhda boorsadaada",
+  "empty_wallet_title": "Wax kala beddelasho ma jiro",
+  "empty_wallet_body": "Wali ma aadan yeelan wax macaamil ganacsi ah",
+  "wallet": "atotupe"
 }
