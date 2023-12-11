@@ -38,4 +38,9 @@ class FilledData {
       "linkedin": "https://www.digitalmerkato.co/"
     }
   };
+
+  static String bankName = "Unknown";
+  static String bankImage = "uploads/AngPr6Xc6kfBt3dkeBSsNTISEmxeNoYBe5bFaV4z.png";
+
+
 }

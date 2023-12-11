@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:e_commerce/models/address.dart';
 import 'package:e_commerce/models/my_orders.dart';
 import 'package:e_commerce/models/user.dart';
+import 'package:e_commerce/models/wallet_transaction.dart';
 import 'package:e_commerce/utils/constants.dart';
 import 'package:http/http.dart' as http;
 
@@ -191,32 +192,21 @@ class UserService {
       throw Exception(response.statusCode.toString());
     }
   }
-  static Future<http.Response> verifyPhone(
-      String phone, String otp) async {
-    final body = {
-      "otp" : otp,
-      "phone_number": phone
-    };
+
+  static Future<http.Response> verifyPhone(String phone, String otp) async {
+    final body = {"otp": otp, "phone_number": phone};
     print(body);
     var requestBody = jsonEncode(body);
     print(body);
     print(requestBody);
-    final response = await http.post(
-      Uri.parse("${Constants.API}/verify_otp"),
-      headers: {
-        'Accept': 'application/json'
-      },
-      body: {
-        "otp" : otp,
-        "phone_number": phone
-      }
-    );
+    final response = await http.post(Uri.parse("${Constants.API}/verify_otp"),
+        headers: {'Accept': 'application/json'},
+        body: {"otp": otp, "phone_number": phone});
 
     return response;
   }
-  static Future<http.Response> resendOtp(
-      String phone) async {
 
+  static Future<http.Response> resendOtp(String phone) async {
     final body = {"phone_number": phone};
     var requestBody = jsonEncode(body);
     print(body);
@@ -229,39 +219,26 @@ class UserService {
 
   static Future<http.Response> resetPassword(
       String phone, String otp, String password) async {
-
     final body = {"phone_number": phone, "otp": otp, "password": password};
     var requestBody = jsonEncode(body);
     print(body);
     print(requestBody);
     final response = await http.post(
         Uri.parse("${Constants.API}/reset_password"),
-        headers: {
-          'Accept': 'application/json'
-        },
-        body: {
-          "phone_number": phone,
-          "otp" : otp,
-          "password" : password
-        }
-    );
+        headers: {'Accept': 'application/json'},
+        body: {"phone_number": phone, "otp": otp, "password": password});
 
     return response;
   }
-
-
-
 
   Future<http.Response> sendOrder(Map<String, dynamic> order) async {
     final requestBody = jsonEncode(order);
     print("requestBody =========== $requestBody");
     final access_token = await AuthService.getAuthorizationToken();
 
-
     print("access_token $access_token");
 
-    var response = await http.post(
-        Uri.parse("${Constants.API}/create_order"),
+    var response = await http.post(Uri.parse("${Constants.API}/create_order"),
         headers: {
           "Content-type": "application/json",
           'Authorization': 'Bearer $access_token'
@@ -338,18 +315,43 @@ class UserService {
 
     return http.Response(responseString, response.statusCode);
   }
+
   Future<http.Response> make_deposit(int bank_id, String amount) async {
     final access_token = await AuthService.getAuthorizationToken();
     print("access_token $access_token");
     int deposit_amount = int.parse(amount);
     var response = await http.post(Uri.parse("${Constants.API}/make_deposit"),
-        headers: {"Content-type": "application/json",
-        'Authorization': 'Bearer ${access_token}'},
-        body: json.encode({
-          "bank_id": bank_id,
-          "amount": deposit_amount
-        }));
+        headers: {
+          "Content-type": "application/json",
+          'Authorization': 'Bearer ${access_token}'
+        },
+        body: json.encode({"bank_id": bank_id, "amount": deposit_amount}));
     print("Response Body  == ${response.body} == Response Body");
     return response;
+  }
+
+  Future<List<WalletTransaction>> fetchWalletHistory(int pageKey) async {
+    final access_token = await AuthService.getAuthorizationToken();
+    String url =
+        "${Constants.API}/get_deposit?page=${pageKey}&populate=true&paginate=15";
+    final response = await http.get(
+      Uri.parse(url),
+      headers: {
+        "Content-type": "application/json",
+        'Authorization': 'Bearer $access_token',
+      },
+    );
+    if (response.statusCode == 200) {
+      final jsonData = json.decode(response.body);
+      final List<dynamic> history = jsonData["data"]["data"];
+      final List<WalletTransaction> listOfTransactions =
+          history.map((transaction) {
+        return WalletTransaction.fromJson(transaction);
+      }).toList();
+      print(listOfTransactions);
+      return listOfTransactions;
+    } else {
+      throw Exception(response.statusCode.toString());
+    }
   }
 }
