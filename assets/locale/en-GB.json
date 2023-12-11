@@ -231,5 +231,10 @@
   "your_wallet_history": "Seenaa boorsaa keessanii",
   "empty_wallet_title": "Daldalli boorsaa hin jiru",
   "empty_wallet_body": "Hanga ammaatti kee irratti daldala tokkollee hin qabdu.",
-  "wallet": "Boorsaa xiqqoo"
+  "wallet": "Boorsaa xiqqoo",
+  "agree": "Waliigaluu",
+  "go_back": "Duubatti Deebi'i",
+  "my_wallet": "Borsaa koo",
+  "location_permission_title": "Daataa Bakka Argachuu Barbaachisa",
+  "location_permission_body": "Appiin kun daataa bakka walitti qabuun geejjibni fooyya'aa, shallaggii baasii sirrii, fi amaloota dabalataa dandeessisa."
 }

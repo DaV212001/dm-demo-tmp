@@ -4,6 +4,7 @@ import 'package:e_commerce/components/custom_form_field.dart';
 import 'package:e_commerce/models/address.dart';
 import 'package:e_commerce/screens/address/add_edit_address_screen.dart';
 import 'package:e_commerce/screens/address/location_selection_screen.dart';
+import 'package:e_commerce/utils/permission_manager.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -232,15 +233,21 @@ class _AddressStepState extends State<AddressStep> {
               ),
               TextButton(
                 onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) => LocationSelectionScreen(
-                        refresh: widget.refresh,
-                      ),
-                      settings: RouteSettings(name: '/location_selector'),
-                    ),
-                  );
+                  PermissionManager pm = PermissionManager();
+                  pm.alertLocationUse(
+                      context,
+                      () => {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => LocationSelectionScreen(
+                                  refresh: widget.refresh,
+                                ),
+                                settings:
+                                    RouteSettings(name: '/location_selector'),
+                              ),
+                            )
+                          });
                 },
                 child: Row(
                   mainAxisSize: MainAxisSize.min,

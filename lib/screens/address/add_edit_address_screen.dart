@@ -6,6 +6,7 @@ import 'package:e_commerce/models/address.dart';
 import 'package:e_commerce/screens/address/location_selection_screen.dart';
 import 'package:e_commerce/services/user_service.dart';
 import 'package:e_commerce/theme/app_theme.dart';
+import 'package:e_commerce/utils/permission_manager.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -51,7 +52,6 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
 
   @override
   Widget build(BuildContext context) {
-
     ThemeData theme = Theme.of(context);
     final bool isTablet = ScreenUtils.isTablet(context);
     return Scaffold(
@@ -109,16 +109,22 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
                       visible: widget.address == null,
                       child: TextButton(
                         onPressed: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => LocationSelectionScreen(
-                                refresh: widget.refresh,
-                              ),
-                              settings:
-                                  RouteSettings(name: '/location_selector'),
-                            ),
-                          );
+                          PermissionManager pm = PermissionManager();
+                          pm.alertLocationUse(
+                              context,
+                              () => {
+                                    Navigator.push(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) =>
+                                            LocationSelectionScreen(
+                                          refresh: widget.refresh,
+                                        ),
+                                        settings: RouteSettings(
+                                            name: '/location_selector'),
+                                      ),
+                                    )
+                                  });
                         },
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
@@ -170,8 +176,7 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
               ),
             ),
           ),
-        )
-    );
+        ));
   }
 
   Widget gap(BuildContext context) {

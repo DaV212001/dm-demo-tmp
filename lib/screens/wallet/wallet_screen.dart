@@ -133,9 +133,11 @@ class _WalletScreenState extends State<WalletScreen> {
                     ],
                   ),
                 ),
-                Header(title: "your_wallet_history".tr()),
                 SizedBox(
-                  height: 650.h,
+                    height:40.h,
+                    child: Header(title: "your_wallet_history".tr())),
+                SizedBox(
+                  height: 645.h,
                   child: PagedGridView<int, WalletTransaction>(
                     pagingController: _pagingController,
                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(

@@ -29,8 +29,8 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await FastCachedImageConfig.init(clearCacheAfter: const Duration(days: 15));
   await EasyLocalization.ensureInitialized();
-  // await GoogleMapsFlutterAndroid().initializeWithRenderer(
-  //     AndroidMapRenderer.latest); //map crashes with out this
+  await GoogleMapsFlutterAndroid().initializeWithRenderer(
+      AndroidMapRenderer.latest); //map crashes with out this
   //this code prevents hot reload. todo uncomment when done debuging
 
   if (Platform.isAndroid) {
@@ -100,7 +100,7 @@ class _DigitalMerkatoState extends State<DigitalMerkato> {
     final prefs = await SharedPreferences.getInstance();
     final hasLaunchedBefore =
         prefs.getBool('hasLaunchedDigitalMerkatoBefore') ?? false;
-    if (hasLaunchedBefore) {
+   if (hasLaunchedBefore) {
       setState(() {
         isFirstTimeUser = false;
       });

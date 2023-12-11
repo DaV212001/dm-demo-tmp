@@ -20,7 +20,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
 
-import '../../wallet/make_deposit.dart';
 
 class RouteList extends StatefulWidget {
   final User user;
@@ -97,7 +96,7 @@ class _RouteListState extends State<RouteList> {
         )
       },
       {
-        "title": "My wallet",
+        "title": "my_wallet".tr(),
         "leadingIcon": Icons.wallet_outlined,
         "onTap": () {
           pushNewScreen(

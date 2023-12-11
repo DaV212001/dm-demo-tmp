@@ -8,6 +8,7 @@ import 'package:e_commerce/screens/address/add_edit_address_screen.dart';
 import 'package:e_commerce/screens/address/location_selection_screen.dart';
 import 'package:e_commerce/services/user_service.dart';
 import 'package:e_commerce/theme/app_theme.dart';
+import 'package:e_commerce/utils/permission_manager.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -24,7 +25,7 @@ class AddressScreen extends StatefulWidget {
 
 class _AddressScreenState extends State<AddressScreen> {
   final PagingController<int, Address> _pagingController =
-      PagingController(firstPageKey: 1);
+  PagingController(firstPageKey: 1);
   bool shouldRefreshBuilder = true;
 
   Future<List<Address>> fetchData(int pageKey) async {
@@ -62,100 +63,110 @@ class _AddressScreenState extends State<AddressScreen> {
     final double desiredItemWidth = isTablet ? 200.w : 400.w;
     final double desiredItemHeight = isTablet ? 150.h : 160.h;
     final int crossAxisCount =
-        (ScreenUtils.width(context) / desiredItemWidth).floor();
+    (ScreenUtils.width(context) / desiredItemWidth).floor();
     final double childAspectRatio = desiredItemWidth / desiredItemHeight;
     return Scaffold(
-            appBar: MainAppBar(
-              title: "your_addresses".tr(),
-              specialAction: [
-                IconButton(
-                  onPressed: () {
-                    pushNewScreenWithRouteSettings(
-                      context,
-                      settings: RouteSettings(name: '/add_edit_address'),
-                      screen: AddEditAddressScreen(
-                        refresh: () {
-                          _pagingController.refresh();
-                        },
-                      ),
-                      withNavBar: false,
-                      pageTransitionAnimation: PageTransitionAnimation.cupertino,
-                    );
-                  },
-                  iconSize: isTablet ? 20.sp : 30.sp,
-                  icon: Icon(
-                    Icons.add,
-                    color: theme.primaryColor,
+        appBar: MainAppBar(
+          title: "your_addresses".tr(),
+          specialAction: [
+            IconButton(
+              onPressed: () {
+                pushNewScreenWithRouteSettings(
+                  context,
+                  settings: RouteSettings(name: '/add_edit_address'),
+                  screen: AddEditAddressScreen(
+                    refresh: () {
+                      _pagingController.refresh();
+                    },
                   ),
-                ),
-                SizedBox(width: isTablet ? 5.w : null)
-              ],
+                  withNavBar: false,
+                  pageTransitionAnimation: PageTransitionAnimation.cupertino,
+                );
+              },
+              iconSize: isTablet ? 20.sp : 30.sp,
+              icon: Icon(
+                Icons.add,
+                color: theme.primaryColor,
+              ),
             ),
-            body: RefreshWidget(
-              child: PagedGridView<int, Address>(
-                pagingController: _pagingController,
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: crossAxisCount,
-                  childAspectRatio: childAspectRatio,
-                ),
-                builderDelegate: PagedChildBuilderDelegate<Address>(
-                  firstPageProgressIndicatorBuilder: (_) => Loading(),
-                  newPageProgressIndicatorBuilder: (_) => Loading(),
-                  noMoreItemsIndicatorBuilder: (_) => SizedBox.shrink(),
-                  noItemsFoundIndicatorBuilder: (_) =>
-                      ErrorCard(errorType: "empty_address_list"),
-                  firstPageErrorIndicatorBuilder: (_) => ErrorCard(
-                    refresh: () => _pagingController.refresh(),
-                    errorType: _pagingController.error.toString(),
-                  ),
-                  // newPageErrorIndicatorBuilder: (_) => NewPageErrorIndicator(
-                  //   error: _pagingController.error,
-                  //   onTryAgain: () => _pagingController.retryLastFailedRequest(),
-                  // ),
-                  itemBuilder: (context, address, index) {
-                    return Padding(
-                      padding: EdgeInsets.symmetric(vertical: 5.h, horizontal: 5.w),
-                      child: AddressCard(
-                        address: address,
-                        onTapEdit: () {
-                          if (address.type == Address.TEXT_ADDRESS) {
-                            Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) => AddEditAddressScreen(
+            SizedBox(width: isTablet ? 5.w : null)
+          ],
+        ),
+        body: RefreshWidget(
+            child: PagedGridView<int, Address>(
+              pagingController: _pagingController,
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: crossAxisCount,
+                childAspectRatio: childAspectRatio,
+              ),
+              builderDelegate: PagedChildBuilderDelegate<Address>(
+                firstPageProgressIndicatorBuilder: (_) => Loading(),
+                newPageProgressIndicatorBuilder: (_) => Loading(),
+                noMoreItemsIndicatorBuilder: (_) => SizedBox.shrink(),
+                noItemsFoundIndicatorBuilder: (_) =>
+                    ErrorCard(errorType: "empty_address_list"),
+                firstPageErrorIndicatorBuilder: (_) =>
+                    ErrorCard(
+                      refresh: () => _pagingController.refresh(),
+                      errorType: _pagingController.error.toString(),
+                    ),
+                // newPageErrorIndicatorBuilder: (_) => NewPageErrorIndicator(
+                //   error: _pagingController.error,
+                //   onTryAgain: () => _pagingController.retryLastFailedRequest(),
+                // ),
+                itemBuilder: (context, address, index) {
+                  return Padding(
+                    padding: EdgeInsets.symmetric(
+                        vertical: 5.h, horizontal: 5.w),
+                    child: AddressCard(
+                      address: address,
+                      onTapEdit: () {
+                        if (address.type == Address.TEXT_ADDRESS) {
+                          Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) =>
+                                    AddEditAddressScreen(
+                                      address: address,
+                                      refresh: () {
+                                        _pagingController.refresh();
+                                      },
+                                    ),
+                              ));
+                        } else {
+                          PermissionManager pm = PermissionManager();
+                          pm.alertLocationUse(
+                              context,
+                                  () =>
+                              {
+                                pushNewScreenWithRouteSettings(
+                                  context,
+                                  settings: RouteSettings(
+                                      name: '/location_selector'),
+                                  screen: LocationSelectionScreen(
                                     address: address,
                                     refresh: () {
                                       _pagingController.refresh();
                                     },
                                   ),
-                                ));
-                          } else {
-                            pushNewScreenWithRouteSettings(
-                              context,
-                              settings: RouteSettings(name: '/location_selector'),
-                              screen: LocationSelectionScreen(
-                                address: address,
-                                refresh: () {
-                                  _pagingController.refresh();
-                                },
-                              ),
-                              withNavBar: false,
-                              pageTransitionAnimation:
-                              PageTransitionAnimation.cupertino,
-                            );
-                          }
-                        },
-                        onTapRemove: () {
-                          deleteAddress(address);
-                        },
-                      ),
-                    );
-                  },
-                ),
-              ),onRefresh: () async {
-              _pagingController.refresh();
-            }
-            ));
+                                  withNavBar: false,
+                                  pageTransitionAnimation:
+                                  PageTransitionAnimation.cupertino,
+                                )
+                              });
+                        }
+                      },
+                      onTapRemove: () {
+                        deleteAddress(address);
+                      },
+                    ),
+                  );
+                },
+              ),
+            ), onRefresh: () async {
+          _pagingController.refresh();
+        }
+        ));
   }
 
   void deleteAddress(Address address) async {
@@ -163,14 +174,16 @@ class _AddressScreenState extends State<AddressScreen> {
     final bool isTablet = ScreenUtils.isTablet(context);
     SnackBar success = SnackBar(
         content: Text(
-      'Deleted address successful',
-      style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle,
-    ));
+          'Deleted address successful',
+          style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme
+              .snackBarStyle,
+        ));
     SnackBar failed = SnackBar(
         content: Text(
-      'Deleted address failed',
-      style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle,
-    ));
+          'Deleted address failed',
+          style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme
+              .snackBarStyle,
+        ));
     try {
       UserService service = UserService();
       response = await service.deleteAddress(address);

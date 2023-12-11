@@ -227,5 +227,10 @@
   "your_wallet_history": "Your wallet history",
   "empty_wallet_title": "No wallet transactions",
   "empty_wallet_body": "You haven't had any transactions on your yet.",
-  "wallet": "Wallet"
+  "wallet": "Wallet",
+  "agree": "Agree",
+  "go_back": "Go Back",
+  "my_wallet": "My wallet",
+  "location_permission_title": "Location Data Access Required",
+  "location_permission_body": "This app collects location data to enable optimized deliveries, precise cost calculation, and additional features. Your privacy is crucial to us, and we use this data exclusively for these purposes. By continuing, you consent to these updates. For more details, review our Privacy Policy."
 }

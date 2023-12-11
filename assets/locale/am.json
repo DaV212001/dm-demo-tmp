@@ -231,5 +231,10 @@
   "your_wallet_history": "የኪስ ቦርሳ ታሪክህ",
   "empty_wallet_title": "ምንም የኪስ ቦርሳ ግብይቶች የሉም",
   "empty_wallet_body": "እስካሁን ድረስ ምንም ግብይቶች አልፈጸሙም።",
-  "wallet": "የኪስ ቦርሳ"
+  "wallet": "የኪስ ቦርሳ",
+  "agree": "ተስማማ",
+  "go_back": "ተመለስ",
+  "my_wallet": "የኪስ ቦርሳዬ",
+  "location_permission_title": "የአካባቢ ውሂብ መዳረሻ ያስፈልጋል",
+  "location_permission_body": "ይህ መተግበሪያ የተመቻቹ አቅርቦቶችን፣ ትክክለኛ የወጪ ስሌት እና ተጨማሪ ባህሪያትን ለማንቃት የአካባቢ ውሂብን ይሰበስባል።"
 }

@@ -224,5 +224,10 @@
   "your_wallet_history": "Taariikhda boorsadaada",
   "empty_wallet_title": "Wax kala beddelasho ma jiro",
   "empty_wallet_body": "Wali ma aadan yeelan wax macaamil ganacsi ah",
-  "wallet": "atotupe"
+  "wallet": "atotupe",
+  "agree": "Talitonu",
+  "go_back": "Toe alu",
+  "my_wallet": "O la'u atotupe",
+  "location_permission_title": "Manaomia Avanoa Fa'amatalaga o Nofoaga",
+  "location_permission_body": "O lenei app e aoina ai faʻamaumauga o nofoaga ina ia mafai ai ona faʻamalieina le tuʻuina atu, faʻatusatusaga saʻo o tau, ma mea faʻaopoopo."
 }

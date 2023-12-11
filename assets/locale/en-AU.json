@@ -231,5 +231,10 @@
   "your_wallet_history": "ታሪኽ ቦርሳኻ",
   "empty_wallet_title": "ናይ ቦርሳ ትራንዛክሽን የለን",
   "empty_wallet_body": "ኣብ ናትካ ክሳብ ሕጂ ዝኾነ ትራንዛክሽን ኣይገበርካን።",
-  "wallet": "ሳንጣ"
+  "wallet": "ሳንጣ",
+  "agree": "ተስማዕማዕ",
+  "go_back": "ንድሕሪት ተመለስ",
+  "my_wallet": "ቦርሳይ",
+  "location_permission_title": "ናይ ቦታ መረዳእታ ምብጻሕ የድሊ",
+  "location_permission_body": "እዚ ኣፕ እዚ ንዝተመቻቸወ ኣወሃህባ፣ ልክዕ ስሌት ወጻኢታትን ተወሳኺ ባህርያትን ንምኽኣል ናይ ቦታ ዳታ ይእክብ።"
 }
