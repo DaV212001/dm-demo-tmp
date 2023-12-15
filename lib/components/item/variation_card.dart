@@ -29,7 +29,7 @@ class VariationCard extends StatelessWidget {
             width: 1.0,
             color: isSelected
                 ? AppTheme.gold
-                : AppTheme.denim,
+                : theme.unselectedWidgetColor,
           ),
           color: theme.scaffoldBackgroundColor,
         ),
