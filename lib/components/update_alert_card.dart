@@ -4,11 +4,13 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class UpdateCard extends StatelessWidget {
   final bool isRequired;
+  final Uri uri;
 
-  const UpdateCard({super.key, required this.isRequired});
+  const UpdateCard({super.key, required this.isRequired, required this.uri});
 
   @override
   Widget build(BuildContext context) {
@@ -50,8 +52,11 @@ class UpdateCard extends StatelessWidget {
             children: [
               Button(
                   text: 'update'.tr(),
-                  press: () {
+                  press: () async {
                     //Later go to app store or play store
+                    if (!await launchUrl(uri)) {
+                    throw Exception('Could not launch $uri');
+                    }
                   }),
               SizedBox(height: 10.h),
               Visibility(
@@ -62,9 +67,8 @@ class UpdateCard extends StatelessWidget {
                     },
                     child: Text(
                       "update_later".tr(),
-                      style: TextStyle(
-                          color: theme.canvasColor,
-                          fontSize: 14.sp),
+                      style:
+                          TextStyle(color: theme.canvasColor, fontSize: 14.sp),
                     )),
               ),
             ],

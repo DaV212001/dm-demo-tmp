@@ -14,6 +14,7 @@ class UpdateManager {
   static final int statusUpdate = 1;
   static final int statusRequiredUpdate = 2;
   static bool popUpShowed = false;
+  late String url = "";
 
   Future<int> checkForUpdate() async {
     try {
@@ -26,10 +27,11 @@ class UpdateManager {
       }
       final jsonData = json.decode(response.body)["data"];
       print(jsonData);
+      //todo get form api
       final updateInfoJson = {
         'latest_version_android': jsonData["latest_version_android"],
         'minimum_version_android': jsonData["minimum_version_android"],
-        "update_link_android": "",
+        "update_link_android": "https://play.google.com/store/apps/details?id=co.digitalmerkato",
         'latest_version_ios': jsonData["latest_version_ios"],
         'minimum_version_ios': jsonData["minimum_version_ios"],
         "update_link_ios": ""
@@ -40,14 +42,16 @@ class UpdateManager {
       String platform = "";
       if (Platform.isAndroid) {
         platform = "android";
+        url = updateInfoJson["update_link_android"];
       } else if (Platform.isIOS) {
         platform = "ios";
+        url = updateInfoJson["update_link_ios"];
       }
       String installedVersion = packageInfo.version;
       String latestVersion =
-          updateInfoJson['latest_version_$platform'].toString();
+      updateInfoJson['latest_version_$platform'].toString();
       String minimumVersion =
-          updateInfoJson['minimum_version_$platform'].toString();
+      updateInfoJson['minimum_version_$platform'].toString();
 
       if (installedVersion == latestVersion) {
         return statusNoUpdate;
@@ -87,9 +91,12 @@ class UpdateManager {
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(20.r),
             ),
-            backgroundColor: Theme.of(context).cardColor,
+            backgroundColor: Theme
+                .of(context)
+                .cardColor,
             child: UpdateCard(
               isRequired: requiredUpdate,
+              uri: Uri.parse(url)
             ),
           ),
         );
