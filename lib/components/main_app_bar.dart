@@ -4,6 +4,7 @@ import 'package:e_commerce/components/app_bar_icon.dart';
 import 'package:e_commerce/components/app_bar_search_bar.dart';
 import 'package:e_commerce/components/svg_icon.dart';
 import 'package:e_commerce/generated/assets.dart';
+import 'package:e_commerce/services/authorization_service.dart';
 import 'package:e_commerce/utils/cart.dart';
 import 'package:e_commerce/screens/checkout/cart_screen.dart';
 import 'package:e_commerce/screens/notification/notification_screen.dart';
@@ -49,10 +50,12 @@ class MainAppBar extends StatefulWidget implements PreferredSizeWidget {
 
 class _MainAppBarState extends State<MainAppBar> {
   var cartNum = 0;
-  var notificationNum = 0;
+  var notificationNum = -1;
   late Timer timer;
+  bool userIsLoggedIn = false;
 
   void getCartItemCounts() async {
+    userIsLoggedIn = await AuthService.isUserLoggedIn();
     //Later find a better way
     timer = Timer.periodic(const Duration(milliseconds: 100), (timer) async {
       if (!mounted) {
@@ -180,22 +183,25 @@ class _MainAppBarState extends State<MainAppBar> {
     final bool isTablet = ScreenUtils.isTablet(context);
     if (widget.specialAction == null && widget.hasMainIcons) {
       return [
-        AppBarIcon(
-          icon: SvgIcon(
-            image: Assets.iconsNotification,
-            color: theme.colorScheme.tertiary,
-            size: isTablet ? 40.sp : 35.sp,
+        Visibility(
+          visible: userIsLoggedIn,
+          child: AppBarIcon(
+            icon: SvgIcon(
+              image: Assets.iconsNotification,
+              color: theme.colorScheme.tertiary,
+              size: isTablet ? 40.sp : 35.sp,
+            ),
+            number: notificationNum,
+            showNum: false,
+            onPress: () {
+              pushNewScreen(
+                context,
+                screen: NotificationScreen(),
+                withNavBar: false,
+                pageTransitionAnimation: PageTransitionAnimation.cupertino,
+              );
+            },
           ),
-          number: notificationNum,
-          showNum: false,
-          onPress: () {
-            pushNewScreen(
-              context,
-              screen: NotificationScreen(),
-              withNavBar: false,
-              pageTransitionAnimation: PageTransitionAnimation.cupertino,
-            );
-          },
         ),
         Visibility(
           visible: widget.hasCartIcon,

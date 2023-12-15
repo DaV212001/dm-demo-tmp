@@ -8,13 +8,15 @@ class AppBarIcon extends StatelessWidget {
   final int number;
   final Function() onPress;
   final bool showNum;
+  final bool showBadge;
 
   const AppBarIcon(
       {super.key,
       required this.icon,
       required this.number,
       required this.onPress,
-      this.showNum = true});
+      this.showNum = true,
+      this.showBadge = true});
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +27,7 @@ class AppBarIcon extends StatelessWidget {
             padding: EdgeInsets.symmetric(vertical: isTablet ? 0 : 3.h),
             child: IconButton(onPressed: onPress, icon: icon)),
         Visibility(
-          visible: number != 0,
+          visible: number != 0 && showBadge,
           child: Positioned(
               top: isTablet ? 4 : 10,
               right: isTablet ? 2 : 8,
