@@ -343,6 +343,7 @@ class UserService {
     );
     if (response.statusCode == 200) {
       final jsonData = json.decode(response.body);
+      print("responseee =============== ${jsonData}");
       final List<dynamic> history = jsonData["data"]["data"];
       final List<WalletTransaction> listOfTransactions =
           history.map((transaction) {
@@ -350,6 +351,26 @@ class UserService {
       }).toList();
       print(listOfTransactions);
       return listOfTransactions;
+    } else {
+      throw Exception(response.statusCode.toString());
+    }
+  }
+
+  Future<String> fetchWalletAmount() async {
+    final access_token = await AuthService.getAuthorizationToken();
+    String url = "${Constants.API}/get_deposit?populate=true&paginate=1";
+    final response = await http.get(
+      Uri.parse(url),
+      headers: {
+        "Content-type": "application/json",
+        'Authorization': 'Bearer $access_token',
+      },
+    );
+    if (response.statusCode == 200) {
+      final jsonData = json.decode(response.body);
+      return jsonData["remaining"] != null
+          ? jsonData["remaining"].toString()
+          : "";
     } else {
       throw Exception(response.statusCode.toString());
     }

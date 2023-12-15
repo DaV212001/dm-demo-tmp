@@ -24,10 +24,10 @@ class WalletTransaction {
         amount: double.parse(json['amount'].toString()),
         bankName: json['bank'] != null
             ? json['bank']['name_${Language.getLocaleCode()}'] ??
-                json['bank']['name_en']
+                json['bank']['name_en'].toString()
             : FilledData.bankName,
         bankImage: json['bank'] != null
-            ? Constants.ImageAPI + json['bank']["image"]
+            ? Constants.ImageAPI + json['bank']["image"].toString()
             : "",
         createdAt: DateTime.parse(json['created_at'] ?? FilledData.date));
   }

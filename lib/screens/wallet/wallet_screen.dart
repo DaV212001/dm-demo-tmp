@@ -26,6 +26,7 @@ class _WalletScreenState extends State<WalletScreen> {
   final PagingController<int, WalletTransaction> _pagingController =
       PagingController(firstPageKey: 1);
   bool shouldRefreshBuilder = true;
+  late Future<String> amount;
 
   Future<List<WalletTransaction>> fetchData(int pageKey) async {
     try {
@@ -38,9 +39,13 @@ class _WalletScreenState extends State<WalletScreen> {
     }
   }
 
-  Future<dynamic> fetchWalletData() async {
+  Future<String> fetchWalletData() async {
     print("Fetching user data");
-    try {} catch (error) {
+    try {
+      UserService service = UserService();
+      final amount = await service.fetchWalletAmount();
+      return amount;
+    } catch (error) {
       print('Error: $error');
       rethrow;
     }
@@ -49,6 +54,7 @@ class _WalletScreenState extends State<WalletScreen> {
   @override
   void initState() {
     print("fetch wallet history");
+    amount = fetchWalletData();
     _pagingController.addPageRequestListener((pageKey) {
       fetchData(pageKey).then((data) {
         if (data.length < 15) {
@@ -65,6 +71,41 @@ class _WalletScreenState extends State<WalletScreen> {
 
   @override
   Widget build(BuildContext context) {
+    return Scaffold(
+        appBar: MainAppBar(
+          title: "your_wallet".tr(),
+          hasMainIcons: false,
+        ),
+        body: RefreshWidget(
+            child: FutureBuilder<String>(
+              future: amount,
+              builder: (context, snapshot) {
+                if (snapshot.connectionState == ConnectionState.waiting) {
+                  return Loading();
+                }
+                if (snapshot.hasError) {
+                  return Center(
+                      child: ErrorCard(
+                    errorType: snapshot.error.toString(),
+                    refresh: () {
+                      setState(() {
+                        amount = fetchWalletData();
+                      });
+                    },
+                  ));
+                }
+                return buildWalletScreen(snapshot.data!);
+              },
+            ),
+            onRefresh: () async {
+              setState(() {
+                amount = fetchWalletData();
+              });
+              _pagingController.refresh();
+            }));
+  }
+
+  Widget buildWalletScreen(String amount) {
     final bool isTablet = ScreenUtils.isTablet(context);
     final ThemeData theme = Theme.of(context);
     final double desiredItemWidth = isTablet ? 200.w : 400.w;
@@ -72,109 +113,98 @@ class _WalletScreenState extends State<WalletScreen> {
     final int crossAxisCount =
         (ScreenUtils.width(context) / desiredItemWidth).floor();
     final double childAspectRatio = desiredItemWidth / desiredItemHeight;
-    return Scaffold(
-        appBar: MainAppBar(
-          title: "your_wallet".tr(),
-          hasMainIcons: false,
+    return Column(
+      children: [
+        Container(
+          height: 100.h,
+          margin: EdgeInsets.symmetric(horizontal: isTablet ? 0.w : 10.w),
+          padding: EdgeInsets.symmetric(
+            horizontal: isTablet ? 5.w : 10.w,
+            vertical: isTablet ? 10.h : 15.h,
+          ),
+          decoration: BoxDecoration(
+            color: theme.cardColor,
+            borderRadius: BorderRadius.all(Radius.circular(10.r)),
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    "total_balance".tr(),
+                    style: TextStyle(
+                        fontSize: 12.sp,
+                        fontWeight: FontWeight.w500,
+                        color: theme.unselectedWidgetColor),
+                  ),
+                  SizedBox(
+                    height: 5.h,
+                  ),
+                  Text(
+                    "etb".tr(args: [amount]),
+                    style: TextStyle(
+                        fontSize: isTablet ? 12.sp : 18.sp,
+                        fontWeight: FontWeight.w600,
+                        color: theme.colorScheme.primary),
+                  )
+                ],
+              ),
+              Button(
+                  width: 120.w,
+                  text: "deposit".tr(),
+                  press: () {
+                    pushNewScreen(
+                      context,
+                      screen: MakeDeposit(),
+                      withNavBar: false,
+                      pageTransitionAnimation:
+                          PageTransitionAnimation.cupertino,
+                    );
+                  })
+            ],
+          ),
         ),
-        body: RefreshWidget(
-            child: Column(
-              children: [
-                Container(
-                  height: 100.h,
-                  margin:
-                      EdgeInsets.symmetric(horizontal: isTablet ? 0.w : 10.w),
-                  padding: EdgeInsets.symmetric(horizontal: isTablet ? 5.w : 10.w,
-                  vertical:  isTablet ? 10.h : 15.h,
-                  ),
-                  decoration: BoxDecoration(
-                    color: theme.cardColor,
-                    borderRadius: BorderRadius.all(Radius.circular(10.r)),
-                  ),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(
-                            "total_balance".tr(),
-                            style: TextStyle(
-                                fontSize: 12.sp,
-                                fontWeight: FontWeight.w500,
-                                color: theme.unselectedWidgetColor),
-                          ),
-                          SizedBox(
-                            height: 5.h,
-                          ),
-                          Text(
-                            "etb".tr(args: ["1000"]),
-                            style: TextStyle(
-                                fontSize: isTablet ? 12.sp : 18.sp,
-                                fontWeight: FontWeight.w600,
-                                color: theme.colorScheme.primary),
-                          )
-                        ],
-                      ),
-                      Button(
-                          width: 120.w,
-                          text: "deposit".tr(),
-                          press: () {
-                            pushNewScreen(
-                              context,
-                              screen: MakeDeposit(),
-                              withNavBar: false,
-                              pageTransitionAnimation:
-                                  PageTransitionAnimation.cupertino,
-                            );
-                          })
-                    ],
-                  ),
-                ),
-                SizedBox(
-                    height:40.h,
-                    child: Header(title: "your_wallet_history".tr())),
-                SizedBox(
-                  height: 645.h,
-                  child: PagedGridView<int, WalletTransaction>(
-                    pagingController: _pagingController,
-                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: crossAxisCount,
-                      childAspectRatio: childAspectRatio,
-                    ),
-                    builderDelegate:
-                        PagedChildBuilderDelegate<WalletTransaction>(
-                      firstPageProgressIndicatorBuilder: (_) => Loading(),
-                      newPageProgressIndicatorBuilder: (_) => Loading(),
-                      noMoreItemsIndicatorBuilder: (_) => SizedBox.shrink(),
-                      noItemsFoundIndicatorBuilder: (_) =>
-                          ErrorCard(errorType: "empty_transaction_list"),
-                      //make new error card
-                      firstPageErrorIndicatorBuilder: (_) => ErrorCard(
-                        refresh: () => _pagingController.refresh(),
-                        errorType: _pagingController.error.toString(),
-                      ),
-                      // newPageErrorIndicatorBuilder: (_) => NewPageErrorIndicator(
-                      //   error: _pagingController.error,
-                      //   onTryAgain: () => _pagingController.retryLastFailedRequest(),
-                      // ),
-                      itemBuilder: (context, transaction, index) {
-                        return Padding(
-                            padding: EdgeInsets.symmetric(
-                                vertical: 5.h, horizontal: 5.w),
-                            child: TransactionCard(
-                              transaction: transaction,
-                            ));
-                      },
-                    ),
-                  ),
-                ),
-              ],
+        SizedBox(
+            height: 40.h, child: Header(title: "your_wallet_history".tr())),
+        SizedBox(
+          height: 645.h,
+          child: PagedGridView<int, WalletTransaction>(
+            pagingController: _pagingController,
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: crossAxisCount,
+              childAspectRatio: childAspectRatio,
             ),
-            onRefresh: () async {
-              _pagingController.refresh();
-            }));
+            builderDelegate: PagedChildBuilderDelegate<WalletTransaction>(
+              firstPageProgressIndicatorBuilder: (_) => Loading(),
+              newPageProgressIndicatorBuilder: (_) => Loading(),
+              noMoreItemsIndicatorBuilder: (_) => SizedBox.shrink(),
+              noItemsFoundIndicatorBuilder: (_) =>
+                  ErrorCard(errorType: "empty_transaction_list"),
+              //make new error card
+              firstPageErrorIndicatorBuilder: (_) => ErrorCard(
+                refresh: () => _pagingController.refresh(),
+                errorType: _pagingController.error.toString(),
+              ),
+              // newPageErrorIndicatorBuilder: (_) => NewPageErrorIndicator(
+              //   error: _pagingController.error,
+              //   onTryAgain: () => _pagingController.retryLastFailedRequest(),
+              // ),
+              itemBuilder: (context, transaction, index) {
+                return Padding(
+                    padding:
+                        EdgeInsets.symmetric(vertical: 5.h, horizontal: 5.w),
+                    child: TransactionCard(
+                      transaction: transaction,
+                    ));
+              },
+            ),
+          ),
+        ),
+      ],
+    );
   }
 }
