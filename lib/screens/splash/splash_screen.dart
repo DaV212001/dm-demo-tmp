@@ -1,6 +1,8 @@
+import 'package:e_commerce/components/button.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../main_layout_screen.dart';
 
@@ -17,6 +19,7 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
+    ThemeData theme = Theme.of(context);
     return Scaffold(
       body: Stack(
         children: [
@@ -29,11 +32,12 @@ class _SplashScreenState extends State<SplashScreen> {
               });
             },
             children: [
-              Image.asset('assets/images/splash_screens/splash_screen0.png', fit: BoxFit.cover),
-
-              Image.asset('assets/images/splash_screens/splash_screen1.png', fit: BoxFit.cover),
-
-              Image.asset('assets/images/splash_screens/splash_screen2.png', fit: BoxFit.cover),
+              Image.asset('assets/images/splash_screens/splash_screen0.png',
+                  fit: BoxFit.cover),
+              Image.asset('assets/images/splash_screens/splash_screen1.png',
+                  fit: BoxFit.cover),
+              Image.asset('assets/images/splash_screens/splash_screen2.png',
+                  fit: BoxFit.cover),
             ],
           ),
 
@@ -43,11 +47,14 @@ class _SplashScreenState extends State<SplashScreen> {
             left: 20,
             right: 20,
             child: Row(
-               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
                 // Previous button
                 IconButton(
-                  icon: const Icon(Icons.arrow_back_ios),
+                  icon: Icon(
+                      Icons.arrow_back_ios,
+                      color: theme.colorScheme.secondary
+                  ),
                   onPressed: () {
                     if (_currentPage > 0) {
                       _pageController.animateToPage(_currentPage - 1,
@@ -58,35 +65,38 @@ class _SplashScreenState extends State<SplashScreen> {
                 ),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
-                  children: List.generate(3, (index) => _buildControllerDot(index)),
+                  children:
+                      List.generate(3, (index) => _buildControllerDot(index)),
                 ),
                 Visibility(
                   visible: _currentPage == 2,
-                    child: ElevatedButton(
-                      child: Text(tr("shop")),
-                      onPressed: (){
-                        Navigator.pushReplacement(
-                            context,
-                            MaterialPageRoute(
-                                builder: (context) =>
-                                    MainLayoutScreen()));
-                      },
+                  child: Button(
+                    text: tr("shop"),
+                    width: 100.w,
+                    press: () {
+                      Navigator.pushReplacement(
+                          context,
+                          MaterialPageRoute(
+                              builder: (context) => MainLayoutScreen()));
+                    },
+                  ),
+                  replacement: IconButton(
+                    icon: Icon(
+                        Icons.arrow_forward_ios,
+                        color: theme.colorScheme.secondary,
                     ),
-                 replacement: IconButton(
-                   icon: const Icon(Icons.arrow_forward_ios),
-                   onPressed: () {
-                     if (_currentPage < 2) {
-                       _pageController.animateToPage(_currentPage + 1,
-                           duration: const Duration(milliseconds: 300),
-                           curve: Curves.easeInOut);
-                     }
-                   },
-                 ),)
+                    onPressed: () {
+                      if (_currentPage < 2) {
+                        _pageController.animateToPage(_currentPage + 1,
+                            duration: const Duration(milliseconds: 300),
+                            curve: Curves.easeInOut);
+                      }
+                    },
+                  ),
+                )
               ],
             ),
           ),
-
-
         ],
       ),
     );
@@ -95,7 +105,9 @@ class _SplashScreenState extends State<SplashScreen> {
   Widget _buildControllerDot(int index) {
     ThemeData theme = Theme.of(context);
     final isActive = index == _currentPage;
-    final color = isActive ? theme.primaryColor : theme.colorScheme.inversePrimary;
+    final color = isActive
+        ? theme.colorScheme.secondary
+        : theme.colorScheme.tertiary;
 
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 5),

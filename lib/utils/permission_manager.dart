@@ -42,7 +42,7 @@ class PermissionManager {
                   children: [
                     Text(
                       "location_permission_title".tr(),
-                      textAlign: TextAlign.start,
+                      textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 20.sp,
                         color: theme.canvasColor,
