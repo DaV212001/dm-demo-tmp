@@ -7,7 +7,6 @@ import 'package:e_commerce/models/address.dart';
 import 'package:e_commerce/screens/checkout/payment_screen.dart';
 import 'package:e_commerce/screens/checkout/sector/address_step.dart';
 import 'package:e_commerce/screens/checkout/sector/alert_quantity.dart';
-import 'package:e_commerce/screens/checkout/sector/alert_wallet.dart';
 import 'package:e_commerce/screens/checkout/sector/choose_payment_step.dart';
 import 'package:e_commerce/screens/checkout/sector/order_summary_step.dart';
 import 'package:e_commerce/screens/checkout/sector/stepper_control_buttons.dart';
@@ -32,6 +31,7 @@ class CheckoutScreen extends StatefulWidget {
 }
 
 class _CheckoutScreenState extends State<CheckoutScreen> {
+  //Todo refactor code
   Address? addressSelected;
   Payment? paymentSelected;
   int activeStep = 0;
@@ -69,31 +69,32 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         ),
         body: SafeArea(
             child: FutureBuilder(
-          future: _future,
-          builder: (context, snapshot) {
-            if (snapshot.connectionState == ConnectionState.waiting) {
-              return Loading();
-            }
-            if (snapshot.hasError) {
-              return Center(
-                  child: ErrorCard(
-                errorType: snapshot.error.toString(),
-                refresh: () {
-                  setState(() {
-                    _future = fetchData();
-                  });
-                },
-              ));
-            }
-            return buildScreen(snapshot.data[0] as List<Address>,
-                snapshot.data[1] as List<Payment>);
-          },
-        )));
+              future: _future,
+              builder: (context, snapshot) {
+                if (snapshot.connectionState == ConnectionState.waiting) {
+                  return Loading();
+                }
+                if (snapshot.hasError) {
+                  return Center(
+                      child: ErrorCard(
+                        errorType: snapshot.error.toString(),
+                        refresh: () {
+                          setState(() {
+                            _future = fetchData();
+                          });
+                        },
+                      ));
+                }
+                return buildScreen(snapshot.data[0] as List<Address>,
+                    snapshot.data[1] as List<Payment>);
+              },
+            )));
   }
 
   Widget buildScreen(List<Address> addresses, List<Payment> payment) {
     // TODO CHANGE MY WALLETS ID AND ADD IMAGE FOR MY WALLET
-    Payment wallet = Payment(id: -1000, isActive: true, image: '', name: 'from_my_wallet'.tr());
+    Payment wallet = Payment(
+        id: -1000, isActive: true, image: '', name: 'from_my_wallet'.tr());
     if (!payment.any((payment) => payment.id == wallet.id)) {
       payment.insert(0, wallet);
     }
@@ -169,14 +170,16 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     if (activeStep == 2) {
       bool createOrder = await composeAndSendMyOrder();
       if (createOrder) {
-        await pushNewScreen(
-          context,
-          screen: PaymentScreen(url: url),
-          pageTransitionAnimation: PageTransitionAnimation.cupertino,
-        );
-        Navigator.of(context).popUntil((route) {
-          return route.settings.name == '/checkout';
-        });
+        if (url != "") {
+          await pushNewScreen(
+            context,
+            screen: PaymentScreen(url: url),
+            pageTransitionAnimation: PageTransitionAnimation.cupertino,
+          );
+          Navigator.of(context).popUntil((route) {
+            return route.settings.name == '/checkout';
+          });
+        }
         Navigator.of(context).pop();
       }
     }
@@ -211,110 +214,110 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   }
 
   Future<bool> composeAndSendMyOrder() async {
+    try {
+      _setLoadingState();
+
+      final isTablet = ScreenUtils.isTablet(context);
+
+      final orderData =
+      await Cart.composeOrder(addressSelected!, paymentSelected!);
+      final itemVariationIds = Cart.getItemVariationIds(orderData);
+
+      final service = UserService();
+      final quantityResponse = await getQuantity(itemVariationIds);
+      final excessOrders = Cart.checkQuantities(quantityResponse, orderData);
+
+      if (excessOrders.isNotEmpty) {
+        _handleExcessOrders(quantityResponse, excessOrders);
+        return false;
+      }
+      // TODO: Check Wallet balance and show alert if needed
+      final response = await service.sendOrder(orderData);
+
+      if (response.statusCode == 200) {
+        _handleSuccessfulOrder(response, isTablet);
+        return true;
+      } else {
+        _handleFailedOrder(response, isTablet);
+        return false;
+      }
+    } catch (e) {
+      _handleException(e);
+      return false;
+    }
+  }
+
+  void _setLoadingState() {
     setState(() {
       awaitResponse = true;
       showBackButton = false;
     });
-    final bool isTablet = ScreenUtils.isTablet(context);
-    SnackBar failed = SnackBar(
-        content: Text(
-      "order_was_created".tr(),
-      style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle,
-    ));
-    Map<String, dynamic> orderData =
-        await Cart.composeOrder(addressSelected!, paymentSelected!);
-    List<int> itemVariationIds = Cart.getItemVariationIds(orderData);
+  }
 
-    try {
-      UserService service = UserService();
-      List<int> quantityResponse = await getQuantity(itemVariationIds);
-      List<Map<String, dynamic>> excessOrders =
-          Cart.checkQuantities(quantityResponse, orderData);
+  SnackBar _buildSnackBar(String message, bool isTablet) {
+    return SnackBar(
+      content: Text(
+        message,
+        style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle,
+      ),
+    );
+  }
 
-      if (excessOrders.length > 0) {
-        setState(() {
-          awaitResponse = false;
-          showBackButton = true;
-        });
-        print("excessOrders $excessOrders");
-        await showDialog(
-          context: context,
-          builder: (context) {
-            return WillPopScope(
-              onWillPop: () async {
-                if (true) {}
-                return true;
-              },
-              child: Dialog(
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(20.r),
-                ),
-                backgroundColor: Theme.of(context).cardColor,
-                child: AlertQuantity(
-                    quantityResponse: quantityResponse,
-                    excessOrders: excessOrders),
+  void _handleExcessOrders(List<int> quantityResponse,
+      List<Map<String, dynamic>> excessOrders) async {
+    _resetLoadingState();
+    print("excessOrders $excessOrders");
+    await showDialog(
+      context: context,
+      builder: (context) =>
+          WillPopScope(
+            onWillPop: () async => true,
+            child: Dialog(
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(20.r),
               ),
-            );
-          },
-        );
-        Navigator.of(context).pop();
-      }
-      // TODO CHECK WHETHER Wallet balance is less than Cart.getToBeDisplayedTotalPrice
-      // if(Wallet balance is less than Cart.getToBeDisplayedTotalPrice){
-      //   await showDialog(
-      //     context: context,
-      //     builder: (context) {
-      //       return WillPopScope(
-      //         onWillPop: () async {
-      //           if (true) {}
-      //           return true;
-      //         },
-      //         child: Dialog(
-      //             shape: RoundedRectangleBorder(
-      //               borderRadius: BorderRadius.circular(20.r),
-      //             ),
-      //             backgroundColor: Theme.of(context).cardColor,
-      //             child: AlertWallet()
-      //         ),
-      //       );
-      //     },
-      //   );
-      // Navigator.of(context).pop();
-      // }
-      print("excessOrders $excessOrders");
-      var response = await service.sendOrder(orderData);
-      print("status code ${response.statusCode}");
-      if (response.statusCode == 200) {
-        setState(() {
-          awaitResponse = false;
-          // TODO THE PAYMENT JSON BODY MIGHT CHANGE SO HEADS UP HERE
-          if (jsonDecode(response.body)["payment"]["data"]["checkout_url"] !=
-              null) {
-            url = jsonDecode(response.body)["payment"]["data"]["checkout_url"];
-          }
-          Cart.clearCart();
-        });
-        if (jsonDecode(response.body)["payment"]["data"]["checkout_url"] !=
-            null) {
-          return true;
-        }
-        return false;
-      } else {
-        setState(() {
-          awaitResponse = false;
-          showBackButton = true;
-        });
-        ScaffoldMessenger.of(context).showSnackBar(failed);
-        return false;
-      }
-    } catch (e) {
-      print(e);
-      setState(() {
-        awaitResponse = false;
-        showBackButton = true;
-      });
-      ScaffoldMessenger.of(context).showSnackBar(failed);
-      return false;
+              backgroundColor: Theme
+                  .of(context)
+                  .cardColor,
+              child: AlertQuantity(
+                quantityResponse: quantityResponse,
+                excessOrders: excessOrders,
+              ),
+            ),
+          ),
+    );
+    Navigator.of(context).pop();
+  }
+
+  void _handleSuccessfulOrder(dynamic response, bool isTablet) {
+    if (jsonDecode(response.body)["payment"]["data"]["checkout_url"] != null) {
+      url = jsonDecode(response.body)["payment"]["data"]["checkout_url"];
     }
+    Cart.clearCart();
+    final message = jsonDecode(response.body)["message"];
+    ScaffoldMessenger.of(context)
+        .showSnackBar(_buildSnackBar(message, isTablet));
+    _resetLoadingState();
+  }
+
+  void _handleFailedOrder(dynamic response, bool isTablet) {
+    _resetLoadingState();
+    final message = jsonDecode(response.body)["message"];
+    ScaffoldMessenger.of(context)
+        .showSnackBar(_buildSnackBar(message, isTablet));
+  }
+
+  void _handleException(dynamic e) {
+    final isTablet = ScreenUtils.isTablet(context);
+    _resetLoadingState();
+    ScaffoldMessenger.of(context)
+        .showSnackBar(_buildSnackBar("order_was_created".tr(), isTablet));
+  }
+
+  void _resetLoadingState() {
+    setState(() {
+      awaitResponse = false;
+      showBackButton = true;
+    });
   }
 }

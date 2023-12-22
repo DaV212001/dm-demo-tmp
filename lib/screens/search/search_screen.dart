@@ -5,7 +5,6 @@ import 'package:e_commerce/models/item.dart';
 import 'package:e_commerce/services/item_service.dart';
 import 'package:easy_debounce/easy_debounce.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 
 import '../../models/language.dart';
