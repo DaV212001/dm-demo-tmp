@@ -92,12 +92,6 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   }
 
   Widget buildScreen(List<Address> addresses, List<Payment> payment) {
-    // TODO CHANGE MY WALLETS ID AND ADD IMAGE FOR MY WALLET
-    Payment wallet = Payment(
-        id: -1000, isActive: true, image: '', name: 'from_my_wallet'.tr());
-    if (!payment.any((payment) => payment.id == wallet.id)) {
-      payment.insert(0, wallet);
-    }
     return SingleChildScrollView(
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: 15.w),
