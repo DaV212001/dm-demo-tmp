@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:e_commerce/components/auth/email_from_field.dart';
@@ -100,19 +101,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                       widget.user.firstName = firstNameController.text;
                       widget.user.lastName = lastNameController.text;
                       widget.user.email = emailController.text;
-
-                      final response = await updateAccount();
-
-                      if (response.statusCode == 200) {
-                        // The update was successful.
-                        print("The update was successful.");
-                        awaitResponse = false;
-                        Navigator.pop(context);
-                      } else {
-                        // The update failed.
-                        print("The update failed.");
-                        awaitResponse = false;
-                      }
+                      await updateAccount();
                     }
                   },
                   text: 'submit'.tr(),
@@ -192,40 +181,47 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
     );
   }
 
-  Future updateAccount() async {
-    var response;
-    final bool isTablet = ScreenUtils.isTablet(context);
-    SnackBar success = SnackBar(
-        content: Text(
-      "Profile updated successfully", //todo localization
-      style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle,
-    ));
-    SnackBar failed = SnackBar(
-        content: Text(
-      "Profile updated failed",
-      style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle,
-    ));
+  Future<void> updateAccount() async {
     try {
-      UserService service = UserService();
-      response = await service.updateProfile(
+      final UserService service = UserService();
+      final response = await service.updateProfile(
           widget.user, isFile ? profilePicture : null);
-      print("==========response1 ==== ${response.statusCode}");
+      final jsonData = json.decode(response.body);
+
       if (response.statusCode == 200) {
-        ScaffoldMessenger.of(context).showSnackBar(success);
-        widget.refresh();
+        _handleUpdateSuccess(_buildSnackBar("profile_update_successful".tr()));
       } else {
-        ScaffoldMessenger.of(context).showSnackBar(failed);
-        setState(() {
-          awaitResponse = false;
-        });
+        _handleUpdateFailure(jsonData["message"]);
       }
     } catch (e) {
       print(e);
-      setState(() {
-        awaitResponse = false;
-      });
-      ScaffoldMessenger.of(context).showSnackBar(failed);
+      _handleUpdateFailure(e.toString());
     }
-    return response;
+  }
+
+  void _handleUpdateSuccess(SnackBar successSnackBar) {
+    ScaffoldMessenger.of(context).showSnackBar(successSnackBar);
+    widget.refresh();
+    setState(() {
+      awaitResponse = false;
+    });
+    Navigator.pop(context);
+  }
+
+  void _handleUpdateFailure(String message) {
+    ScaffoldMessenger.of(context).showSnackBar(_buildSnackBar(message));
+    setState(() {
+      awaitResponse = false;
+    });
+  }
+
+  SnackBar _buildSnackBar(String message) {
+    final bool isTablet = ScreenUtils.isTablet(context);
+    return SnackBar(
+      content: Text(
+        message,
+        style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle,
+      ),
+    );
   }
 }

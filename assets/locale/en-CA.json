@@ -20,7 +20,8 @@
   "your_order_has_been_created": "Dalabkaagii waa la sameeyay",
   "this_order_will_expire": "Dalabkani wuu dhacayaa haddii lacag bixinta lagu qaban waayo 24 saacadood gudahood",
   "you_can_process_payment_now_or_latter.": "Waxaad hadda ama dambe ka socodsiin kartaa lacag bixinta boggaga boggaga bogga dalabka.",
-  "order_was_created": "Dalabka lama abuurin",
+  "order_was_not_created": "Dalabka lama abuurin",
+  "order_was_created": "Dalab ayaa la sameeyay",
   "payment_instructions": "Tilmaamaha Lacag-bixinta\n",
   "payment_method": "Qaabka mushaar-bixinta",
   "delivery_charges": "Kharashka Bixinta: ",
@@ -229,5 +230,8 @@
   "go_back": "Toe alu",
   "my_wallet": "O la'u atotupe",
   "location_permission_title": "Manaomia Avanoa Fa'amatalaga o Nofoaga",
-  "location_permission_body": "O lenei app e aoina ai faʻamaumauga o nofoaga ina ia mafai ai ona faʻamalieina le tuʻuina atu, faʻatusatusaga saʻo o tau, ma mea faʻaopoopo."
+  "location_permission_body": "O lenei app e aoina ai faʻamaumauga o nofoaga ina ia mafai ai ona faʻamalieina le tuʻuina atu, faʻatusatusaga saʻo o tau, ma mea faʻaopoopo.",
+  "invalid_credentials": "Aqoonsiga la bixiyay waa khalad.",
+  "profile_update_successful": "Xogta si guul leh ayaa loo cusboonaysiiyay",
+  "profile_update_not_successful": "Xogta la cusboonaysiiyay waa fashilantay"
 }

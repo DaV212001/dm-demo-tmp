@@ -217,8 +217,6 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     try {
       _setLoadingState();
 
-      final isTablet = ScreenUtils.isTablet(context);
-
       final orderData =
       await Cart.composeOrder(addressSelected!, paymentSelected!);
       final itemVariationIds = Cart.getItemVariationIds(orderData);
@@ -235,10 +233,10 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       final response = await service.sendOrder(orderData);
 
       if (response.statusCode == 200) {
-        _handleSuccessfulOrder(response, isTablet);
+        _handleSuccessfulOrder(response);
         return true;
       } else {
-        _handleFailedOrder(response, isTablet);
+        _handleFailedOrder(response);
         return false;
       }
     } catch (e) {
@@ -254,7 +252,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     });
   }
 
-  SnackBar _buildSnackBar(String message, bool isTablet) {
+  SnackBar _buildSnackBar(String message) {
+    final isTablet = ScreenUtils.isTablet(context);
     return SnackBar(
       content: Text(
         message,
@@ -289,29 +288,27 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     Navigator.of(context).pop();
   }
 
-  void _handleSuccessfulOrder(dynamic response, bool isTablet) {
+  void _handleSuccessfulOrder(dynamic response) {
     if (jsonDecode(response.body)["payment"]["data"]["checkout_url"] != null) {
       url = jsonDecode(response.body)["payment"]["data"]["checkout_url"];
     }
     Cart.clearCart();
-    final message = jsonDecode(response.body)["message"];
     ScaffoldMessenger.of(context)
-        .showSnackBar(_buildSnackBar(message, isTablet));
+        .showSnackBar(_buildSnackBar("order_was_created".tr()));
     _resetLoadingState();
   }
 
-  void _handleFailedOrder(dynamic response, bool isTablet) {
+  void _handleFailedOrder(dynamic response) {
     _resetLoadingState();
     final message = jsonDecode(response.body)["message"];
     ScaffoldMessenger.of(context)
-        .showSnackBar(_buildSnackBar(message, isTablet));
+        .showSnackBar(_buildSnackBar(message));
   }
 
   void _handleException(dynamic e) {
-    final isTablet = ScreenUtils.isTablet(context);
     _resetLoadingState();
     ScaffoldMessenger.of(context)
-        .showSnackBar(_buildSnackBar("order_was_created".tr(), isTablet));
+        .showSnackBar(_buildSnackBar(e.toString()));
   }
 
   void _resetLoadingState() {

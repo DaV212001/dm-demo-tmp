@@ -20,7 +20,8 @@
   "your_order_has_been_created": "ትዕዛዝህ ተፈጥሯል።",
   "this_order_will_expire": "ክፍያ በ24 ሰአታት ውስጥ ካልተፈጸመ ይህ ትዕዛዝ ጊዜው ያልፍበታል።",
   "you_can_process_payment_now_or_latter.": "ክፍያውን አሁን ወይም በኋላ ማካሄድ ይችላሉ።",
-  "order_was_created": "ትዕዛዝ አልተፈጠረም።",
+  "order_was_not_created": "ትዕዛዝ አልተፈጠረም።",
+  "order_was_created": "ትዕዛዝ ተፈጠረ",
   "payment_instructions": "የክፍያ መመሪያዎች\n",
   "payment_method": "የመክፈያ ዘዴ",
   "delivery_charges": "የማስረከቢያ ክፍያዎች፡- ",
@@ -236,5 +237,8 @@
   "go_back": "ተመለስ",
   "my_wallet": "የኪስ ቦርሳዬ",
   "location_permission_title": "የአካባቢ ውሂብ መዳረሻ ያስፈልጋል",
-  "location_permission_body": "ይህ መተግበሪያ የተመቻቹ አቅርቦቶችን፣ ትክክለኛ የወጪ ስሌት እና ተጨማሪ ባህሪያትን ለማንቃት የአካባቢ ውሂብን ይሰበስባል።"
+  "location_permission_body": "ይህ መተግበሪያ የተመቻቹ አቅርቦቶችን፣ ትክክለኛ የወጪ ስሌት እና ተጨማሪ ባህሪያትን ለማንቃት የአካባቢ ውሂብን ይሰበስባል።",
+  "invalid_credentials": "የቀረቡት ምስክርነቶች የተሳሳቱ ናቸው።",
+  "profile_update_successful": "መገለጫ በተሳካ ሁኔታ ተዘምኗል",
+  "profile_update_not_successful": "መገለጫው ተዘምኗል"
 }

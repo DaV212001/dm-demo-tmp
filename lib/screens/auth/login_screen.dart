@@ -12,9 +12,7 @@ import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:http/http.dart' as http;
 import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -35,88 +33,103 @@ class _LoginScreenState extends State<LoginScreen> {
     super.initState();
   }
 
-  Future<http.Response> login(String emailOrPhone, String password) async {
-    ThemeData theme = Theme.of(context);
-    var response;
-    final bool isTablet = ScreenUtils.isTablet(context);
-    SnackBar success = SnackBar(
-        content: Text(
-      'login_successful'.tr(),
-      style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle,
-    ));
-    SnackBar failed = SnackBar(
-        content: Text(
-      "login_failed".tr(),
-      style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle,
-    ));
+  Future<void> login(String emailOrPhone, String password) async {
     try {
-      UserService service = UserService();
-      response = await service.login(emailOrPhone, password);
-      // Check the response status code.
+      final UserService service = UserService();
+      final response = await service.login(emailOrPhone, password);
       final jsonData = json.decode(response.body);
+
       print("jsonData ${jsonData['message']}");
       print(jsonData);
-      print(jsonData["message"]);
-      if(jsonData["message"] == "The user is not verified"){
-        setState(() {
-          awaitResponse = false;
-        });
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            closeIconColor: Colors.white,
-            showCloseIcon: true,
-            duration: Duration(
-              seconds: 60
-            ),
-            content: Text('verify_account'.tr(),
-                style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle),
-            action: SnackBarAction(
-              label: 'verify_account'.tr(),
-              textColor: theme.primaryColor,
-              backgroundColor: theme.cardColor,
-              onPressed: () {
-                pushNewScreen(
-                  context,
-                  screen: VerifyPhone0(resetPassword: true),
-                  withNavBar: false,
-                  pageTransitionAnimation: PageTransitionAnimation.cupertino,
-                );
-              },
-            ),
-          ),
-        );
-      }
-      else if(jsonData["message"] == "The provided credentials are incorrect."){
-        print(jsonData["message"]);
-        setState(() {
-          awaitResponse = false;
-        });
-        ScaffoldMessenger.of(context).showSnackBar(failed);
-        return response;
-      }
-      else if(jsonData["message"] == "Login Successfully"){
 
-        setState(() {
-          awaitResponse = false;
-        });
-        ScaffoldMessenger.of(context).showSnackBar(success);
-
-      }
-      else {
-        // The login failed.
-        setState(() {
-          awaitResponse = false;
-        });
-        ScaffoldMessenger.of(context).showSnackBar(failed);
+      if (jsonData["message"] == "The user is not verified") {
+        _handleNotVerifiedUser();
+      } else if (jsonData["message"] ==
+          "The provided credentials are incorrect.") {
+        _handleIncorrectCredentials();
+      } else if (jsonData["message"] == "Login Successfully") {
+        _handleLoginSuccess();
+      } else {
+        _handleLoginFailure(jsonData["message"]);
       }
     } catch (e) {
       print(e);
-      setState(() {
-        awaitResponse = false;
-      });
-      ScaffoldMessenger.of(context).showSnackBar(failed);
+      _handleLoginFailure(e.toString());
     }
-    return response;
+  }
+
+  SnackBar _buildSnackBar(String message) {
+    final bool isTablet = ScreenUtils.isTablet(context);
+    return SnackBar(
+      content: Text(
+        message,
+        style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle,
+      ),
+    );
+  }
+
+  void _handleNotVerifiedUser() {
+    final bool isTablet = ScreenUtils.isTablet(context);
+    final ThemeData theme = Theme.of(context);
+    setState(() {
+      awaitResponse = false;
+    });
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        closeIconColor: Colors.white,
+        showCloseIcon: true,
+        duration: Duration(seconds: 60),
+        content: Text(
+          'verify_account'.tr(),
+          style:
+              isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle,
+        ),
+        action: SnackBarAction(
+          label: 'verify_account'.tr(),
+          textColor: theme.primaryColor,
+          backgroundColor: theme.cardColor,
+          onPressed: () {
+            pushNewScreen(
+              context,
+              screen: VerifyPhone0(resetPassword: true),
+              withNavBar: false,
+              pageTransitionAnimation: PageTransitionAnimation.cupertino,
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  void _handleIncorrectCredentials() {
+    final failedSnackBar = _buildSnackBar('invalid_credentials'.tr());
+    setState(() {
+      awaitResponse = false;
+    });
+
+    ScaffoldMessenger.of(context).showSnackBar(failedSnackBar);
+  }
+
+  void _handleLoginSuccess() {
+    final successSnackBar = _buildSnackBar('login_successful'.tr());
+    setState(() {
+      awaitResponse = false;
+    });
+    ScaffoldMessenger.of(context).showSnackBar(successSnackBar);
+    Navigator.pushNamedAndRemoveUntil(
+      context,
+      '/main',
+      (route) => false,
+    );
+  }
+
+  void _handleLoginFailure(String message) {
+    setState(() {
+      awaitResponse = false;
+    });
+
+    ScaffoldMessenger.of(context).showSnackBar(_buildSnackBar(message));
   }
 
   @override
@@ -167,7 +180,8 @@ class _LoginScreenState extends State<LoginScreen> {
                               context,
                               screen: VerifyPhone0(resetPassword: true),
                               withNavBar: false,
-                              pageTransitionAnimation: PageTransitionAnimation.cupertino,
+                              pageTransitionAnimation:
+                                  PageTransitionAnimation.cupertino,
                             );
                           },
                           child: Text(
@@ -187,38 +201,8 @@ class _LoginScreenState extends State<LoginScreen> {
                           setState(() {
                             awaitResponse = true;
                           });
-                          String email_or_phone = emailOrPhoneController.text;
-                          String password = passwordController.text;
-                          final SharedPreferences shared =
-                              await SharedPreferences.getInstance();
-                          shared.setString('email', email_or_phone);
-
-                          var response = await login(email_or_phone, password);
-                          final jsonData = json.decode(response.body);
-                          print("jsonData ${jsonData['message']}");
-                          print(jsonData);
-                          if(jsonData["message"] == "The user is not verified"){
-                            print(jsonData["message"]);
-                          }
-                          else if(jsonData["message"] == "Login Successfully"){
-
-                            setState(() {
-                              awaitResponse = false;
-
-                            });
-
-                            print('login_success'.tr());
-                            String? email = await shared.getString('email');
-                            print("Login Screen Email ${email}");
-                            Navigator.pushNamedAndRemoveUntil(
-                              context,
-                              '/main',
-                                  (route) => false,
-                            );
-
-
-                          }
-
+                          await login(emailOrPhoneController.text,
+                              passwordController.text);
                         }
                       },
                       text: 'login'.tr(),

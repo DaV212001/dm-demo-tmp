@@ -20,7 +20,8 @@
   "your_order_has_been_created": "Ajajni keessan uumameera",
   "this_order_will_expire": "Ajajni kun yoo kaffaltiin sa'aatii 24 keessatti waliin hin adeemsifamne ni xumurama",
   "you_can_process_payment_now_or_latter.": "Kaffaltii amma ykn booda fuula piroofaayilii keessanii fuula ajaja koo keessatti adeemsisuu dandeessu.",
-  "order_was_created": "Sirni hin uumamne",
+  "order_was_not_created": "Sirni hin uumamne",
+  "order_was_created": "Sirni uumame",
   "payment_instructions": "Qajeelfama Kaffaltii\n",
   "payment_method": "Mala Kaffaltii",
   "delivery_charges": "Kaffaltii Geejjibaa: ",
@@ -236,5 +237,8 @@
   "go_back": "Duubatti Deebi'i",
   "my_wallet": "Borsaa koo",
   "location_permission_title": "Daataa Bakka Argachuu Barbaachisa",
-  "location_permission_body": "Appiin kun daataa bakka walitti qabuun geejjibni fooyya'aa, shallaggii baasii sirrii, fi amaloota dabalataa dandeessisa."
+  "location_permission_body": "Appiin kun daataa bakka walitti qabuun geejjibni fooyya'aa, shallaggii baasii sirrii, fi amaloota dabalataa dandeessisa.",
+  "invalid_credentials": "Mirkaneessitoonni kennaman sirrii miti.",
+  "profile_update_successful": "Profaayilli milkaa'inaan haaromfame",
+  "profile_update_not_successful": "Profaayilli haaromfame hin milkoofne"
 }
