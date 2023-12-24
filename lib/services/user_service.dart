@@ -13,9 +13,11 @@ import 'firebase_service.dart';
 
 class UserService {
   Future<http.Response> registerUser(User user) async {
+    print("Register");
     var response = await http.post(Uri.parse("${Constants.API}/register"),
         headers: {"Content-type": "application/json"},
         body: json.encode(user.toJson()));
+    print("Response statusCode  == ${response.statusCode} == Response statusCode");
     print("Response Body  == ${response.body} == Response Body");
     return response;
   }
@@ -208,9 +210,8 @@ class UserService {
 
   static Future<http.Response> resendOtp(String phone) async {
     final body = {"phone_number": phone};
-    var requestBody = jsonEncode(body);
-    print(body);
-    print(requestBody);
+    print("Phone number to be verified $phone");
+    print("Verification body $body");
     final response = await http.post(Uri.parse("${Constants.API}/resend_otp"),
         headers: {'Accept': 'application/json'}, body: {"phone_number": phone});
     print(response.body);

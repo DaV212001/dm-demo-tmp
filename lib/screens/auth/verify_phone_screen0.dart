@@ -71,8 +71,6 @@ class _VerifyPhone0State extends State<VerifyPhone0> {
                               phoneNumberController.text);
                           final jsonData = json.decode(response.body);
                           if (jsonData["message"] == "OTP has been sent") {
-                            print("is Reset Password ${widget.resetPassword}");
-                            print("jsonData ${jsonData['message']}");
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
                                 closeIconColor: Colors.white,
