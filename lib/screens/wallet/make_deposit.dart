@@ -39,7 +39,7 @@ class _MakeDepositState extends State<MakeDeposit> {
   Future<dynamic> fetchData() async {
     try {
       final paymentService = PaymentService();
-      final paymentData = await paymentService.fetchPayment();
+      final paymentData = await paymentService.fetchPayment("?exclude=Wallet");
       return paymentData;
     } catch (error) {
       print('Error: $error');
@@ -191,11 +191,11 @@ void makeDeposit(var response) async {
         "make_deposit_failed".tr(),
         style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle,
       ));
-  SnackBar successful = SnackBar(
-      content: Text(
-        "make_deposit_successful".tr(),
-        style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle,
-      ));
+  // SnackBar successful = SnackBar(
+  //     content: Text(
+  //       "make_deposit_successful".tr(),
+  //       style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle,
+  //     ));
   if (response.statusCode == 200) {
     setState(() {
       awaitResponse = false;

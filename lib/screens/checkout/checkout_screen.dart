@@ -46,7 +46,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       final addressService = UserService();
       final addressData = await addressService.fetchAddress(0, true);
       final paymentService = PaymentService();
-      final paymentData = await paymentService.fetchPayment();
+      final paymentData = await paymentService.fetchPayment("");
       return [addressData, paymentData];
     } catch (error) {
       print('Error: $error');
