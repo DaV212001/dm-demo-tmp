@@ -165,7 +165,7 @@ class _ItemScreenState extends State<ItemScreen> {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               duration: Duration(seconds: 1),
-              content: Text('added_to_cart'.tr(),
+              content: Text('added_to_cart'.tr(args: [item.name]),
                   style: isTablet
                       ? AppTheme.snackBarStyleTablet
                       : AppTheme.snackBarStyle),

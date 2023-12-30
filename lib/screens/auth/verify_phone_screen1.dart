@@ -12,6 +12,7 @@ import '../../components/main_app_bar.dart';
 import '../../services/user_service.dart';
 import '../../theme/app_theme.dart';
 import '../../utils/screen_utils.dart';
+import '../main_layout_screen.dart';
 
 class VerifyPhone1 extends StatefulWidget {
   final String phone;
@@ -112,10 +113,10 @@ class _VerifyPhone1State extends State<VerifyPhone1> {
                         builder: (context) => ResetPasswordScreen(
                             phone: widget.phone, otp: codeController.text)));
               }else{
-                Navigator.of(context).popUntil((route) {
-                  return route.settings.name == '/profile';
-                });
-                Navigator.of(context).pop();
+                Navigator.pushReplacement(
+                    context,
+                    MaterialPageRoute(
+                        builder: (context) => MainLayoutScreen()));
               }
             } else {
               setState(() {
