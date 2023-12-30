@@ -29,14 +29,16 @@ class CategoryService {
       rethrow;
     }
   }
-  Future<List<Item>> fetchItemByCategoryId(int categoryId) async {
+  Future<List<Item>> fetchItemByCategoryId(int categoryId, int pageKey) async {
     try {
       await ErrorUtil.checkConnection();
       final response = await http.get(Uri.parse(
-          '${Constants.API}/product_by_category/${categoryId}'));
+          '${Constants.API}/product_by_category/${categoryId}?page=${pageKey}'));
       if (response.statusCode == 200) {
         dynamic jsonData = json.decode(response.body);
-        final List<dynamic> products = jsonData["data"]['products'];
+        print("=========================================================================================================================================");
+        print(jsonData);
+        final List<dynamic> products = jsonData["data"];
         final List<Item> listOfItems = products.map((item) {
           return Item.fullFromCategoryJson(item);
         }).toList();

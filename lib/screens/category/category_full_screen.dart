@@ -23,7 +23,8 @@ class _CategoryFullScreenState extends State<CategoryFullScreen> {
   Future<dynamic> fetchData(int id, int pageKey) async {
     try {
       final categoryService = CategoryService();
-      final categoryData = await categoryService.fetchItemByCategoryId(id);
+      final categoryData =
+          await categoryService.fetchItemByCategoryId(id, pageKey);
       return categoryData;
     } catch (error) {
       rethrow;
@@ -34,8 +35,11 @@ class _CategoryFullScreenState extends State<CategoryFullScreen> {
   void initState() {
     _pagingController.addPageRequestListener((pageKey) {
       fetchData(widget.categoryId, pageKey).then((data) {
-          //TODO Later fix last page when pagination is done
+        if (data.length < 10) {
           _pagingController.appendLastPage(data);
+        } else {
+          _pagingController.appendPage(data, pageKey + 1);
+        }
       }).catchError((error) {
         _pagingController.error = error;
       });
