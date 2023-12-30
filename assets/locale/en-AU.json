@@ -20,7 +20,8 @@
   "your_order_has_been_created": "ትእዛዝኩም ተፈጢሩ ኣሎ።",
   "this_order_will_expire": "እዚ ትእዛዝ ድሕሪ 24 ሰዓታት ክፍሊት እንተዘይተሰሪሑ ክውዳእ እዩ።",
   "you_can_process_payment_now_or_latter.": "ሕጂ ወይ ድሒሩ ኣብ ናይ ፕሮፋይል ገጽኩም\\'s my orders page ክፍሊት ከተሰላስልዎ ትኽእሉ ኢኹም።",
-  "order_was_created": "ስርዓት ኣይተፈጥረን።",
+  "order_was_not_created": "ስርዓት ኣይተፈጥረን።",
+  "order_was_created": "ስርዓት ተፈጢሩ",
   "payment_instructions": "መምርሒ ክፍሊት\n",
   "payment_method": "ኣገባብ ክፍሊት",
   "delivery_charges": "ናይ ምብጻሕ ክፍሊት፤ ",
@@ -236,5 +237,8 @@
   "go_back": "ንድሕሪት ተመለስ",
   "my_wallet": "ቦርሳይ",
   "location_permission_title": "ናይ ቦታ መረዳእታ ምብጻሕ የድሊ",
-  "location_permission_body": "እዚ ኣፕ እዚ ንዝተመቻቸወ ኣወሃህባ፣ ልክዕ ስሌት ወጻኢታትን ተወሳኺ ባህርያትን ንምኽኣል ናይ ቦታ ዳታ ይእክብ።"
+  "location_permission_body": "እዚ ኣፕ እዚ ንዝተመቻቸወ ኣወሃህባ፣ ልክዕ ስሌት ወጻኢታትን ተወሳኺ ባህርያትን ንምኽኣል ናይ ቦታ ዳታ ይእክብ።",
+  "invalid_credentials": "እቲ ዝተዋህበ መረጋገጺታት ጌጋ እዩ።",
+  "profile_update_successful": "ፕሮፋይል ብዓወት ተሓዲሱ",
+  "profile_update_not_successful": "ፕሮፋይል ተሓዲሱ ኣይተዓወተን"
 }

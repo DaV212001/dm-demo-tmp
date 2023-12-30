@@ -59,13 +59,6 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                       Button(
                         awaitResponse: _isLoading,
                         press: () async {
-                          SnackBar success = SnackBar(
-                              content: Text(
-                            'password_reset_successful'.tr(),
-                            style: isTablet
-                                ? AppTheme.snackBarStyleTablet
-                                : AppTheme.snackBarStyle,
-                          ));
                           SnackBar failed = SnackBar(
                               content: Text(
                             "confirm_your_password_error".tr(),
@@ -93,63 +86,6 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                             setState(() {
                               _isLoading = true;
                             });
-                            var response = await UserService.resetPassword(
-                                widget.phone,
-                                widget.otp,
-                                passwordController.text);
-                            final jsonData = json.decode(response.body);
-                            print("jsonData ${jsonData['message']}");
-                            print(jsonData);
-                            print(jsonData["message"]);
-                            print(
-                                "response?.statusCode ${response.statusCode}");
-                            print("jsonData = $jsonData");
-                            if (response.statusCode == 200) {
-                              setState(() {
-                                _isLoading = false;
-                              });
-
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(
-                                  closeIconColor: Colors.white,
-                                  showCloseIcon: true,
-                                  duration: Duration(seconds: 3),
-                                  content: Text('password_reset_success'.tr(),
-                                      style: isTablet
-                                          ? AppTheme.snackBarStyleTablet
-                                          : AppTheme.snackBarStyle),
-                                ),
-                              );
-                              // Navigator.push(
-                              //   context,
-                              //   MaterialPageRoute(
-                              //       builder: (context) =>
-                              //           ResetPasswordScreen1(
-                              //             phone: phoneNumberController.text,
-                              //             otp: codeController.text,
-                              //           )),
-                              // );
-                              Navigator.of(context).pop();
-                            } else {
-                              setState(() {
-                                _isLoading = false;
-                              });
-                              ScaffoldMessenger.of(context).showSnackBar(
-                                SnackBar(
-                                  closeIconColor: Colors.white,
-                                  showCloseIcon: true,
-                                  duration: Duration(seconds: 3),
-                                  content: Text('password_reset_failed'.tr(),
-                                      style: isTablet
-                                          ? AppTheme.snackBarStyleTablet
-                                          : AppTheme.snackBarStyle),
-                                ),
-                              );
-                              Navigator.of(context).pop();
-                            }
-
-                            ScaffoldMessenger.of(context).showSnackBar(success);
-                            //Todo Logging in code
                           }
                         },
                         text: 'reset'.tr(),
@@ -159,5 +95,86 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                 ))
           ],
         ));
+  }
+
+  Future<void> resetPassword() async {
+    final bool isTablet = ScreenUtils.isTablet(context);
+    try {
+      final response = await UserService.resetPassword(
+          widget.phone, widget.otp, passwordController.text);
+      final jsonData = json.decode(response.body);
+      print("jsonData ${jsonData['message']}");
+
+      if (response.statusCode == 200) {
+        _handlePasswordResetSuccess(isTablet);
+      } else {
+        _handlePasswordResetFailure(isTablet);
+      }
+    } catch (e) {
+      print(e);
+      _handleFailure(e.toString());
+    }
+  }
+
+  void _handlePasswordResetSuccess(bool isTablet) {
+    setState(() {
+      _isLoading = false;
+    });
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        closeIconColor: Colors.white,
+        showCloseIcon: true,
+        duration: Duration(seconds: 3),
+        content: Text(
+          'password_reset_success'.tr(),
+          style:
+              isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle,
+        ),
+      ),
+    );
+
+    Navigator.of(context).pop();
+  }
+
+  void _handlePasswordResetFailure(bool isTablet) {
+    setState(() {
+      _isLoading = false;
+    });
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        closeIconColor: Colors.white,
+        showCloseIcon: true,
+        duration: Duration(seconds: 3),
+        content: Text(
+          'password_reset_failed'.tr(),
+          style:
+              isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle,
+        ),
+      ),
+    );
+
+    Navigator.of(context).pop();
+  }
+
+  void _handleFailure(String message) {
+    setState(() {
+      _isLoading = false;
+    });
+    ScaffoldMessenger.of(context).showSnackBar(_buildSnackBar(message));
+  }
+
+  SnackBar _buildSnackBar(String message) {
+    final bool isTablet = ScreenUtils.isTablet(context);
+    return SnackBar(
+      closeIconColor: Colors.white,
+      showCloseIcon: true,
+      duration: Duration(seconds: 3),
+      content: Text(
+        message,
+        style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle,
+      ),
+    );
   }
 }

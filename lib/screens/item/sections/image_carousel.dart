@@ -1,5 +1,4 @@
 import 'package:carousel_slider/carousel_slider.dart';
-import 'package:e_commerce/components/cached_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -30,8 +29,8 @@ class _ItemImageCarouselState extends State<ItemImageCarousel> {
                   builder: (BuildContext context) {
                     return Container(
                       width: MediaQuery.of(context).size.width,
-                      child: CachedImage(
-                        url: imagePath,
+                      child: Image.network(
+                        imagePath,
                         fit: BoxFit.fitHeight,
                       ),
                     );

@@ -70,7 +70,7 @@ class UserService {
     }
   }
 
-  Future<http.Response> change_Password(
+  Future<http.Response> changePassword(
       String password, String new_password) async {
     print("Changing password");
     final Uri url = Uri.parse("${Constants.API}/change_password");

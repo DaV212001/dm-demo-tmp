@@ -83,7 +83,6 @@ class _ItemScreenState extends State<ItemScreen> {
 
   Widget buildItemScreenBody(Item item) {
     final bool isTablet = ScreenUtils.isTablet(context);
-    print(item.itemVariations.toString());
     return Scaffold(
       body: RefreshWidget(
           child: SingleChildScrollView(
@@ -161,7 +160,7 @@ class _ItemScreenState extends State<ItemScreen> {
               item.itemVariations![selectedAvailableIndex].id,
               item.itemVariations![selectedAvailableIndex].discountPrice,
               item.name,
-              item.thumbnailUrl,
+              widget.item.thumbnailUrl,
               item.description ?? '');
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(

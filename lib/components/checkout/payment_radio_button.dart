@@ -59,7 +59,7 @@ class _PaymentRadioButtonState extends State<PaymentRadioButton> {
             )),
         SizedBox(width: 10.w,),
         Text(
-          payment.name!,
+          payment.name,
           style:
           TextStyle(fontSize: 16.sp, color: Theme.of(context).primaryColor),
         )

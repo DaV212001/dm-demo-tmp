@@ -36,7 +36,8 @@
   "your_order_has_been_created": "Your order has been created",
   "this_order_will_expire": "This order will expire if payment is not processed with in 24 hours",
   "you_can_process_payment_now_or_latter.": "You can process payment now or latter in your profile page\\'s my orders page.",
-  "order_was_created": "Order was not created",
+  "order_was_not_created": "Order was not created",
+  "order_was_created": "Order was created",
   "payment_instructions": "Payment Instructions\n",
   "payment_method": "Payment Method",
   "delivery_charges": "Delivery Charges: ",
@@ -232,5 +233,8 @@
   "go_back": "Go Back",
   "my_wallet": "My wallet",
   "location_permission_title": "Location Data Access Required",
-  "location_permission_body": "This app collects location data to enable optimized deliveries, precise cost calculation, and additional features. Your privacy is crucial to us, and we use this data exclusively for these purposes. By continuing, you consent to these updates. For more details, review our Privacy Policy."
+  "location_permission_body": "This app collects location data to enable optimized deliveries, precise cost calculation, and additional features. Your privacy is crucial to us, and we use this data exclusively for these purposes. By continuing, you consent to these updates. For more details, review our Privacy Policy.",
+  "invalid_credentials": "The provided credentials are incorrect.",
+  "profile_update_successful": "Profile updated successfully",
+  "profile_update_not_successful": "Profile updated failed"
 }

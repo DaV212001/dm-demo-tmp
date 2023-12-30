@@ -25,6 +25,8 @@ class _CartCardState extends State<CartCard> {
     CartItems item = Cart.getItemToBeDisplayedAtIndex(widget.itemIndex);
     int cartIndex = widget.itemIndex;
     final ThemeData theme = Theme.of(context);
+    print("++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++");
+    print(item.thumbnail);
     return Card(
       elevation: 2,
       child: Stack(children: [

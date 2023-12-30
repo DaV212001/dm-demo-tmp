@@ -10,7 +10,6 @@ import 'package:e_commerce/screens/home/sections/best_deals.dart';
 import 'package:e_commerce/screens/home/sections/categories.dart';
 import 'package:e_commerce/screens/home/sections/essential.dart';
 import 'package:e_commerce/screens/home/sections/populars.dart';
-import 'package:e_commerce/screens/home/sections/three_categories.dart';
 import 'package:e_commerce/services/ads_service.dart';
 import 'package:e_commerce/services/category_service.dart';
 import 'package:e_commerce/services/item_service.dart';
