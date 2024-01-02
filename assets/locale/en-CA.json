@@ -233,5 +233,7 @@
   "location_permission_body": "O lenei app e aoina ai faʻamaumauga o nofoaga ina ia mafai ai ona faʻamalieina le tuʻuina atu, faʻatusatusaga saʻo o tau, ma mea faʻaopoopo.",
   "invalid_credentials": "Aqoonsiga la bixiyay waa khalad.",
   "profile_update_successful": "Xogta si guul leh ayaa loo cusboonaysiiyay",
-  "profile_update_not_successful": "Xogta la cusboonaysiiyay waa fashilantay"
+  "profile_update_not_successful": "Xogta la cusboonaysiiyay waa fashilantay",
+  "verify": "Xaqiiji"
+
 }

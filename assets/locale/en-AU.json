@@ -240,5 +240,6 @@
   "location_permission_body": "እዚ ኣፕ እዚ ንዝተመቻቸወ ኣወሃህባ፣ ልክዕ ስሌት ወጻኢታትን ተወሳኺ ባህርያትን ንምኽኣል ናይ ቦታ ዳታ ይእክብ።",
   "invalid_credentials": "እቲ ዝተዋህበ መረጋገጺታት ጌጋ እዩ።",
   "profile_update_successful": "ፕሮፋይል ብዓወት ተሓዲሱ",
-  "profile_update_not_successful": "ፕሮፋይል ተሓዲሱ ኣይተዓወተን"
+  "profile_update_not_successful": "ፕሮፋይል ተሓዲሱ ኣይተዓወተን",
+  "verify": "ኣረጋግጽ"
 }

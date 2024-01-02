@@ -192,7 +192,7 @@
   "401_body": "You are not authorized to access this resource. Please log in or authenticate to proceed.",
   "403_title": "Forbidden",
   "403_body": "Access to the requested resource is forbidden. You may not have the necessary permissions.",
-  "empty_cart_title": "Not Items In Cart",
+  "empty_cart_title": "No items on the cart",
   "empty_cart_body": "You have not added items to your cart.",
   "empty_item_list_title": "Not Items Found here",
   "empty_item_list_body": "We don't have items in this category.",
@@ -250,5 +250,6 @@
   "location_permission_body": "This app collects location data to enable optimized deliveries, precise cost calculation, and additional features. Your privacy is crucial to us, and we use this data exclusively for these purposes. By continuing, you consent to these updates. For more details, review our Privacy Policy.",
   "invalid_credentials": "The provided credentials are incorrect.",
   "profile_update_successful": "Profile updated successfully",
-  "profile_update_not_successful": "Profile updated failed"
+  "profile_update_not_successful": "Profile updated failed",
+  "verify": "Verify"
 }

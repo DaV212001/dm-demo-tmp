@@ -240,5 +240,6 @@
   "location_permission_body": "Appiin kun daataa bakka walitti qabuun geejjibni fooyya'aa, shallaggii baasii sirrii, fi amaloota dabalataa dandeessisa.",
   "invalid_credentials": "Mirkaneessitoonni kennaman sirrii miti.",
   "profile_update_successful": "Profaayilli milkaa'inaan haaromfame",
-  "profile_update_not_successful": "Profaayilli haaromfame hin milkoofne"
+  "profile_update_not_successful": "Profaayilli haaromfame hin milkoofne",
+  "verify": "Dhugoomsuu"
 }
