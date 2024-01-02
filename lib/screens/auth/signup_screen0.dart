@@ -1,5 +1,3 @@
-import 'dart:math';
-
 import 'package:e_commerce/components/auth/name_form_field.dart';
 import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
@@ -11,10 +9,7 @@ import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:http/http.dart' as http;
-
 import '../../components/auth/email_from_field.dart';
-import '../../theme/app_theme.dart';
 
 class SignupScreen0 extends StatefulWidget {
   const SignupScreen0({super.key});
@@ -77,7 +72,7 @@ class _SignupScreen0State extends State<SignupScreen0> {
                             firstName: firstNameController.text,
                             lastName: lastNameController.text,
                             email: emailController.text,
-                            phone: phoneNumberController.text);
+                            phone: "0" + phoneNumberController.text);
                         Navigator.pushReplacement(
                             context,
                             MaterialPageRoute(

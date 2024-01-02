@@ -28,6 +28,7 @@ class _PhoneFormFieldState extends State<PhoneFormField> {
         prefixIconConstraints: isTablet ? AppTheme.inputFieldIconTablet : null,
         errorStyle: isTablet ? AppTheme.inputFieldErrorStyleTablet : null,
         suffixIconConstraints: isTablet ? AppTheme.inputFieldIconTablet : null,
+        prefixText: '+251 '
       ),
       validator: (value) {
         bool phoneNumberValid =
