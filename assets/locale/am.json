@@ -241,5 +241,9 @@
   "invalid_credentials": "የቀረቡት ምስክርነቶች የተሳሳቱ ናቸው።",
   "profile_update_successful": "መገለጫ በተሳካ ሁኔታ ተዘምኗል",
   "profile_update_not_successful": "መገለጫው ተዘምኗል",
-  "verify": "አረጋግጥ"
+  "verify": "አረጋግጥ",
+  "delivery_options": "የመላኪያ አማራጮች",
+  "per_distance": "በኪሜ፡ {}",
+  "per_weight": "በኪግ፡ {}",
+  "initial_price": "መነሻ ዋጋ፡ {}"
 }

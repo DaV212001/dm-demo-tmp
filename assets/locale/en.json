@@ -251,5 +251,9 @@
   "invalid_credentials": "The provided credentials are incorrect.",
   "profile_update_successful": "Profile updated successfully",
   "profile_update_not_successful": "Profile updated failed",
-  "verify": "Verify"
+  "verify": "Verify",
+  "delivery_options":  "Delivery Options",
+  "per_distance":  "Per Km: {}",
+  "per_weight":  "Per Kg: {}",
+  "initial_price":  "Starting Price: {}"
 }

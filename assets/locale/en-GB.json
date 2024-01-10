@@ -241,5 +241,9 @@
   "invalid_credentials": "Mirkaneessitoonni kennaman sirrii miti.",
   "profile_update_successful": "Profaayilli milkaa'inaan haaromfame",
   "profile_update_not_successful": "Profaayilli haaromfame hin milkoofne",
-  "verify": "Dhugoomsuu"
+  "verify": "Dhugoomsuu",
+  "delivery_options": "Filannoo Geejjibaa",
+  "per_distance": "Km tokkoof: {}",
+  "per_weight": "Kg tokkoof: {}",
+  "initial_price": "Gatii Jalqabaa: {}"
 }

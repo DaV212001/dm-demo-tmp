@@ -1,6 +1,7 @@
 import 'package:e_commerce/models/delivery.dart';
 import 'package:e_commerce/theme/app_theme.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -26,9 +27,7 @@ class DeliveryCard extends StatelessWidget {
           ),
           color: theme.scaffoldBackgroundColor,
         ),
-        child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(
             delivery.deliveryType.name,
             style: TextStyle(
@@ -39,7 +38,8 @@ class DeliveryCard extends StatelessWidget {
                 fontSize: ScreenUtils.isTablet(context) ? 13.spMax : 15.spMax),
           ),
           Text(
-            delivery.deliveryType.initialPrice.toString() + "Initial",
+            "initial_price"
+                .tr(args: [delivery.deliveryType.initialPrice.toString()]),
             style: TextStyle(
                 color: isSelected
                     ? theme.colorScheme.tertiary
@@ -47,7 +47,8 @@ class DeliveryCard extends StatelessWidget {
                 fontSize: ScreenUtils.isTablet(context) ? 11.spMax : 13.spMax),
           ),
           Text(
-            delivery.deliveryType.distancePrice.toString() + "Distance Price",
+            "per_weight"
+                .tr(args: [delivery.deliveryType.weightPrice.toString()]),
             style: TextStyle(
                 color: isSelected
                     ? theme.colorScheme.tertiary
@@ -55,22 +56,14 @@ class DeliveryCard extends StatelessWidget {
                 fontSize: ScreenUtils.isTablet(context) ? 11.spMax : 13.spMax),
           ),
           Text(
-            delivery.deliveryType.initialPrice.toString() + "Initial Price",
-            style: TextStyle(
-                color: isSelected
-                    ? theme.colorScheme.tertiary
-                    : theme.unselectedWidgetColor,
-                fontSize: ScreenUtils.isTablet(context) ? 11.spMax : 13.spMax),
-          ),
-          Text(
-            delivery.deliveryType.weightPrice.toString() + "Weight Price",
+            "per_distance"
+                .tr(args: [delivery.deliveryType.distancePrice.toString()]),
             style: TextStyle(
                 color: isSelected
                     ? theme.colorScheme.tertiary
                     : theme.unselectedWidgetColor,
                 fontSize: ScreenUtils.isTablet(context) ? 11.spMax : 13.spMax),
           )
-
         ]));
   }
 }
