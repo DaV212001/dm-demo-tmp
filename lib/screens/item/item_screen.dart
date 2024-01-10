@@ -5,6 +5,7 @@ import 'package:e_commerce/components/loading.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/components/pull_to_refresh.dart';
 import 'package:e_commerce/models/item.dart';
+import 'package:e_commerce/screens/item/sections/delivery_list.dart';
 import 'package:e_commerce/screens/item/sections/image_carousel.dart';
 import 'package:e_commerce/screens/item/sections/item_info.dart';
 import 'package:e_commerce/screens/item/sections/other_info.dart';
@@ -79,6 +80,7 @@ class _ItemScreenState extends State<ItemScreen> {
   }
 
   int selectedAvailableIndex = 0;
+  int selectedAvailableDeliveryIndex = 0;
   bool variationOutOfStock = false;
 
   Widget buildItemScreenBody(Item item) {
@@ -128,6 +130,14 @@ class _ItemScreenState extends State<ItemScreen> {
                   refresh: () {
                     setState(() {
                       this.item = fetchData();
+                    });
+                  },
+                ),
+                DeliveryList(
+                  deliveryOptions: item.delivery!,
+                  onChanged: (int newData) {
+                    setState(() {
+                      selectedAvailableDeliveryIndex = newData;
                     });
                   },
                 ),
