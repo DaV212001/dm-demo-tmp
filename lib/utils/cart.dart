@@ -64,7 +64,11 @@ class Cart {
       double price,
       String name,
       String thumbnail,
-      String description) async {
+      String description,
+      String deliveryName,
+      double distancePrice,
+      double weightPrice,
+      double initialPrice) async {
     CartItems toDisplay = CartItems(
         price: price,
         name: name,
@@ -72,7 +76,11 @@ class Cart {
         itemVariation_id: itemVariation_id,
         selectedItemVariation: selectedItemVariation,
         thumbnail: thumbnail,
-        description: description);
+        description: description,
+        deliveryName: deliveryName,
+        distancePrice: distancePrice,
+        weightPrice: weightPrice,
+        initialPrice: initialPrice);
 
     final sharedPreferences = await SharedPreferences.getInstance();
     final jsonString = sharedPreferences.getString('cartItems') ?? '[]';
@@ -133,7 +141,8 @@ class Cart {
       return {
         "item_variation_id": item["itemVariation_id"],
         "quantity": item["quantity"],
-        "location": "${address.country.toString() + address.region.toString() + address.city.toString() + address.specificAddress.toString()}",
+        "location":
+            "${address.country.toString() + address.region.toString() + address.city.toString() + address.specificAddress.toString()}",
         "location_id": 0,
         "latitude": address.latLng?.latitude ?? "",
         "longitude": address.latLng?.latitude ?? ""

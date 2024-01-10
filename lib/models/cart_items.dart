@@ -9,6 +9,11 @@ class CartItems{
   String name;
   String thumbnail;
   String description;
+  String deliveryName;
+  double distancePrice;
+  double weightPrice;
+  double initialPrice;
+
 
   CartItems({
     required this.price,
@@ -18,7 +23,11 @@ class CartItems{
     required this.selectedItemVariation,
     required this.item_id,
     required this.itemVariation_id,
-    required this.description
+    required this.description,
+    required this.deliveryName,
+    required this.distancePrice,
+    required this.weightPrice,
+    required this.initialPrice,
   });
   factory CartItems.fromJson(Map<String, dynamic> json) {
     return CartItems(
@@ -29,7 +38,11 @@ class CartItems{
         itemVariation_id: json["itemVariation_id"],
         description: json["description"],
         thumbnail: json["thumbnail"],
-      selectedItemVariation: json["selectedItemVariation"]
+        selectedItemVariation: json["selectedItemVariation"],
+        deliveryName: json["deliveryName"],
+        distancePrice: json["distancePrice"],
+      weightPrice: json["weightPrice"],
+      initialPrice: json["initialPrice"],
     );
   }
   Map<String, dynamic> toJson() {
@@ -41,7 +54,11 @@ class CartItems{
       'quantity': quantity,
       'price': price,
       'thumbnail': thumbnail,
-      'selectedItemVariation': selectedItemVariation
+      'selectedItemVariation': selectedItemVariation,
+      'deliveryName': deliveryName,
+      'distancePrice': distancePrice,
+      'weightPrice': weightPrice,
+      'initialPrice': initialPrice
     };
   }
 
