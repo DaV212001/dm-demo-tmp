@@ -1,6 +1,4 @@
-
-
-class CartItems{
+class CartItems {
   int selectedItemVariation;
   int? item_id;
   int? itemVariation_id;
@@ -13,7 +11,6 @@ class CartItems{
   double distancePrice;
   double weightPrice;
   double initialPrice;
-
 
   CartItems({
     required this.price,
@@ -29,22 +26,24 @@ class CartItems{
     required this.weightPrice,
     required this.initialPrice,
   });
+
   factory CartItems.fromJson(Map<String, dynamic> json) {
     return CartItems(
-        item_id: json["item_id"],
-        name: json["name"],
-        price: json["price"].toDouble(),
-        quantity: json['quantity'],
-        itemVariation_id: json["itemVariation_id"],
-        description: json["description"],
-        thumbnail: json["thumbnail"],
-        selectedItemVariation: json["selectedItemVariation"],
-        deliveryName: json["deliveryName"],
-        distancePrice: json["distancePrice"],
+      item_id: json["item_id"],
+      name: json["name"],
+      price: json["price"].toDouble(),
+      quantity: json['quantity'],
+      itemVariation_id: json["itemVariation_id"],
+      description: json["description"],
+      thumbnail: json["thumbnail"],
+      selectedItemVariation: json["selectedItemVariation"],
+      deliveryName: json["deliveryName"],
+      distancePrice: json["distancePrice"],
       weightPrice: json["weightPrice"],
       initialPrice: json["initialPrice"],
     );
   }
+
   Map<String, dynamic> toJson() {
     return {
       'itemVariation_id': itemVariation_id,
@@ -61,5 +60,4 @@ class CartItems{
       'initialPrice': initialPrice
     };
   }
-
 }

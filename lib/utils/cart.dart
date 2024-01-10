@@ -91,6 +91,10 @@ class Cart {
     // If the item already exists in the cart, increment its quantity.
     if (index >= 0) {
       cartItems[index].quantity++;
+      cartItems[index].deliveryName = toDisplay.deliveryName;
+      cartItems[index].initialPrice = toDisplay.initialPrice;
+      cartItems[index].weightPrice = toDisplay.weightPrice;
+      cartItems[index].distancePrice = toDisplay.distancePrice;
     } else {
       // Add the item to the cart with a quantity of 1.
       toDisplay.quantity = 1;
