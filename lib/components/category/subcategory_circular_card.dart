@@ -1,4 +1,3 @@
-import 'package:e_commerce/components/cached_image.dart';
 import 'package:e_commerce/models/subcategory.dart';
 import 'package:e_commerce/screens/category/subcategory_screen.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
@@ -33,25 +32,25 @@ class SubcategoryCircularCard extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             CircleAvatar(
-              radius: isTablet? 35.r : 40.r,
+              radius: isTablet ? 35.r : 40.r,
               backgroundColor: theme.cardColor,
               child: ClipOval(
-                child: CachedImage(
-                  url: subcategory.image,
+                child: Image.network(
+                  subcategory.image,
                   fit: BoxFit.cover,
                 ),
               ),
             ),
             SizedBox(height: 5.h),
             FittedBox(
-                child: Text(
-                  subcategory.name,
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                      fontSize: isTablet ? 11.sp : 14.sp,
-                      color: theme.colorScheme.secondaryContainer),
-                ),
+              child: Text(
+                subcategory.name,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                    fontSize: isTablet ? 11.sp : 14.sp,
+                    color: theme.colorScheme.secondaryContainer),
               ),
+            ),
           ],
         ),
       ),

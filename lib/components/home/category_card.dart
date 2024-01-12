@@ -1,5 +1,5 @@
 import 'package:e_commerce/components/cached_image.dart';
-import 'package:e_commerce/screens/category/category_full_screen.dart';
+import 'package:e_commerce/screens/category/category_subcategory_screen.dart';
 import 'package:e_commerce/theme/app_theme.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
@@ -32,7 +32,7 @@ class _CategoryCardState extends State<CategoryCard> {
           print(widget.category.subcategories);
           pushNewScreen(
             context,
-            screen: CategoryFullScreen(categoryId: widget.category.id),
+            screen: CategorySubcategoryScreen(category: widget.category),
             withNavBar: false,
             pageTransitionAnimation: PageTransitionAnimation.cupertino,
           );

@@ -29,7 +29,7 @@ class SubcategoryCard extends StatelessWidget {
         );
       },
       child: Container(
-        margin: EdgeInsets.all(3.w),
+        margin: EdgeInsets.symmetric(horizontal: 5.w, vertical: 3.h),
         padding: EdgeInsets.only(left: 5.w, right: 5.w, bottom: 5.h),
         decoration: BoxDecoration(
           borderRadius: AppTheme.allBorderRadius,
