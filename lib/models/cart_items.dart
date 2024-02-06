@@ -11,6 +11,8 @@ class CartItems {
   double distancePrice;
   double weightPrice;
   double initialPrice;
+  double weight;
+  int delivery_type_id;
 
   CartItems({
     required this.price,
@@ -24,7 +26,9 @@ class CartItems {
     required this.deliveryName,
     required this.distancePrice,
     required this.weightPrice,
+    required this.weight,
     required this.initialPrice,
+    required this.delivery_type_id
   });
 
   factory CartItems.fromJson(Map<String, dynamic> json) {
@@ -41,6 +45,8 @@ class CartItems {
       distancePrice: json["distancePrice"],
       weightPrice: json["weightPrice"],
       initialPrice: json["initialPrice"],
+        weight: json['weight'],
+        delivery_type_id:json['delivery_type_id']
     );
   }
 
@@ -57,7 +63,8 @@ class CartItems {
       'deliveryName': deliveryName,
       'distancePrice': distancePrice,
       'weightPrice': weightPrice,
-      'initialPrice': initialPrice
+      'initialPrice': initialPrice,
+      'weight':weight
     };
   }
 }

@@ -176,7 +176,8 @@ class Item {
           .toList(),
       delivery: (itemData['delivery'] as List)
           .map((delivery) => Delivery.fromJson(delivery))
-          .toList()
+          .toList(),
+      weight: json['weight'] ?? 1
     );
   }
 

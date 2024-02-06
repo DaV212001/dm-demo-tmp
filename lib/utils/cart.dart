@@ -7,7 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/payment.dart';
 import 'constants.dart';
-
+import 'package:geolocator/geolocator.dart';
 class Cart {
   static List<CartItems> cartItems = [];
   static var cartItemCount = 0;
@@ -19,7 +19,8 @@ class Cart {
   static double get getToBeDisplayedTotalPrice {
     double total = 0.0;
     for (CartItems toDisplay in cartItems) {
-      total += toDisplay.price * toDisplay.quantity;
+      double weight = toDisplay.weight * toDisplay.weightPrice;
+      total += (toDisplay.price * toDisplay.quantity) + weight;
     }
     return total;
   }
@@ -68,7 +69,10 @@ class Cart {
       String deliveryName,
       double distancePrice,
       double weightPrice,
-      double initialPrice) async {
+      double initialPrice,
+      double weight,
+      int delivery_type_id
+      ) async {
     CartItems toDisplay = CartItems(
         price: price,
         name: name,
@@ -80,7 +84,10 @@ class Cart {
         deliveryName: deliveryName,
         distancePrice: distancePrice,
         weightPrice: weightPrice,
-        initialPrice: initialPrice);
+        initialPrice: initialPrice,
+        weight:weight,
+        delivery_type_id:delivery_type_id
+    );
 
     final sharedPreferences = await SharedPreferences.getInstance();
     final jsonString = sharedPreferences.getString('cartItems') ?? '[]';
@@ -141,21 +148,34 @@ class Cart {
     final sharedPreferences = await SharedPreferences.getInstance();
     final jsonString = sharedPreferences.getString('cartItems') ?? '[]';
     List<dynamic> cartItemsList = jsonDecode(jsonString);
+    double lat2 = 9.016664170302331;
+    double lon2 = 38.74439464943214;
+
+    print(address.latLng!.latitude);
+    print(address.latLng!.longitude);
+    double distance =
+    await Geolocator.distanceBetween(
+        address.latLng!.latitude,
+        address.latLng!.longitude,
+        lat2,
+        lon2);
+    print(distance);
     List<Map<String, dynamic>> myOrders = cartItemsList.map((item) {
       return {
         "item_variation_id": item["itemVariation_id"],
         "quantity": item["quantity"],
         "location":
             "${address.country.toString() + address.region.toString() + address.city.toString() + address.specificAddress.toString()}",
-        "location_id": 0,
+        "location_id": address.id,
         "latitude": address.latLng?.latitude ?? "",
-        "longitude": address.latLng?.latitude ?? ""
+        "longitude": address.latLng?.longitude ?? "",
+        "delivery_type_id": item['delivery_type_id']
       };
     }).toList();
-
     Map<String, dynamic> orderData = {
       "total_price": Cart.getToBeDisplayedTotalPrice,
       "bank_id": payment.id,
+      "distance": distance,
       "orders": myOrders,
     };
     return orderData;

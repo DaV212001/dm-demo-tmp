@@ -163,9 +163,9 @@ class _ItemScreenState extends State<ItemScreen> {
             ? "unavailable_message".tr()
             : "unavailable_message_2".tr(),
         showErrorText: variationOutOfStock ||
-            selectedAvailableIndex == -1 ||
-            item.delivery!.length == 0,
+            selectedAvailableIndex == -1,
         onClick: () {
+
           Cart.AddToCart(
               selectedAvailableIndex,
               item.id,
@@ -180,7 +180,10 @@ class _ItemScreenState extends State<ItemScreen> {
               item.delivery![selectedAvailableDeliveryIndex].deliveryType
                   .weightPrice,
               item.delivery![selectedAvailableDeliveryIndex].deliveryType
-                  .initialPrice);
+                  .initialPrice,
+              item.weight!.toDouble(),
+              item.delivery![selectedAvailableDeliveryIndex].deliveryType.id
+          );
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               duration: Duration(seconds: 1),
