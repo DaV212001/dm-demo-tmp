@@ -71,128 +71,24 @@ class _VerifyPhone1State extends State<VerifyPhone1> {
   }
 
   Widget buildResendButtonOrCountdown() {
-    final bool isTablet = ScreenUtils.isTablet(context);
     if (incorrect == false && resend == false) {
       return Button(
           text: 'submit'.tr(),
-        awaitResponse: awaitResponse,
-        press: () async {
-          print("buildResendButtonOrCountdown");
-          if (formKey.currentState!.validate()) {
-            setState(() {
-              awaitResponse = true;
-            });
-            var response = await UserService.verifyPhone(
-                widget.phone, codeController.text);
-            final jsonData = json.decode(response.body);
-            print("jsonData ${jsonData['message']}");
-            print(jsonData);
-            print(jsonData["message"]);
-            if (jsonData["message"] == "User verified successfully") {
-              setState(() {
-                awaitResponse = false;
-                incorrect = false;
-                resend = false;
-              });
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  closeIconColor: Colors.white,
-                  showCloseIcon: true,
-                  duration: Duration(seconds: 3),
-                  content: Text('verified_success'.tr(),
-                      style: isTablet
-                          ? AppTheme.snackBarStyleTablet
-                          : AppTheme.snackBarStyle),
-                ),
-              );
-              if (widget.resetPassword == true) {
-                print("is Reset Password ${widget.resetPassword}");
-                Navigator.pushReplacement(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) => ResetPasswordScreen(
-                            phone: widget.phone, otp: codeController.text)));
-              }else{
-                Navigator.pushReplacement(
-                    context,
-                    MaterialPageRoute(
-                        builder: (context) => MainLayoutScreen()));
-              }
-            } else {
-              setState(() {
-                awaitResponse = false;
-                incorrect = true;
-                resend = true;
-              });
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  closeIconColor: Colors.white,
-                  showCloseIcon: true,
-                  duration: Duration(seconds: 3),
-                  content: Text('verified_failed'.tr(),
-                      style: isTablet
-                          ? AppTheme.snackBarStyleTablet
-                          : AppTheme.snackBarStyle),
-                ),
-              );
-            }
-
-            // Logging in code
-          }
-        }
-      );
+          awaitResponse: awaitResponse,
+          press: verifyPhone);
     } else if (incorrect == true && resend == true) {
       return Column(
         children: [
           Button(
+              text: 'submit'.tr(),
+              awaitResponse: awaitResponse,
+              press: verifyPhone),
+          SizedBox(
+            height: 10.h,
+          ),
+          Button(
             awaitResponse: awaitResponse,
-            press: () async {
-              setState(() {
-                awaitResponse = true;
-              });
-              var response = await UserService.resendOtp(widget.phone);
-              final jsonData = json.decode(response.body);
-              print("jsonData ${jsonData['message']}");
-              print(jsonData);
-              print(jsonData["message"]);
-              if (jsonData["message"] == "OTP has been sent") {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    closeIconColor: Colors.white,
-                    showCloseIcon: true,
-                    duration: Duration(seconds: 3),
-                    content: Text('OTP has been sent'.tr(),
-                        style: isTablet
-                            ? AppTheme.snackBarStyleTablet
-                            : AppTheme.snackBarStyle),
-                  ),
-                );
-                print("resendOTP");
-                setState(() {
-                  awaitResponse = false;
-                  incorrect = false;
-                  resend = false;
-                });
-              } else {
-                setState(() {
-                  awaitResponse = false;
-                });
-                ScaffoldMessenger.of(context).showSnackBar(
-                  SnackBar(
-                    closeIconColor: Colors.white,
-                    showCloseIcon: true,
-                    duration: Duration(seconds: 3),
-                    content: Text('Error'.tr(),
-                        style: isTablet
-                            ? AppTheme.snackBarStyleTablet
-                            : AppTheme.snackBarStyle),
-                  ),
-                );
-              }
-
-              print("resend".tr());
-              // Resend in code
-            },
+            press: resendOtp,
             text: 'resend'.tr(),
           )
         ],
@@ -200,5 +96,116 @@ class _VerifyPhone1State extends State<VerifyPhone1> {
     } else {
       return const SizedBox.shrink();
     }
+  }
+
+  void verifyPhone() async {
+    final bool isTablet = ScreenUtils.isTablet(context);
+    if (formKey.currentState!.validate()) {
+      setState(() {
+        awaitResponse = true;
+      });
+      // print("=====================" +  widget.phone);
+      var response = await UserService.verifyPhone(
+          "0" + widget.phone, codeController.text);
+      final jsonData = json.decode(response.body);
+      print("jsonData ${jsonData['message']}");
+      // print(jsonData);
+      // print(jsonData["message"]);
+      if (jsonData["message"] == "User verified successfully") {
+        setState(() {
+          awaitResponse = false;
+          incorrect = false;
+          resend = false;
+        });
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            closeIconColor: Colors.white,
+            showCloseIcon: true,
+            duration: Duration(seconds: 3),
+            content: Text('verified_success'.tr(),
+                style: isTablet
+                    ? AppTheme.snackBarStyleTablet
+                    : AppTheme.snackBarStyle),
+          ),
+        );
+        if (widget.resetPassword == true) {
+          print("is Reset Password ${widget.resetPassword}");
+          Navigator.pushReplacement(
+              context,
+              MaterialPageRoute(
+                  builder: (context) => ResetPasswordScreen(
+                      phone: widget.phone, otp: codeController.text)));
+        } else {
+          Navigator.pushReplacement(context,
+              MaterialPageRoute(builder: (context) => MainLayoutScreen()));
+        }
+      } else {
+        setState(() {
+          awaitResponse = false;
+          incorrect = true;
+          resend = true;
+        });
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            closeIconColor: Colors.white,
+            showCloseIcon: true,
+            duration: Duration(seconds: 3),
+            content: Text(jsonData["message"] ?? 'verified_failed'.tr(),
+                style: isTablet
+                    ? AppTheme.snackBarStyleTablet
+                    : AppTheme.snackBarStyle),
+          ),
+        );
+      }
+    }
+  }
+
+  void resendOtp() async {
+    final bool isTablet = ScreenUtils.isTablet(context);
+    setState(() {
+      awaitResponse = true;
+    });
+    var response = await UserService.resendOtp(widget.phone);
+    final jsonData = json.decode(response.body);
+    print("jsonData ${jsonData['message']}");
+    print(jsonData);
+    print(jsonData["message"]);
+    if (jsonData["message"] == "OTP has been sent") {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          closeIconColor: Colors.white,
+          showCloseIcon: true,
+          duration: Duration(seconds: 3),
+          content: Text('OTP has been sent'.tr(),
+              style: isTablet
+                  ? AppTheme.snackBarStyleTablet
+                  : AppTheme.snackBarStyle),
+        ),
+      );
+      print("resendOTP");
+      setState(() {
+        awaitResponse = false;
+        incorrect = false;
+        resend = false;
+      });
+    } else {
+      setState(() {
+        awaitResponse = false;
+      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          closeIconColor: Colors.white,
+          showCloseIcon: true,
+          duration: Duration(seconds: 3),
+          content: Text(jsonData["message"] ?? 'Error'.tr(),
+              style: isTablet
+                  ? AppTheme.snackBarStyleTablet
+                  : AppTheme.snackBarStyle),
+        ),
+      );
+    }
+
+    print("resend".tr());
+    // Resend in code
   }
 }

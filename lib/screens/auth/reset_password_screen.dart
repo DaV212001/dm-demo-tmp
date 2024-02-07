@@ -86,6 +86,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                             setState(() {
                               _isLoading = true;
                             });
+                            resetPassword();
                           }
                         },
                         text: 'reset'.tr(),
@@ -100,15 +101,16 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
   Future<void> resetPassword() async {
     final bool isTablet = ScreenUtils.isTablet(context);
     try {
+      print(widget.phone + " " + widget.otp + " " + passwordController.text);
       final response = await UserService.resetPassword(
-          widget.phone, widget.otp, passwordController.text);
+          "0" + widget.phone, widget.otp, passwordController.text);
       final jsonData = json.decode(response.body);
-      print("jsonData ${jsonData['message']}");
+      // print("jsonData ${jsonData['message']}");
 
       if (response.statusCode == 200) {
         _handlePasswordResetSuccess(isTablet);
       } else {
-        _handlePasswordResetFailure(isTablet);
+        _handlePasswordResetFailure(isTablet, jsonData['message']);
       }
     } catch (e) {
       print(e);
@@ -127,7 +129,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
         showCloseIcon: true,
         duration: Duration(seconds: 3),
         content: Text(
-          'password_reset_success'.tr(),
+          'password_reset_successful'.tr(),
           style:
               isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle,
         ),
@@ -137,7 +139,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
     Navigator.of(context).pop();
   }
 
-  void _handlePasswordResetFailure(bool isTablet) {
+  void _handlePasswordResetFailure(bool isTablet, String? message) {
     setState(() {
       _isLoading = false;
     });
@@ -148,14 +150,12 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
         showCloseIcon: true,
         duration: Duration(seconds: 3),
         content: Text(
-          'password_reset_failed'.tr(),
+          message ?? 'password_reset_failed'.tr(),
           style:
               isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle,
         ),
       ),
     );
-
-    Navigator.of(context).pop();
   }
 
   void _handleFailure(String message) {
