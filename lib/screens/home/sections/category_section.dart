@@ -5,9 +5,9 @@ import '../../../components/home/category_card.dart';
 import '../../../models/category.dart';
 import '../../../utils/screen_utils.dart';
 
-class CategoriesScreen extends StatelessWidget {
+class CategorySection extends StatelessWidget {
   final List<Category> categories;
-  const CategoriesScreen({super.key, required this.categories});
+  const CategorySection({super.key, required this.categories});
 
   @override
   Widget build(BuildContext context) {

@@ -47,7 +47,7 @@ class SubcategoryCircularCard extends StatelessWidget {
                 subcategory.name,
                 textAlign: TextAlign.center,
                 style: TextStyle(
-                    fontSize: isTablet ? 11.sp : 14.sp,
+                    fontSize: isTablet ? 11.sp : 12.sp,
                     color: theme.colorScheme.secondaryContainer),
               ),
             ),

@@ -39,12 +39,12 @@ class CategoryService {
 
       if (response.statusCode == 200) {
         final Map<String, dynamic> jsonData = json.decode(response.body);
-        print(response.body);
+        // print(response.body);
         List<Subcategory> subcategories = [];
         if (jsonData.containsKey('data')) {
-          var subcategoryData = jsonData['data'];
+          var subcategoryData = jsonData['data']["data"];
           subcategories = List<Subcategory>.from(
-              subcategoryData.map((subcategory) => Subcategory.fromSubcategoryJson(subcategory)));
+              subcategoryData.map((subcategory) => Subcategory.fromJson(subcategory)));
         }
         return subcategories;
       } else {

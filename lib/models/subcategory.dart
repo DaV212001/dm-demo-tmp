@@ -30,17 +30,5 @@ class Subcategory {
     );
   }
 
-  factory Subcategory.fromSubcategoryJson(Map<String, dynamic> json) {
-    return Subcategory(
-        id: json['id'],
-        name: json['name'][Language.getLocaleCode()] ?? json['name']["en"],
-        image: Constants.ImageAPI + json['image'].toString(),
-        items: (json['products'] as List)
-            .map((subcategory) => Item.fullFromCategoryJson(subcategory))
-            .toList(),
-        categoryId: json['category_id']
-    );
-  }
-
 
 }
