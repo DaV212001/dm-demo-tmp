@@ -90,7 +90,7 @@ class _VerifyPhone0State extends State<VerifyPhone0> {
                                 context,
                                 MaterialPageRoute(
                                     builder: (context) => VerifyPhone1(
-                                          phone: phoneNumberController.text,
+                                          phone:  phoneNumberController.text,
                                           resetPassword: widget.resetPassword,
                                         )));
                           } else {
