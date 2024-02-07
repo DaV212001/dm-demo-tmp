@@ -251,5 +251,6 @@
   "invalid_credentials": "The provided credentials are incorrect.",
   "profile_update_successful": "Profile updated successfully",
   "profile_update_not_successful": "Profile updated failed",
-  "verify": "Verify"
+  "verify": "Verify",
+  "top_brands":  "Top Brands"
 }

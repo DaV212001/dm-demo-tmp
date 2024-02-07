@@ -203,6 +203,30 @@ class Item {
       );
   }
 
+
+  factory Item.fullFromSubCategoryJson(Map<String, dynamic> itemData) {
+    double price = itemData["price"] != null
+        ? double.parse(itemData["price"])
+        : FilledData.price2;
+    double discountPrice = itemData["discount_price"] != null
+        ? double.parse(itemData["discount_price"])
+        : price;
+    return Item(
+        id: itemData['id'],
+        name:
+        itemData['name'][Language.getLocaleCode()] ?? itemData['name']["en"],
+        thumbnailUrl: Constants.ImageAPI + itemData['image'].toString(),
+        minimumOrder: itemData["min_order"] ?? FilledData.minOrder,
+        rating: itemData['rating'] ?? FilledData.rating,
+        description: itemData['description'][Language.getLocaleCode()] ??
+            itemData['description']["en"] ??
+            FilledData.description,
+        price: price,
+        discountPrice: discountPrice,
+
+    );
+  }
+
   @override
   String toString() {
     return 'Item{id: $id, name: $name, thumbnailUrl: $thumbnailUrl, quantity: $quantity, price: $price, '
