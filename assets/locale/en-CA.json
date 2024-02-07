@@ -235,5 +235,10 @@
   "profile_update_successful": "Xogta si guul leh ayaa loo cusboonaysiiyay",
   "profile_update_not_successful": "Xogta la cusboonaysiiyay waa fashilantay",
   "verify": "Xaqiiji",
-  "top_brands": "Fa'ailoga Sili"
+  "top_brands": "Fa'ailoga Sili",
+  "verify": "Xaqiiji",
+  "delivery_options": "Filifiliga Tiliva",
+  "per_distance": "I le Km: {}",
+  "per_weight": "I Kg: {}",
+  "initial_price": "Tau amata: {}"
 }

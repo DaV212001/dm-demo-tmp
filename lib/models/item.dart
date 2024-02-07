@@ -1,3 +1,4 @@
+import 'package:e_commerce/models/delivery.dart';
 import 'package:e_commerce/models/extra.dart';
 import 'package:e_commerce/models/item_type.dart';
 import 'package:e_commerce/models/item_variation.dart';
@@ -23,6 +24,8 @@ class Item {
   List<Extra>? extras;
   List<Review>? reviews;
   List<Item>? similarProducts;
+  double? weight;
+  List<Delivery>? delivery;
 
   Item({
     required this.id,
@@ -41,6 +44,8 @@ class Item {
     this.extras,
     this.reviews,
     this.similarProducts,
+    this.weight,
+    this.delivery,
   });
 
   Map<String, dynamic> toJson() {
@@ -128,6 +133,9 @@ class Item {
   factory Item.fullFromJson(Map<String, dynamic> json) {
     var itemData = json['data'];
     print(itemData);
+    print("=======================================================================================");
+    print(itemData['delivery']);
+    print("=======================================================================================");
     final firstItemVariationJson = itemData['item_variation'].toString() != "[]" ?
     ItemVariation.fromJson(itemData['item_variation'][0]) :
     ItemVariation(id: -1,
@@ -169,6 +177,10 @@ class Item {
       similarProducts: (itemData['similar_products'] as List)
           .map((product) => Item.fromJsonSimilar(product))
           .toList(),
+      delivery: (itemData['delivery'] as List)
+          .map((delivery) => Delivery.fromJson(delivery))
+          .toList(),
+      weight: json['weight'] ?? 1
     );
   }
 

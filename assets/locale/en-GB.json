@@ -242,5 +242,10 @@
   "profile_update_successful": "Profaayilli milkaa'inaan haaromfame",
   "profile_update_not_successful": "Profaayilli haaromfame hin milkoofne",
   "verify": "Dhugoomsuu",
-  "top_brands": "Maqaawwan Olaanoo"
+  "top_brands": "Maqaawwan Olaanoo",
+  "verify": "Dhugoomsuu",
+  "delivery_options": "Filannoo Geejjibaa",
+  "per_distance": "Km tokkoof: {}",
+  "per_weight": "Kg tokkoof: {}",
+  "initial_price": "Gatii Jalqabaa: {}"
 }

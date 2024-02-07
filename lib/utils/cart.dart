@@ -7,7 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/payment.dart';
 import 'constants.dart';
-
+import 'package:geolocator/geolocator.dart';
 class Cart {
   static List<CartItems> cartItems = [];
   static var cartItemCount = 0;
@@ -19,7 +19,8 @@ class Cart {
   static double get getToBeDisplayedTotalPrice {
     double total = 0.0;
     for (CartItems toDisplay in cartItems) {
-      total += toDisplay.price * toDisplay.quantity;
+      double weight = toDisplay.weight * toDisplay.weightPrice;
+      total += (toDisplay.price * toDisplay.quantity) + weight;
     }
     return total;
   }
@@ -64,7 +65,14 @@ class Cart {
       double price,
       String name,
       String thumbnail,
-      String description) async {
+      String description,
+      String deliveryName,
+      double distancePrice,
+      double weightPrice,
+      double initialPrice,
+      double weight,
+      int delivery_type_id
+      ) async {
     CartItems toDisplay = CartItems(
         price: price,
         name: name,
@@ -72,7 +80,14 @@ class Cart {
         itemVariation_id: itemVariation_id,
         selectedItemVariation: selectedItemVariation,
         thumbnail: thumbnail,
-        description: description);
+        description: description,
+        deliveryName: deliveryName,
+        distancePrice: distancePrice,
+        weightPrice: weightPrice,
+        initialPrice: initialPrice,
+        weight:weight,
+        delivery_type_id:delivery_type_id
+    );
 
     final sharedPreferences = await SharedPreferences.getInstance();
     final jsonString = sharedPreferences.getString('cartItems') ?? '[]';
@@ -82,7 +97,12 @@ class Cart {
         itemInCart.itemVariation_id == toDisplay.itemVariation_id);
     // If the item already exists in the cart, increment its quantity.
     if (index >= 0) {
+      cartItems[index].delivery_type_id = toDisplay.delivery_type_id;
       cartItems[index].quantity++;
+      cartItems[index].deliveryName = toDisplay.deliveryName;
+      cartItems[index].initialPrice = toDisplay.initialPrice;
+      cartItems[index].weightPrice = toDisplay.weightPrice;
+      cartItems[index].distancePrice = toDisplay.distancePrice;
     } else {
       // Add the item to the cart with a quantity of 1.
       toDisplay.quantity = 1;
@@ -123,26 +143,42 @@ class Cart {
     print("updateSharedPreference $jsonString0");
     await sharedPreferences.setString('cartItems', jsonString0);
   }
-
   static Future<Map<String, dynamic>> composeOrder(
       Address address, Payment payment) async {
     final sharedPreferences = await SharedPreferences.getInstance();
     final jsonString = sharedPreferences.getString('cartItems') ?? '[]';
     List<dynamic> cartItemsList = jsonDecode(jsonString);
+    double lat2 = 9.016664170302331;//DIGITAL MERKATO OFFICE LATITUDE
+    double lon2 = 38.74439464943214;//DIGITAL MERKATO OFFICE LONGITUDE
+
+    print("Calculating");
+    double distanceInMeter =
+    await Geolocator.distanceBetween(
+        address.latLng!.latitude,
+        address.latLng!.longitude,
+        lat2,
+        lon2);
+
+    print(address.latLng!.latitude);
+    print(address.latLng!.longitude);
+    print(distanceInMeter);
+    double distanceInKiloMeter = distanceInMeter/1000;
     List<Map<String, dynamic>> myOrders = cartItemsList.map((item) {
       return {
         "item_variation_id": item["itemVariation_id"],
         "quantity": item["quantity"],
-        "location": "${address.country.toString() + address.region.toString() + address.city.toString() + address.specificAddress.toString()}",
-        "location_id": 0,
+        "location":
+            "${address.country.toString() + address.region.toString() + address.city.toString() + address.specificAddress.toString()}",
+        "location_id": address.id,
         "latitude": address.latLng?.latitude ?? "",
-        "longitude": address.latLng?.latitude ?? ""
+        "longitude": address.latLng?.longitude ?? "",
+        "delivery_type_id": item['delivery_type_id']
       };
     }).toList();
-
     Map<String, dynamic> orderData = {
       "total_price": Cart.getToBeDisplayedTotalPrice,
       "bank_id": payment.id,
+      "distance": distanceInKiloMeter,
       "orders": myOrders,
     };
     return orderData;

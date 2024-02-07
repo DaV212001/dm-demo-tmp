@@ -17,8 +17,8 @@ class UserService {
     var response = await http.post(Uri.parse("${Constants.API}/register"),
         headers: {"Content-type": "application/json"},
         body: json.encode(user.toJson()));
-    print("Response statusCode  == ${response.statusCode} == Response statusCode");
     print("Response Body  == ${response.body} == Response Body");
+    print("Response statusCode  == ${response.statusCode} == Response statusCode");
     return response;
   }
 
@@ -209,11 +209,11 @@ class UserService {
   }
 
   static Future<http.Response> resendOtp(String phone) async {
-    final body = {"phone_number": phone};
+    final body = {"phone_number": "0"+phone};
     print("Phone number to be verified $phone");
     print("Verification body $body");
     final response = await http.post(Uri.parse("${Constants.API}/resend_otp"),
-        headers: {'Accept': 'application/json'}, body: {"phone_number": phone});
+        headers: {'Accept': 'application/json'}, body: {"phone_number": "0"+phone});
     print(response.body);
     return response;
   }

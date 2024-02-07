@@ -32,7 +32,7 @@ class _PhoneFormFieldState extends State<PhoneFormField> {
       ),
       validator: (value) {
         bool phoneNumberValid =
-            RegExp(r'^(?:[+0]9)?[0-9]{10}$').hasMatch(value!);
+            RegExp(r'^(?:[+0]9)?[0-9]{9}$').hasMatch(value!);
         if (value.isEmpty) {
           return "phone_is_required".tr();
         } else if (!phoneNumberValid) {

@@ -242,5 +242,10 @@
   "profile_update_successful": "ፕሮፋይል ብዓወት ተሓዲሱ",
   "profile_update_not_successful": "ፕሮፋይል ተሓዲሱ ኣይተዓወተን",
   "verify": "ኣረጋግጽ",
+  "delivery_options": "ናይ ምብጻሕ ኣማራጺታት",
+  "per_distance": "ኣብ ሓደ ኪ.ሜ: {}",
+  "per_weight": "ኣብ ሓደ ኪሎ: {}",
+  "initial_price": "መበገሲ ዋጋ፡ {}",
+  "verify": "ኣረጋግጽ",
   "top_brands": "ላዕለዎት ትካላት ንግዲ"
 }

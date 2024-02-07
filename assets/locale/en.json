@@ -252,5 +252,10 @@
   "profile_update_successful": "Profile updated successfully",
   "profile_update_not_successful": "Profile updated failed",
   "verify": "Verify",
+  "delivery_options":  "Delivery Options",
+  "per_distance":  "Per Km: {}",
+  "per_weight":  "Per Kg: {}",
+  "initial_price":  "Starting Price: {}",
+  "verify": "Verify",
   "top_brands":  "Top Brands"
 }
