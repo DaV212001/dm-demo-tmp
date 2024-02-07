@@ -133,6 +133,9 @@ class Item {
   factory Item.fullFromJson(Map<String, dynamic> json) {
     var itemData = json['data'];
     print(itemData);
+    print("=======================================================================================");
+    print(itemData['delivery']);
+    print("=======================================================================================");
     final firstItemVariationJson = itemData['item_variation'].toString() != "[]" ?
     ItemVariation.fromJson(itemData['item_variation'][0]) :
     ItemVariation(id: -1,

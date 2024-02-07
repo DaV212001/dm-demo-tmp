@@ -97,6 +97,7 @@ class Cart {
         itemInCart.itemVariation_id == toDisplay.itemVariation_id);
     // If the item already exists in the cart, increment its quantity.
     if (index >= 0) {
+      cartItems[index].delivery_type_id = toDisplay.delivery_type_id;
       cartItems[index].quantity++;
       cartItems[index].deliveryName = toDisplay.deliveryName;
       cartItems[index].initialPrice = toDisplay.initialPrice;
@@ -142,24 +143,26 @@ class Cart {
     print("updateSharedPreference $jsonString0");
     await sharedPreferences.setString('cartItems', jsonString0);
   }
-
   static Future<Map<String, dynamic>> composeOrder(
       Address address, Payment payment) async {
     final sharedPreferences = await SharedPreferences.getInstance();
     final jsonString = sharedPreferences.getString('cartItems') ?? '[]';
     List<dynamic> cartItemsList = jsonDecode(jsonString);
-    double lat2 = 9.016664170302331;
-    double lon2 = 38.74439464943214;
+    double lat2 = 9.016664170302331;//DIGITAL MERKATO OFFICE LATITUDE
+    double lon2 = 38.74439464943214;//DIGITAL MERKATO OFFICE LONGITUDE
 
-    print(address.latLng!.latitude);
-    print(address.latLng!.longitude);
-    double distance =
+    print("Calculating");
+    double distanceInMeter =
     await Geolocator.distanceBetween(
         address.latLng!.latitude,
         address.latLng!.longitude,
         lat2,
         lon2);
-    print(distance);
+
+    print(address.latLng!.latitude);
+    print(address.latLng!.longitude);
+    print(distanceInMeter);
+    double distanceInKiloMeter = distanceInMeter/1000;
     List<Map<String, dynamic>> myOrders = cartItemsList.map((item) {
       return {
         "item_variation_id": item["itemVariation_id"],
@@ -175,7 +178,7 @@ class Cart {
     Map<String, dynamic> orderData = {
       "total_price": Cart.getToBeDisplayedTotalPrice,
       "bank_id": payment.id,
-      "distance": distance,
+      "distance": distanceInKiloMeter,
       "orders": myOrders,
     };
     return orderData;

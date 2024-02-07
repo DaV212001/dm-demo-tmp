@@ -32,6 +32,7 @@ class CartItems {
   });
 
   factory CartItems.fromJson(Map<String, dynamic> json) {
+    print(json['delivery_type_id']);
     return CartItems(
       item_id: json["item_id"],
       name: json["name"],
@@ -64,7 +65,8 @@ class CartItems {
       'distancePrice': distancePrice,
       'weightPrice': weightPrice,
       'initialPrice': initialPrice,
-      'weight':weight
+      'weight':weight,
+      'delivery_type_id':delivery_type_id
     };
   }
 }

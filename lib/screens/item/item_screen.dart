@@ -166,24 +166,47 @@ class _ItemScreenState extends State<ItemScreen> {
             selectedAvailableIndex == -1,
         onClick: () {
 
-          Cart.AddToCart(
-              selectedAvailableIndex,
-              item.id,
-              item.itemVariations![selectedAvailableIndex].id,
-              item.itemVariations![selectedAvailableIndex].discountPrice,
-              item.name,
-              widget.item.thumbnailUrl,
-              item.description ?? '',
-              item.delivery![selectedAvailableDeliveryIndex].deliveryType.name,
-              item.delivery![selectedAvailableDeliveryIndex].deliveryType
-                  .distancePrice,
-              item.delivery![selectedAvailableDeliveryIndex].deliveryType
-                  .weightPrice,
-              item.delivery![selectedAvailableDeliveryIndex].deliveryType
-                  .initialPrice,
-              item.weight!.toDouble(),
-              item.delivery![selectedAvailableDeliveryIndex].deliveryType.id
-          );
+          print("=========================================delivery==============================================");
+          print(item.delivery);
+          print("========================================delivery===============================================");
+
+          if(item.delivery!.isNotEmpty){
+            Cart.AddToCart(
+                selectedAvailableIndex,
+                item.id,
+                item.itemVariations![selectedAvailableIndex].id,
+                item.itemVariations![selectedAvailableIndex].discountPrice,
+                item.name,
+                widget.item.thumbnailUrl,
+                item.description ?? '',
+                item.delivery![selectedAvailableDeliveryIndex].deliveryType.name,
+                item.delivery![selectedAvailableDeliveryIndex].deliveryType
+                    .distancePrice,
+                item.delivery![selectedAvailableDeliveryIndex].deliveryType
+                    .weightPrice,
+                item.delivery![selectedAvailableDeliveryIndex].deliveryType
+                    .initialPrice,
+                item.weight!.toDouble(),
+                item.delivery![selectedAvailableDeliveryIndex].deliveryType.id
+            );
+          }else{
+            Cart.AddToCart(
+                selectedAvailableIndex,
+                item.id,
+                item.itemVariations![selectedAvailableIndex].id,
+                item.itemVariations![selectedAvailableIndex].discountPrice,
+                item.name,
+                widget.item.thumbnailUrl,
+                item.description ?? '',
+                "",
+                1,
+                1,
+                1,
+                item.weight!.toDouble(),
+                0
+            );
+          }
+
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               duration: Duration(seconds: 1),
