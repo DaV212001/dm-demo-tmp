@@ -172,7 +172,9 @@ class _CartScreenState extends State<CartScreen> {
                                 pageTransitionAnimation: PageTransitionAnimation.cupertino,
                               );
                             }
-                          },
+                          }, delivery: [],
+                          selectedAvailableDeliveryIndex: 0,
+                          weight: 0,
                         )));
               }
               if (snapshot.connectionState == ConnectionState.waiting) {

@@ -3,8 +3,12 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../models/delivery.dart';
+
 class BottomCostBar extends StatelessWidget {
   final ValueChanged<Null>? refresh;
+  final List<Delivery> delivery;
+  final double weight;
   final String buttonLabel;
   final double price;
   final String deliveryText;
@@ -12,7 +16,7 @@ class BottomCostBar extends StatelessWidget {
   final bool showErrorText;
   final double? discountPrice;
   final String? errorText;
-
+  final int selectedAvailableDeliveryIndex;
   const BottomCostBar(
       {super.key,
       this.refresh,
@@ -20,6 +24,9 @@ class BottomCostBar extends StatelessWidget {
       required this.price,
       required this.deliveryText,
       required this.onClick,
+        required this.delivery,
+        required this.selectedAvailableDeliveryIndex,
+        required this.weight,
       this.discountPrice,
       this.showErrorText = false,
       this.errorText});
@@ -41,6 +48,14 @@ class BottomCostBar extends StatelessWidget {
   }
 
   Widget buildBottomAppBarContent(BuildContext context) {
+    double withDelivery = 0;
+
+    if(delivery.isNotEmpty){
+      withDelivery =
+      (discountPrice! +
+          (delivery[selectedAvailableDeliveryIndex].deliveryType.weightPrice
+              * weight));
+    }
     if (showErrorText && errorText != null) {
       return Center(
         child: Text(
@@ -67,9 +82,9 @@ class BottomCostBar extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Text(
-                    'Price: ',
+                    'No Delivery Price: ',
                     style: TextStyle(
-                        fontSize: isTablet ? 15.sp : 18.sp,
+                        fontSize: isTablet ? 13.sp : 16.sp,
                         color: theme.colorScheme.tertiary,
                         fontWeight: FontWeight.w500),
                   ),
@@ -77,18 +92,40 @@ class BottomCostBar extends StatelessWidget {
                   "etb".tr(args: [discountPrice.toString()]),
                       style: TextStyle(
                           color: theme.colorScheme.tertiary,
-                          fontSize: isTablet ? 15.sp : 18.sp,
+                          fontSize: isTablet ? 13.sp : 16.sp,
                           fontWeight: FontWeight.w500),
                     ),
                 ],
               ),
             ),
+            if(delivery.isNotEmpty)
+              FittedBox(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Text(
+                      'With Delivery Price: ',
+                      style: TextStyle(
+                          fontSize: isTablet ? 13.sp : 16.sp,
+                          color: theme.colorScheme.tertiary,
+                          fontWeight: FontWeight.w500),
+                    ),
+                    Text(
+                      "etb".tr(args: [withDelivery.toString()]),
+                      style: TextStyle(
+                          color: theme.colorScheme.tertiary,
+                          fontSize: isTablet ? 13.sp : 16.sp,
+                          fontWeight: FontWeight.w500),
+                    ),
+                  ],
+                ),
+              ),
             FittedBox(
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Text(
-                    'Price: ',
+                    'No Delivery Price: ',
                     style: TextStyle(
                         decoration:
                         discounted ? TextDecoration.lineThrough : null,
@@ -96,8 +133,8 @@ class BottomCostBar extends StatelessWidget {
                             ? theme.colorScheme.secondaryContainer
                             : theme.colorScheme.tertiary,
                         fontSize: discounted
-                            ? isTablet ? 15.sp : 15.sp
-                            : isTablet ? 15.sp : 18.sp,
+                            ? isTablet ? 13.sp : 16.sp
+                            : isTablet ? 13.sp : 16.sp,
                         fontWeight: FontWeight.w500),
                   ),
                   Text(
@@ -109,8 +146,8 @@ class BottomCostBar extends StatelessWidget {
                             ? theme.colorScheme.secondaryContainer
                             : theme.colorScheme.tertiary,
                         fontSize:  discounted
-                            ? isTablet ? 15.sp : 15.sp
-                            : isTablet ? 15.sp : 16.sp,
+                            ? isTablet ? 13.sp : 15.sp
+                            : isTablet ? 13.sp : 16.sp,
                         fontWeight: FontWeight.w500),
                   ),
                 ],

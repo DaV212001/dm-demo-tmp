@@ -151,6 +151,9 @@ class _ItemScreenState extends State<ItemScreen> {
             });
           }),
       bottomNavigationBar: BottomCostBar(
+        weight: item.weight!.toDouble(),
+        selectedAvailableDeliveryIndex:selectedAvailableDeliveryIndex,
+        delivery: item.delivery!,
         price: selectedAvailableIndex == -1
             ? 0
             : item.itemVariations![selectedAvailableIndex].price,

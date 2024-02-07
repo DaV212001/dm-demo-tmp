@@ -163,6 +163,7 @@ class Cart {
     print(address.latLng!.longitude);
     print(distanceInMeter);
     double distanceInKiloMeter = distanceInMeter/1000;
+
     List<Map<String, dynamic>> myOrders = cartItemsList.map((item) {
       return {
         "item_variation_id": item["itemVariation_id"],
