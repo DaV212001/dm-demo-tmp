@@ -152,8 +152,6 @@ class _ItemScreenState extends State<ItemScreen> {
           }),
       bottomNavigationBar: BottomCostBar(
         weight: item.weight!.toDouble(),
-        selectedAvailableDeliveryIndex:selectedAvailableDeliveryIndex,
-        delivery: item.delivery!,
         price: selectedAvailableIndex == -1
             ? 0
             : item.itemVariations![selectedAvailableIndex].price,
@@ -202,9 +200,9 @@ class _ItemScreenState extends State<ItemScreen> {
                 widget.item.thumbnailUrl,
                 item.description ?? '',
                 "",
-                1,
-                1,
-                1,
+                0,
+                0,
+                0,
                 item.weight!.toDouble(),
                 0
             );

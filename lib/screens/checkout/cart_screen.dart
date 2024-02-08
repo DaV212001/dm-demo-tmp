@@ -2,6 +2,7 @@
 
 import 'dart:async';
 import 'package:e_commerce/components/bottom_cost_bar.dart';
+import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/utils/cart.dart';
 import 'package:e_commerce/screens/auth/login_screen.dart';
 import 'package:e_commerce/screens/checkout/checkout_screen.dart';
@@ -111,13 +112,23 @@ class _CartScreenState extends State<CartScreen> {
             builder: (context, snapshot) {
               if (snapshot.hasData) {
                 if(Cart.cartItemCount == 0) {
-                  return Center(child: ErrorCard(
-                    refresh: () {
-                      setState(() {
-                        getCartItems();
-                        _future = getCartItems();
-                      });
-                    }, errorType: 'empty_cart',
+                  return Center(child: Column(
+                    children: [
+                      ErrorCard(
+                        refresh: () {
+                          setState(() {
+                            getCartItems();
+                            _future = getCartItems();
+                          });
+                        }, errorType: 'empty_cart',
+                      ),
+                      Button(text: "refresh".tr(), press: (){
+                        setState(() {
+                          getCartItems();
+                          _future = getCartItems();
+                        });
+                      })
+                    ],
                   ));
                 }
                 return Scaffold(
@@ -143,7 +154,7 @@ class _CartScreenState extends State<CartScreen> {
                         child: BottomCostBar(
                           buttonLabel: "checkout".tr(),
                           deliveryText: "delivery_charges".tr(),
-                          price: Cart.getToBeDisplayedTotalPrice,
+                          price: Cart.getTotalPriceWithDelivery(false, 0),
                           refresh: (void x) {
                             setState(() {
                               _future = getCartItems();
@@ -172,8 +183,7 @@ class _CartScreenState extends State<CartScreen> {
                                 pageTransitionAnimation: PageTransitionAnimation.cupertino,
                               );
                             }
-                          }, delivery: [],
-                          selectedAvailableDeliveryIndex: 0,
+                          },
                           weight: 0,
                         )));
               }

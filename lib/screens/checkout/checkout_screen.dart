@@ -18,6 +18,7 @@ import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
 
 import '../../models/payment.dart';
@@ -35,6 +36,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   Address? addressSelected;
   Payment? paymentSelected;
   int activeStep = 0;
+  double totalPrice = 0;
+  double distanceInKiloMeter = 0;
   bool awaitResponse = false;
   bool showBackButton = true;
   bool isPaymentSuccessful = true;
@@ -90,7 +93,6 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               },
             )));
   }
-
   Widget buildScreen(List<Address> addresses, List<Payment> payment) {
     return SingleChildScrollView(
       child: Padding(
@@ -134,7 +136,16 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               visible: activeStep == 2,
               child: OrderSummaryStep(
                   addressSelected: addressSelected,
-                  paymentSelected: paymentSelected),
+                  paymentSelected: paymentSelected,
+                  calculateTotalPrice: (total){
+                    print("TOTAL = $total");
+                    setState(() {
+                      totalPrice = total;
+                    });
+                    print("totalPrice = $totalPrice");
+                  },
+                  distanceInKiloMeter:distanceInKiloMeter
+              ),
             ),
             StepperControlButtons(
                 showBackButton: showBackButton,
@@ -147,12 +158,32 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       ),
     );
   }
+  Future<void> getTotalDistance() async {
+    double lat2 = 9.016664170302331;//DIGITAL MERKATO OFFICE LATITUDE
+    double lon2 = 38.74439464943214;//DIGITAL MERKATO OFFICE LONGITUDE
 
+    print("Calculating");
+    double distanceInMeter =
+    await Geolocator.distanceBetween(
+        addressSelected!.latLng!.latitude,
+        addressSelected!.latLng!.longitude,
+        lat2,
+        lon2);
+
+    print(addressSelected!.latLng!.latitude);
+    print(addressSelected!.latLng!.longitude);
+    print(distanceInMeter);
+    distanceInKiloMeter = distanceInMeter/1000;
+  }
   Future<void> incrementStep() async {
+    if(activeStep == 0 && addressSelected != null){
+      getTotalDistance();
+    }
     if (activeStep == 0 && addressSelected == null) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('please_select_an_address'.tr())),
       );
+
       return;
     }
     if (activeStep == 1 && paymentSelected == null) {
@@ -212,7 +243,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       _setLoadingState();
 
       final orderData =
-      await Cart.composeOrder(addressSelected!, paymentSelected!);
+      await Cart.composeOrder(addressSelected!, paymentSelected!, totalPrice, distanceInKiloMeter);
       final itemVariationIds = Cart.getItemVariationIds(orderData);
 
       final service = UserService();

@@ -7,7 +7,6 @@ import '../models/delivery.dart';
 
 class BottomCostBar extends StatelessWidget {
   final ValueChanged<Null>? refresh;
-  final List<Delivery> delivery;
   final double weight;
   final String buttonLabel;
   final double price;
@@ -16,7 +15,6 @@ class BottomCostBar extends StatelessWidget {
   final bool showErrorText;
   final double? discountPrice;
   final String? errorText;
-  final int selectedAvailableDeliveryIndex;
   const BottomCostBar(
       {super.key,
       this.refresh,
@@ -24,8 +22,6 @@ class BottomCostBar extends StatelessWidget {
       required this.price,
       required this.deliveryText,
       required this.onClick,
-        required this.delivery,
-        required this.selectedAvailableDeliveryIndex,
         required this.weight,
       this.discountPrice,
       this.showErrorText = false,
@@ -48,14 +44,7 @@ class BottomCostBar extends StatelessWidget {
   }
 
   Widget buildBottomAppBarContent(BuildContext context) {
-    double withDelivery = 0;
 
-    if(delivery.isNotEmpty){
-      withDelivery =
-      (discountPrice! +
-          (delivery[selectedAvailableDeliveryIndex].deliveryType.weightPrice
-              * weight));
-    }
     if (showErrorText && errorText != null) {
       return Center(
         child: Text(
@@ -82,7 +71,7 @@ class BottomCostBar extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Text(
-                    'No Delivery Price: ',
+                    'Price: ',
                     style: TextStyle(
                         fontSize: isTablet ? 13.sp : 16.sp,
                         color: theme.colorScheme.tertiary,
@@ -98,34 +87,12 @@ class BottomCostBar extends StatelessWidget {
                 ],
               ),
             ),
-            if(delivery.isNotEmpty)
-              FittedBox(
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Text(
-                      'With Delivery Price: ',
-                      style: TextStyle(
-                          fontSize: isTablet ? 13.sp : 16.sp,
-                          color: theme.colorScheme.tertiary,
-                          fontWeight: FontWeight.w500),
-                    ),
-                    Text(
-                      "etb".tr(args: [withDelivery.toString()]),
-                      style: TextStyle(
-                          color: theme.colorScheme.tertiary,
-                          fontSize: isTablet ? 13.sp : 16.sp,
-                          fontWeight: FontWeight.w500),
-                    ),
-                  ],
-                ),
-              ),
             FittedBox(
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Text(
-                    'No Delivery Price: ',
+                    'Price: ',
                     style: TextStyle(
                         decoration:
                         discounted ? TextDecoration.lineThrough : null,

@@ -15,16 +15,29 @@ class Cart {
   static CartItems getItemToBeDisplayedAtIndex(int index) {
     return cartItems[index];
   }
-
-  static double get getToBeDisplayedTotalPrice {
-    double total = 0.0;
-    for (CartItems toDisplay in cartItems) {
-      double weight = toDisplay.weight * toDisplay.weightPrice;
-      total += (toDisplay.price * toDisplay.quantity) + weight;
+  static double getTotalPriceWithDelivery(bool withDelivery, double distanceInKiloMeter){
+    double totalPrice = 0;
+    if(withDelivery == true){
+      for (CartItems item in cartItems) {
+        double distance = item.distancePrice * distanceInKiloMeter;
+        double weight = item.weight * item.weightPrice;
+        totalPrice += (item.price * item.quantity) + weight + distance;
+      }
+    }else{
+      for (CartItems item in cartItems) {
+        totalPrice += item.price * item.quantity;
+      }
     }
-    return total;
+    return totalPrice;
   }
-
+  static double getDeliveryFee(double distanceInKiloMeter){
+    double totalDeliveryFee = 0;
+    for (CartItems item in cartItems) {
+      double distance = item.distancePrice * distanceInKiloMeter;
+      totalDeliveryFee += distance;
+    }
+    return totalDeliveryFee;
+  }
   static void updateItemCount() {
     cartItemCount = 0;
     for (CartItems item in cartItems) {
@@ -48,14 +61,6 @@ class Cart {
     final cartItems = Cart.decodeCartItems(jsonString);
     Cart.cartItems = cartItems;
     return cartItems;
-  }
-
-  static double get getTotalPrice {
-    double total = 0.0;
-    for (CartItems item in cartItems) {
-      total += item.price * item.quantity;
-    }
-    return total;
   }
 
   static void AddToCart(
@@ -144,26 +149,10 @@ class Cart {
     await sharedPreferences.setString('cartItems', jsonString0);
   }
   static Future<Map<String, dynamic>> composeOrder(
-      Address address, Payment payment) async {
+      Address address, Payment payment, double totalPrice, double distanceInKiloMeter) async {
     final sharedPreferences = await SharedPreferences.getInstance();
     final jsonString = sharedPreferences.getString('cartItems') ?? '[]';
     List<dynamic> cartItemsList = jsonDecode(jsonString);
-    double lat2 = 9.016664170302331;//DIGITAL MERKATO OFFICE LATITUDE
-    double lon2 = 38.74439464943214;//DIGITAL MERKATO OFFICE LONGITUDE
-
-    print("Calculating");
-    double distanceInMeter =
-    await Geolocator.distanceBetween(
-        address.latLng!.latitude,
-        address.latLng!.longitude,
-        lat2,
-        lon2);
-
-    print(address.latLng!.latitude);
-    print(address.latLng!.longitude);
-    print(distanceInMeter);
-    double distanceInKiloMeter = distanceInMeter/1000;
-
     List<Map<String, dynamic>> myOrders = cartItemsList.map((item) {
       return {
         "item_variation_id": item["itemVariation_id"],
@@ -177,11 +166,13 @@ class Cart {
       };
     }).toList();
     Map<String, dynamic> orderData = {
-      "total_price": Cart.getToBeDisplayedTotalPrice,
+      "total_price": totalPrice,
       "bank_id": payment.id,
       "distance": distanceInKiloMeter,
       "orders": myOrders,
     };
+    print(orderData);
+
     return orderData;
   }
 
