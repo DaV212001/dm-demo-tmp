@@ -246,5 +246,7 @@
   "per_distance": "ኣብ ሓደ ኪ.ሜ: {}",
   "per_weight": "ኣብ ሓደ ኪሎ: {}",
   "initial_price": "መበገሲ ዋጋ፡ {}",
-  "top_brands": "ላዕለዎት ትካላት ንግዲ"
+  "top_brands": "ላዕለዎት ትካላት ንግዲ",
+  "with_delivery": "ምስ ኣወሃህባ",
+  "without_delivery": "ብዘይ Delivery"
 }

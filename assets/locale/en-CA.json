@@ -239,5 +239,8 @@
   "delivery_options": "Filifiliga Tiliva",
   "per_distance": "I le Km: {}",
   "per_weight": "I Kg: {}",
-  "initial_price": "Tau amata: {}"
+  "initial_price": "Tau amata: {}",
+  "with_delivery": "Geejjibaa Waliin",
+  "without_delivery": "Geejjibaa malee"
+
 }

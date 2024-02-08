@@ -256,5 +256,7 @@
   "per_weight":  "Per Kg: {}",
   "initial_price":  "Starting Price: {}",
   "verify": "Verify",
-  "top_brands":  "Top Brands"
+  "top_brands":  "Top Brands",
+  "with_delivery": "With Delivery",
+  "without_delivery": "Without Delivery"
 }

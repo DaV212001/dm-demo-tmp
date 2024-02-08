@@ -145,8 +145,8 @@ class _OrderSummaryStepState extends State<OrderSummaryStep> {
           absoluteZeroSpacing: true,
           unSelectedColor: Theme.of(context).canvasColor,
           buttonLables: [
-            'With Delivery',
-            'Without Delivery',
+            'with_delivery'.tr(),
+            'without_delivery'.tr(),
           ],
           buttonValues: [
             'With Delivery',

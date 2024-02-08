@@ -246,5 +246,7 @@
   "delivery_options": "Filannoo Geejjibaa",
   "per_distance": "Km tokkoof: {}",
   "per_weight": "Kg tokkoof: {}",
-  "initial_price": "Gatii Jalqabaa: {}"
+  "initial_price": "Gatii Jalqabaa: {}",
+  "with_delivery": "Gaarsiinta",
+  "without_delivery": "Gaadhi la'aan"
 }

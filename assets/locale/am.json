@@ -246,5 +246,7 @@
   "per_distance": "በኪሜ፡ {}",
   "per_weight": "በኪግ፡ {}",
   "initial_price": "መነሻ ዋጋ፡ {}",
-  "top_brands": "ከፍተኛ ብራንዶች"
+  "top_brands": "ከፍተኛ ብራንዶች",
+  "with_delivery": "ከማድረስ ጋር",
+  "without_delivery": "ያለ ማቅረቢያ"
 }
