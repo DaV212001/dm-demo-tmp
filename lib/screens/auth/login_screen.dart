@@ -201,7 +201,13 @@ class _LoginScreenState extends State<LoginScreen> {
                           setState(() {
                             awaitResponse = true;
                           });
-                          await login(emailOrPhoneController.text,
+                          var ep = emailOrPhoneController.text;
+                          if (ep.startsWith("0")) {
+                            ep = "251" + ep.substring(1);
+                          }
+                          print("======================");
+                          print(ep);
+                          await login(ep,
                               passwordController.text);
                         }
                       },
