@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:convert';
 
 import 'package:e_commerce/screens/auth/verify_phone_screen1.dart';
@@ -27,8 +26,8 @@ class _VerifyPhone0State extends State<VerifyPhone0> {
   final codeController = TextEditingController();
   final phoneNumberController = TextEditingController();
   bool incorrect = false;
-  late Timer _timer;
-  int _start = 60;
+  // late Timer _timer;
+  // int _start = 60;
   bool resend = false;
   bool awaitResponse = false;
 
@@ -68,7 +67,7 @@ class _VerifyPhone0State extends State<VerifyPhone0> {
                             awaitResponse = true;
                           });
                           var response = await UserService.resendOtp(
-                              phoneNumberController.text);
+                              "251" + phoneNumberController.text);
                           final jsonData = json.decode(response.body);
                           if (jsonData["message"] == "OTP has been sent") {
                             ScaffoldMessenger.of(context).showSnackBar(
@@ -90,7 +89,8 @@ class _VerifyPhone0State extends State<VerifyPhone0> {
                                 context,
                                 MaterialPageRoute(
                                     builder: (context) => VerifyPhone1(
-                                          phone:  phoneNumberController.text,
+                                          phone: "251" +
+                                              phoneNumberController.text,
                                           resetPassword: widget.resetPassword,
                                         )));
                           } else {
@@ -102,7 +102,10 @@ class _VerifyPhone0State extends State<VerifyPhone0> {
                                 closeIconColor: Colors.white,
                                 showCloseIcon: true,
                                 duration: Duration(seconds: 3),
-                                content: Text('error'.tr(),
+                                content: Text(
+                                    jsonData["message"] != null
+                                        ? jsonData["message"]
+                                        : 'error'.tr(),
                                     style: isTablet
                                         ? AppTheme.snackBarStyleTablet
                                         : AppTheme.snackBarStyle),

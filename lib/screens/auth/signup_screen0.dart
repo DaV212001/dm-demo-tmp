@@ -72,15 +72,15 @@ class _SignupScreen0State extends State<SignupScreen0> {
                             firstName: firstNameController.text,
                             lastName: lastNameController.text,
                             email: emailController.text,
-                            phone: "0" + phoneNumberController.text);
+                            phone: "251" + phoneNumberController.text);
+                        // print("====================");
+                        // print(user.phone);
                         Navigator.pushReplacement(
                             context,
                             MaterialPageRoute(
                                 builder: (context) =>
                                     SignupScreen1(user: user)));
                         //Send the form to the second sign up page for authentication and password generation.
-
-
                       }
                     },
                     text: 'signup'.tr(),

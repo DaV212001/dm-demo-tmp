@@ -1,4 +1,3 @@
-import 'package:e_commerce/components/pull_to_refresh.dart';
 import 'package:e_commerce/components/svg_icon.dart';
 import 'package:e_commerce/generated/assets.dart';
 import 'package:e_commerce/screens/category/category_screen.dart';
@@ -13,7 +12,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
 
-import 'checkout/checkout_screen.dart';
 
 class MainLayoutScreen extends StatefulWidget {
   const MainLayoutScreen({super.key});

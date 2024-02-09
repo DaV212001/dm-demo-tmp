@@ -103,7 +103,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
     try {
       print(widget.phone + " " + widget.otp + " " + passwordController.text);
       final response = await UserService.resetPassword(
-          "0" + widget.phone, widget.otp, passwordController.text);
+          widget.phone, widget.otp, passwordController.text);
       final jsonData = json.decode(response.body);
       // print("jsonData ${jsonData['message']}");
 

@@ -209,11 +209,11 @@ class UserService {
   }
 
   static Future<http.Response> resendOtp(String phone) async {
-    final body = {"phone_number": "0"+phone};
+    final body = {"phone_number": phone};
     print("Phone number to be verified $phone");
     print("Verification body $body");
     final response = await http.post(Uri.parse("${Constants.API}/resend_otp"),
-        headers: {'Accept': 'application/json'}, body: {"phone_number": "0"+phone});
+        headers: {'Accept': 'application/json'}, body: {"phone_number": phone});
     print(response.body);
     return response;
   }

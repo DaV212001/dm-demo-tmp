@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:convert';
 
 import 'package:e_commerce/screens/auth/reset_password_screen.dart';
@@ -28,8 +27,8 @@ class _VerifyPhone1State extends State<VerifyPhone1> {
   final formKey = GlobalKey<FormState>();
   final codeController = TextEditingController();
   bool incorrect = false;
-  late Timer _timer;
-  int _start = 60;
+  // late Timer _timer;
+  // int _start = 60;
   bool resend = false;
   bool awaitResponse = false;
 
@@ -75,14 +74,14 @@ class _VerifyPhone1State extends State<VerifyPhone1> {
       return Button(
           text: 'submit'.tr(),
           awaitResponse: awaitResponse,
-          press: verifyPhone);
+          press: verifyPhoneOtp);
     } else if (incorrect == true && resend == true) {
       return Column(
         children: [
           Button(
               text: 'submit'.tr(),
               awaitResponse: awaitResponse,
-              press: verifyPhone),
+              press: verifyPhoneOtp),
           SizedBox(
             height: 10.h,
           ),
@@ -98,15 +97,15 @@ class _VerifyPhone1State extends State<VerifyPhone1> {
     }
   }
 
-  void verifyPhone() async {
+  void verifyPhoneOtp() async {
     final bool isTablet = ScreenUtils.isTablet(context);
     if (formKey.currentState!.validate()) {
       setState(() {
         awaitResponse = true;
       });
-      // print("=====================" +  widget.phone);
+      print("=====================" +  widget.phone);
       var response = await UserService.verifyPhone(
-          "0" + widget.phone, codeController.text);
+          widget.phone, codeController.text);
       final jsonData = json.decode(response.body);
       print("jsonData ${jsonData['message']}");
       // print(jsonData);
@@ -176,7 +175,7 @@ class _VerifyPhone1State extends State<VerifyPhone1> {
           closeIconColor: Colors.white,
           showCloseIcon: true,
           duration: Duration(seconds: 3),
-          content: Text('OTP has been sent'.tr(),
+          content: Text('otp_has_been_sent'.tr(),
               style: isTablet
                   ? AppTheme.snackBarStyleTablet
                   : AppTheme.snackBarStyle),
