@@ -248,5 +248,13 @@
   "initial_price": "መበገሲ ዋጋ፡ {}",
   "top_brands": "ላዕለዎት ትካላት ንግዲ",
   "with_delivery": "ምስ ኣወሃህባ",
-  "without_delivery": "ብዘይ Delivery"
+  "without_delivery": "ብዘይ Delivery",
+  "paid_status": "ተኸፊሉ",
+  "not_paid_status": "ዘይተኸፍለ",
+  "amount": "መጠን",
+  "status": "ኩነታት",
+  "verify_payment": "ክፍሊት ምርግጋጽ",
+  "bank_ref_no": "ናይ ትራንዛክሽን መለለዪ / መወከሲ ቁፅሪ / Txn ID",
+  "vp_form_text": "{} ብር ናብ {} ብምስግጋር ኣብ ታሕቲ ዘሎ ፎርም ኣቕርቡ።",
+  "confirm_payment": "ክፍሊት ኣረጋግጽ"
 }

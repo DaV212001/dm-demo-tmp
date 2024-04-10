@@ -241,6 +241,13 @@
   "per_weight": "I Kg: {}",
   "initial_price": "Tau amata: {}",
   "with_delivery": "Geejjibaa Waliin",
-  "without_delivery": "Geejjibaa malee"
-
+  "without_delivery": "Geejjibaa malee",
+  "paid_status": "La bixiyay",
+  "not_paid_status": "Lama Bixin",
+  "amount": "Qadarka",
+  "status": "Xaalada",
+  "verify_payment": "Xaqiiji Lacag bixinta",
+  "bank_ref_no": "Aqoonsiga macaamilka / Tixraaca Maya / Aqoonsiga Txn",
+  "vp_form_text": "Ku wareeji {} Birr {} oo soo gudbi foomka hoose",
+  "confirm_payment": "Xaqiiji Lacag-bixinta"
 }

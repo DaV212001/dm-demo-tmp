@@ -258,5 +258,13 @@
   "verify": "Verify",
   "top_brands":  "Top Brands",
   "with_delivery": "With Delivery",
-  "without_delivery": "Without Delivery"
+  "without_delivery": "Without Delivery",
+  "paid_status":  "Paid",
+  "not_paid_status": "Not Paid",
+  "amount": "Amount",
+  "status": "Status",
+  "verify_payment": "Verify Payment",
+  "bank_ref_no": "Transaction ID / Referance No / Txn ID",
+  "vp_form_text": "Transfer {} Birr to {} and submit the form below",
+  "confirm_payment": "Confirm Payment"
 }

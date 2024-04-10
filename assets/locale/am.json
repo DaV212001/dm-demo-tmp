@@ -248,5 +248,13 @@
   "initial_price": "መነሻ ዋጋ፡ {}",
   "top_brands": "ከፍተኛ ብራንዶች",
   "with_delivery": "ከማድረስ ጋር",
-  "without_delivery": "ያለ ማቅረቢያ"
+  "without_delivery": "ያለ ማቅረቢያ",
+  "paid_status": "የተከፈለ",
+  "not_paid_status": "አልተከፈለም።",
+  "amount": "መጠን",
+  "status": "ሁኔታ",
+  "verify_payment": "ክፍያን ያረጋግጡ",
+  "bank_ref_no": "የግብይት መታወቂያ/ማጣቀሻ ቁጥር/Txn መታወቂያ",
+  "vp_form_text": "{} ብር ወደ {} ያስተላልፉ እና ከታች ያለውን ቅጽ ያስገቡ",
+  "confirm_payment": "ክፍያ ያረጋግጡ"
 }

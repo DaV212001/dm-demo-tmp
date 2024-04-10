@@ -259,6 +259,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
 
       if (response.statusCode == 200) {
         _handleSuccessfulOrder(response);
+        print(response);
         return true;
       } else {
         _handleFailedOrder(response);
@@ -320,6 +321,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     Cart.clearCart();
     ScaffoldMessenger.of(context)
         .showSnackBar(_buildSnackBar("order_was_created".tr()));
+    if(jsonDecode(response.body)["data"]["bank_id"] != 1 || jsonDecode(response.body)["data"]["bank_id"] != 1){
+
+    }
     _resetLoadingState();
   }
 

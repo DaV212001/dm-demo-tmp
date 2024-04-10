@@ -248,5 +248,13 @@
   "per_weight": "Kg tokkoof: {}",
   "initial_price": "Gatii Jalqabaa: {}",
   "with_delivery": "Gaarsiinta",
-  "without_delivery": "Gaadhi la'aan"
+  "without_delivery": "Gaadhi la'aan",
+  "paid_status": "Kaffalame",
+  "not_paid_status": "Hin Kaffaltiin",
+  "amount": "Hamma",
+  "status": "Sadarkaa",
+  "verify_payment": "Kaffaltii Mirkaneessi",
+  "bank_ref_no": "ID Daldalaa / Lakk Wabii / ID Txn",
+  "vp_form_text": "{} Birrii gara {} tti dabarsuudhaan Unka Armaan Gadii Galchuu",
+  "confirm_payment": "Kaffaltii Mirkaneessi"
 }

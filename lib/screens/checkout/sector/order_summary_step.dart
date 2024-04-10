@@ -7,7 +7,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../components/checkout/delivery_item_list.dart';
 import '../../../models/payment.dart';
-import 'package:custom_radio_grouped_button/custom_radio_grouped_button.dart';
 
 class OrderSummaryStep extends StatefulWidget {
   final Address? addressSelected;
@@ -15,12 +14,12 @@ class OrderSummaryStep extends StatefulWidget {
   final Function(double) calculateTotalPrice;
   final double distanceInKiloMeter;
 
-  OrderSummaryStep({super.key,
-  this.addressSelected,
-  this.paymentSelected,
-  required this.calculateTotalPrice,
-  required this.distanceInKiloMeter
-  });
+  OrderSummaryStep(
+      {super.key,
+      this.addressSelected,
+      this.paymentSelected,
+      required this.calculateTotalPrice,
+      required this.distanceInKiloMeter});
 
   @override
   State<OrderSummaryStep> createState() => _OrderSummaryStepState();
@@ -30,13 +29,16 @@ class _OrderSummaryStepState extends State<OrderSummaryStep> {
   bool withDelivery = true;
   double priceWithoutDelivery = 0;
   double variablePrice = 0;
+
   @override
   void initState() {
     // TODO: implement initState
     priceWithoutDelivery = Cart.getTotalPriceWithDelivery(false, 0);
-    variablePrice = Cart.getTotalPriceWithDelivery(true, widget.distanceInKiloMeter);
+    variablePrice =
+        Cart.getTotalPriceWithDelivery(true, widget.distanceInKiloMeter);
     super.initState();
   }
+
   @override
   Widget build(BuildContext context) {
     ThemeData theme = Theme.of(context);
@@ -55,9 +57,8 @@ class _OrderSummaryStepState extends State<OrderSummaryStep> {
         Container(
           margin: EdgeInsets.all(6),
           padding: EdgeInsets.all(6),
-          decoration: BoxDecoration(
-            border: Border.all(width: 1, color: Colors.black)
-          ),
+          decoration:
+              BoxDecoration(border: Border.all(width: 1, color: Colors.black)),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -68,8 +69,8 @@ class _OrderSummaryStepState extends State<OrderSummaryStep> {
               SizedBox(height: 5.h),
               Text(
                 '${widget.addressSelected?.region ?? ""},'
-                    ' ${widget.addressSelected?.city ?? ""},'
-                    ' ${widget.addressSelected?.country ?? ""}',
+                ' ${widget.addressSelected?.city ?? ""},'
+                ' ${widget.addressSelected?.country ?? ""}',
                 style: styleOther,
               ),
               customDivider(),
@@ -100,15 +101,18 @@ class _OrderSummaryStepState extends State<OrderSummaryStep> {
               ),
               for (var item in Cart.cartItems)
                 DeliverySelected(
-                  item_name: item.name,
-                  delivery_name: item.deliveryName == ""? "Nan": item.deliveryName,
-                  delivery_price: item.distancePrice.toString()
-                ),
+                    item_name: item.name,
+                    delivery_name:
+                        item.deliveryName == "" ? "Nan" : item.deliveryName,
+                    delivery_price: item.distancePrice.toString()),
               customDivider(),
               Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                 Text('shipping_fee'.tr(), style: styleOtherBolder),
-                Text('etb'.tr(args: [Cart.getDeliveryFee(widget.distanceInKiloMeter).toString()]), style: styleOtherBolder)
-
+                Text(
+                    'etb'.tr(args: [
+                      Cart.getDeliveryFee(widget.distanceInKiloMeter).toString()
+                    ]),
+                    style: styleOtherBolder)
               ]),
               SizedBox(height: 10.h),
               Row(
@@ -137,43 +141,35 @@ class _OrderSummaryStepState extends State<OrderSummaryStep> {
             ],
           ),
         ),
-        CustomRadioButton(
-          defaultSelected: "Without Delivery",
-          autoWidth: true,
-          padding: 4,
-          elevation: 0,
-          absoluteZeroSpacing: true,
-          unSelectedColor: Theme.of(context).canvasColor,
-          buttonLables: [
-            'with_delivery'.tr(),
-            'without_delivery'.tr(),
+        Row(
+          children: [
+            Checkbox(
+                value: withDelivery,
+                onChanged: (value) {
+                  print(value);
+                  print(withDelivery);
+                  double price = 0;
+                  if (!withDelivery) {
+                    variablePrice = Cart.getTotalPriceWithDelivery(
+                        true, widget.distanceInKiloMeter);
+                    price = variablePrice;
+                    setState(() {
+                      withDelivery = true;
+                    });
+                  } else {
+                    variablePrice = Cart.getTotalPriceWithDelivery(false, 0);
+                    price = priceWithoutDelivery;
+                    print("Without Delivery = $price");
+                    setState(() {
+                      withDelivery = false;
+                    });
+                  }
+                  widget.calculateTotalPrice(price);
+                }),
+            Text('with_delivery'.tr(),style: styleTitle,)
           ],
-          buttonValues: [
-            'With Delivery',
-            'Without Delivery',
-          ],
-          buttonTextStyle: ButtonTextStyle(
-              selectedColor: Colors.white,
-              unSelectedColor: Colors.white,
-              textStyle: TextStyle(fontSize: 16)),
-          radioButtonValue: (value) async {
-            print(value);
-            double price = 0;
-            if(value == "With Delivery"){
-              variablePrice = Cart.getTotalPriceWithDelivery(true, widget.distanceInKiloMeter);
-              price = variablePrice;
-              print("With Delivery = $price");
-            }else{
-              variablePrice = Cart.getTotalPriceWithDelivery(false, 0);
-              price = priceWithoutDelivery;
-              print("Without Delivery = $price");
-            }
-            widget.calculateTotalPrice(price);
-          },
-          selectedColor: Theme.of(context).primaryColor,
         ),
         SizedBox(height: 10.h)
-
       ],
     );
   }
