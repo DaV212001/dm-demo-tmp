@@ -11,6 +11,7 @@ import 'package:e_commerce/screens/checkout/sector/choose_payment_step.dart';
 import 'package:e_commerce/screens/checkout/sector/order_summary_step.dart';
 import 'package:e_commerce/screens/checkout/sector/stepper_control_buttons.dart';
 import 'package:e_commerce/screens/checkout/sector/steps_header.dart';
+import 'package:e_commerce/screens/verify_paymnet/verify_payment_screen.dart';
 import 'package:e_commerce/services/user_service.dart';
 import 'package:e_commerce/theme/app_theme.dart';
 import 'package:e_commerce/utils/cart.dart';
@@ -43,6 +44,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   bool isPaymentSuccessful = true;
   Future? _future;
   String url = "";
+  String reference = "";
 
   Future<dynamic> fetchData() async {
     try {
@@ -72,27 +74,28 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         ),
         body: SafeArea(
             child: FutureBuilder(
-              future: _future,
-              builder: (context, snapshot) {
-                if (snapshot.connectionState == ConnectionState.waiting) {
-                  return Loading();
-                }
-                if (snapshot.hasError) {
-                  return Center(
-                      child: ErrorCard(
-                        errorType: snapshot.error.toString(),
-                        refresh: () {
-                          setState(() {
-                            _future = fetchData();
-                          });
-                        },
-                      ));
-                }
-                return buildScreen(snapshot.data[0] as List<Address>,
-                    snapshot.data[1] as List<Payment>);
-              },
-            )));
+          future: _future,
+          builder: (context, snapshot) {
+            if (snapshot.connectionState == ConnectionState.waiting) {
+              return Loading();
+            }
+            if (snapshot.hasError) {
+              return Center(
+                  child: ErrorCard(
+                errorType: snapshot.error.toString(),
+                refresh: () {
+                  setState(() {
+                    _future = fetchData();
+                  });
+                },
+              ));
+            }
+            return buildScreen(snapshot.data[0] as List<Address>,
+                snapshot.data[1] as List<Payment>);
+          },
+        )));
   }
+
   Widget buildScreen(List<Address> addresses, List<Payment> payment) {
     return SingleChildScrollView(
       child: Padding(
@@ -137,15 +140,14 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               child: OrderSummaryStep(
                   addressSelected: addressSelected,
                   paymentSelected: paymentSelected,
-                  calculateTotalPrice: (total){
+                  calculateTotalPrice: (total) {
                     print("TOTAL = $total");
                     setState(() {
                       totalPrice = total;
                     });
                     print("totalPrice = $totalPrice");
                   },
-                  distanceInKiloMeter:distanceInKiloMeter
-              ),
+                  distanceInKiloMeter: distanceInKiloMeter),
             ),
             StepperControlButtons(
                 showBackButton: showBackButton,
@@ -158,13 +160,13 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       ),
     );
   }
+
   Future<void> getTotalDistance() async {
-    double lat2 = 9.016664170302331;//DIGITAL MERKATO OFFICE LATITUDE
-    double lon2 = 38.74439464943214;//DIGITAL MERKATO OFFICE LONGITUDE
+    double lat2 = 9.016664170302331; //DIGITAL MERKATO OFFICE LATITUDE
+    double lon2 = 38.74439464943214; //DIGITAL MERKATO OFFICE LONGITUDE
 
     print("Calculating");
-    double distanceInMeter =
-    await Geolocator.distanceBetween(
+    double distanceInMeter = await Geolocator.distanceBetween(
         addressSelected!.latLng!.latitude,
         addressSelected!.latLng!.longitude,
         lat2,
@@ -173,10 +175,11 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     print(addressSelected!.latLng!.latitude);
     print(addressSelected!.latLng!.longitude);
     print(distanceInMeter);
-    distanceInKiloMeter = distanceInMeter/1000;
+    distanceInKiloMeter = distanceInMeter / 1000;
   }
+
   Future<void> incrementStep() async {
-    if(activeStep == 0 && addressSelected != null){
+    if (activeStep == 0 && addressSelected != null) {
       getTotalDistance();
     }
     if (activeStep == 0 && addressSelected == null) {
@@ -204,6 +207,17 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           Navigator.of(context).popUntil((route) {
             return route.settings.name == '/checkout';
           });
+        }
+        if (reference != ""){
+          print("trying to push");
+          await pushNewScreen(
+            context,
+            screen: VerifyPaymentScreen(
+              referenceNumber: reference,
+            ),
+            withNavBar: false,
+            pageTransitionAnimation: PageTransitionAnimation.cupertino,
+          );
         }
         Navigator.of(context).pop();
       }
@@ -242,8 +256,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     try {
       _setLoadingState();
 
-      final orderData =
-      await Cart.composeOrder(addressSelected!, paymentSelected!, totalPrice, distanceInKiloMeter);
+      final orderData = await Cart.composeOrder(
+          addressSelected!, paymentSelected!, totalPrice, distanceInKiloMeter);
       final itemVariationIds = Cart.getItemVariationIds(orderData);
 
       final service = UserService();
@@ -256,10 +270,11 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       }
       // TODO: Check Wallet balance and show alert if needed
       final response = await service.sendOrder(orderData);
-
+      print("hereeeeeeeeeeeeeeeeeeeeeeeeeeee");
       if (response.statusCode == 200) {
         _handleSuccessfulOrder(response);
-        print(response);
+        print("sucessssssssssssssssssssssssssssssssss");
+        print("reference"+  reference);
         return true;
       } else {
         _handleFailedOrder(response);
@@ -294,35 +309,35 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     print("excessOrders $excessOrders");
     await showDialog(
       context: context,
-      builder: (context) =>
-          WillPopScope(
-            onWillPop: () async => true,
-            child: Dialog(
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(20.r),
-              ),
-              backgroundColor: Theme
-                  .of(context)
-                  .cardColor,
-              child: AlertQuantity(
-                quantityResponse: quantityResponse,
-                excessOrders: excessOrders,
-              ),
-            ),
+      builder: (context) => WillPopScope(
+        onWillPop: () async => true,
+        child: Dialog(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(20.r),
           ),
+          backgroundColor: Theme.of(context).cardColor,
+          child: AlertQuantity(
+            quantityResponse: quantityResponse,
+            excessOrders: excessOrders,
+          ),
+        ),
+      ),
     );
     Navigator.of(context).pop();
   }
 
   void _handleSuccessfulOrder(dynamic response) {
-    if (jsonDecode(response.body)["payment"]["data"]["checkout_url"] != null) {
-      url = jsonDecode(response.body)["payment"]["data"]["checkout_url"];
-    }
     Cart.clearCart();
     ScaffoldMessenger.of(context)
         .showSnackBar(_buildSnackBar("order_was_created".tr()));
-    if(jsonDecode(response.body)["data"]["bank_id"] != 1 || jsonDecode(response.body)["data"]["bank_id"] != 1){
-
+    if (jsonDecode(response.body)["data"]["bank_id"] != 1 &&
+        jsonDecode(response.body)["data"]["bank_id"] != 2) {
+      reference = jsonDecode(response.body)["data"]["payment_reference"];
+    } else if (jsonDecode(response.body)["payment"]["data"]["checkout_url"] !=
+        null) {
+      url = jsonDecode(response.body)["payment"]["data"]["checkout_url"];
+    } else {
+      Navigator.of(context).pop();
     }
     _resetLoadingState();
   }
@@ -330,14 +345,12 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   void _handleFailedOrder(dynamic response) {
     _resetLoadingState();
     final message = jsonDecode(response.body)["message"];
-    ScaffoldMessenger.of(context)
-        .showSnackBar(_buildSnackBar(message));
+    ScaffoldMessenger.of(context).showSnackBar(_buildSnackBar(message));
   }
 
   void _handleException(dynamic e) {
     _resetLoadingState();
-    ScaffoldMessenger.of(context)
-        .showSnackBar(_buildSnackBar(e.toString()));
+    ScaffoldMessenger.of(context).showSnackBar(_buildSnackBar(e.toString()));
   }
 
   void _resetLoadingState() {

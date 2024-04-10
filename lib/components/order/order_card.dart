@@ -39,19 +39,19 @@ class _OrderCardState extends State<OrderCard> {
             padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
             child: Text(
               '${widget.order.createdAt.format('MMMM')} ${widget.order.createdAt.day}-${widget.order.createdAt.year}'
-                  ' ${widget.order.createdAt.format('HH:mm')}'??"",
+                  ' ${widget.order.createdAt.format('HH:mm')}',
               style: TextStyle(fontSize: 12.sp),
             ),
           ),
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 5.h),
                 child: Text(
-                  "${widget.order.timeDifference} ${tr('ago')}"??"",
+                  "${widget.order.timeDifference} ${tr('ago')}",
                   style: TextStyle(fontSize: 12.sp),
                 ),
               ),
-          Card(
-            elevation: 3,
+          Card(color: theme.cardColor,
+            elevation: 0,
             child: InkWell(
               onTap: () {
                 pushNewScreen(context,
@@ -69,7 +69,7 @@ class _OrderCardState extends State<OrderCard> {
                         mainAxisAlignment: MainAxisAlignment.start,
                         children: [
                           Text(
-                            widget.order.product.name!,
+                            widget.order.product.name,
                             style: TextStyle(
                                 fontSize: isTablet ? 12.sp : 14.sp,
                                 fontWeight: FontWeight.bold),
@@ -93,7 +93,7 @@ class _OrderCardState extends State<OrderCard> {
                               height: isTablet ? 80.h : 100.h,
                               width: isTablet ? 85.w : 110.w,
                               child: CachedImage(
-                                url: widget.order.product.image!,
+                                url: widget.order.product.image,
                                 fit: BoxFit.fill,
                               ),
                             )),

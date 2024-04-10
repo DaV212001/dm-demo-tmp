@@ -1,5 +1,4 @@
 import 'dart:io';
-import 'package:e_commerce/screens/verify_paymnet/verify_payment_screen.dart';
 import 'package:e_commerce/services/firebase_service.dart';
 import 'package:e_commerce/utils/firebase_options.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -126,7 +125,7 @@ class _DigitalMerkatoState extends State<DigitalMerkato> {
           homeScreen = SplashScreen();
         } else {
           print("To SignupScreen $isFirstTimeUser");
-          homeScreen = VerifyPaymentScreen(referenceNumber: "Laravel_123434");
+          homeScreen = MainLayoutScreen();
         }
         return ScreenUtilInit(
           designSize: const Size(412, 883), //Never change this value

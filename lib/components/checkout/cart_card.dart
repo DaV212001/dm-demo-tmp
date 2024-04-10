@@ -28,7 +28,8 @@ class _CartCardState extends State<CartCard> {
     print("++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++");
     print(item.thumbnail);
     return Card(
-      elevation: 2,
+      color: theme.cardColor,
+      elevation: 0,
       child: Stack(children: [
         Padding(
           padding: EdgeInsets.only(top: 10.h, bottom: 10.h, left: 5.w),
