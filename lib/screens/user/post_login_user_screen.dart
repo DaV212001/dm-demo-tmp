@@ -126,6 +126,7 @@ class _PostLoginUserScreenState extends State<PostLoginUserScreen> {
 
   Widget buildAppBar(BuildContext context, ModelTheme themeNotifier) {
     ThemeData theme = Theme.of(context);
+    final bool isTablet = ScreenUtils.isTablet(context);
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 10.w),
       child: Align(
@@ -141,7 +142,7 @@ class _PostLoginUserScreenState extends State<PostLoginUserScreen> {
                 ? Assets.iconsLight
                 : Assets.iconsDark,
             color: theme.colorScheme.primary,
-            size: 150.sp, //TODO FIX SIZE FOR Tablet
+            size: isTablet ? 50.sp :35.sp,
           ),
         ),
       ),

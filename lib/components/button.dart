@@ -1,3 +1,4 @@
+import 'package:e_commerce/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -27,6 +28,8 @@ class Button extends StatelessWidget {
               ? theme.buttonTheme.colorScheme?.primary
               : theme.buttonTheme.colorScheme?.primaryContainer,
           elevation: 2,
+          shape: RoundedRectangleBorder(
+            borderRadius: AppTheme.allBorderRadius),
         ),
         onPressed: awaitResponse
             ? null

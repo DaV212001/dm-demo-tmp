@@ -33,6 +33,7 @@ class _PasswordFormFieldState extends State<PasswordFormField> {
             Icons.lock,
             size: isTablet ? 15.sp : null,
           ),
+          focusColor: Theme.of(context).primaryColor,
           suffixIcon: IconButton(
               onPressed: () {
                 setState(() {
@@ -44,7 +45,10 @@ class _PasswordFormFieldState extends State<PasswordFormField> {
                 });
               },
               icon: obscure
-                  ? Icon(Icons.visibility_off, size: isTablet ? 15.sp : null)
+                  ? Icon(
+                      Icons.visibility_off,
+                      size: isTablet ? 15.sp : null,
+                    )
                   : Icon(
                       Icons.visibility,
                       size: isTablet ? 15.sp : null,

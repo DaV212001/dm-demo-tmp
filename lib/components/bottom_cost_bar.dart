@@ -3,7 +3,6 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../models/delivery.dart';
 
 class BottomCostBar extends StatelessWidget {
   final ValueChanged<Null>? refresh;
@@ -31,6 +30,7 @@ class BottomCostBar extends StatelessWidget {
   Widget build(BuildContext context) {
     ThemeData theme = Theme.of(context);
     return BottomAppBar(
+      padding: EdgeInsets.zero,
       child: Container(
         decoration: BoxDecoration(
           color: theme.buttonTheme.colorScheme?.primaryContainer,

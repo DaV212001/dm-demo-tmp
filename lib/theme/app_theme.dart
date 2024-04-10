@@ -22,8 +22,15 @@ class AppTheme {
         error: tomato,
         inversePrimary: gold,
         inverseSurface: gold_O40),
+    iconTheme: IconThemeData(
+      color: gray
+    ),
+    dividerColor: gray.withOpacity(0.5),
     bottomNavigationBarTheme:
         BottomNavigationBarThemeData(backgroundColor: white),
+    snackBarTheme: SnackBarThemeData(
+      backgroundColor: gunmetal.withOpacity(0.9)
+    )
   );
 
   static ThemeData darkTheme = ThemeData(
@@ -37,6 +44,9 @@ class AppTheme {
         colorScheme: ColorScheme.dark(
             primary: denim, secondary: white, primaryContainer: denim_O20)),
     canvasColor: gold,
+    iconTheme: IconThemeData(
+        color: gray
+    ),
     colorScheme: ColorScheme.dark(
         primary: gold,
         primaryContainer: gold_O40,
@@ -46,8 +56,12 @@ class AppTheme {
         error: tomato,
         inversePrimary: denim,
         inverseSurface: denim_O20),
+    dividerColor: gray.withOpacity(0.5),
     bottomNavigationBarTheme:
         BottomNavigationBarThemeData(backgroundColor: prussianBlue),
+      snackBarTheme: SnackBarThemeData(
+      backgroundColor: platinum
+  )
   );
 
   static const Color denim = Color(0xFF285EAC);

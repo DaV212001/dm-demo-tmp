@@ -23,7 +23,7 @@ class FilledData {
 
   static String minVersion = "1.0.0";
 
-  static double price2 = 1000;
+  static double price2 = 0;
   static double rating = 3;
 
   static Map<String, dynamic> footerData = {

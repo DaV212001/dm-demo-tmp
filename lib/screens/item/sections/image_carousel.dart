@@ -31,7 +31,7 @@ class _ItemImageCarouselState extends State<ItemImageCarousel> {
                       width: MediaQuery.of(context).size.width,
                       child: Image.network(
                         imagePath,
-                        fit: BoxFit.fitHeight,
+                        fit: BoxFit.cover,
                       ),
                     );
                   },

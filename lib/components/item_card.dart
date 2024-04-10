@@ -44,7 +44,7 @@ class _ItemCardState extends State<ItemCard> {
                 borderRadius: AppTheme.topBorderRadius,
                 child: CachedImage(
                   url: widget.item.thumbnailUrl,
-                  fit: BoxFit.fill,
+                  fit: BoxFit.cover,
                 ),
               )),
           buildDetails(context, theme)
@@ -64,7 +64,6 @@ class _ItemCardState extends State<ItemCard> {
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
             Text(
-
               "min_order".tr(args: [widget.item.minimumOrder.toString()]),
               textAlign: TextAlign.start,
               style: TextStyle(
@@ -122,7 +121,9 @@ class _ItemCardState extends State<ItemCard> {
                   );
                 },
                 style: ElevatedButton.styleFrom(
-                    backgroundColor: theme.buttonTheme.colorScheme?.primary),
+                    backgroundColor: theme.buttonTheme.colorScheme?.primary,
+                    shape: RoundedRectangleBorder(
+                        borderRadius: AppTheme.allBorderRadius)),
                 child: FittedBox(
                   child: Text(
                     'add_to_cart'.tr(),
