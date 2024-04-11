@@ -1,6 +1,5 @@
   import 'package:e_commerce/components/main_app_bar.dart';
-import 'package:e_commerce/components/pull_to_refresh.dart';
-import 'package:e_commerce/models/my_orders.dart';
+import 'package:e_commerce/models/order_info.dart';
 import 'package:e_commerce/screens/order/sections/vertical_orders_list.dart';
 import 'package:e_commerce/services/user_service.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -15,10 +14,10 @@ class OrderScreen extends StatefulWidget {
 }
 
 class _OrderScreenState extends State<OrderScreen> {
-  final PagingController<int, MyOrders> _pagingController =
+  final PagingController<int, OrderInfo> _pagingController =
       PagingController(firstPageKey: 1);
 
-  Future<List<MyOrders>> fetchData(int pageKey) async {
+  Future<List<OrderInfo>> fetchData(int pageKey) async {
     try {
       final service = UserService();
       final data = await service.fetchOrders(pageKey);
@@ -50,7 +49,7 @@ class _OrderScreenState extends State<OrderScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: MainAppBar(
-          title: "orders".tr(),
+          title: "my_orders".tr(),
           hasMainIcons: false,
         ),
         body: VerticalOrdersList(

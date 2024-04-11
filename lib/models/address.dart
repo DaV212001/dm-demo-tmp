@@ -72,4 +72,19 @@ class Address {
           : ""
     };
   }
+
+  @override
+  String toString() {
+    List<String> fields = [];
+    if (id != null) fields.add('\nid: $id');
+    if (type != null) fields.add('\ntype: $type');
+    if (country != null) fields.add('\ncountry: $country');
+    if (region != null) fields.add('\nregion: $region');
+    if (city != null) fields.add('\ncity: $city');
+    if (specificAddress != null)
+      fields.add('\nspecificAddress: $specificAddress');
+    if (latLng != null) fields.add('\nlongitude: ${latLng?.longitude}');
+    if (latLng != null) fields.add('\nlatitude: ${latLng?.latitude}');
+    return '${fields.join(', ')}';
+  }
 }

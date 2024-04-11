@@ -1,14 +1,15 @@
+import 'package:e_commerce/components/button.dart';
+import 'package:e_commerce/components/checkout/cart_item_list.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
+import 'package:e_commerce/models/order_info.dart';
+import 'package:e_commerce/screens/verify_paymnet/verify_payment_screen.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
-import '../../components/cached_image.dart';
-import '../../models/my_orders.dart';
-import '../../models/order.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
 
 class OrderDescriptionScreen extends StatefulWidget {
-  final MyOrders order;
+  final OrderInfo order;
 
   OrderDescriptionScreen({super.key, required this.order});
 
@@ -21,123 +22,135 @@ class _OrderDescriptionScreenState extends State<OrderDescriptionScreen> {
   Widget build(BuildContext context) {
     final List<Map<String, dynamic>> orderList = [
       {
-        "title": "Name",
-        "leadingIcon": Icons.category,
-        "trailing": widget.order.product.name
-      },
-      {
-        "title": "Quantity",
-        "leadingIcon": Icons.balance_sharp,
-        "trailing": widget.order.quantity.toString()
-      },
-      {
         "title": "Price",
         "leadingIcon": Icons.money,
-        "trailing": "ETB${widget.order.price.toString()}"
+        "trailing": "ETB ${widget.order.amount.toString()}"
       },
       {
         "title": "Ordered date",
         "leadingIcon": Icons.calendar_month,
         "trailing":
-            '${widget.order.createdAt.format('MMMM')} ${widget.order.createdAt.day}-${widget.order.createdAt.year}'
-                    ' ${widget.order.createdAt.format('HH:mm')}' ??
-                ""
+            '${widget.order.createdAt?.format('MMMM')} ${widget.order.createdAt?.day}-${widget.order.createdAt?.year}'
+                ' ${widget.order.createdAt?.format('HH:mm')}'
       },
-      {
-        "title": "",
-        "trailing": "${widget.order.timeDifference} ${tr('ago')}" ?? ""
-      },
-      {
-        "title": "Delivery",
-        "leadingIcon": statusIcon(),
-        "trailing": statusName()
-      },
+      {"title": "", "trailing": "${widget.order.time} ${tr('ago')}"},
       {
         "title": "Destination",
         "leadingIcon": Icons.location_on,
-        "trailing": widget.order.address!.country ?? ""
+        "trailing":
+            widget.order.items != null && widget.order.items![0].address != null
+                ? widget.order.items![0].address.toString()
+                : "Unknown"
       },
-      {"title": "", "trailing": widget.order.address!.city ?? ""},
-      {"title": "", "trailing": widget.order.address!.region ?? ""},
-      {"title": "", "trailing": widget.order.address!.specificAddress ?? ""}
     ];
-    ThemeData theme = Theme.of(context);
     return Scaffold(
         appBar: MainAppBar(
-          color: theme.colorScheme.primaryContainer,
           title: "my_orders".tr(),
           hasMainIcons: false,
         ),
         body: SingleChildScrollView(
             //TODO fix the end of slider effect
             scrollDirection: Axis.vertical,
-            child: Column(children: [
-              Row(
-                children: [
-                  Expanded(
-                      child: Container(
-                    decoration: BoxDecoration(
-                        color: theme.colorScheme.primaryContainer,
-                        borderRadius: BorderRadius.only(
-                            bottomLeft: Radius.circular(40.r),
-                            bottomRight: Radius.circular(40.r))),
-                    child: Center(
-                        child: ClipRRect(
-                      borderRadius: BorderRadius.circular(10),
-                      child: SizedBox(
-                        height: 200.h,
-                        width: 200.w,
-                        child: CachedImage(
-                            url: widget.order.product.image, fit: BoxFit.fill),
-                      ),
-                    )),
-                  ))
-                ],
-              ),
-              Padding(
-                padding: EdgeInsets.only(top: 10.h, left: 10.w, right: 10.w),
-                child: ListView.builder(
+            child: Padding(
+              padding: EdgeInsets.all(10.sp),
+              child: Column(children: [
+                Text(
+                  widget.order.reference,
+                  style: TextStyle(
+                    fontSize: 15.sp,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                SizedBox(
+                  height: 20.h,
+                ),
+                ListView.builder(
                     scrollDirection: Axis.vertical,
                     itemCount: orderList.length,
                     shrinkWrap: true,
                     itemBuilder: (context, index) {
                       final order = orderList[index];
-                      return ListTile(
-                          title: Text(order["title"],
-                              style: TextStyle(fontSize: 13.sp)),
-                          leading: Icon(
-                            order["leadingIcon"],
-                            size: 15.sp,
-                          ),
-                          trailing: Text(order["trailing"],
-                              style: TextStyle(fontSize: 12.sp)));
+                      return Row(
+                          mainAxisAlignment: MainAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            Icon(
+                              order["leadingIcon"],
+                              size: 35.sp,
+                            ),
+                            SizedBox(
+                              width: 10.w,
+                            ),
+                            Text(order["title"],
+                                style: TextStyle(fontSize: 13.sp)),
+                            Spacer(),
+                            Text(order["trailing"],
+                                maxLines: 3,
+                                style: TextStyle(
+                                  fontSize: 12.sp,
+                                ))
+                          ]);
                     }),
-              )
-            ])));
+                customDivider(),
+                Text(
+                  'order_list'.tr(),
+                  style: TextStyle(
+                    fontSize: 15.sp,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                if (widget.order.items != null)
+                  for (var item in widget.order.items!)
+                    CheckoutCartItems(
+                      item_name: item.product?.name.toString() ?? "null",
+                      item_quantity: item.quantity.toString(),
+                      item_price: ((double.tryParse(item.discountPrice) ??
+                                  double.tryParse(item.price) ??
+                                  0) *
+                              (double.tryParse(item.quantity) ?? 1))
+                          .toString(),
+                    ),
+                customDivider(),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      'order_total'.tr() + " " + "without_delivery".tr(),
+                      style: TextStyle(
+                          fontSize: 13.sp, fontWeight: FontWeight.bold),
+                    ),
+                    Text('etb'.tr(args: [widget.order.amount.toString()]),
+                        style: TextStyle(
+                            color: Theme.of(context).primaryColor,
+                            fontSize: 13.sp,
+                            fontWeight: FontWeight.bold))
+                  ],
+                ),
+                SizedBox(
+                  height: 30.h,
+                ),
+                Button(
+                    text: "verify_payment".tr(),
+                    press: () {
+                      pushNewScreen(context,
+                          screen: VerifyPaymentScreen(
+                              referenceNumber: widget.order.reference));
+                    })
+              ]),
+            )));
   }
 
-  IconData statusIcon() {
-    if (widget.order.orderStatusId == Order.StatusDelivered) {
-      return Icons.check_circle_outline;
-    } else if (widget.order.orderStatusId == Order.StatusShipped) {
-      return Icons.delivery_dining_outlined;
-    } else if (widget.order.orderStatusId == Order.StatusProcessing) {
-      return Icons.warehouse_outlined;
-    } else {
-      return Icons.question_mark_outlined;
-    }
-  }
-
-  String statusName() {
-    if (widget.order.orderStatusId == Order.StatusDelivered.toString()) {
-      return "Delivered";
-    } else if (widget.order.orderStatusId == Order.StatusShipped.toString()) {
-      return "In Travel";
-    } else if (widget.order.orderStatusId ==
-        Order.StatusProcessing.toString()) {
-      return "In Warehouse";
-    } else {
-      return "Unknown";
-    }
+  Widget customDivider() {
+    return Column(
+      children: [
+        SizedBox(height: 15.h),
+        Divider(
+          color: Theme.of(context).colorScheme.secondaryContainer,
+          height: 2,
+          thickness: 1,
+        ),
+        SizedBox(height: 15.h),
+      ],
+    );
   }
 }
