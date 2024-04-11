@@ -112,8 +112,9 @@ class _RouteListState extends State<RouteList> {
         "title": "my_orders".tr(),
         "leadingIcon": Icons.checklist,
         "onTap": () {
-          pushNewScreen(
+          pushNewScreenWithRouteSettings(
             context,
+            settings: RouteSettings(name: '/orders'),
             screen: const OrderScreen(),
             withNavBar: false,
             pageTransitionAnimation: PageTransitionAnimation.cupertino,

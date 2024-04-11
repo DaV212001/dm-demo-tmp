@@ -1,8 +1,11 @@
+import 'dart:convert';
+
 import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/components/cached_image.dart';
 import 'package:e_commerce/components/main_app_bar.dart';
 import 'package:e_commerce/models/order_info.dart';
 import 'package:e_commerce/models/payment.dart';
+import 'package:e_commerce/services/payment_service.dart';
 import 'package:e_commerce/theme/app_theme.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
@@ -114,6 +117,8 @@ class _VerifyDialogScreenState extends State<VerifyPaymentFormScreen> {
                             setState(() {
                               awaitResponse = true;
                             });
+                            verify(referenceNo.text, widget.bank.id.toString(),
+                                widget.reference);
                           }
                         }),
                   ],
@@ -122,5 +127,51 @@ class _VerifyDialogScreenState extends State<VerifyPaymentFormScreen> {
         ),
       ),
     );
+  }
+
+  Future<void> verify(
+      String bankReference, String bankId, String reference) async {
+    try {
+      final PaymentService service = PaymentService();
+      final response = await service.verify(bankReference, bankId, reference);
+      final jsonData = json.decode(response.body);
+
+      if (response.statusCode == 200) {
+        _handleSuccess(jsonData["message"]);
+      } else {
+        _handleFailure(jsonData["message"]);
+      }
+    } catch (e) {
+      print(e);
+      _handleFailure(e.toString());
+    }
+  }
+
+  SnackBar _buildSnackBar(String message) {
+    final bool isTablet = ScreenUtils.isTablet(context);
+    return SnackBar(
+      content: Text(
+        message,
+        style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle,
+      ),
+    );
+  }
+
+  void _handleSuccess(String message) {
+    final successSnackBar = _buildSnackBar(message);
+    setState(() {
+      awaitResponse = false;
+    });
+    ScaffoldMessenger.of(context).showSnackBar(successSnackBar);
+    Navigator.of(context).popUntil((route) {
+      return route.settings.name == '/orders' ||  route.settings.name == '/main';
+    });
+  }
+
+  void _handleFailure(String message) {
+    setState(() {
+      awaitResponse = false;
+    });
+    ScaffoldMessenger.of(context).showSnackBar(_buildSnackBar(message));
   }
 }
