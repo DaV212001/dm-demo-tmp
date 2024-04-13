@@ -29,7 +29,6 @@ class _ChangePasswordState extends State<ChangePassword> {
     try {
       final UserService service = UserService();
       final response = await service.changePassword(password, newPassword);
-      print("==========response1 ==== ${response.statusCode}");
 
       if (response.statusCode == 200) {
         // The change Password was successful.
@@ -45,7 +44,6 @@ class _ChangePasswordState extends State<ChangePassword> {
         _handleFailedResponse(response);
       }
     } catch (e) {
-      print(e);
       _handleException(e);
     }
   }

@@ -140,14 +140,12 @@ class _UserScreenHeaderState extends State<UserScreenHeader> {
     try {
       UserService service = UserService();
       response = await service.updateProfile(widget.user, profilePicture);
-      print("==========response1 ==== ${response.statusCode}");
       if (response.statusCode == 200) {
         ScaffoldMessenger.of(context).showSnackBar(success);
       } else {
         ScaffoldMessenger.of(context).showSnackBar(failed);
       }
     } catch (e) {
-      print(e);
       ScaffoldMessenger.of(context).showSnackBar(failed);
     }
     return response;

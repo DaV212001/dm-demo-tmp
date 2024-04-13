@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:e_commerce/services/firebase_service.dart';
+import 'package:e_commerce/services/user_service.dart';
 import 'package:e_commerce/utils/firebase_options.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:e_commerce/models/language.dart';
@@ -48,7 +49,6 @@ void main() async {
       await serviceWorkerController
           .setServiceWorkerClient(AndroidServiceWorkerClient(
         shouldInterceptRequest: (request) async {
-          print(request);
           return null;
         },
       ));
@@ -95,12 +95,11 @@ class _DigitalMerkatoState extends State<DigitalMerkato> {
   }
 
   Future<void> _checkFirstTimeUser() async {
-    print("Checking First TimeUser");
     await FirebaseService().checkTokenRegistration(false);
     final prefs = await SharedPreferences.getInstance();
     final hasLaunchedBefore =
         prefs.getBool('hasLaunchedDigitalMerkatoBefore') ?? false;
-   if (hasLaunchedBefore) {
+    if (hasLaunchedBefore) {
       setState(() {
         isFirstTimeUser = false;
       });
@@ -119,12 +118,9 @@ class _DigitalMerkatoState extends State<DigitalMerkato> {
         // themeNotifier.isDark = true; // using to check dark theme
 
         Widget homeScreen;
-        print("First Time User status $isFirstTimeUser");
         if (isFirstTimeUser) {
-          print("To SplashScreen $isFirstTimeUser");
           homeScreen = SplashScreen();
         } else {
-          print("To SignupScreen $isFirstTimeUser");
           homeScreen = MainLayoutScreen();
         }
         return ScreenUtilInit(

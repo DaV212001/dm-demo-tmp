@@ -34,25 +34,19 @@ class Order {
   static late Future<Item> item;
 
   static Future<Item> fetchData(int id) async {
-    print("fetchData");
     try {
       final itemService = ItemService();
       final itemData = await itemService.fetchItemById(id);
-      print("itemData = $itemData");
       // item = itemData;
       return itemData;
     } catch (error) {
-      print('Error: $error');
       rethrow;
     }
   }
 
   factory Order.fromJson(Map<String, dynamic> json) {
     // double price = json["discount_price"].toDouble();
-    // print(price);
-    print("hereeeeeeeeee");
     // item = fetchData(json["item_id"]);
-    print(json);
     return Order(
       item_variation_id: json["item_variation_id"],
       picture: Constants.ImageAPI + json["product"]['image'].toString(),

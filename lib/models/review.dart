@@ -26,10 +26,7 @@ class Review {
       });
 
   factory Review.fromJson(Map<String, dynamic> json) {
-    print("hereeeeeeeeeeeeeeeee at review");
     Moment createdAtMoment = Moment.parse(json['created_at']);
-    // print('Review.fromJson ${json['created_at']}');
-    // print('Review.fromJson $createdAtMoment');
     Moment now = Moment.now();
     Duration duration = now.difference(createdAtMoment);
     int totalSeconds = duration.inSeconds;
@@ -48,8 +45,6 @@ class Review {
     } else {
       time_differences = '${second.toString()} ${tr('second')}';
     }
-    // print(time_differences);
-
     return Review(
       id: json["id"],
       title: json['title'],

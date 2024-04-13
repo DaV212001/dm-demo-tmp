@@ -11,7 +11,6 @@ class NotificationService {
   Future<List<NotificationData>> fetchNotifications(int pageKey) async {
     try {
       await ErrorUtil.checkConnection();
-      print("hereeeeeeeeeeeee");
       final Uri url = Uri.parse(
           '${Constants.API}/product_notifications?page=$pageKey&paginate=15');
       final access_token = await AuthService.getAuthorizationToken();
@@ -46,9 +45,7 @@ class NotificationService {
         'Content-Type': 'application/json',
         'Authorization': 'Bearer $access_token'
       });
-      print(access_token);
       if (response.statusCode == 200) {
-        print(response.body);
       } else {
         throw Exception(response.statusCode.toString());
       }
@@ -67,7 +64,6 @@ class NotificationService {
         'Authorization': 'Bearer $access_token'
       });
       if (response.statusCode == 200) {
-        print(response.body);
       } else {
         throw Exception(response.statusCode.toString());
       }

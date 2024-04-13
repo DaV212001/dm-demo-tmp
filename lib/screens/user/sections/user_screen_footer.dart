@@ -15,7 +15,6 @@ class UserScreenFooter extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    print(footerData.toString());
     Color color = Theme.of(context).primaryColor;
     bool isTablet = ScreenUtils.isTablet(context);
     return Column(

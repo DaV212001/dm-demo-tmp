@@ -165,8 +165,6 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
                           } else {
                             updateAddress(address);
                           }
-                          // widget.user?.addEditAddress(address);
-                          // print(widget.user?.toJson());
                         }
                       },
                       text: "_address".tr(args: [title]),
@@ -215,13 +213,11 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
         ScaffoldMessenger.of(context).showSnackBar(failed);
       }
     } catch (e) {
-      print(e);
       setState(() {
         awaitResponse = false;
       });
       ScaffoldMessenger.of(context).showSnackBar(failed);
     }
-    print(response);
   }
 
   void updateAddress(Address address) async {
@@ -254,12 +250,10 @@ class _AddEditAddressScreenState extends State<AddEditAddressScreen> {
         ScaffoldMessenger.of(context).showSnackBar(failed);
       }
     } catch (e) {
-      print(e);
       setState(() {
         awaitResponse = false;
       });
       ScaffoldMessenger.of(context).showSnackBar(failed);
     }
-    print(response);
   }
 }

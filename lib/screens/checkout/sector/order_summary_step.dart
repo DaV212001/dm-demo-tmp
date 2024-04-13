@@ -146,8 +146,6 @@ class _OrderSummaryStepState extends State<OrderSummaryStep> {
             Checkbox(
                 value: withDelivery,
                 onChanged: (value) {
-                  print(value);
-                  print(withDelivery);
                   double price = 0;
                   if (!withDelivery) {
                     variablePrice = Cart.getTotalPriceWithDelivery(
@@ -159,7 +157,6 @@ class _OrderSummaryStepState extends State<OrderSummaryStep> {
                   } else {
                     variablePrice = Cart.getTotalPriceWithDelivery(false, 0);
                     price = priceWithoutDelivery;
-                    print("Without Delivery = $price");
                     setState(() {
                       withDelivery = false;
                     });

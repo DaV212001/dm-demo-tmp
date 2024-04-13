@@ -55,7 +55,6 @@ class FirebaseService {
   Future<void> initNotification() async {
     await _firebaseMessaging.requestPermission();
     final fCMToken = await _firebaseMessaging.getToken();
-    print('Token: $fCMToken');
     initPushNotifications();
   }
 
@@ -68,22 +67,18 @@ class FirebaseService {
     );
     await _localNotifications.initialize(setting,
         onDidReceiveNotificationResponse: (payload) {
-      print(payload);
       final message = RemoteMessage.fromMap(jsonDecode(payload as String));
       handleMessage(message);
     });
   }
 
   Future<void> checkTokenRegistration(bool login) async {
-    print("hereeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee");
     final prefs = await SharedPreferences.getInstance();
     final tokenRegistered = prefs.getBool('firebase_token_registered') ?? false;
     if (tokenRegistered && !login) {
-      print("heeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeerrrrrrrrrrrrrrrrrrrrrr");
     } else {
       final access_token = await AuthService.getAuthorizationToken();
       if(access_token == null){
-        print("not logged in");
         return;
       }
       final fCMToken = await _firebaseMessaging.getToken();
@@ -95,8 +90,6 @@ class FirebaseService {
                 'Authorization': 'Bearer $access_token',
               },
               body: json.encode(body));
-      print("=======================================");
-      print(response.body);
       if (response.statusCode == 200) {
         await prefs.setBool('firebase_token_registered', true);
       }

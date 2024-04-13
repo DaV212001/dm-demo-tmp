@@ -63,7 +63,6 @@ class _CartScreenState extends State<CartScreen> {
 
   @override
   void initState() {
-    print("Cart Screen");
     getCartItemCounts();
     cartItemCount = Cart.cartItemCount;
     _future = getCartItems();

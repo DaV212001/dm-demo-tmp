@@ -32,7 +32,6 @@ class CartItems {
   });
 
   factory CartItems.fromJson(Map<String, dynamic> json) {
-    print(json['delivery_type_id']);
     return CartItems(
       item_id: json["item_id"],
       name: json["name"],

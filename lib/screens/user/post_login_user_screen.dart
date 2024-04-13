@@ -32,7 +32,6 @@ class _PostLoginUserScreenState extends State<PostLoginUserScreen> {
   Future? _future;
 
   Future<dynamic> fetchData() async {
-    print("Fetching user data");
     try {
       UpdateManager um = UpdateManager();
       um.showUpdateDialog(context);
@@ -42,7 +41,6 @@ class _PostLoginUserScreenState extends State<PostLoginUserScreen> {
       final FooterData footerData = await footerService.getFooterData();
       return [userData, footerData];
     } catch (error) {
-      print('Error: $error');
       rethrow;
     }
   }

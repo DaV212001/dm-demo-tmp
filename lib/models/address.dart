@@ -33,7 +33,6 @@ class Address {
   }
 
   factory Address.fromOrderJson(Map<String, dynamic> json) {
-    print("fromOrderJson $json");
     return Address(
         id: json['id'],
         country: json['country'],
@@ -43,11 +42,9 @@ class Address {
   }
 
   factory Address.fromJson(Map<String, dynamic> json) {
-    print(json);
     int type = json['city'] != null ? TEXT_ADDRESS : MAP_LOCATION;
     double? longitude = double.parse(json["longitude"] ?? "1");
     double? latitude = double.parse(json["latitude"] ?? "1");
-    print(type);
     return Address(
         type: type,
         id: json['id'],

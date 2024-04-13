@@ -37,7 +37,6 @@ class ItemVariation {
     );
   }
   factory ItemVariation.fromCategoryJson(Map<String, dynamic> json) {
-    print("ItemVariation.fromJson $json");
     List<String> images = [""];
     Measurement measurement = Measurement(value: 2);
     List<Measurement> measurementList = [measurement];

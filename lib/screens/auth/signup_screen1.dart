@@ -69,7 +69,6 @@ class _SignupScreen1State extends State<SignupScreen1> {
       UserService service = UserService();
       var response = await service.registerUser(widget.user);
       if (response.statusCode == 200) {
-        print("To verification");
         Navigator.pushReplacement(
             context,
             MaterialPageRoute(
@@ -85,7 +84,6 @@ class _SignupScreen1State extends State<SignupScreen1> {
         ScaffoldMessenger.of(context).showSnackBar(failed);
       }
     } catch (e) {
-      print(e);
       setState(() {
         awaitResponse = false;
       });

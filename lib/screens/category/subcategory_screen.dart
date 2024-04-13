@@ -26,7 +26,6 @@ class _SubcategoryScreenState extends State<SubcategoryScreen> {
       final data = await service.fetchItemsForSubcategory(id, pageKey);
       return data;
     } catch (error) {
-      print('Error: $error');
       rethrow;
     }
   }

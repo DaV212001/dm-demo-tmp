@@ -24,8 +24,6 @@ class NotificationData {
 
   factory NotificationData.fromJson(Map<String, dynamic> json) {
     Moment createdAtMoment = Moment.parse(json['created_at']);
-    print(json['created_at']);
-    print(createdAtMoment);
     Moment now = Moment.now();
     Duration duration = now.difference(createdAtMoment);
     int totalSeconds = duration.inSeconds;
@@ -45,7 +43,6 @@ class NotificationData {
     } else {
       time_differences = '${second.toString()} ${tr('second')}';
     }
-    print(time_differences);
     return NotificationData(
         id: json["id"],
         title: json["message"],

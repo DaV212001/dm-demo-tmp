@@ -146,7 +146,6 @@ class _SaveLocationScreenState extends State<SaveLocationScreen> {
         ScaffoldMessenger.of(context).showSnackBar(failed);
       }
     } catch (e) {
-      print(e);
       setState(() {
         awaitResponse = false;
       });
@@ -185,7 +184,6 @@ class _SaveLocationScreenState extends State<SaveLocationScreen> {
         ScaffoldMessenger.of(context).showSnackBar(failed);
       }
     } catch (e) {
-      print(e);
       setState(() {
         awaitResponse = false;
       });

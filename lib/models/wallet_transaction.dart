@@ -17,8 +17,6 @@ class WalletTransaction {
       required this.createdAt});
 
   factory WalletTransaction.fromJson(Map<String, dynamic> json) {
-    print(json["id"]);
-    print(json);
     return WalletTransaction(
         id: json['id'],
         amount: double.parse(json['amount'].toString()),

@@ -25,8 +25,6 @@ class _CartCardState extends State<CartCard> {
     CartItems item = Cart.getItemToBeDisplayedAtIndex(widget.itemIndex);
     int cartIndex = widget.itemIndex;
     final ThemeData theme = Theme.of(context);
-    print("++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++");
-    print(item.thumbnail);
     return Card(
       color: theme.cardColor,
       elevation: 0,
@@ -127,8 +125,6 @@ class _CartCardState extends State<CartCard> {
           child: IconButton(
             icon: Icon(Icons.delete, color: theme.colorScheme.error),
             onPressed: () {
-              print("pressed delete item");
-              print(Cart.cartItems[cartIndex].itemVariation_id);
               Cart.removeItemAtIndex(cartIndex);
               widget.refresh(0);
             },

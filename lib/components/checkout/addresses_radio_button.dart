@@ -117,12 +117,6 @@ class _AddressRadioButtonState extends State<AddressRadioButton> {
                   pageTransitionAnimation: PageTransitionAnimation.cupertino,
                 );
               }
-
-              print("Edit");
-              print("edit ${address.country}");
-              print(address.city);
-              print(address.region);
-              print(address.specificAddress);
             },
           )
         ],
@@ -134,7 +128,6 @@ class _AddressRadioButtonState extends State<AddressRadioButton> {
           _radioValue = value;
           widget.addressSelected!(_radioValue!);
           widget.onAddressSelected(true);
-          print(value);
         });
       },
     );

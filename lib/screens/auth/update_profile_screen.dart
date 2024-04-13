@@ -194,7 +194,6 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
         _handleUpdateFailure(jsonData["message"]);
       }
     } catch (e) {
-      print(e);
       _handleUpdateFailure(e.toString());
     }
   }

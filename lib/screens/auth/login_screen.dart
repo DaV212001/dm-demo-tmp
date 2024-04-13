@@ -39,9 +39,6 @@ class _LoginScreenState extends State<LoginScreen> {
       final response = await service.login(emailOrPhone, password);
       final jsonData = json.decode(response.body);
 
-      print("jsonData ${jsonData['message']}");
-      print(jsonData);
-
       if (jsonData["message"] == "The user is not verified") {
         _handleNotVerifiedUser();
       } else if (jsonData["message"] ==
@@ -53,7 +50,6 @@ class _LoginScreenState extends State<LoginScreen> {
         _handleLoginFailure(jsonData["message"]);
       }
     } catch (e) {
-      print(e);
       _handleLoginFailure(e.toString());
     }
   }
@@ -205,8 +201,6 @@ class _LoginScreenState extends State<LoginScreen> {
                           if (ep.startsWith("0")) {
                             ep = "251" + ep.substring(1);
                           }
-                          print("======================");
-                          print(ep);
                           await login(ep,
                               passwordController.text);
                         }

@@ -6,7 +6,6 @@ import 'package:e_commerce/utils/constants.dart';
 import 'package:e_commerce/utils/error_util.dart';
 import 'package:http/http.dart' as http;
 
-import '../models/category.dart';
 
 class ItemService {
   Future<List<Item>> fetchItemsForSubcategory(int id, int pageKey) async {
@@ -15,7 +14,6 @@ class ItemService {
       final response = await http.get(Uri.parse(
           '${Constants.API}/sub_category/$id?page=$pageKey&populate=true&paginate=15'));
       if (response.statusCode == 200) {
-        print(response.body);
         Map<String, dynamic> jsonData = json.decode(response.body);
         final List<dynamic> products = jsonData["data"]["products"]["data"];
         final List<Item> listOfItems = products.map((item) {
@@ -31,8 +29,6 @@ class ItemService {
   }
 
   Future<List<Item>> fetchItemsWithBestDeals() async {
-    print("Entering top deals");
-    print('fetchItemsWithBestDeals');
     try {
       await ErrorUtil.checkConnection();
       final response = await http
@@ -43,7 +39,6 @@ class ItemService {
         final List<Item> listOfItems = products.map((item) {
           return Item.fromJson(item);
         }).toList();
-        print("Going out of top deals");
         return listOfItems;
       } else {
         throw Exception(response.statusCode.toString());
@@ -54,8 +49,6 @@ class ItemService {
   }
 
   Future<List<Item>> fetchItemsWithPopularity() async {
-    print("Entering popularity deals");
-    print('fetchItemsWithPopularity');
     try {
       await ErrorUtil.checkConnection();
       final response = await http
@@ -66,7 +59,6 @@ class ItemService {
         final List<Item> listOfItems = products.map((item) {
           return Item.fromPopularJson(item);
         }).toList();
-        print("Going out of popularity deals");
         return listOfItems;
       } else {
         throw Exception(response.statusCode.toString());
@@ -77,8 +69,6 @@ class ItemService {
   }
 
   Future<List<Item>> fetchItemsWithEssentials() async {
-    print("Entering essentials deals");
-    print('fetchItemsWithEssentials');
     try {
       await ErrorUtil.checkConnection();
       final response = await http
@@ -89,7 +79,6 @@ class ItemService {
         final List<Item> listOfItems = products.map((item) {
           return Item.fromJson(item);
         }).toList();
-        print("Going out of essentials deals");
         return listOfItems;
       } else {
         throw Exception(response.statusCode.toString());
@@ -147,9 +136,6 @@ class ItemService {
         "title": review.title,
         "body": review.body,
       });
-      print("=================================================");
-      print("requestBody $requestBody");
-      print("=================================================");
       final response = await http.post(
         Uri.parse('${Constants.API}/create_review_rate'),
         headers: {
@@ -158,9 +144,6 @@ class ItemService {
         },
         body: requestBody,
       );
-      print("=================================================");
-      print("response ${response.body}");
-      print("=================================================");
 
       if (response.statusCode == 200) {
         return true;

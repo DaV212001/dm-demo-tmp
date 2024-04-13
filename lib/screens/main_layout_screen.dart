@@ -26,7 +26,6 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
 
   void getUserStatus() async {
     bool status = await AuthService.isUserLoggedIn();
-    print("Logged in status = $status");
     setState(() {
       isLoggedIn = status;
     });

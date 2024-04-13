@@ -7,7 +7,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../models/payment.dart';
 import 'constants.dart';
-import 'package:geolocator/geolocator.dart';
 class Cart {
   static List<CartItems> cartItems = [];
   static var cartItemCount = 0;
@@ -145,7 +144,6 @@ class Cart {
   static updateSharedPreference() async {
     final sharedPreferences = await SharedPreferences.getInstance();
     final jsonString0 = encodeCartItems(cartItems);
-    print("updateSharedPreference $jsonString0");
     await sharedPreferences.setString('cartItems', jsonString0);
   }
   static Future<Map<String, dynamic>> composeOrder(
@@ -171,7 +169,6 @@ class Cart {
       "distance": distanceInKiloMeter,
       "orders": myOrders,
     };
-    print(orderData);
 
     return orderData;
   }
@@ -189,23 +186,11 @@ class Cart {
   }
 
   static Future<http.Response> checkQuantity(List<int> itemVariationIds) async {
-    // TODO check quantityResponse
-
-    print("checking $itemVariationIds");
-    String body = itemVariationIds.toString();
-    print("Body ==== $body");
     var response = await http.post(
         Uri.parse("${Constants.API}/item_varation_quantity"),
         headers: {'Content-Type': 'application/json'},
         body: jsonEncode(itemVariationIds));
-    print(response.body);
     if (response.statusCode == 200) {
-      print(
-          "Response checkQuantity  == ${response.body} == Response checkQuantity");
-      // final jsonData = jsonDecode(response.body);
-      // print("jsonData $jsonData");
-      // var listOfQuantity = jsonData['data'].cast<int>();
-      // print("listOfQuantity $listOfQuantity");
       return response;
     } else {
       throw Exception('Failed to fetch quantity data');
@@ -214,8 +199,6 @@ class Cart {
 
   static List<Map<String, dynamic>> checkQuantities(
       List<int> quantityDatabase, Map<String, dynamic> myOrders) {
-    print("quantityDatabase $quantityDatabase");
-    print("myOrders $myOrders");
     List<Map<String, dynamic>> excessOrders = [];
 
     for (int i = 0; i < quantityDatabase.length; i++) {
@@ -230,21 +213,15 @@ class Cart {
           .price;
 
       if (orderQuantity < quantityDatabase[i]) {
-        print('Order ${i + 1} quantity is less than the specified quantity');
       } else if (orderQuantity > quantityDatabase[i]) {
-        print('Order ${i + 1} quantity is greater than the specified quantity');
         excessOrders.add({
           'item_name': itemName,
           'item_price': itemPrice,
           'item_quantity': orderQuantity,
           'quantityInDatabase': quantityDatabase[i],
         });
-      } else {
-        print('Order ${i + 1} quantity is equal to the specified quantity');
-      }
+      } else {}
     }
-
-    print("excessOrders $excessOrders");
     return excessOrders;
   }
 

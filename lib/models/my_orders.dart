@@ -60,8 +60,6 @@ class MyOrders {
   factory MyOrders.fromJson(Map<String, dynamic> json) {
     Moment createdAtMoment = Moment.parse(json['created_at']);
     Moment now = Moment.now();
-    print("The order created at moment $createdAtMoment");
-    print("My local time $now");
     Duration duration = now.difference(createdAtMoment);
     int totalSeconds = duration.inSeconds;
     int day = duration.inDays;
@@ -80,7 +78,6 @@ class MyOrders {
       time_differences = '${second.toString()} ${tr('second')}';
     }
 
-    print(time_differences);
     return MyOrders(
       id: json['id'] ?? 0,
       userId: json['user_id'] ?? "0",
@@ -261,7 +258,6 @@ class ItemVariation {
   });
 
   factory ItemVariation.fromJson(Map<String, dynamic> json) {
-    // print("ItemVariation.fromJson");
     return ItemVariation(
       id: json['id'] ?? 0,
       price: json['price'] ?? FilledData.price,

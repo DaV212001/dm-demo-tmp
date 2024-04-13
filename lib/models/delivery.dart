@@ -20,9 +20,6 @@ class Delivery {
   });
 
   factory Delivery.fromJson(Map<String, dynamic> json) {
-    print(json["id"]);
-    print(json["delivery_type_id"]);
-    print(json["product_id"]);
     return Delivery(
       id: json["id"],
       productId: json["product_id"],

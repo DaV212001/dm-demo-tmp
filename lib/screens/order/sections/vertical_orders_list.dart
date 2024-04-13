@@ -52,7 +52,6 @@ class VerticalOrdersList extends StatelessWidget {
           //   onTryAgain: () => _pagingController.retryLastFailedRequest(),
           // ),
           itemBuilder: (context, order, index) {
-            print(order.toString());
             return OrderCard(order: order);
           },
         ),

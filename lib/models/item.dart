@@ -111,7 +111,6 @@ class Item {
         minimumOrder: json["min_order"] ?? FilledData.minOrder);
   }
   factory Item.fromJsonSimilar(Map<String, dynamic> json) {
-    print("here at similar");
     double price = json["price"] != null
         ? double.parse(json["price"])
         : FilledData.price2;
@@ -132,10 +131,6 @@ class Item {
 
   factory Item.fullFromJson(Map<String, dynamic> json) {
     var itemData = json['data'];
-    print(itemData);
-    print("=======================================================================================");
-    print(itemData['delivery']);
-    print("=======================================================================================");
     final firstItemVariationJson = itemData['item_variation'].toString() != "[]" ?
     ItemVariation.fromJson(itemData['item_variation'][0]) :
     ItemVariation(id: -1,
@@ -185,8 +180,6 @@ class Item {
   }
 
   factory Item.fullFromCategoryJson(Map<String, dynamic> itemData) {
-    print("Item.fullFromCategoryJson $itemData}");
-    print("firstItemVariationJson check ${itemData['item_variation'].toString()}");
     final firstItemVariationJson = itemData['item_varations'].toString() != "[]" ?
     ItemVariation.fromCategoryJson(itemData['item_varations'][0]) :
     ItemVariation(id: -1,
@@ -195,7 +188,6 @@ class Item {
         quantity: 0,
         images: [],
         discountPrice: 0);
-    print("firstItemVariationJson $firstItemVariationJson");
     return Item(
       id: itemData['id'],
       name:

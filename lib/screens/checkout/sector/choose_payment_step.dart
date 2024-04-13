@@ -3,10 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../../../components/checkout/payment_radio_button.dart';
-import '../../../components/error_card.dart';
-import '../../../components/loading.dart';
 import '../../../models/payment.dart';
-import '../../../services/payment_service.dart';
 
 class ChoosePaymentStep extends StatefulWidget {
   final List<Payment> payment;
@@ -45,9 +42,6 @@ class _ChoosePaymentStepState extends State<ChoosePaymentStep> {
                   refresh: widget.refresh,
                   onPaymentSelected: (value) {},
                   paymentSelected: (value) {
-                    print("on Step");
-                    print(value.id);
-                    print(value.name);
                     widget.updatePayment(value);
                   },
                 ),

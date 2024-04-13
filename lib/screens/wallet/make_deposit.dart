@@ -42,7 +42,6 @@ class _MakeDepositState extends State<MakeDeposit> {
       final paymentData = await paymentService.fetchPayment("?exclude=Wallet");
       return paymentData;
     } catch (error) {
-      print('Error: $error');
       rethrow;
     }
   }
@@ -196,7 +195,6 @@ class _MakeDepositState extends State<MakeDeposit> {
           url = jsonDecode(response.body)["payment"]["data"]["checkout_url"];
         }
       });
-      print("checkout url $url");
       await pushNewScreen(
         context,
         screen: PaymentScreen(url: url),

@@ -34,14 +34,12 @@ class _AddressScreenState extends State<AddressScreen> {
       final data = await service.fetchAddress(pageKey, true);
       return data;
     } catch (error) {
-      print('Error: $error');
       rethrow;
     }
   }
 
   @override
   void initState() {
-    print("fetch address");
     _pagingController.addPageRequestListener((pageKey) {
       fetchData(pageKey).then((data) {
         if (data.length < 15) {
@@ -197,7 +195,6 @@ class _AddressScreenState extends State<AddressScreen> {
         ScaffoldMessenger.of(context).showSnackBar(failed);
       }
     } catch (e) {
-      print(e);
       ScaffoldMessenger.of(context).showSnackBar(failed);
     }
     return response;

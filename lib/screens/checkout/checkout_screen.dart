@@ -54,7 +54,6 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       final paymentData = await paymentService.fetchPayment("");
       return [addressData, paymentData];
     } catch (error) {
-      print('Error: $error');
       rethrow;
     }
   }
@@ -141,11 +140,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                   addressSelected: addressSelected,
                   paymentSelected: paymentSelected,
                   calculateTotalPrice: (total) {
-                    print("TOTAL = $total");
                     setState(() {
                       totalPrice = total;
                     });
-                    print("totalPrice = $totalPrice");
                   },
                   distanceInKiloMeter: distanceInKiloMeter),
             ),
@@ -165,16 +162,11 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     double lat2 = 9.016664170302331; //DIGITAL MERKATO OFFICE LATITUDE
     double lon2 = 38.74439464943214; //DIGITAL MERKATO OFFICE LONGITUDE
 
-    print("Calculating");
     double distanceInMeter = await Geolocator.distanceBetween(
         addressSelected!.latLng!.latitude,
         addressSelected!.latLng!.longitude,
         lat2,
         lon2);
-
-    print(addressSelected!.latLng!.latitude);
-    print(addressSelected!.latLng!.longitude);
-    print(distanceInMeter);
     distanceInKiloMeter = distanceInMeter / 1000;
   }
 
@@ -208,8 +200,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
             return route.settings.name == '/checkout';
           });
         }
-        if (reference != ""){
-          print("trying to push");
+        if (reference != "") {
           await pushNewScreen(
             context,
             screen: VerifyPaymentScreen(
@@ -248,7 +239,6 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       var result = responseData.cast<int>().toList();
       return result;
     } catch (e) {
-      print('Error: $e');
     }
   }
 
@@ -270,11 +260,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       }
       // TODO: Check Wallet balance and show alert if needed
       final response = await service.sendOrder(orderData);
-      print("hereeeeeeeeeeeeeeeeeeeeeeeeeeee");
       if (response.statusCode == 200) {
         _handleSuccessfulOrder(response);
-        print("sucessssssssssssssssssssssssssssssssss");
-        print("reference"+  reference);
         return true;
       } else {
         _handleFailedOrder(response);
@@ -306,7 +293,6 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   void _handleExcessOrders(List<int> quantityResponse,
       List<Map<String, dynamic>> excessOrders) async {
     _resetLoadingState();
-    print("excessOrders $excessOrders");
     await showDialog(
       context: context,
       builder: (context) => WillPopScope(

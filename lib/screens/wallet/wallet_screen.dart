@@ -34,26 +34,22 @@ class _WalletScreenState extends State<WalletScreen> {
       final data = await service.fetchWalletHistory(pageKey);
       return data;
     } catch (error) {
-      print('Error: $error');
       rethrow;
     }
   }
 
   Future<String> fetchWalletData() async {
-    print("Fetching user data");
     try {
       UserService service = UserService();
       final amount = await service.fetchWalletAmount();
       return amount;
     } catch (error) {
-      print('Error: $error');
       rethrow;
     }
   }
 
   @override
   void initState() {
-    print("fetch wallet history");
     amount = fetchWalletData();
     _pagingController.addPageRequestListener((pageKey) {
       fetchData(pageKey).then((data) {

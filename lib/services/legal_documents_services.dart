@@ -19,7 +19,6 @@ class LegalDocumentsService {
         "Content-type": "application/json",
       },
     );
-    print("status code = ${response.statusCode}");
     if (response.statusCode == 200) {
       final jsonData = json.decode(response.body);
       var faqData = jsonData['data'] as List;

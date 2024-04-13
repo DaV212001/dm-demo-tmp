@@ -31,12 +31,10 @@ class EmailOrPhoneNumberFormField extends StatelessWidget {
         errorStyle: isTablet ? AppTheme.inputFieldErrorStyleTablet : null,
       ),
       validator: (value) {
-        print(value);
         bool phone_number_valid =
         RegExp(r'^(?:09\d{8}|251\d{9})$').hasMatch(value!);
         bool emailValid =
             RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w]{2,4}').hasMatch(value);
-        print(phone_number_valid);
         if (value.isEmpty) {
           return "email_is_required".tr();
         } else if (!emailValid && !phone_number_valid) {

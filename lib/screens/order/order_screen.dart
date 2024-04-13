@@ -23,14 +23,12 @@ class _OrderScreenState extends State<OrderScreen> {
       final data = await service.fetchOrders(pageKey);
       return data;
     } catch (error) {
-      print('Error: $error');
       rethrow;
     }
   }
 
   @override
   void initState() {
-    print("fetch order");
     _pagingController.addPageRequestListener((pageKey) {
       fetchData(pageKey).then((data) {
         if (data.length < 15) {

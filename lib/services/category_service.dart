@@ -16,7 +16,6 @@ class CategoryService {
 
       if (response.statusCode == 200) {
         final Map<String, dynamic> jsonData = json.decode(response.body);
-        print(response.body);
         List<Category> listOfCategories = Category.jsonToCategories(
             jsonData);
         // listOfCategories =
@@ -26,7 +25,6 @@ class CategoryService {
         throw Exception(response.statusCode.toString());
       }
     } catch (error) {
-      print(error);
       rethrow;
     }
   }
@@ -39,7 +37,6 @@ class CategoryService {
 
       if (response.statusCode == 200) {
         final Map<String, dynamic> jsonData = json.decode(response.body);
-        // print(response.body);
         List<Subcategory> subcategories = [];
         if (jsonData.containsKey('data')) {
           var subcategoryData = jsonData['data']["data"];
@@ -51,7 +48,6 @@ class CategoryService {
         throw Exception(response.statusCode.toString());
       }
     } catch (error) {
-      print(error);
       rethrow;
     }
   }
@@ -62,8 +58,6 @@ class CategoryService {
           '${Constants.API}/product_by_category/${categoryId}?page=${pageKey}'));
       if (response.statusCode == 200) {
         dynamic jsonData = json.decode(response.body);
-        print("=========================================================================================================================================");
-        print(jsonData);
         final List<dynamic> products = jsonData["data"];
         final List<Item> listOfItems = products.map((item) {
           return Item.fullFromCategoryJson(item);

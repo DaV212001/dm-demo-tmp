@@ -101,19 +101,15 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
   Future<void> resetPassword() async {
     final bool isTablet = ScreenUtils.isTablet(context);
     try {
-      print(widget.phone + " " + widget.otp + " " + passwordController.text);
       final response = await UserService.resetPassword(
           widget.phone, widget.otp, passwordController.text);
       final jsonData = json.decode(response.body);
-      // print("jsonData ${jsonData['message']}");
-
       if (response.statusCode == 200) {
         _handlePasswordResetSuccess(isTablet);
       } else {
         _handlePasswordResetFailure(isTablet, jsonData['message']);
       }
     } catch (e) {
-      print(e);
       _handleFailure(e.toString());
     }
   }

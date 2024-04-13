@@ -85,8 +85,6 @@ class _PaymentRadioButtonState extends State<PaymentRadioButton> {
           _radioValue = value;
           widget.paymentSelected!(_radioValue!);
           widget.onPaymentSelected(true);
-          print(value?.id);
-          print(value?.name);
         });
       },
     );

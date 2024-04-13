@@ -42,7 +42,6 @@ class _AddressStepState extends State<AddressStep> {
       final data = await service.fetchAddress(pageKey, false);
       return data;
     } catch (error) {
-      print('Error: $error');
       rethrow;
     }
   }
@@ -173,13 +172,11 @@ class _AddressStepState extends State<AddressStep> {
         ScaffoldMessenger.of(context).showSnackBar(failed);
       }
     } catch (e) {
-      print(e);
       setState(() {
         isLoading = false;
       });
       ScaffoldMessenger.of(context).showSnackBar(failed);
     }
-    print(response);
   }
 
   Widget gap(BuildContext context) {
@@ -280,8 +277,6 @@ class _AddressStepState extends State<AddressStep> {
                           region: subCityController.text,
                           specificAddress: otherController.text);
                       createAddress(address);
-                      // widget.user?.addEditAddress(address);
-                      // print(widget.user?.toJson());
                     }
                   },
                   child: Visibility(

@@ -73,8 +73,6 @@ class _SignupScreen0State extends State<SignupScreen0> {
                             lastName: lastNameController.text,
                             email: emailController.text,
                             phone: "251" + phoneNumberController.text);
-                        // print("====================");
-                        // print(user.phone);
                         Navigator.pushReplacement(
                             context,
                             MaterialPageRoute(

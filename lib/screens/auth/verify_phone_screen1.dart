@@ -103,13 +103,9 @@ class _VerifyPhone1State extends State<VerifyPhone1> {
       setState(() {
         awaitResponse = true;
       });
-      print("=====================" +  widget.phone);
       var response = await UserService.verifyPhone(
           widget.phone, codeController.text);
       final jsonData = json.decode(response.body);
-      print("jsonData ${jsonData['message']}");
-      // print(jsonData);
-      // print(jsonData["message"]);
       if (jsonData["message"] == "User verified successfully") {
         setState(() {
           awaitResponse = false;
@@ -128,7 +124,6 @@ class _VerifyPhone1State extends State<VerifyPhone1> {
           ),
         );
         if (widget.resetPassword == true) {
-          print("is Reset Password ${widget.resetPassword}");
           Navigator.pushReplacement(
               context,
               MaterialPageRoute(
@@ -166,9 +161,6 @@ class _VerifyPhone1State extends State<VerifyPhone1> {
     });
     var response = await UserService.resendOtp(widget.phone);
     final jsonData = json.decode(response.body);
-    print("jsonData ${jsonData['message']}");
-    print(jsonData);
-    print(jsonData["message"]);
     if (jsonData["message"] == "OTP has been sent") {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -181,7 +173,6 @@ class _VerifyPhone1State extends State<VerifyPhone1> {
                   : AppTheme.snackBarStyle),
         ),
       );
-      print("resendOTP");
       setState(() {
         awaitResponse = false;
         incorrect = false;
@@ -204,7 +195,6 @@ class _VerifyPhone1State extends State<VerifyPhone1> {
       );
     }
 
-    print("resend".tr());
     // Resend in code
   }
 }

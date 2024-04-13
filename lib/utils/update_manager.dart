@@ -26,7 +26,6 @@ class UpdateManager {
         throw Exception(response.statusCode.toString());
       }
       final jsonData = json.decode(response.body)["data"];
-      print(jsonData);
       //todo get form api
       final updateInfoJson = {
         'latest_version_android': jsonData["latest_version_android"],
@@ -37,7 +36,6 @@ class UpdateManager {
         "update_link_ios": ""
       };
 
-      print(updateInfoJson.toString());
 
       String platform = "";
       if (Platform.isAndroid) {

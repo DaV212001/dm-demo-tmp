@@ -142,7 +142,6 @@ class _VerifyDialogScreenState extends State<VerifyPaymentFormScreen> {
         _handleFailure(jsonData["message"]);
       }
     } catch (e) {
-      print(e);
       _handleFailure(e.toString());
     }
   }

@@ -4,7 +4,6 @@ import 'package:internet_connection_checker/internet_connection_checker.dart';
 
 class ErrorUtil {
   static ErrorData getErrorType(String type) {
-    print(type);
     type = removeExceptionPrefix(type);
     switch (type) {
       case "500":
@@ -137,7 +136,6 @@ class ErrorUtil {
         throw Exception("no_internet");
       }
     } catch (error) {
-      print(error);
       rethrow;
     }
   }

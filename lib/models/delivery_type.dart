@@ -18,12 +18,6 @@ class DeliveryType {
   });
 
   factory DeliveryType.fromJson(Map<String, dynamic> json) {
-    print(json["name"]);
-    print(json["distance_price"]);
-    print(json["weight_price"]);
-    print(json["initial_price"]);
-    print(json["created_at"]);
-    print(json["updated_at"]);
     return DeliveryType(
       id: json["id"],
       name: json["name"],

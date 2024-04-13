@@ -33,13 +33,11 @@ class _ItemScreenState extends State<ItemScreen> {
   late Future<Item> item;
 
   Future<Item> fetchData() async {
-    print("fetchData");
     try {
       final itemService = ItemService();
       final itemData = await itemService.fetchItemById(widget.item.id);
       return itemData;
     } catch (error) {
-      print('Error: $error');
       rethrow;
     }
   }
@@ -119,7 +117,6 @@ class _ItemScreenState extends State<ItemScreen> {
                                 .itemVariations?[selectedAvailableIndex]
                                 .quantity ==
                             0;
-                        print(item.thumbnailUrl);
                       });
                     },
                   ),
@@ -166,11 +163,6 @@ class _ItemScreenState extends State<ItemScreen> {
         showErrorText: variationOutOfStock ||
             selectedAvailableIndex == -1,
         onClick: () {
-
-          print("=========================================delivery==============================================");
-          print(item.delivery);
-          print("========================================delivery===============================================");
-
           if(item.delivery!.isNotEmpty){
             Cart.AddToCart(
                 selectedAvailableIndex,

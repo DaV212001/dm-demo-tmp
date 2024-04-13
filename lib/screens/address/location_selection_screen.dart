@@ -155,7 +155,6 @@ class _LocationSelectionScreenState extends State<LocationSelectionScreen> {
 
   void _editingLocation() async {
     try {
-      print("hereeeeeeeeeeeeeeeeeeeeee =====================");
       mapController.future.then((controller) {
         controller.animateCamera(CameraUpdate.newCameraPosition(
           CameraPosition(
@@ -165,12 +164,10 @@ class _LocationSelectionScreenState extends State<LocationSelectionScreen> {
           ),
         ));
       });
-      print("hereeeeeeeeeeeeeeeeeeeeee +===========+++++++++++++++++++++++");
       setState(() {
         isLocating = false;
       });
     } catch (error) {
-      print(error);
     }
   }
 

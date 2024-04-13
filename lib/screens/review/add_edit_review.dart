@@ -150,7 +150,6 @@ class _AddEditReviewState extends State<AddEditReview> {
           throw Exception();
         }
       } catch (e) {
-        print(e);
         msg = "add_review_failed".tr();
       }
       ScaffoldMessenger.of(context).showSnackBar(

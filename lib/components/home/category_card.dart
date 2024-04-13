@@ -29,7 +29,6 @@ class _CategoryCardState extends State<CategoryCard> {
       borderRadius: AppTheme.allBorderRadius,
       child: InkWell(
         onTap: () {
-          print(widget.category.subcategories);
           pushNewScreen(
             context,
             screen: CategorySubcategoryScreen(category: widget.category),
