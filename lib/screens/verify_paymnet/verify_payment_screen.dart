@@ -7,6 +7,7 @@ import 'package:e_commerce/models/payment.dart';
 import 'package:e_commerce/screens/verify_paymnet/sections/verify_payment_banks.dart';
 import 'package:e_commerce/screens/verify_paymnet/sections/verify_payment_header.dart';
 import 'package:e_commerce/services/payment_service.dart';
+import 'package:e_commerce/services/user_service.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
@@ -31,11 +32,10 @@ class _VerifyPaymentScreenState extends State<VerifyPaymentScreen> {
   Future<dynamic> fetchData() async {
     try {
       final paymentService = PaymentService();
+      final userService = UserService();
       final banks = await paymentService.fetchPayment("?exclude=Wallet");
-      final orderInfo = OrderInfo(
-          amount: "2500",
-          status: "Not Paid",
-          reference: "Laravel_chapa_170733099965c3cdb71f3b8");
+      final orderInfo =
+          await userService.fetchOrderByReference(widget.referenceNumber);
       return [orderInfo, banks];
     } catch (error) {
       rethrow;

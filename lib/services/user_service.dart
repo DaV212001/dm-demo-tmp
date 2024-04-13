@@ -13,12 +13,9 @@ import 'firebase_service.dart';
 
 class UserService {
   Future<http.Response> registerUser(User user) async {
-    print("Register");
     var response = await http.post(Uri.parse("${Constants.API}/register"),
         headers: {"Content-type": "application/json"},
         body: json.encode(user.toJson()));
-    print("Response Body  == ${response.body} == Response Body");
-    print("Response statusCode  == ${response.statusCode} == Response statusCode");
     return response;
   }
 
@@ -34,7 +31,6 @@ class UserService {
 
     if (response.statusCode == 200) {
       final jsonData = json.decode(response.body);
-      print("User Date Retrieved ${jsonData['data']}");
       final user = User.fromJson(jsonData['data']);
       return user;
     } else {
@@ -43,7 +39,6 @@ class UserService {
   }
 
   Future<http.Response> login(String email_or_phone, String password) async {
-    print("Logging in");
     final response = await http.post(
       Uri.parse("${Constants.API}/login"),
       body: {
@@ -51,11 +46,7 @@ class UserService {
         'password': password,
       },
     );
-    print("response.body ${response.body}");
     final jsonData = json.decode(response.body);
-    print("jsonData ${jsonData['message']}");
-    print(jsonData);
-    print(jsonData["message"]);
     if (jsonData["message"] == "The user is not verified") {
       return response;
     } else if (jsonData["message"] ==
@@ -65,7 +56,6 @@ class UserService {
       var access_token = jsonDecode(response.body)['token'];
       await AuthService.setAuthorizationToken(access_token);
       await FirebaseService().checkTokenRegistration(true);
-      print("Login token = ${access_token}");
       return response;
     } else {
       return response;
@@ -74,7 +64,6 @@ class UserService {
 
   Future<http.Response> changePassword(
       String password, String new_password) async {
-    print("Changing password");
     final Uri url = Uri.parse("${Constants.API}/change_password");
 
     final access_token = await AuthService.getAuthorizationToken();
@@ -85,7 +74,6 @@ class UserService {
           'Authorization': 'Bearer $access_token'
         },
         body: jsonEncode(body));
-    print("response = ${response.statusCode}");
     return response;
   }
 
@@ -115,7 +103,6 @@ class UserService {
 
   Future<List<Address>> fetchAddress(int pageKey, bool fetchAll) async {
     final access_token = await AuthService.getAuthorizationToken();
-    print("access_token $access_token");
     String url = fetchAll
         ? "${Constants.API}/get_address?page=${pageKey}&populate=true&paginate=15"
         : "${Constants.API}/get_address";
@@ -146,10 +133,7 @@ class UserService {
           'Authorization': 'Bearer $access_token',
         },
         body: json.encode([Address.toAPIJson(address)]));
-    print(json.encode([Address.toAPIJson(address)]));
     if (response.statusCode == 200) {
-      print("response: " + response.body);
-
       return response;
     } else {
       throw Exception(response.statusCode.toString());
@@ -158,8 +142,6 @@ class UserService {
 
   Future<http.Response> updateAddress(Address address) async {
     final access_token = await AuthService.getAuthorizationToken();
-    print(json.encode(Address.toAPIJson(address)));
-    print("${Constants.API}/update_address/${address.id}");
     var response = await http.patch(
         Uri.parse("${Constants.API}/update_address/${address.id}"),
         headers: {
@@ -169,7 +151,6 @@ class UserService {
         body: json.encode(Address.toAPIJson(address)));
     if (response.statusCode == 200) {
       final jsonData = json.decode(response.body);
-      print(jsonData);
       return response;
     } else {
       throw Exception(response.statusCode.toString());
@@ -178,7 +159,6 @@ class UserService {
 
   Future<http.Response> deleteAddress(Address address) async {
     final access_token = await AuthService.getAuthorizationToken();
-    print(address.id);
     var response = await http.delete(
         Uri.parse("${Constants.API}/delete_address/${address.id}"),
         headers: {
@@ -188,7 +168,6 @@ class UserService {
         body: json.encode(Address.toAPIJson(address)));
     if (response.statusCode == 200) {
       final jsonData = json.decode(response.body);
-      print(jsonData);
       return response;
     } else {
       throw Exception(response.statusCode.toString());
@@ -197,10 +176,7 @@ class UserService {
 
   static Future<http.Response> verifyPhone(String phone, String otp) async {
     final body = {"otp": otp, "phone_number": phone};
-    print(body);
     var requestBody = jsonEncode(body);
-    print(body);
-    print(requestBody);
     final response = await http.post(Uri.parse("${Constants.API}/verify_otp"),
         headers: {'Accept': 'application/json'},
         body: {"otp": otp, "phone_number": phone});
@@ -210,11 +186,8 @@ class UserService {
 
   static Future<http.Response> resendOtp(String phone) async {
     final body = {"phone_number": phone};
-    print("Phone number to be verified $phone");
-    print("Verification body $body");
     final response = await http.post(Uri.parse("${Constants.API}/resend_otp"),
         headers: {'Accept': 'application/json'}, body: {"phone_number": phone});
-    print(response.body);
     return response;
   }
 
@@ -222,8 +195,6 @@ class UserService {
       String phone, String otp, String password) async {
     final body = {"phone_number": phone, "otp": otp, "password": password};
     var requestBody = jsonEncode(body);
-    print(body);
-    print(requestBody);
     final response = await http.post(
         Uri.parse("${Constants.API}/reset_password"),
         headers: {'Accept': 'application/json'},
@@ -234,27 +205,18 @@ class UserService {
 
   Future<http.Response> sendOrder(Map<String, dynamic> order) async {
     final requestBody = jsonEncode(order);
-    print("requestBody =========== $requestBody");
     final access_token = await AuthService.getAuthorizationToken();
-
-    print("access_token $access_token");
-
     var response = await http.post(Uri.parse("${Constants.API}/create_order"),
         headers: {
           "Content-type": "application/json",
           'Authorization': 'Bearer $access_token'
         },
         body: requestBody);
-    print("Response Body  == ${response.body} == Response Body");
     return response;
   }
 
   Future<List<OrderInfo>> fetchOrders(int pageKey) async {
-    // /get_orders?paginate=10&populate=true
-    // print("fetchOrders pageKey = $pageKey");
     final access_token = await AuthService.getAuthorizationToken();
-    print("access_token $access_token");
-    //?paginate=${pageKey}&populate=true&order_by=asc
     final response = await http.get(
       Uri.parse(
           "${Constants.API}/order_by_reference?paginate=15&page=${pageKey}&populate=true&order_by=desc"),
@@ -264,11 +226,6 @@ class UserService {
         //Later update when create order is made
       },
     );
-    print(
-        "===================================================== =====================================================");
-    print(response.body);
-    print(
-        "===================================================== =====================================================");
     if (response.statusCode == 200) {
       Map<String, dynamic> jsonData = json.decode(response.body);
       final List<dynamic> orders = jsonData["data"];
@@ -277,6 +234,27 @@ class UserService {
         return OrderInfo.fromJsonGroup(order);
       }).toList();
       return listOfOrders;
+    } else {
+      throw Exception(response.statusCode.toString());
+    }
+  }
+
+  Future<OrderInfo> fetchOrderByReference(String reference) async {
+    final access_token = await AuthService.getAuthorizationToken();
+    //?paginate=${pageKey}&populate=true&order_by=asc
+    final response = await http.get(
+      Uri.parse(
+          "${Constants.API}/order_by_reference/Laravel_chapa_1712858600661825e8bfd4d?populate=true"),
+      headers: {
+        "Content-type": "application/json",
+        'Authorization': 'Bearer ${access_token}'
+        //Later update when create order is made
+      },
+    );
+    if (response.statusCode == 200) {
+      Map<String, dynamic> jsonData = json.decode(response.body);
+      final order = OrderInfo.fromJsonGroup(jsonData["data"]);
+      return order;
     } else {
       throw Exception(response.statusCode.toString());
     }
@@ -312,15 +290,11 @@ class UserService {
     var response = await request.send();
 
     var responseString = await response.stream.bytesToString();
-
-    print("Response Body  == $responseString == Response Body");
-
     return http.Response(responseString, response.statusCode);
   }
 
   Future<http.Response> make_deposit(int bank_id, String amount) async {
     final access_token = await AuthService.getAuthorizationToken();
-    print("access_token $access_token");
     int deposit_amount = int.parse(amount);
     var response = await http.post(Uri.parse("${Constants.API}/make_deposit"),
         headers: {
@@ -328,7 +302,6 @@ class UserService {
           'Authorization': 'Bearer ${access_token}'
         },
         body: json.encode({"bank_id": bank_id, "amount": deposit_amount}));
-    print("Response Body  == ${response.body} == Response Body");
     return response;
   }
 
@@ -345,13 +318,11 @@ class UserService {
     );
     if (response.statusCode == 200) {
       final jsonData = json.decode(response.body);
-      print("responseee =============== ${jsonData}");
       final List<dynamic> history = jsonData["data"]["data"];
       final List<WalletTransaction> listOfTransactions =
           history.map((transaction) {
         return WalletTransaction.fromJson(transaction);
       }).toList();
-      print(listOfTransactions);
       return listOfTransactions;
     } else {
       throw Exception(response.statusCode.toString());
