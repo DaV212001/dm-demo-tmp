@@ -54,11 +54,10 @@ void main() async {
       ));
     }
   }
-
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
   );
-  await FirebaseService().initNotification();
+  await FirebaseService().init();
   runApp(
     // DevicePreview(
     //   enabled: !kReleaseMode,
