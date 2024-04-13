@@ -20,24 +20,22 @@ class VariationCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
     return Container(
-        margin: EdgeInsets.symmetric(horizontal: 8.w, vertical: 10.h),
+      width: 300.sw,
+        margin: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
         padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 10.h),
         decoration: BoxDecoration(
           shape: BoxShape.rectangle,
           borderRadius: BorderRadius.all(Radius.circular(10.r)),
           border: Border.all(
             width: 1.0,
-            color: isSelected
-                ? AppTheme.gold
-                : theme.unselectedWidgetColor,
+            color: isSelected ? AppTheme.gold : theme.unselectedWidgetColor,
           ),
           color: theme.scaffoldBackgroundColor,
         ),
-        child: ListView.builder(
-            physics: NeverScrollableScrollPhysics(),
-            itemCount: variation.measurements.length,
-            itemBuilder: (context, index) {
-              return Text(
+        child: Column(
+          children: [
+            for (int index = 0; index < variation.measurements.length; index++)
+              Text(
                 itemType.variationFields[index] +
                     ": " +
                     variation.measurements[index].toString(),
@@ -45,8 +43,10 @@ class VariationCard extends StatelessWidget {
                     color: isSelected
                         ? theme.colorScheme.tertiary
                         : theme.unselectedWidgetColor,
-                    fontSize: ScreenUtils.isTablet(context) ? 13.spMax : 15.spMax),
-              );
-            }));
+                    fontSize:
+                        ScreenUtils.isTablet(context) ? 13.spMax : 15.spMax),
+              )
+          ],
+        ));
   }
 }
