@@ -20,7 +20,7 @@ class VariationCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
     return Container(
-      width: 300.sw,
+        width: 300.sw,
         margin: EdgeInsets.symmetric(horizontal: 20.w, vertical: 10.h),
         padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 10.h),
         decoration: BoxDecoration(
@@ -28,7 +28,9 @@ class VariationCard extends StatelessWidget {
           borderRadius: BorderRadius.all(Radius.circular(10.r)),
           border: Border.all(
             width: 1.0,
-            color: isSelected ? AppTheme.gold : theme.unselectedWidgetColor,
+            color: isSelected
+                ? AppTheme.gold
+                : theme.unselectedWidgetColor.withOpacity(0.5),
           ),
           color: theme.scaffoldBackgroundColor,
         ),

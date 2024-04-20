@@ -1,3 +1,4 @@
+import 'package:e_commerce/theme/app_theme.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -137,6 +138,8 @@ class BottomCostBar extends StatelessWidget {
               backgroundColor: theme.buttonTheme.colorScheme?.primary,
               // fixedSize: Size(isTablet ? 200 : 130,
               //     isTablet ? 50 : 35)
+              shape: RoundedRectangleBorder(
+                  borderRadius: AppTheme.allBorderRadius),
             ),
             onPressed: onClick,
             child: FittedBox(

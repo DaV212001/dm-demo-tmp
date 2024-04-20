@@ -8,6 +8,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
 
 class VerifyPaymentBanks extends StatelessWidget {
+  final int popTimes;
   final String reference;
   final OrderInfo orderInfo;
   final List<Payment> banks;
@@ -16,7 +17,8 @@ class VerifyPaymentBanks extends StatelessWidget {
       {super.key,
       required this.banks,
       required this.reference,
-      required this.orderInfo});
+      required this.orderInfo,
+      required this.popTimes});
 
   @override
   Widget build(BuildContext context) {
@@ -45,6 +47,7 @@ class VerifyPaymentBanks extends StatelessWidget {
                   bank: banks[index],
                   orderInfo: orderInfo,
                   reference: reference,
+                  popTimes: popTimes,
                 ),
                 withNavBar: false,
                 pageTransitionAnimation: PageTransitionAnimation.cupertino,

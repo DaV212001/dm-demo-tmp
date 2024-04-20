@@ -13,6 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class VerifyPaymentFormScreen extends StatefulWidget {
+  final int popTimes;
   final Payment bank;
   final String reference;
   final OrderInfo orderInfo;
@@ -21,7 +22,8 @@ class VerifyPaymentFormScreen extends StatefulWidget {
       {super.key,
       required this.bank,
       required this.reference,
-      required this.orderInfo});
+      required this.orderInfo,
+      required this.popTimes});
 
   @override
   State<VerifyPaymentFormScreen> createState() => _VerifyDialogScreenState();
@@ -162,9 +164,7 @@ class _VerifyDialogScreenState extends State<VerifyPaymentFormScreen> {
       awaitResponse = false;
     });
     ScaffoldMessenger.of(context).showSnackBar(successSnackBar);
-    Navigator.of(context).popUntil((route) {
-      return route.settings.name == '/orders' ||  route.settings.name == '/main';
-    });
+    for (int i = 0; i < widget.popTimes; i++) Navigator.of(context).pop();
   }
 
   void _handleFailure(String message) {

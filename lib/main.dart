@@ -1,6 +1,5 @@
 import 'dart:io';
 import 'package:e_commerce/services/firebase_service.dart';
-import 'package:e_commerce/services/user_service.dart';
 import 'package:e_commerce/utils/firebase_options.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:e_commerce/models/language.dart';
@@ -23,10 +22,6 @@ import 'package:e_commerce/screens/notification/notification_screen.dart';
 final navigatorKey = GlobalKey<NavigatorState>();
 
 void main() async {
-  //this changes the status bar color
-  SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
-    statusBarColor: AppTheme.denim,
-  ));
   WidgetsFlutterBinding.ensureInitialized();
   await FastCachedImageConfig.init(clearCacheAfter: const Duration(days: 15));
   await EasyLocalization.ensureInitialized();
@@ -109,6 +104,11 @@ class _DigitalMerkatoState extends State<DigitalMerkato> {
 
   @override
   Widget build(BuildContext context) {
+
+    //this changes the status bar color
+    SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
+      statusBarColor: AppTheme.denim,
+    ));
     Language.selectedLanguage = Language.getSelectedLanguage(context);
     return MultiProvider(
       providers: [ChangeNotifierProvider(create: (_) => ModelTheme())],

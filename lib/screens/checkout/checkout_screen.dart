@@ -204,7 +204,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           await pushNewScreen(
             context,
             screen: VerifyPaymentScreen(
-              referenceNumber: reference,
+              referenceNumber: reference, popTimes: 2,
             ),
             withNavBar: false,
             pageTransitionAnimation: PageTransitionAnimation.cupertino,

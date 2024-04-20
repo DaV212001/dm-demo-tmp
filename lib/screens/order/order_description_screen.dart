@@ -134,7 +134,7 @@ class _OrderDescriptionScreenState extends State<OrderDescriptionScreen> {
                     press: () {
                       pushNewScreen(context,
                           screen: VerifyPaymentScreen(
-                              referenceNumber: widget.order.reference));
+                              referenceNumber: widget.order.reference, popTimes: 3));
                     })
               ]),
             )));

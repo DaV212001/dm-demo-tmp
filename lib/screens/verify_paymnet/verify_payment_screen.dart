@@ -12,9 +12,11 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 
 class VerifyPaymentScreen extends StatefulWidget {
+  final int popTimes;
   final String referenceNumber;
 
-  const VerifyPaymentScreen({super.key, required this.referenceNumber});
+  const VerifyPaymentScreen(
+      {super.key, required this.referenceNumber, required this.popTimes});
 
   @override
   State<VerifyPaymentScreen> createState() => _VerifyPaymentScreenState();
@@ -84,6 +86,7 @@ class _VerifyPaymentScreenState extends State<VerifyPaymentScreen> {
               banks: banks,
               orderInfo: orderInfo,
               reference: widget.referenceNumber,
+              popTimes: widget.popTimes,
             )
           ],
         ),
