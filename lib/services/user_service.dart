@@ -241,10 +241,9 @@ class UserService {
 
   Future<OrderInfo> fetchOrderByReference(String reference) async {
     final access_token = await AuthService.getAuthorizationToken();
-    //?paginate=${pageKey}&populate=true&order_by=asc
     final response = await http.get(
       Uri.parse(
-          "${Constants.API}/order_by_reference/Laravel_chapa_1712858600661825e8bfd4d?populate=true"),
+          "${Constants.API}/order_by_reference/${reference}?populate=true"),
       headers: {
         "Content-type": "application/json",
         'Authorization': 'Bearer ${access_token}'

@@ -35,7 +35,7 @@ class _VerifyPaymentScreenState extends State<VerifyPaymentScreen> {
     try {
       final paymentService = PaymentService();
       final userService = UserService();
-      final banks = await paymentService.fetchPayment("?exclude=Wallet");
+      final banks = await paymentService.fetchBanksOnly();
       final orderInfo =
           await userService.fetchOrderByReference(widget.referenceNumber);
       return [orderInfo, banks];
