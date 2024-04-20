@@ -12,6 +12,7 @@ import 'package:e_commerce/screens/search/search_screen.dart';
 import 'package:e_commerce/services/notification_service.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
 
@@ -94,7 +95,7 @@ class _MainAppBarState extends State<MainAppBar> {
       iconTheme: const IconThemeData(
         color: Colors.black,
       ),
-      backgroundColor: widget.color ?? Colors.transparent,
+      backgroundColor: widget.color ?? theme.scaffoldBackgroundColor,
       elevation: 0,
       title: buildTitle(theme),
       leading: buildLeading(context, theme),

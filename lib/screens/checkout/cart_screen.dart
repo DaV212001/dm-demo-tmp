@@ -1,5 +1,3 @@
-
-
 import 'dart:async';
 import 'package:e_commerce/components/bottom_cost_bar.dart';
 import 'package:e_commerce/components/button.dart';
@@ -19,7 +17,6 @@ import '../../components/error_card.dart';
 import '../../components/loading.dart';
 import '../../models/cart_items.dart';
 
-
 class CartScreen extends StatefulWidget {
   const CartScreen({super.key});
 
@@ -29,6 +26,7 @@ class CartScreen extends StatefulWidget {
 
 class _CartScreenState extends State<CartScreen> {
   late int cartItemCount;
+
   Future<List<CartItems>> getCartItems() async {
     final sharedPreferences = await SharedPreferences.getInstance();
     final jsonString = sharedPreferences.getString('cartItems') ?? '[]';
@@ -50,7 +48,7 @@ class _CartScreenState extends State<CartScreen> {
         timer.cancel();
         return;
       }
-      if(cartItemCount == Cart.cartItemCount){
+      if (cartItemCount == Cart.cartItemCount) {
         return;
       }
       cartItemCount = Cart.cartItemCount;
@@ -59,7 +57,6 @@ class _CartScreenState extends State<CartScreen> {
       });
     });
   }
-
 
   @override
   void initState() {
@@ -92,7 +89,7 @@ class _CartScreenState extends State<CartScreen> {
                 "shopping_cart".tr(),
                 style: TextStyle(
                   color: theme.colorScheme.secondaryContainer,
-                  fontSize: isTablet? 16.sp : 18.sp,
+                  fontSize: isTablet ? 16.sp : 18.sp,
                 ),
               ),
               Text(
@@ -104,14 +101,14 @@ class _CartScreenState extends State<CartScreen> {
               )
             ],
           ),
-
         ),
         body: FutureBuilder(
             future: _future,
             builder: (context, snapshot) {
               if (snapshot.hasData) {
-                if(Cart.cartItemCount == 0) {
-                  return Center(child: Column(
+                if (Cart.cartItemCount == 0) {
+                  return Center(
+                      child: Column(
                     children: [
                       ErrorCard(
                         refresh: () {
@@ -119,14 +116,17 @@ class _CartScreenState extends State<CartScreen> {
                             getCartItems();
                             _future = getCartItems();
                           });
-                        }, errorType: 'empty_cart',
+                        },
+                        errorType: 'empty_cart',
                       ),
-                      Button(text: "refresh".tr(), press: (){
-                        setState(() {
-                          getCartItems();
-                          _future = getCartItems();
-                        });
-                      })
+                      Button(
+                          text: "refresh".tr(),
+                          press: () {
+                            setState(() {
+                              getCartItems();
+                              _future = getCartItems();
+                            });
+                          })
                     ],
                   ));
                 }
@@ -167,19 +167,22 @@ class _CartScreenState extends State<CartScreen> {
                                 settings: RouteSettings(name: '/checkout'),
                                 screen: CheckoutScreen(),
                                 withNavBar: false,
-                                pageTransitionAnimation: PageTransitionAnimation.cupertino,
+                                pageTransitionAnimation:
+                                    PageTransitionAnimation.cupertino,
                               );
                             } else {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
-                                  content: Text("login_before_checking_out".tr()),
+                                  content:
+                                      Text("login_before_checking_out".tr()),
                                 ),
                               );
                               pushNewScreen(
                                 context,
                                 screen: LoginScreen(),
                                 withNavBar: false,
-                                pageTransitionAnimation: PageTransitionAnimation.cupertino,
+                                pageTransitionAnimation:
+                                    PageTransitionAnimation.cupertino,
                               );
                             }
                           },
@@ -192,15 +195,16 @@ class _CartScreenState extends State<CartScreen> {
               // if(snapshot.hasError){
               //   throw snapshot.error!;//TODO REMOVE THIS ONCE FINISHED DEBUTING
               // }
-              return Center(child: ErrorCard(
+              return Center(
+                  child: ErrorCard(
                 refresh: () {
                   setState(() {
                     getCartItems();
                     _future = getCartItems();
                   });
-                }, errorType: '',
+                },
+                errorType: '',
               ));
-            })
-    );
+            }));
   }
 }
