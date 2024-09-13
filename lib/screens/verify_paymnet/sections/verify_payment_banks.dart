@@ -1,11 +1,11 @@
 import 'package:e_commerce/components/verify_payment/bank_card.dart';
-import 'package:e_commerce/screens/verify_paymnet/verify_payment_form_screen.dart';
 import 'package:e_commerce/models/order_info.dart';
 import 'package:e_commerce/models/payment.dart';
+import 'package:e_commerce/screens/verify_paymnet/verify_payment_form_screen.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 
 class VerifyPaymentBanks extends StatelessWidget {
   final int popTimes;
@@ -41,7 +41,7 @@ class VerifyPaymentBanks extends StatelessWidget {
           return BankCard(
             bank: banks[index],
             onTap: () {
-              pushNewScreen(
+              PersistentNavBarNavigator.pushNewScreen(
                 context,
                 screen: VerifyPaymentFormScreen(
                   bank: banks[index],

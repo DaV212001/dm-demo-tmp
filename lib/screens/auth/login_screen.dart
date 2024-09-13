@@ -12,7 +12,7 @@ import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -86,7 +86,7 @@ class _LoginScreenState extends State<LoginScreen> {
           textColor: theme.primaryColor,
           backgroundColor: theme.cardColor,
           onPressed: () {
-            pushNewScreen(
+            PersistentNavBarNavigator.pushNewScreen(
               context,
               screen: VerifyPhone0(resetPassword: true),
               withNavBar: false,
@@ -172,7 +172,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       children: [
                         TextButton(
                           onPressed: () {
-                            pushNewScreen(
+                            PersistentNavBarNavigator.pushNewScreen(
                               context,
                               screen: VerifyPhone0(resetPassword: true),
                               withNavBar: false,
@@ -201,8 +201,7 @@ class _LoginScreenState extends State<LoginScreen> {
                           if (ep.startsWith("0")) {
                             ep = "251" + ep.substring(1);
                           }
-                          await login(ep,
-                              passwordController.text);
+                          await login(ep, passwordController.text);
                         }
                       },
                       text: 'login'.tr(),

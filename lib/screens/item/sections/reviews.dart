@@ -9,17 +9,18 @@ import 'package:e_commerce/services/user_service.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 
 class Reviews extends StatefulWidget {
   final int itemId;
   final List<Review> reviews;
   final Function() refresh;
 
-  const Reviews({super.key,
-    required this.reviews,
-    required this.itemId,
-    required this.refresh});
+  const Reviews(
+      {super.key,
+      required this.reviews,
+      required this.itemId,
+      required this.refresh});
 
   @override
   State<Reviews> createState() => _ReviewsState();
@@ -54,14 +55,13 @@ class _ReviewsState extends State<Reviews> {
               setState(() {
                 awaitResponse = false;
               });
-              pushNewScreenWithRouteSettings(
+              PersistentNavBarNavigator.pushNewScreenWithRouteSettings(
                 context,
                 screen: AddEditReview(
                     itemId: widget.itemId,
                     user: user,
                     review: userReview,
-                    refresh: widget.refresh
-                ),
+                    refresh: widget.refresh),
                 withNavBar: false,
                 settings: RouteSettings(name: '/add_review'),
                 pageTransitionAnimation: PageTransitionAnimation.cupertino,
@@ -81,9 +81,8 @@ class _ReviewsState extends State<Reviews> {
             }
           },
         ),
-        if(widget.reviews.length == 0)
-          ...noReviews(),
-        if(widget.reviews.length != 0)
+        if (widget.reviews.length == 0) ...noReviews(),
+        if (widget.reviews.length != 0)
           ListView.builder(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),

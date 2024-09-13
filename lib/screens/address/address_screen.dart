@@ -14,7 +14,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
-import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 
 class AddressScreen extends StatefulWidget {
   const AddressScreen({super.key});
@@ -25,7 +25,7 @@ class AddressScreen extends StatefulWidget {
 
 class _AddressScreenState extends State<AddressScreen> {
   final PagingController<int, Address> _pagingController =
-  PagingController(firstPageKey: 1);
+      PagingController(firstPageKey: 1);
   bool shouldRefreshBuilder = true;
 
   Future<List<Address>> fetchData(int pageKey) async {
@@ -61,7 +61,7 @@ class _AddressScreenState extends State<AddressScreen> {
     final double desiredItemWidth = isTablet ? 200.w : 400.w;
     final double desiredItemHeight = isTablet ? 150.h : 160.h;
     final int crossAxisCount =
-    (ScreenUtils.width(context) / desiredItemWidth).floor();
+        (ScreenUtils.width(context) / desiredItemWidth).floor();
     final double childAspectRatio = desiredItemWidth / desiredItemHeight;
     return Scaffold(
         appBar: MainAppBar(
@@ -69,7 +69,7 @@ class _AddressScreenState extends State<AddressScreen> {
           specialAction: [
             IconButton(
               onPressed: () {
-                pushNewScreenWithRouteSettings(
+                PersistentNavBarNavigator.pushNewScreenWithRouteSettings(
                   context,
                   settings: RouteSettings(name: '/add_edit_address'),
                   screen: AddEditAddressScreen(
@@ -103,19 +103,18 @@ class _AddressScreenState extends State<AddressScreen> {
                 noMoreItemsIndicatorBuilder: (_) => SizedBox.shrink(),
                 noItemsFoundIndicatorBuilder: (_) =>
                     ErrorCard(errorType: "empty_address_list"),
-                firstPageErrorIndicatorBuilder: (_) =>
-                    ErrorCard(
-                      refresh: () => _pagingController.refresh(),
-                      errorType: _pagingController.error.toString(),
-                    ),
+                firstPageErrorIndicatorBuilder: (_) => ErrorCard(
+                  refresh: () => _pagingController.refresh(),
+                  errorType: _pagingController.error.toString(),
+                ),
                 // newPageErrorIndicatorBuilder: (_) => NewPageErrorIndicator(
                 //   error: _pagingController.error,
                 //   onTryAgain: () => _pagingController.retryLastFailedRequest(),
                 // ),
                 itemBuilder: (context, address, index) {
                   return Padding(
-                    padding: EdgeInsets.symmetric(
-                        vertical: 5.h, horizontal: 5.w),
+                    padding:
+                        EdgeInsets.symmetric(vertical: 5.h, horizontal: 5.w),
                     child: AddressCard(
                       address: address,
                       onTapEdit: () {
@@ -123,35 +122,34 @@ class _AddressScreenState extends State<AddressScreen> {
                           Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (context) =>
-                                    AddEditAddressScreen(
-                                      address: address,
-                                      refresh: () {
-                                        _pagingController.refresh();
-                                      },
-                                    ),
+                                builder: (context) => AddEditAddressScreen(
+                                  address: address,
+                                  refresh: () {
+                                    _pagingController.refresh();
+                                  },
+                                ),
                               ));
                         } else {
                           PermissionManager pm = PermissionManager();
                           pm.alertLocationUse(
                               context,
-                                  () =>
-                              {
-                                pushNewScreenWithRouteSettings(
-                                  context,
-                                  settings: RouteSettings(
-                                      name: '/location_selector'),
-                                  screen: LocationSelectionScreen(
-                                    address: address,
-                                    refresh: () {
-                                      _pagingController.refresh();
-                                    },
-                                  ),
-                                  withNavBar: false,
-                                  pageTransitionAnimation:
-                                  PageTransitionAnimation.cupertino,
-                                )
-                              });
+                              () => {
+                                    PersistentNavBarNavigator
+                                        .pushNewScreenWithRouteSettings(
+                                      context,
+                                      settings: RouteSettings(
+                                          name: '/location_selector'),
+                                      screen: LocationSelectionScreen(
+                                        address: address,
+                                        refresh: () {
+                                          _pagingController.refresh();
+                                        },
+                                      ),
+                                      withNavBar: false,
+                                      pageTransitionAnimation:
+                                          PageTransitionAnimation.cupertino,
+                                    )
+                                  });
                         }
                       },
                       onTapRemove: () {
@@ -161,10 +159,10 @@ class _AddressScreenState extends State<AddressScreen> {
                   );
                 },
               ),
-            ), onRefresh: () async {
-          _pagingController.refresh();
-        }
-        ));
+            ),
+            onRefresh: () async {
+              _pagingController.refresh();
+            }));
   }
 
   void deleteAddress(Address address) async {
@@ -172,16 +170,14 @@ class _AddressScreenState extends State<AddressScreen> {
     final bool isTablet = ScreenUtils.isTablet(context);
     SnackBar success = SnackBar(
         content: Text(
-          'Deleted address successful',
-          style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme
-              .snackBarStyle,
-        ));
+      'Deleted address successful',
+      style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle,
+    ));
     SnackBar failed = SnackBar(
         content: Text(
-          'Deleted address failed',
-          style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme
-              .snackBarStyle,
-        ));
+      'Deleted address failed',
+      style: isTablet ? AppTheme.snackBarStyleTablet : AppTheme.snackBarStyle,
+    ));
     try {
       UserService service = UserService();
       response = await service.deleteAddress(address);

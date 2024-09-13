@@ -10,8 +10,7 @@ import 'package:e_commerce/utils/cart.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
-
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 
 class MainLayoutScreen extends StatefulWidget {
   const MainLayoutScreen({super.key});
@@ -56,7 +55,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
       controller: _controller,
       screens: _buildScreens(),
       items: _navBarsItems(),
-      confineInSafeArea: true,
+      confineToSafeArea: true,
       backgroundColor: theme.bottomNavigationBarTheme.backgroundColor!,
 
       //   floatingActionButton: OutlinedButton.icon(
@@ -70,14 +69,17 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> {
       //       },
       //       icon: Icon(Icons.phone),
       //       label: Text("Call")),
-      itemAnimationProperties: ItemAnimationProperties(
-        duration: Duration(milliseconds: 200),
-        curve: Curves.ease,
-      ),
-      screenTransitionAnimation: ScreenTransitionAnimation(
-        animateTabTransition: true,
-        curve: Curves.ease,
-        duration: Duration(milliseconds: 200),
+      animationSettings: const NavBarAnimationSettings(
+        navBarItemAnimation: ItemAnimationSettings(
+          duration: Duration(milliseconds: 200),
+          curve: Curves.ease,
+        ),
+        screenTransitionAnimation: ScreenTransitionAnimationSettings(
+          animateTabTransition: true,
+          screenTransitionAnimationType: ScreenTransitionAnimationType.slide,
+          curve: Curves.ease,
+          duration: Duration(milliseconds: 200),
+        ),
       ),
       navBarStyle: NavBarStyle.style6,
       navBarHeight: 60.h,

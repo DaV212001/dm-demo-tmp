@@ -9,7 +9,7 @@ import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 
 import '../../../components/error_card.dart';
 import '../../../components/loading.dart';
@@ -129,7 +129,7 @@ class _AddressStepState extends State<AddressStep> {
                     color: theme.primaryColor,
                     fontSize: isTablet ? 12.sp : 14.sp)),
             onPressed: () {
-              pushNewScreenWithRouteSettings(
+              PersistentNavBarNavigator.pushNewScreenWithRouteSettings(
                 context,
                 settings: RouteSettings(name: '/add_edit_address'),
                 screen: AddEditAddressScreen(

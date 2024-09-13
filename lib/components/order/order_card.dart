@@ -5,8 +5,7 @@ import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
-
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 
 class OrderCard extends StatefulWidget {
   final OrderInfo order;
@@ -32,7 +31,7 @@ class _OrderCardState extends State<OrderCard> {
         elevation: 0,
         child: InkWell(
           onTap: () {
-            pushNewScreen(context,
+            PersistentNavBarNavigator.pushNewScreen(context,
                 screen: OrderDescriptionScreen(order: widget.order));
           },
           child: Container(

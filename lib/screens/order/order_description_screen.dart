@@ -6,7 +6,7 @@ import 'package:e_commerce/screens/verify_paymnet/verify_payment_screen.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 
 class OrderDescriptionScreen extends StatefulWidget {
   final OrderInfo order;
@@ -132,9 +132,10 @@ class _OrderDescriptionScreenState extends State<OrderDescriptionScreen> {
                 Button(
                     text: "verify_payment".tr(),
                     press: () {
-                      pushNewScreen(context,
+                      PersistentNavBarNavigator.pushNewScreen(context,
                           screen: VerifyPaymentScreen(
-                              referenceNumber: widget.order.reference, popTimes: 3));
+                              referenceNumber: widget.order.reference,
+                              popTimes: 3));
                     })
               ]),
             )));

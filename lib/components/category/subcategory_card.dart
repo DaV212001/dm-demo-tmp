@@ -5,23 +5,20 @@ import 'package:e_commerce/theme/app_theme.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 
 class SubcategoryCard extends StatelessWidget {
   final Subcategory? subCategory;
 
-  const SubcategoryCard(
-      {super.key,
-      this.subCategory});
+  const SubcategoryCard({super.key, this.subCategory});
 
   @override
   Widget build(BuildContext context) {
-
     final ThemeData theme = Theme.of(context);
     final bool isTablet = ScreenUtils.isTablet(context);
     return GestureDetector(
       onTap: () {
-        pushNewScreen(
+        PersistentNavBarNavigator.pushNewScreen(
           context,
           screen: SubcategoryScreen(subcategory: subCategory!),
           withNavBar: false,
@@ -53,8 +50,7 @@ class SubcategoryCard extends StatelessWidget {
               style: TextStyle(
                   fontSize: isTablet ? 11.sp : 14.sp,
                   fontWeight: FontWeight.w500,
-                  color: theme.colorScheme.tertiary
-              ),
+                  color: theme.colorScheme.tertiary),
             ),
           ],
         ),

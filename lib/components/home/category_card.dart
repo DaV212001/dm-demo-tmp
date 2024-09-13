@@ -4,7 +4,8 @@ import 'package:e_commerce/theme/app_theme.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
+
 import '../../models/category.dart';
 
 class CategoryCard extends StatefulWidget {
@@ -29,7 +30,7 @@ class _CategoryCardState extends State<CategoryCard> {
       borderRadius: AppTheme.allBorderRadius,
       child: InkWell(
         onTap: () {
-          pushNewScreen(
+          PersistentNavBarNavigator.pushNewScreen(
             context,
             screen: CategorySubcategoryScreen(category: widget.category),
             withNavBar: false,

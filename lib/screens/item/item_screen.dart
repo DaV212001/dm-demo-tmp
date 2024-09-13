@@ -160,10 +160,9 @@ class _ItemScreenState extends State<ItemScreen> {
         errorText: variationOutOfStock
             ? "unavailable_message".tr()
             : "unavailable_message_2".tr(),
-        showErrorText: variationOutOfStock ||
-            selectedAvailableIndex == -1,
+        showErrorText: variationOutOfStock || selectedAvailableIndex == -1,
         onClick: () {
-          if(item.delivery!.isNotEmpty){
+          if (item.delivery!.isNotEmpty) {
             Cart.AddToCart(
                 selectedAvailableIndex,
                 item.id,
@@ -172,7 +171,8 @@ class _ItemScreenState extends State<ItemScreen> {
                 item.name,
                 widget.item.thumbnailUrl,
                 item.description ?? '',
-                item.delivery![selectedAvailableDeliveryIndex].deliveryType.name,
+                item.delivery![selectedAvailableDeliveryIndex].deliveryType
+                    .name,
                 item.delivery![selectedAvailableDeliveryIndex].deliveryType
                     .distancePrice,
                 item.delivery![selectedAvailableDeliveryIndex].deliveryType
@@ -180,9 +180,8 @@ class _ItemScreenState extends State<ItemScreen> {
                 item.delivery![selectedAvailableDeliveryIndex].deliveryType
                     .initialPrice,
                 item.weight!.toDouble(),
-                item.delivery![selectedAvailableDeliveryIndex].deliveryType.id
-            );
-          }else{
+                item.delivery![selectedAvailableDeliveryIndex].deliveryType.id);
+          } else {
             Cart.AddToCart(
                 selectedAvailableIndex,
                 item.id,
@@ -196,8 +195,7 @@ class _ItemScreenState extends State<ItemScreen> {
                 0,
                 0,
                 item.weight!.toDouble(),
-                0
-            );
+                0);
           }
 
           ScaffoldMessenger.of(context).showSnackBar(
@@ -213,7 +211,7 @@ class _ItemScreenState extends State<ItemScreen> {
               //   backgroundColor: theme.cardColor,
               //   onPressed: () {
               //     // Navigate to the cart screen
-              //     pushNewScreen(
+              //     PersistentNavBarNavigator.pushNewScreen(
               //       context,
               //       screen: CartScreen(),
               //       withNavBar: false,

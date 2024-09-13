@@ -18,8 +18,7 @@ import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
-
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 
 class RouteList extends StatefulWidget {
   final User user;
@@ -44,7 +43,7 @@ class _RouteListState extends State<RouteList> {
         "title": "change_profile".tr(),
         "leadingIcon": Icons.account_circle_outlined,
         "onTap": () {
-          pushNewScreen(
+          PersistentNavBarNavigator.pushNewScreen(
             context,
             screen: UpdateProfileScreen(
               user: widget.user,
@@ -65,7 +64,7 @@ class _RouteListState extends State<RouteList> {
         "title": "change_password".tr(),
         "leadingIcon": Icons.password,
         "onTap": () {
-          pushNewScreen(
+          PersistentNavBarNavigator.pushNewScreen(
             context,
             screen: ChangePassword(),
             withNavBar: false,
@@ -78,7 +77,7 @@ class _RouteListState extends State<RouteList> {
         "title": "change_language".tr(),
         "leadingIcon": Icons.language,
         "onTap": () {
-          pushNewScreen(
+          PersistentNavBarNavigator.pushNewScreen(
             context,
             screen: LanguageSelector(),
             withNavBar: false,
@@ -99,7 +98,7 @@ class _RouteListState extends State<RouteList> {
         "title": "my_wallet".tr(),
         "leadingIcon": Icons.wallet_outlined,
         "onTap": () {
-          pushNewScreen(
+          PersistentNavBarNavigator.pushNewScreen(
             context,
             screen: WalletScreen(),
             withNavBar: false,
@@ -112,7 +111,7 @@ class _RouteListState extends State<RouteList> {
         "title": "my_orders".tr(),
         "leadingIcon": Icons.checklist,
         "onTap": () {
-          pushNewScreenWithRouteSettings(
+          PersistentNavBarNavigator.pushNewScreenWithRouteSettings(
             context,
             settings: RouteSettings(name: '/orders'),
             screen: const OrderScreen(),
@@ -131,7 +130,7 @@ class _RouteListState extends State<RouteList> {
         "title": "addresses".tr(),
         "leadingIcon": Icons.location_on_outlined,
         "onTap": () {
-          pushNewScreenWithRouteSettings(
+          PersistentNavBarNavigator.pushNewScreenWithRouteSettings(
             context,
             settings: RouteSettings(name: '/address'),
             screen: const AddressScreen(),
@@ -150,7 +149,7 @@ class _RouteListState extends State<RouteList> {
         "title": "privacy_policy".tr(),
         "leadingIcon": Icons.privacy_tip_outlined,
         "onTap": () {
-          pushNewScreen(
+          PersistentNavBarNavigator.pushNewScreen(
             context,
             screen: PrivacyPolicyScreen(),
             withNavBar: false,
@@ -163,7 +162,7 @@ class _RouteListState extends State<RouteList> {
         "title": "faq".tr(),
         "leadingIcon": Icons.question_mark,
         "onTap": () {
-          pushNewScreen(
+          PersistentNavBarNavigator.pushNewScreen(
             context,
             screen: FAQScreen(),
             withNavBar: false,
@@ -176,7 +175,7 @@ class _RouteListState extends State<RouteList> {
         "title": "terms_and_conditions".tr(),
         "leadingIcon": Icons.error,
         "onTap": () {
-          pushNewScreen(
+          PersistentNavBarNavigator.pushNewScreen(
             context,
             screen: TermsAndConditionScreen(),
             withNavBar: false,
@@ -189,7 +188,7 @@ class _RouteListState extends State<RouteList> {
         "title": "about".tr(),
         "leadingIcon": Icons.info_outline_rounded,
         "onTap": () {
-          pushNewScreen(
+          PersistentNavBarNavigator.pushNewScreen(
             context,
             screen: AboutScreen(),
             withNavBar: false,

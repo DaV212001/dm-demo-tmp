@@ -4,17 +4,16 @@ import 'package:e_commerce/components/app_bar_icon.dart';
 import 'package:e_commerce/components/app_bar_search_bar.dart';
 import 'package:e_commerce/components/svg_icon.dart';
 import 'package:e_commerce/generated/assets.dart';
-import 'package:e_commerce/services/authorization_service.dart';
-import 'package:e_commerce/utils/cart.dart';
 import 'package:e_commerce/screens/checkout/cart_screen.dart';
 import 'package:e_commerce/screens/notification/notification_screen.dart';
 import 'package:e_commerce/screens/search/search_screen.dart';
+import 'package:e_commerce/services/authorization_service.dart';
 import 'package:e_commerce/services/notification_service.dart';
+import 'package:e_commerce/utils/cart.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 
 class MainAppBar extends StatefulWidget implements PreferredSizeWidget {
   final String title;
@@ -30,16 +29,16 @@ class MainAppBar extends StatefulWidget implements PreferredSizeWidget {
 
   const MainAppBar(
       {Key? key,
-        this.title = "",
-        this.specialAction,
-        this.hasMainIcons = true,
-        this.hasBackButton = true,
-        this.hasSearchField = true,
-        this.hasCartIcon = true,
-        this.onSearchQueryChange,
-        this.focusNode,
-        this.color,
-        this.specialBackButton})
+      this.title = "",
+      this.specialAction,
+      this.hasMainIcons = true,
+      this.hasBackButton = true,
+      this.hasSearchField = true,
+      this.hasCartIcon = true,
+      this.onSearchQueryChange,
+      this.focusNode,
+      this.color,
+      this.specialBackButton})
       : super(key: key);
 
   @override
@@ -66,7 +65,8 @@ class _MainAppBarState extends State<MainAppBar> {
       }
       NotificationService service = NotificationService();
       int newNotificationNum = await service.getNumberOfUnreadNotification();
-      if (cartNum == Cart.cartItemCount && notificationNum == newNotificationNum) {
+      if (cartNum == Cart.cartItemCount &&
+          notificationNum == newNotificationNum) {
         return;
       }
       setState(() {
@@ -106,9 +106,9 @@ class _MainAppBarState extends State<MainAppBar> {
 
   Widget? buildLeading(BuildContext context, ThemeData theme) {
     final bool isTablet = ScreenUtils.isTablet(context);
-    if(isTablet && widget.hasBackButton) {
+    if (isTablet && widget.hasBackButton) {
       return IconButton(
-        icon:  Padding(
+        icon: Padding(
           padding: EdgeInsets.symmetric(horizontal: 5),
           child: SvgIcon(
             image: Assets.iconsArrow,
@@ -128,11 +128,10 @@ class _MainAppBarState extends State<MainAppBar> {
     }
     if (widget.hasBackButton) {
       return BackButton(
-        style: ButtonStyle(
-            iconSize:MaterialStateProperty.resolveWith<double?>((Set<MaterialState> states) {
-              return isTablet? 40.sp : 25.sp;
-            })
-        ),
+        style: ButtonStyle(iconSize: MaterialStateProperty.resolveWith<double?>(
+            (Set<MaterialState> states) {
+          return isTablet ? 40.sp : 25.sp;
+        })),
         onPressed: () {
           if (widget.specialBackButton == null) {
             Navigator.of(context).pop();
@@ -161,7 +160,7 @@ class _MainAppBarState extends State<MainAppBar> {
           enabled: false,
         ),
         onTap: () {
-          pushNewScreen(
+          PersistentNavBarNavigator.pushNewScreen(
             context,
             screen: SearchScreen(),
             withNavBar: false,
@@ -195,7 +194,7 @@ class _MainAppBarState extends State<MainAppBar> {
             number: notificationNum,
             showNum: false,
             onPress: () {
-              pushNewScreen(
+              PersistentNavBarNavigator.pushNewScreen(
                 context,
                 screen: NotificationScreen(),
                 withNavBar: false,
@@ -214,7 +213,7 @@ class _MainAppBarState extends State<MainAppBar> {
             ),
             number: cartNum,
             onPress: () {
-              pushNewScreen(
+              PersistentNavBarNavigator.pushNewScreen(
                 context,
                 screen: CartScreen(),
                 withNavBar: false,

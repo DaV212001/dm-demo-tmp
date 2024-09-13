@@ -20,7 +20,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:geolocator/geolocator.dart';
-import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 
 import '../../models/payment.dart';
 import '../../services/payment_service.dart';
@@ -191,7 +191,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       bool createOrder = await composeAndSendMyOrder();
       if (createOrder) {
         if (url != "") {
-          await pushNewScreen(
+          await PersistentNavBarNavigator.pushNewScreen(
             context,
             screen: PaymentScreen(url: url),
             pageTransitionAnimation: PageTransitionAnimation.cupertino,
@@ -201,10 +201,11 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           });
         }
         if (reference != "") {
-          await pushNewScreen(
+          await PersistentNavBarNavigator.pushNewScreen(
             context,
             screen: VerifyPaymentScreen(
-              referenceNumber: reference, popTimes: 2,
+              referenceNumber: reference,
+              popTimes: 2,
             ),
             withNavBar: false,
             pageTransitionAnimation: PageTransitionAnimation.cupertino,
@@ -238,8 +239,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       List<dynamic> responseData = jsonDecode(response.body)["data"];
       var result = responseData.cast<int>().toList();
       return result;
-    } catch (e) {
-    }
+    } catch (e) {}
   }
 
   Future<bool> composeAndSendMyOrder() async {

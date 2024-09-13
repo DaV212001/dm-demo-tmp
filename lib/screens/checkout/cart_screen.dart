@@ -1,15 +1,16 @@
 import 'dart:async';
+
 import 'package:e_commerce/components/bottom_cost_bar.dart';
 import 'package:e_commerce/components/button.dart';
-import 'package:e_commerce/utils/cart.dart';
 import 'package:e_commerce/screens/auth/login_screen.dart';
 import 'package:e_commerce/screens/checkout/checkout_screen.dart';
 import 'package:e_commerce/services/authorization_service.dart';
+import 'package:e_commerce/utils/cart.dart';
 import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../components/checkout/cart_card.dart';
@@ -162,7 +163,8 @@ class _CartScreenState extends State<CartScreen> {
                           onClick: () async {
                             bool loggedIn = await AuthService.isUserLoggedIn();
                             if (loggedIn) {
-                              pushNewScreenWithRouteSettings(
+                              PersistentNavBarNavigator
+                                  .pushNewScreenWithRouteSettings(
                                 context,
                                 settings: RouteSettings(name: '/checkout'),
                                 screen: CheckoutScreen(),
@@ -177,7 +179,7 @@ class _CartScreenState extends State<CartScreen> {
                                       Text("login_before_checking_out".tr()),
                                 ),
                               );
-                              pushNewScreen(
+                              PersistentNavBarNavigator.pushNewScreen(
                                 context,
                                 screen: LoginScreen(),
                                 withNavBar: false,

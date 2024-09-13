@@ -5,7 +5,7 @@ import 'package:e_commerce/screens/wallet/section/wallet_summary.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:persistent_bottom_nav_bar_v2/persistent-tab-view.dart';
+import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
 
 import '../../components/custom_form_field.dart';
 import '../../components/error_card.dart';
@@ -195,7 +195,7 @@ class _MakeDepositState extends State<MakeDeposit> {
           url = jsonDecode(response.body)["payment"]["data"]["checkout_url"];
         }
       });
-      await pushNewScreen(
+      await PersistentNavBarNavigator.pushNewScreen(
         context,
         screen: PaymentScreen(url: url),
         pageTransitionAnimation: PageTransitionAnimation.cupertino,
