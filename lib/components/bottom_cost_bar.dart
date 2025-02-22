@@ -4,12 +4,11 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-
 class BottomCostBar extends StatelessWidget {
   final ValueChanged<Null>? refresh;
   final double weight;
   final String buttonLabel;
-  final double price;
+  final num price;
   final String deliveryText;
   final Function() onClick;
   final bool showErrorText;
@@ -22,7 +21,7 @@ class BottomCostBar extends StatelessWidget {
       required this.price,
       required this.deliveryText,
       required this.onClick,
-        required this.weight,
+      required this.weight,
       this.discountPrice,
       this.showErrorText = false,
       this.errorText});
@@ -45,7 +44,6 @@ class BottomCostBar extends StatelessWidget {
   }
 
   Widget buildBottomAppBarContent(BuildContext context) {
-
     if (showErrorText && errorText != null) {
       return Center(
         child: Text(
@@ -67,27 +65,27 @@ class BottomCostBar extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             if (discounted)
-            FittedBox(
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Text(
-                    'Price: ',
-                    style: TextStyle(
-                        fontSize: isTablet ? 13.sp : 16.sp,
-                        color: theme.colorScheme.tertiary,
-                        fontWeight: FontWeight.w500),
-                  ),
+              FittedBox(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
                     Text(
-                  "etb".tr(args: [discountPrice.toString()]),
+                      'Price: ',
+                      style: TextStyle(
+                          fontSize: isTablet ? 13.sp : 16.sp,
+                          color: theme.colorScheme.tertiary,
+                          fontWeight: FontWeight.w500),
+                    ),
+                    Text(
+                      "etb".tr(args: [discountPrice.toString()]),
                       style: TextStyle(
                           color: theme.colorScheme.tertiary,
                           fontSize: isTablet ? 13.sp : 16.sp,
                           fontWeight: FontWeight.w500),
                     ),
-                ],
+                  ],
+                ),
               ),
-            ),
             FittedBox(
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.center,
@@ -96,26 +94,34 @@ class BottomCostBar extends StatelessWidget {
                     'Price: ',
                     style: TextStyle(
                         decoration:
-                        discounted ? TextDecoration.lineThrough : null,
+                            discounted ? TextDecoration.lineThrough : null,
                         color: discounted
                             ? theme.colorScheme.secondaryContainer
                             : theme.colorScheme.tertiary,
                         fontSize: discounted
-                            ? isTablet ? 13.sp : 16.sp
-                            : isTablet ? 13.sp : 16.sp,
+                            ? isTablet
+                                ? 13.sp
+                                : 16.sp
+                            : isTablet
+                                ? 13.sp
+                                : 16.sp,
                         fontWeight: FontWeight.w500),
                   ),
                   Text(
                     "etb".tr(args: [price.toString()]),
                     style: TextStyle(
                         decoration:
-                        discounted ? TextDecoration.lineThrough : null,
+                            discounted ? TextDecoration.lineThrough : null,
                         color: discounted
                             ? theme.colorScheme.secondaryContainer
                             : theme.colorScheme.tertiary,
-                        fontSize:  discounted
-                            ? isTablet ? 13.sp : 15.sp
-                            : isTablet ? 13.sp : 16.sp,
+                        fontSize: discounted
+                            ? isTablet
+                                ? 13.sp
+                                : 15.sp
+                            : isTablet
+                                ? 13.sp
+                                : 16.sp,
                         fontWeight: FontWeight.w500),
                   ),
                 ],

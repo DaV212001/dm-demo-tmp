@@ -12,7 +12,7 @@ class Item {
   String name;
   String thumbnailUrl;
   int quantity;
-  double price;
+  num price;
   double rating;
   int minimumOrder;
   double discountPrice;
@@ -64,16 +64,19 @@ class Item {
         ? double.parse(json["rating"].toString())
         : FilledData.rating;
 
-    double price =
-    json["price"] != null ? double.parse(json["price"]) : FilledData.price2;
-    double discountPrice = json["discount_price"] != null
-        ? double.parse(json["discount_price"])
-        : price;
+    num price = json["price"] != null
+        ? json["price"] is String
+            ? double.parse(json["price"].toString())
+            : json["price"]
+        : FilledData.price2;
+    num discountPrice = json["discount_price"] != null
+        ? json["discount_price"]
+        : price.toDouble();
     return Item(
         id: json["id"],
         name: json["name"][Language.getLocaleCode()] ?? json['name']["en"],
-        price: price,
-        discountPrice: discountPrice,
+        price: price.toDouble(),
+        discountPrice: discountPrice.toDouble(),
         description: json["description"][Language.getLocaleCode()] ??
             json['description']["en"] ??
             FilledData.description,
@@ -90,16 +93,15 @@ class Item {
     //     ? double.parse(json["rating"].toString())
     //     : FilledData.rating;
     var product = json['product'];
-    double price =
-    json["price"] != null ? double.parse(json["price"]) : FilledData.price2;
-    double discountPrice = json["discount_price"] != null
-        ? double.parse(json["discount_price"])
-        : price;
+    num price = json["price"] != null ? json["price"] : FilledData.price2;
+    num discountPrice =
+        json["discount_price"] != null ? json["discount_price"] : price;
     return Item(
         id: product["id"],
-        name: product["name"][Language.getLocaleCode()] ?? product['name']["en"],
-        price: price,
-        discountPrice: discountPrice,
+        name:
+            product["name"][Language.getLocaleCode()] ?? product['name']["en"],
+        price: price.toDouble(),
+        discountPrice: discountPrice.toDouble(),
         description: product["description"][Language.getLocaleCode()] ??
             product['description']["en"] ??
             FilledData.description,
@@ -112,15 +114,21 @@ class Item {
   }
   factory Item.fromJsonSimilar(Map<String, dynamic> json) {
     double price = json["price"] != null
-        ? double.parse(json["price"])
+        ? json['price'] is int
+            ? double.parse(json['price'].toString())
+            : json['price'] is String
+                ? double.parse(json['price'])
+                : json['price']
         : FilledData.price2;
     return Item(
         id: json['id'],
         name: json['name'][Language.getLocaleCode()] ?? json['name']["en"],
-        quantity: json['quantity'] ?? FilledData.quantity,
+        quantity: json['quantity'] != null
+            ? int.parse(json['quantity'].toString())
+            : FilledData.quantity,
         price: price,
         discountPrice: json["discount_price"] != null
-            ? double.parse(json["discount_price"])
+            ? double.parse(json["discount_price"].toString())
             : price,
         thumbnailUrl: Constants.ImageAPI + json['image'].toString(),
         rating: json['rating'] != null
@@ -131,82 +139,81 @@ class Item {
 
   factory Item.fullFromJson(Map<String, dynamic> json) {
     var itemData = json['data'];
-    final firstItemVariationJson = itemData['item_variation'].toString() != "[]" ?
-    ItemVariation.fromJson(itemData['item_variation'][0]) :
-    ItemVariation(id: -1,
-        measurements: [],
-        price: 0,
-        quantity: 0,
-        images: [],
-        discountPrice: 0);
+    final firstItemVariationJson = itemData['item_variation'].toString() != "[]"
+        ? ItemVariation.fromJson(itemData['item_variation'][0])
+        : ItemVariation(
+            id: -1,
+            measurements: [],
+            price: 0,
+            quantity: 0,
+            images: [],
+            discountPrice: 0);
     final List<dynamic> reviews = itemData['customer_reviews']["data"] as List;
     return Item(
-      id: itemData['id'],
-      name:
-      itemData['name'][Language.getLocaleCode()] ?? itemData['name']["en"],
-      quantity: json["quantity"] != null
-          ? int.parse(json["quantity"])
-          : FilledData.quantity,
-      thumbnailUrl: Constants.ImageAPI + itemData['thumbnailUrl'].toString(),
-      minimumOrder: json["min_order"] ?? FilledData.minOrder,
-      rating: itemData['rating'].toDouble(),
-      description: itemData['description'][Language.getLocaleCode()] ??
-          itemData['description']["en"] ??
-          FilledData.description,
-      noOfRating: itemData['noOfRating'] ?? FilledData.noOfReview,
-      price: firstItemVariationJson.price,
-      discountPrice: firstItemVariationJson.discountPrice,
-      imagesUrl: firstItemVariationJson.images.isNotEmpty
-          ? firstItemVariationJson.images
-          : [""],
-      itemType: ItemType.fromJson(itemData['item_type']),
-      itemVariations: (itemData['item_variation'] as List)
-          .map((variation) => ItemVariation.fromJson(variation))
-          .toList(),
-      extras: (itemData['product_notes'] as List)
-          .map((extra) => Extra.fromJson(extra))
-          .toList(),
-      reviews: reviews.isNotEmpty
-          ? (reviews).map((review) => Review.fromJson(review)).toList()
-          : [],
-      similarProducts: (itemData['similar_products'] as List)
-          .map((product) => Item.fromJsonSimilar(product))
-          .toList(),
-      delivery: (itemData['delivery'] as List)
-          .map((delivery) => Delivery.fromJson(delivery))
-          .toList(),
-      weight: json['weight'] ?? 1
-    );
+        id: itemData['id'],
+        name: itemData['name'][Language.getLocaleCode()] ??
+            itemData['name']["en"],
+        quantity: json["quantity"] != null
+            ? int.parse(json["quantity"])
+            : FilledData.quantity,
+        thumbnailUrl: Constants.ImageAPI + itemData['thumbnailUrl'].toString(),
+        minimumOrder: json["min_order"] ?? FilledData.minOrder,
+        rating: itemData['rating'].toDouble(),
+        description: itemData['description'][Language.getLocaleCode()] ??
+            itemData['description']["en"] ??
+            FilledData.description,
+        noOfRating: itemData['noOfRating'] ?? FilledData.noOfReview,
+        price: firstItemVariationJson.price,
+        discountPrice: firstItemVariationJson.discountPrice,
+        imagesUrl: firstItemVariationJson.images.isNotEmpty
+            ? firstItemVariationJson.images
+            : [""],
+        itemType: ItemType.fromJson(itemData['item_type']),
+        itemVariations: (itemData['item_variation'] as List)
+            .map((variation) => ItemVariation.fromJson(variation))
+            .toList(),
+        extras: (itemData['product_notes'] as List)
+            .map((extra) => Extra.fromJson(extra))
+            .toList(),
+        reviews: reviews.isNotEmpty
+            ? (reviews).map((review) => Review.fromJson(review)).toList()
+            : [],
+        similarProducts: (itemData['similar_products'] as List)
+            .map((product) => Item.fromJsonSimilar(product))
+            .toList(),
+        delivery: (itemData['delivery'] as List)
+            .map((delivery) => Delivery.fromJson(delivery))
+            .toList(),
+        weight: json['weight'] ?? 1);
   }
 
   factory Item.fullFromCategoryJson(Map<String, dynamic> itemData) {
-    final firstItemVariationJson = itemData['item_varations'].toString() != "[]" ?
-    ItemVariation.fromCategoryJson(itemData['item_varations'][0]) :
-    ItemVariation(id: -1,
-        measurements: [],
-        price: 0,
-        quantity: 0,
-        images: [],
-        discountPrice: 0);
+    final firstItemVariationJson = itemData['item_varations'].toString() != "[]"
+        ? ItemVariation.fromCategoryJson(itemData['item_varations'][0])
+        : ItemVariation(
+            id: -1,
+            measurements: [],
+            price: 0,
+            quantity: 0,
+            images: [],
+            discountPrice: 0);
     return Item(
-      id: itemData['id'],
-      name:
-      itemData['name'][Language.getLocaleCode()] ?? itemData['name']["en"],
-      thumbnailUrl: Constants.ImageAPI + itemData['image'].toString(),
-      minimumOrder: itemData["min_order"] ?? FilledData.minOrder,
-      rating: itemData['rating'] ?? FilledData.rating,
-      description: itemData['description'][Language.getLocaleCode()] ??
-          itemData['description']["en"] ??
-          FilledData.description,
-      noOfRating: itemData['noOfRating'] ?? FilledData.noOfReview,
-      price: firstItemVariationJson.price,
-      discountPrice: firstItemVariationJson.discountPrice,
-      imagesUrl: firstItemVariationJson.images.isNotEmpty
-          ? firstItemVariationJson.images
-          : [""]
-      );
+        id: itemData['id'],
+        name: itemData['name'][Language.getLocaleCode()] ??
+            itemData['name']["en"],
+        thumbnailUrl: Constants.ImageAPI + itemData['image'].toString(),
+        minimumOrder: itemData["min_order"] ?? FilledData.minOrder,
+        rating: itemData['rating'] ?? FilledData.rating,
+        description: itemData['description'][Language.getLocaleCode()] ??
+            itemData['description']["en"] ??
+            FilledData.description,
+        noOfRating: itemData['noOfRating'] ?? FilledData.noOfReview,
+        price: firstItemVariationJson.price,
+        discountPrice: firstItemVariationJson.discountPrice,
+        imagesUrl: firstItemVariationJson.images.isNotEmpty
+            ? firstItemVariationJson.images
+            : [""]);
   }
-
 
   factory Item.fullFromSubCategoryJson(Map<String, dynamic> itemData) {
     double price = itemData["price"] != null
@@ -216,18 +223,17 @@ class Item {
         ? double.parse(itemData["discount_price"])
         : price;
     return Item(
-        id: itemData['id'],
-        name:
-        itemData['name'][Language.getLocaleCode()] ?? itemData['name']["en"],
-        thumbnailUrl: Constants.ImageAPI + itemData['image'].toString(),
-        minimumOrder: itemData["min_order"] ?? FilledData.minOrder,
-        rating: itemData['rating'] ?? FilledData.rating,
-        description: itemData['description'][Language.getLocaleCode()] ??
-            itemData['description']["en"] ??
-            FilledData.description,
-        price: price,
-        discountPrice: discountPrice,
-
+      id: itemData['id'],
+      name:
+          itemData['name'][Language.getLocaleCode()] ?? itemData['name']["en"],
+      thumbnailUrl: Constants.ImageAPI + itemData['image'].toString(),
+      minimumOrder: itemData["min_order"] ?? FilledData.minOrder,
+      rating: itemData['rating'] ?? FilledData.rating,
+      description: itemData['description'][Language.getLocaleCode()] ??
+          itemData['description']["en"] ??
+          FilledData.description,
+      price: price,
+      discountPrice: discountPrice,
     );
   }
 

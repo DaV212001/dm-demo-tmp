@@ -55,7 +55,9 @@ class _HomeScreenState extends State<HomeScreen> {
         promotionsData,
         topBrand
       ];
-    } catch (error) {
+    } catch (error, stack) {
+      print(error);
+      print(stack);
       rethrow;
     }
   }
@@ -63,32 +65,35 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        appBar: const MainAppBar(hasBackButton: false, hasCartIcon: false),
-        body: FutureBuilder(
-            future: _future,
-            builder: (context, AsyncSnapshot<dynamic> snapshot) {
-              if (snapshot.connectionState == ConnectionState.waiting) {
-                return Loading();
-              }
-              if (snapshot.hasError) {
-                return Center(
-                    child: ErrorCard(
-                  errorType: snapshot.error.toString(),
-                  refresh: () {
-                    setState(() {
-                      _future = fetchData();
-                    });
-                  },
-                ));
-              }
-              return buildHomePage(
-                  snapshot.data[0] as List<Item>,
-                  snapshot.data[1] as List<Item>,
-                  snapshot.data[2] as List<Item>,
-                  snapshot.data[3] as List<Category>,
-                  snapshot.data[4] as List<Promotions>,
-                  snapshot.data[5] as List<Subcategory>);
-            }));
+      appBar: const MainAppBar(hasBackButton: false, hasCartIcon: false),
+      body: FutureBuilder(
+        future: _future,
+        builder: (context, AsyncSnapshot<dynamic> snapshot) {
+          if (snapshot.connectionState == ConnectionState.waiting) {
+            return Loading();
+          }
+          if (snapshot.hasError) {
+            return Center(
+              child: ErrorCard(
+                errorType: snapshot.error.toString(),
+                refresh: () {
+                  setState(() {
+                    _future = fetchData();
+                  });
+                },
+              ),
+            );
+          }
+          return buildHomePage(
+              snapshot.data[0] as List<Item>,
+              snapshot.data[1] as List<Item>,
+              snapshot.data[2] as List<Item>,
+              snapshot.data[3] as List<Category>,
+              snapshot.data[4] as List<Promotions>,
+              snapshot.data[5] as List<Subcategory>);
+        },
+      ),
+    );
   }
 
   Widget buildHomePage(
@@ -97,8 +102,7 @@ class _HomeScreenState extends State<HomeScreen> {
       List<Item> essentialItems,
       List<Category> categories,
       List<Promotions> promotions,
-      List<Subcategory> subcategories
-      ) {
+      List<Subcategory> subcategories) {
     return RefreshWidget(
       child: SingleChildScrollView(
           child: Column(

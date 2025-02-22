@@ -5,7 +5,7 @@ import 'package:e_commerce/utils/filled_data.dart';
 class ItemVariation {
   int id;
   List<Measurement> measurements;
-  double price;
+  num price;
   double discountPrice;
   int quantity;
   List<String> images;
@@ -30,8 +30,20 @@ class ItemVariation {
       measurements: (json['measurements'] as List)
           .map((measurementJson) => Measurement.fromJson(measurementJson))
           .toList(),
-      price: double.parse(json['price']),
-      discountPrice: double.parse(json['discount_price'] ?? json['price']),
+      price: json['price'] != null
+          ? json['price'] is String
+              ? double.parse(json['price'])
+              : json['price']
+          : 0.0,
+      discountPrice: double.parse(
+        json['discount_price'] != null
+            ? json['discount_price'] is int || json['discount_price'] is double
+                ? json['discount_price'].toString()
+                : json['discount_price'] is String
+                    ? json['discount_price']
+                    : json['discount_price'].toString()
+            : json['price'],
+      ),
       quantity:
           json['in_stock'] != null ? json['in_stock'] : FilledData.quantity,
     );
@@ -41,13 +53,12 @@ class ItemVariation {
     Measurement measurement = Measurement(value: 2);
     List<Measurement> measurementList = [measurement];
     return ItemVariation(
-      id: json['id'],
-      images: images,
-      price: double.parse(json['price']),
-      measurements: measurementList,
-      discountPrice: double.parse(json['discount_price'] ?? json['price']),
-      quantity: FilledData.quantity
-    );
+        id: json['id'],
+        images: images,
+        price: double.parse(json['price']),
+        measurements: measurementList,
+        discountPrice: double.parse(json['discount_price'] ?? json['price']),
+        quantity: FilledData.quantity);
   }
   @override
   String toString() {

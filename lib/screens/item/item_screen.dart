@@ -37,7 +37,9 @@ class _ItemScreenState extends State<ItemScreen> {
       final itemService = ItemService();
       final itemData = await itemService.fetchItemById(widget.item.id);
       return itemData;
-    } catch (error) {
+    } catch (error, stack) {
+      print(error);
+      print(stack);
       rethrow;
     }
   }

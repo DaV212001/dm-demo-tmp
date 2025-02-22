@@ -1,23 +1,23 @@
 import 'dart:io';
-import 'package:e_commerce/services/firebase_service.dart';
-import 'package:e_commerce/utils/firebase_options.dart';
-import 'package:firebase_core/firebase_core.dart';
+
 import 'package:e_commerce/models/language.dart';
 import 'package:e_commerce/screens/main_layout_screen.dart';
+import 'package:e_commerce/screens/notification/notification_screen.dart';
 import 'package:e_commerce/screens/splash/splash_screen.dart';
+import 'package:e_commerce/services/firebase_service.dart';
 import 'package:e_commerce/theme/app_theme.dart';
 import 'package:e_commerce/theme/model_theme.dart';
+import 'package:e_commerce/utils/firebase_options.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:fast_cached_network_image/fast_cached_network_image.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:google_maps_flutter_android/google_maps_flutter_android.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:e_commerce/screens/notification/notification_screen.dart';
 
 final navigatorKey = GlobalKey<NavigatorState>();
 
@@ -25,8 +25,8 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await FastCachedImageConfig.init(clearCacheAfter: const Duration(days: 15));
   await EasyLocalization.ensureInitialized();
-  await GoogleMapsFlutterAndroid().initializeWithRenderer(
-      AndroidMapRenderer.latest); //map crashes with out this
+  // await GoogleMapsFlutterAndroid().initializeWithRenderer(
+  //     AndroidMapRenderer.latest); //map crashes with out this
   //this code prevents hot reload. todo uncomment when done debuging
 
   if (Platform.isAndroid) {

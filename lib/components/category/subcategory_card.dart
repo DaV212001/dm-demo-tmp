@@ -1,11 +1,12 @@
-import 'package:e_commerce/components/cached_image.dart';
-import 'package:e_commerce/models/subcategory.dart';
-import 'package:e_commerce/screens/category/subcategory_screen.dart';
-import 'package:e_commerce/theme/app_theme.dart';
-import 'package:e_commerce/utils/screen_utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:persistent_bottom_nav_bar/persistent_tab_view.dart';
+
+import '../../components/cached_image.dart';
+import '../../models/subcategory.dart';
+import '../../screens/category/subcategory_screen.dart';
+import '../../theme/app_theme.dart';
+import '../../utils/screen_utils.dart';
 
 class SubcategoryCard extends StatelessWidget {
   final Subcategory? subCategory;

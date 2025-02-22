@@ -1,6 +1,6 @@
+import 'package:e_commerce/models/item.dart';
 import 'package:e_commerce/models/language.dart';
 import 'package:e_commerce/utils/constants.dart';
-import 'package:e_commerce/models/item.dart';
 
 class Subcategory {
   int id;
@@ -21,14 +21,13 @@ class Subcategory {
       this.updatedAt});
 
   factory Subcategory.fromJson(Map<String, dynamic> json) {
-    // Later remove manual image
     return Subcategory(
       id: json['id'],
       name: json['name'][Language.getLocaleCode()] ?? json['name']["en"],
       image: Constants.ImageAPI + json['image'].toString(),
-      categoryId: int.parse(json["category_id"])
+      categoryId: json["category_id"] is String
+          ? int.parse(json["category_id"])
+          : json["category_id"],
     );
   }
-
-
 }

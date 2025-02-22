@@ -22,8 +22,7 @@ class Review {
       required this.time,
       required this.body,
       this.timeDifference,
-        this.createdAt
-      });
+      this.createdAt});
 
   factory Review.fromJson(Map<String, dynamic> json) {
     Moment createdAtMoment = Moment.parse(json['created_at']);
@@ -49,7 +48,8 @@ class Review {
       id: json["id"],
       title: json['title'],
       user: User.fromReviewJson(json['user']),
-      rating: int.parse(json['rating']),
+      rating:
+          json['rating'] is int ? json['rating'] : int.parse(json['rating']),
       time: DateTime.parse(json['created_at'] ?? FilledData.date),
       body: json['body'] ?? FilledData.reviewBody,
       timeDifference: time_differences,
