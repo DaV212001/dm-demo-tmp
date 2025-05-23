@@ -70,7 +70,9 @@ class Item {
             : json["price"]
         : FilledData.price2;
     num discountPrice = json["discount_price"] != null
-        ? json["discount_price"]
+        ? json["discount_price"] is String
+            ? num.parse(json["discount_price"])
+            : json["discount_price"]
         : price.toDouble();
     return Item(
         id: json["id"],
@@ -92,10 +94,17 @@ class Item {
     // double rating = json["rating"] != null
     //     ? double.parse(json["rating"].toString())
     //     : FilledData.rating;
-    var product = json['product'];
-    num price = json["price"] != null ? json["price"] : FilledData.price2;
-    num discountPrice =
-        json["discount_price"] != null ? json["discount_price"] : price;
+    dynamic product = json['product'];
+    num price = json["price"] != null
+        ? json["price"] is String
+            ? num.parse(json["price"])
+            : json["price"]
+        : FilledData.price2;
+    num discountPrice = json["discount_price"] != null
+        ? json["discount_price"] is String
+            ? num.parse(json["discount_price"])
+            : json["discount_price"]
+        : price;
     return Item(
         id: product["id"],
         name:

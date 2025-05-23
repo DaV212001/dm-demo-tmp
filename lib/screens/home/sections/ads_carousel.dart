@@ -19,7 +19,8 @@ class _AdsCarouselState extends State<AdsCarousel> {
     super.initState;
   }
 
-  final cs.CarouselController carouselController = cs.CarouselController();
+  final cs.CarouselSliderController carouselController =
+      cs.CarouselSliderController();
   int currentIndex = 0;
 
   @override

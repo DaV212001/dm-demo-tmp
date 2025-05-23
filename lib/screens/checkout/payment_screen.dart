@@ -20,7 +20,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
         hasMainIcons: false,
       ),
       body: InAppWebView(
-          initialUrlRequest: URLRequest(url: Uri.parse(widget.url))),
+          initialUrlRequest: URLRequest(url: WebUri(widget.url))),
     );
   }
 }

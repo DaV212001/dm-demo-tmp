@@ -1,11 +1,11 @@
 import 'dart:convert';
+
 import 'package:e_commerce/models/item.dart';
 import 'package:e_commerce/models/review.dart';
 import 'package:e_commerce/services/authorization_service.dart';
 import 'package:e_commerce/utils/constants.dart';
 import 'package:e_commerce/utils/error_util.dart';
 import 'package:http/http.dart' as http;
-
 
 class ItemService {
   Future<List<Item>> fetchItemsForSubcategory(int id, int pageKey) async {
@@ -31,8 +31,7 @@ class ItemService {
   Future<List<Item>> fetchItemsWithBestDeals() async {
     try {
       await ErrorUtil.checkConnection();
-      final response = await http
-          .get(Uri.parse('${Constants.API}/top_deals'));
+      final response = await http.get(Uri.parse('${Constants.API}/top_deals'));
       if (response.statusCode == 200) {
         final Map<String, dynamic> jsonData = json.decode(response.body);
         final List<dynamic> products = jsonData["data"];
@@ -51,8 +50,8 @@ class ItemService {
   Future<List<Item>> fetchItemsWithPopularity() async {
     try {
       await ErrorUtil.checkConnection();
-      final response = await http
-          .get(Uri.parse('${Constants.API}/popular'));
+      final response = await http.get(Uri.parse('${Constants.API}/popular'));
+      print(response.body);
       if (response.statusCode == 200) {
         final Map<String, dynamic> jsonData = json.decode(response.body);
         final List<dynamic> products = jsonData["data"];
@@ -71,8 +70,7 @@ class ItemService {
   Future<List<Item>> fetchItemsWithEssentials() async {
     try {
       await ErrorUtil.checkConnection();
-      final response = await http
-          .get(Uri.parse('${Constants.API}/essentials'));
+      final response = await http.get(Uri.parse('${Constants.API}/essentials'));
       if (response.statusCode == 200) {
         final Map<String, dynamic> jsonData = json.decode(response.body);
         final List<dynamic> products = jsonData["data"]["data"];
@@ -87,11 +85,12 @@ class ItemService {
       rethrow;
     }
   }
+
   Future<Item> fetchItemById(int id) async {
     try {
       await ErrorUtil.checkConnection();
-      final response = await http.get(Uri.parse(
-          '${Constants.API}/product/$id?populate=true'));
+      final response = await http
+          .get(Uri.parse('${Constants.API}/product/$id?populate=true'));
       if (response.statusCode == 200) {
         dynamic jsonData = json.decode(response.body);
         final Item itemData = Item.fullFromJson(jsonData);
@@ -107,8 +106,8 @@ class ItemService {
   Future<List<Item>> fetchItemBySearch(String query, int pageKey) async {
     try {
       await ErrorUtil.checkConnection();
-      final response = await http.get(
-          Uri.parse('${Constants.API}/search?search=$query&page=$pageKey&paginate=15'));
+      final response = await http.get(Uri.parse(
+          '${Constants.API}/search?search=$query&page=$pageKey&paginate=15'));
       if (response.statusCode == 200) {
         final Map<String, dynamic> jsonData = json.decode(response.body);
         final List<dynamic> products = jsonData["data"];
@@ -123,7 +122,6 @@ class ItemService {
       rethrow;
     }
   }
-
 
   Future<bool> addReview(Review review, int itemId) async {
     try {
