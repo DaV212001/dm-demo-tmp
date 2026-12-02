@@ -49,10 +49,12 @@ void main() async {
       ));
     }
   }
-  await Firebase.initializeApp(
-    options: DefaultFirebaseOptions.currentPlatform,
-  );
-  await FirebaseService().init();
+  if (!Platform.isIOS) {
+    await Firebase.initializeApp(
+      options: DefaultFirebaseOptions.currentPlatform,
+    );
+    await FirebaseService().init();
+  }
 
   //this changes the status bar color
   SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
@@ -99,9 +101,11 @@ class _DigitalMerkatoState extends State<DigitalMerkato> {
     final hasLaunchedBefore =
         prefs.getBool('hasLaunchedDigitalMerkatoBefore') ?? false;
     if (hasLaunchedBefore) {
-      setState(() {
-        isFirstTimeUser = false;
-      });
+      if (mounted) {
+        setState(() {
+          isFirstTimeUser = false;
+        });
+      }
     } else {
       await prefs.setBool('hasLaunchedDigitalMerkatoBefore', true);
     }

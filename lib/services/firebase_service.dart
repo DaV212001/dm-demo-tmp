@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:e_commerce/main.dart';
 import 'package:e_commerce/services/authorization_service.dart';
@@ -15,7 +16,7 @@ class FirebaseService {
   ///https://firebase.google.com/docs/cli#setup_update_cli
   ///https://firebase.google.com/docs/cloud-messaging/flutter/receive
   ///https://www.youtube.com/watch?v=BVZ160KG5Kc&list=PLFyjjoCMAPtzvnHnby5Yu9idvwqXI-ujn&index=6
-  final _firebaseMessaging = FirebaseMessaging.instance;
+  FirebaseMessaging get _firebaseMessaging => FirebaseMessaging.instance;
   final _androidChannel = const AndroidNotificationChannel(
       "high_importance_channel", 'High Importance Notifications',
       description: "This channel is used for important notifications",
@@ -23,6 +24,7 @@ class FirebaseService {
   final _localNotifications = FlutterLocalNotificationsPlugin();
 
   Future init() async {
+    if (Platform.isIOS) return;
     await _firebaseMessaging.requestPermission(
       alert: true,
       announcement: false,
@@ -99,6 +101,7 @@ class FirebaseService {
   }
 
   Future<void> checkTokenRegistration(bool login) async {
+    if (Platform.isIOS) return;
     final prefs = await SharedPreferences.getInstance();
     final tokenRegistered = prefs.getBool('firebase_token_registered') ?? false;
     if (tokenRegistered && !login) {
