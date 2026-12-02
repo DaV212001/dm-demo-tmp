@@ -12,13 +12,13 @@ on:
         required: false
         default: ''
       runner:
-        description: 'macOS Runner (e.g. xcode-27, macos-26, macos-latest)'
+        description: 'macOS Runner (e.g. macos-15, macos-26, macos-latest)'
         required: false
-        default: 'xcode-27'
+        default: 'macos-15'
       xcode_version:
-        description: 'Xcode / iOS SDK Version (e.g. default, 27, 26.6)'
+        description: 'Xcode / iOS SDK Version (e.g. default, 26.3, 26.2)'
         required: false
-        default: 'default'
+        default: '26.3'
       upload_to_testflight:
         description: 'Upload IPA to TestFlight (true/false)'
         required: false
@@ -27,7 +27,7 @@ on:
 jobs:
   build-and-release:
     name: Build & Upload IPA to TestFlight
-    runs-on: ${{ github.event.inputs.runner || 'xcode-27' }}
+    runs-on: ${{ github.event.inputs.runner || 'macos-15' }}
     timeout-minutes: 45
 
     steps:
