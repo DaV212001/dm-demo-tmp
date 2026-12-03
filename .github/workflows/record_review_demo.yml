@@ -54,8 +54,12 @@ jobs:
       - name: Boot Simulator & Clean Status Bar
         id: boot-sim
         run: |
+          xcrun simctl list runtimes
           DEVICE_NAME="${{ inputs.simulator_device }}"
-          DEVICE_UDID=$(xcrun simctl list devices available | grep -E "$DEVICE_NAME \(" | head -n 1 | awk -F '[()]' '{print $2}')
+          DEVICE_UDID=$(xcrun simctl list devices available | grep -E "$DEVICE_NAME \(" | tail -n 1 | awk -F '[()]' '{print $2}')
+          if [ -z "$DEVICE_UDID" ]; then
+            DEVICE_UDID=$(xcrun simctl list devices available | grep -E "iPhone 1[67].*Pro Max \(" | tail -n 1 | awk -F '[()]' '{print $2}')
+          fi
           if [ -z "$DEVICE_UDID" ]; then
             DEVICE_UDID=$(xcrun simctl list devices available | grep -E "iPhone " | tail -n 1 | awk -F '[()]' '{print $2}')
           fi
