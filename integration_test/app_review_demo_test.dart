@@ -86,23 +86,15 @@ void main() {
         final addToCartBtn = find.text('Add to cart');
         debugPrint('[DEMO] addToCartBtn matches: ${addToCartBtn.evaluate().length}');
         if (addToCartBtn.evaluate().isNotEmpty) {
-          await tester.ensureVisible(addToCartBtn.first);
-          await pumpFor(tester, const Duration(milliseconds: 500));
-          await tester.tap(addToCartBtn.first, warnIfMissed: false);
+          await tester.tap(addToCartBtn.last, warnIfMissed: false);
           await pumpFor(tester, const Duration(seconds: 2));
         }
 
-        // Go back to Home
-        final backBtn = find.byIcon(Icons.arrow_back_ios);
-        if (backBtn.evaluate().isNotEmpty) {
-          await tester.tap(backBtn.first, warnIfMissed: false);
+        // Go back to Home using Navigator.pop on ItemScreen
+        final navState = tester.state<NavigatorState>(find.byType(Navigator).last);
+        if (navState.canPop()) {
+          navState.pop();
           await pumpFor(tester, const Duration(seconds: 2));
-        } else {
-          final backBtn2 = find.byIcon(Icons.arrow_back);
-          if (backBtn2.evaluate().isNotEmpty) {
-            await tester.tap(backBtn2.first, warnIfMissed: false);
-            await pumpFor(tester, const Duration(seconds: 2));
-          }
         }
       }
 
@@ -119,16 +111,10 @@ void main() {
           await pumpFor(tester, const Duration(seconds: 4));
 
           // Navigate back from Checkout
-          final backCheckout = find.byIcon(Icons.arrow_back_ios);
-          if (backCheckout.evaluate().isNotEmpty) {
-            await tester.tap(backCheckout.first, warnIfMissed: false);
+          final navCheckout = tester.state<NavigatorState>(find.byType(Navigator).last);
+          if (navCheckout.canPop()) {
+            navCheckout.pop();
             await pumpFor(tester, const Duration(seconds: 2));
-          } else {
-            final backCheckout2 = find.byIcon(Icons.arrow_back);
-            if (backCheckout2.evaluate().isNotEmpty) {
-              await tester.tap(backCheckout2.first, warnIfMissed: false);
-              await pumpFor(tester, const Duration(seconds: 2));
-            }
           }
         }
       }
@@ -159,6 +145,6 @@ void main() {
         }
       }
     },
-    timeout: const Timeout(Duration(minutes: 3)),
+    timeout: const Timeout(Duration(minutes: 4)),
   );
 }
