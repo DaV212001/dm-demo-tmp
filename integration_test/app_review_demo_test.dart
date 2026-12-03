@@ -80,16 +80,18 @@ void main() {
         await pumpFor(tester, const Duration(seconds: 2));
       }
 
-      final itemFinder = find.textContaining('Min order').hitTestable();
-      debugPrint('[DEMO] itemFinder hitTestable matches: ${itemFinder.evaluate().length}');
-      if (itemFinder.evaluate().isNotEmpty) {
-        await tester.ensureVisible(itemFinder.first);
+      // Tap "Add to cart" on an ItemCard to open ItemScreen
+      final cardAddBtn = find.widgetWithText(ElevatedButton, 'Add to cart').hitTestable();
+      debugPrint('[DEMO] cardAddBtn hitTestable matches: ${cardAddBtn.evaluate().length}');
+      if (cardAddBtn.evaluate().isNotEmpty) {
+        await tester.ensureVisible(cardAddBtn.first);
         await pumpFor(tester, const Duration(seconds: 1));
-        await tester.tap(itemFinder.first, warnIfMissed: false);
+        await tester.tap(cardAddBtn.first, warnIfMissed: false);
         await pumpFor(tester, const Duration(seconds: 4));
 
+        // On ItemScreen, tap "Add to cart" in BottomCostBar
         final addToCartBtn = find.text('Add to cart').hitTestable();
-        debugPrint('[DEMO] addToCartBtn hitTestable matches: ${addToCartBtn.evaluate().length}');
+        debugPrint('[DEMO] itemScreen addToCartBtn hitTestable matches: ${addToCartBtn.evaluate().length}');
         if (addToCartBtn.evaluate().isNotEmpty) {
           await tester.tap(addToCartBtn.last, warnIfMissed: false);
           await pumpFor(tester, const Duration(seconds: 2));
