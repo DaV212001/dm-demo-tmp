@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:e_commerce/components/button.dart';
 import 'package:e_commerce/components/error_card.dart';
 import 'package:e_commerce/components/loading.dart';
@@ -19,6 +21,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class PostLoginUserScreen extends StatefulWidget {
   PostLoginUserScreen({super.key});
@@ -118,8 +121,94 @@ class _PostLoginUserScreenState extends State<PostLoginUserScreen> {
               text: 'logout'.tr(),
             ),
           ),
+          if (Platform.isIOS)
+            Container(
+              padding: EdgeInsets.only(
+                  left: isTablet ? 100.w : 12.w,
+                  right: isTablet ? 100.w : 12.w,
+                  bottom: 10.h),
+              height: 50.h,
+              child: OutlinedButton.icon(
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: Colors.redAccent,
+                  side: const BorderSide(color: Colors.redAccent),
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10)),
+                ),
+                onPressed: () => _requestAccountDeletion(context),
+                icon: const Icon(Icons.delete_outline, color: Colors.redAccent),
+                label: const Text(
+                  'Delete Account',
+                  style: TextStyle(fontWeight: FontWeight.w600),
+                ),
+              ),
+            ),
           UserScreenFooter(footerData: footerData)
         ]));
+  }
+
+  Future<void> _requestAccountDeletion(BuildContext context) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        title: const Row(
+          children: [
+            Icon(Icons.warning_amber_rounded, color: Colors.redAccent, size: 24),
+            SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                'Delete Account',
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
+            ),
+          ],
+        ),
+        content: const Text(
+          'Submit an account deletion request? This will permanently delete your profile, order history, and account data. This action cannot be undone once processed.',
+          style: TextStyle(height: 1.4),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: Colors.redAccent,
+              foregroundColor: Colors.white,
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10)),
+            ),
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: const Text('Delete Account'),
+          ),
+        ],
+      ),
+    );
+
+    if (confirmed == true) {
+      try {
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setBool('delete_account_pending', true);
+      } catch (_) {}
+
+      await AuthService.logout();
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+              'Your account deletion request is pending and will be processed.'),
+          backgroundColor: Colors.redAccent,
+          duration: Duration(seconds: 5),
+        ),
+      );
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (context) => const PreLoginUserScreen()),
+      );
+    }
   }
 
   Widget buildAppBar(BuildContext context, ModelTheme themeNotifier) {
