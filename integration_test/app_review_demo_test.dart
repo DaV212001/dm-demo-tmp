@@ -16,7 +16,7 @@ void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
   testWidgets(
-    'App Store Review Demo Flow (Browse, Login, Delete Account)',
+    'App Store Review Demo Flow (Browse, Login, Cart to Checkout, Delete Account)',
     (WidgetTester tester) async {
       app.main();
       await pumpFor(tester, const Duration(seconds: 4));
@@ -36,31 +36,7 @@ void main() {
         await pumpFor(tester, const Duration(seconds: 2));
       }
 
-      // 2. Home screen browsing & scroll
-      await pumpFor(tester, const Duration(seconds: 3));
-      final scrollables = find.byType(Scrollable);
-      if (scrollables.evaluate().isNotEmpty) {
-        await tester.drag(scrollables.first, const Offset(0, -350));
-        await pumpFor(tester, const Duration(seconds: 2));
-      }
-
-      // 3. Category & Cart tabs
-      for (final label in ['Category', 'Categories']) {
-        final tab = find.text(label);
-        if (tab.evaluate().isNotEmpty) {
-          await tester.tap(tab.first);
-          await pumpFor(tester, const Duration(seconds: 2));
-          break;
-        }
-      }
-
-      final cartTab = find.text('Cart');
-      if (cartTab.evaluate().isNotEmpty) {
-        await tester.tap(cartTab.first);
-        await pumpFor(tester, const Duration(seconds: 2));
-      }
-
-      // 4. Profile tab -> Login screen
+      // 2. Profile tab -> Login with demo credentials (0944070484 / 12345678)
       final profileTab = find.text('Profile');
       if (profileTab.evaluate().isNotEmpty) {
         await tester.tap(profileTab.first);
@@ -73,33 +49,91 @@ void main() {
         await pumpFor(tester, const Duration(seconds: 2));
       }
 
-      // 5. Enter demo credentials: 0944070484 / 12345678
       final fields = find.byType(TextFormField);
       if (fields.evaluate().length >= 2) {
         await tester.enterText(fields.at(0), '0944070484');
-        await pumpFor(tester, const Duration(milliseconds: 500));
+        await pumpFor(tester, const Duration(milliseconds: 400));
         await tester.enterText(fields.at(1), '12345678');
-        await pumpFor(tester, const Duration(milliseconds: 500));
+        await pumpFor(tester, const Duration(milliseconds: 400));
         FocusManager.instance.primaryFocus?.unfocus();
-        await pumpFor(tester, const Duration(milliseconds: 500));
+        await pumpFor(tester, const Duration(milliseconds: 400));
 
         final submitLogin = find.widgetWithText(ElevatedButton, 'Login');
-        debugPrint('[DEMO] submitLogin matches: ${submitLogin.evaluate().length}');
         if (submitLogin.evaluate().isNotEmpty) {
           await tester.tap(submitLogin.last, warnIfMissed: false);
-          await pumpFor(tester, const Duration(seconds: 8));
+          await pumpFor(tester, const Duration(seconds: 7));
         }
       }
 
-      // 6. Navigate to Profile tab (now authenticated PostLoginUserScreen)
+      // 3. Home screen browsing, open product, and Add to Cart
+      await pumpFor(tester, const Duration(seconds: 2));
+      final scrollables = find.byType(Scrollable);
+      if (scrollables.evaluate().isNotEmpty) {
+        await tester.drag(scrollables.first, const Offset(0, -350));
+        await pumpFor(tester, const Duration(seconds: 2));
+      }
+
+      final itemFinder = find.textContaining('Min order');
+      debugPrint('[DEMO] itemFinder matches: ${itemFinder.evaluate().length}');
+      if (itemFinder.evaluate().isNotEmpty) {
+        await tester.tap(itemFinder.first, warnIfMissed: false);
+        await pumpFor(tester, const Duration(seconds: 4));
+
+        final addToCartBtn = find.text('Add to cart');
+        debugPrint('[DEMO] addToCartBtn matches: ${addToCartBtn.evaluate().length}');
+        if (addToCartBtn.evaluate().isNotEmpty) {
+          await tester.tap(addToCartBtn.last, warnIfMissed: false);
+          await pumpFor(tester, const Duration(seconds: 2));
+        }
+
+        // Go back to Home
+        final backBtn = find.byIcon(Icons.arrow_back_ios);
+        if (backBtn.evaluate().isNotEmpty) {
+          await tester.tap(backBtn.first, warnIfMissed: false);
+          await pumpFor(tester, const Duration(seconds: 2));
+        } else {
+          final backBtn2 = find.byIcon(Icons.arrow_back);
+          if (backBtn2.evaluate().isNotEmpty) {
+            await tester.tap(backBtn2.first, warnIfMissed: false);
+            await pumpFor(tester, const Duration(seconds: 2));
+          }
+        }
+      }
+
+      // 4. Cart tab -> tap Checkout (stop at Checkout screen without placing order)
+      final cartTab = find.text('Cart');
+      if (cartTab.evaluate().isNotEmpty) {
+        await tester.tap(cartTab.last, warnIfMissed: false);
+        await pumpFor(tester, const Duration(seconds: 3));
+
+        final checkoutBtn = find.text('Checkout');
+        debugPrint('[DEMO] checkoutBtn matches: ${checkoutBtn.evaluate().length}');
+        if (checkoutBtn.evaluate().isNotEmpty) {
+          await tester.tap(checkoutBtn.last, warnIfMissed: false);
+          await pumpFor(tester, const Duration(seconds: 4));
+
+          // Navigate back from Checkout
+          final backCheckout = find.byIcon(Icons.arrow_back_ios);
+          if (backCheckout.evaluate().isNotEmpty) {
+            await tester.tap(backCheckout.first, warnIfMissed: false);
+            await pumpFor(tester, const Duration(seconds: 2));
+          } else {
+            final backCheckout2 = find.byIcon(Icons.arrow_back);
+            if (backCheckout2.evaluate().isNotEmpty) {
+              await tester.tap(backCheckout2.first, warnIfMissed: false);
+              await pumpFor(tester, const Duration(seconds: 2));
+            }
+          }
+        }
+      }
+
+      // 5. Profile tab -> scroll down -> Delete Account confirmation modal
       final profileAfter = find.text('Profile');
-      debugPrint('[DEMO] profileAfter matches: ${profileAfter.evaluate().length}');
       if (profileAfter.evaluate().isNotEmpty) {
         await tester.tap(profileAfter.last, warnIfMissed: false);
         await pumpFor(tester, const Duration(seconds: 4));
       }
 
-      // 7. Scroll down to reveal iOS-gated Delete Account button
       final postScrolls = find.byType(Scrollable);
       if (postScrolls.evaluate().isNotEmpty) {
         await tester.drag(postScrolls.last, const Offset(0, -400));
@@ -112,7 +146,6 @@ void main() {
         await tester.tap(deleteBtn.first, warnIfMissed: false);
         await pumpFor(tester, const Duration(seconds: 4));
 
-        // Dismiss modal so demo account stays active
         final cancelBtn = find.text('Cancel');
         if (cancelBtn.evaluate().isNotEmpty) {
           await tester.tap(cancelBtn.first, warnIfMissed: false);
@@ -120,6 +153,6 @@ void main() {
         }
       }
     },
-    timeout: const Timeout(Duration(minutes: 2)),
+    timeout: const Timeout(Duration(minutes: 3)),
   );
 }
