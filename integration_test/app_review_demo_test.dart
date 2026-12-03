@@ -8,6 +8,7 @@ Future<void> pumpFor(WidgetTester tester, Duration duration) async {
   final steps = duration.inMilliseconds ~/ 100;
   for (int i = 0; i < steps; i++) {
     await tester.pump(const Duration(milliseconds: 100));
+    await Future.delayed(const Duration(milliseconds: 100));
   }
 }
 
