@@ -92,7 +92,7 @@ jobs:
           DAEMON_PID=$!
 
           set +e
-          flutter test integration_test/app_review_demo_test.dart -d "$UDID"
+          perl -e 'alarm 180; exec @ARGV' flutter test integration_test/app_review_demo_test.dart -d "$UDID"
           set -e
 
           kill -INT $(pgrep -f "recordVideo") 2>/dev/null || true
