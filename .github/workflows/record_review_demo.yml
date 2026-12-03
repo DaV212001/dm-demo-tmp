@@ -32,6 +32,11 @@ jobs:
           channel: 'stable'
           cache: true
 
+      - name: Select Xcode 26.3
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: '26.3'
+
       - name: Install FFmpeg
         run: |
           if ! command -v ffmpeg >/dev/null 2>&1; then
@@ -73,7 +78,7 @@ jobs:
       - name: Build, Install & Grant Simulator Permissions
         run: |
           UDID="${{ steps.boot-sim.outputs.sim_udid }}"
-          flutter build ios --simulator --release --no-codesign
+          flutter build ios --simulator --no-codesign
           xcrun simctl install "$UDID" build/ios/iphonesimulator/Runner.app
           xcrun simctl privacy "$UDID" grant all com.digital.merkato || true
           xcrun simctl privacy "$UDID" grant location com.digital.merkato || true
