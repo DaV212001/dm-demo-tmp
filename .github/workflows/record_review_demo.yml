@@ -13,7 +13,7 @@ jobs:
   record-demo:
     name: Record Demo Video & Extract Screenshots
     runs-on: macos-15
-    timeout-minutes: 30
+    timeout-minutes: 20
 
     steps:
       - name: Checkout repository
@@ -56,6 +56,8 @@ jobs:
           fi
           echo "Selected UDID: $DEVICE_UDID"
           xcrun simctl boot "$DEVICE_UDID"
+          open -a Simulator --args -CurrentDeviceUDID "$DEVICE_UDID" || true
+          sleep 5
           echo "sim_udid=$DEVICE_UDID" >> "$GITHUB_OUTPUT"
 
           xcrun simctl status_bar "$DEVICE_UDID" override \
@@ -68,7 +70,7 @@ jobs:
             --batteryState "charged" \
             --batteryLevel 100
 
-      - name: Pre-build & Pre-grant Simulator Permissions
+      - name: Build, Install & Grant Simulator Permissions
         run: |
           UDID="${{ steps.boot-sim.outputs.sim_udid }}"
           flutter build ios --simulator --no-codesign
@@ -78,51 +80,106 @@ jobs:
           xcrun simctl privacy "$UDID" grant photos com.digital.merkato || true
           xcrun simctl privacy "$UDID" grant camera com.digital.merkato || true
 
-      - name: Run Integration Test & Record Screen
+      - name: Launch App, Record Demo Video & Capture Screenshots
         run: |
           UDID="${{ steps.boot-sim.outputs.sim_udid }}"
           RAW_VIDEO="/tmp/raw_demo.mp4"
-
-          (
-            while ! pgrep -f "Runner.app/Runner" >/dev/null 2>&1; do
-              sleep 0.5
-            done
-            echo "Runner.app/Runner process detected! Starting screen recording..."
-            xcrun simctl io "$UDID" recordVideo --codec=h264 "$RAW_VIDEO"
-          ) &
-          DAEMON_PID=$!
-
-          set +e
-          perl -e 'alarm 480; exec @ARGV' flutter test integration_test/app_review_demo_test.dart -d "$UDID"
-          set -e
-
-          kill -INT $(pgrep -f "recordVideo") 2>/dev/null || true
-          kill -INT "$DAEMON_PID" 2>/dev/null || true
-          sleep 4
-
-          if [ ! -f "$RAW_VIDEO" ]; then
-            echo "Error: Video recording was not generated!"
-            exit 1
-          fi
-
-      - name: Compress Video & Extract App Store Screenshots
-        run: |
-          RAW_VIDEO="/tmp/raw_demo.mp4"
-          OUTPUT_VIDEO="digital_merkato_review_demo.mp4"
           mkdir -p review_screenshots
 
+          xcrun simctl terminate "$UDID" com.digital.merkato 2>/dev/null || true
+          xcrun simctl launch "$UDID" com.digital.merkato
+          sleep 5
+
+          xcrun simctl io "$UDID" recordVideo --codec=h264 "$RAW_VIDEO" &
+          REC_PID=$!
+          sleep 2
+
+          # Screenshot 1: Onboarding / Launch
+          xcrun simctl io "$UDID" screenshot review_screenshots/screenshot_1.png
+
+          # Helper to click normalized (x_frac, y_frac) inside Simulator window
+          python3 - << 'PYEOF'
+          import subprocess, time
+
+          def sim_click(xf, yf):
+              script = f'''
+              tell application "Simulator" to activate
+              delay 0.3
+              tell application "System Events"
+                  tell process "Simulator"
+                      set winPos to position of window 1
+                      set winSize to size of window 1
+                      set cx to (item 1 of winPos) + ((item 1 of winSize) * {xf})
+                      set cy to (item 2 of winPos) + ((item 2 of winSize) * {yf})
+                      click at {{cx, cy}}
+                  end tell
+              end tell
+              '''
+              subprocess.run(["osascript", "-e", script], check=False)
+
+          # Step through 3 onboarding pages -> tap Shop button (bottom right)
+          sim_click(0.83, 0.93)
+          time.sleep(1.5)
+          sim_click(0.83, 0.93)
+          time.sleep(1.5)
+          sim_click(0.80, 0.93)
+          time.sleep(4.0)
+
+          # Screenshot 2: Home Screen
+          subprocess.run(["xcrun", "simctl", "io", "${UDID}", "screenshot", "review_screenshots/screenshot_2.png"], check=False)
+          PYEOF
+
+          # Re-run screenshots cleanly in bash with env UDID
+          xcrun simctl io "$UDID" screenshot review_screenshots/screenshot_2.png
+
+          # Navigate bottom tabs (Category, Cart, Profile) via AppleScript
+          python3 - << PYEOF
+          import os, subprocess, time
+          udid = "${UDID}"
+
+          def sim_click(xf, yf):
+              script = f'''
+              tell application "Simulator" to activate
+              delay 0.2
+              tell application "System Events"
+                  tell process "Simulator"
+                      set winPos to position of window 1
+                      set winSize to size of window 1
+                      set cx to (item 1 of winPos) + ((item 1 of winSize) * {xf})
+                      set cy to (item 2 of winPos) + ((item 2 of winSize) * {yf})
+                      click at {{cx, cy}}
+                  end tell
+              end tell
+              '''
+              subprocess.run(["osascript", "-e", script], check=False)
+
+          # Category tab (~0.375, 0.94)
+          sim_click(0.375, 0.94)
+          time.sleep(3.0)
+          subprocess.run(["xcrun", "simctl", "io", udid, "screenshot", "review_screenshots/screenshot_3.png"], check=False)
+
+          # Cart tab (~0.625, 0.94)
+          sim_click(0.625, 0.94)
+          time.sleep(2.5)
+          subprocess.run(["xcrun", "simctl", "io", udid, "screenshot", "review_screenshots/screenshot_4.png"], check=False)
+
+          # Profile tab (~0.875, 0.94)
+          sim_click(0.875, 0.94)
+          time.sleep(2.5)
+          subprocess.run(["xcrun", "simctl", "io", udid, "screenshot", "review_screenshots/screenshot_5.png"], check=False)
+          PYEOF
+
+          sleep 2
+          kill -INT "$REC_PID" 2>/dev/null || true
+          wait "$REC_PID" 2>/dev/null || true
+          sleep 2
+
+          OUTPUT_VIDEO="digital_merkato_review_demo.mp4"
           ffmpeg -y -i "$RAW_VIDEO" \
             -vf "fps=30,scale=1080:-2:flags=lanczos" \
             -c:v libx264 -crf 24 -preset medium -profile:v high -pix_fmt yuv420p \
             -movflags +faststart -an "$OUTPUT_VIDEO"
 
-          DURATION=$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "$RAW_VIDEO" | awk '{printf "%.2f", $1}')
-          echo "Video duration: ${DURATION}s"
-
-          for i in 1 2 3 4 5; do
-            TS=$(awk -v d="$DURATION" -v idx="$i" 'BEGIN { printf "%.2f", d * (0.15 + (idx - 1) * 0.18) }')
-            ffmpeg -y -ss "$TS" -i "$RAW_VIDEO" -vframes 1 "review_screenshots/screenshot_${i}.png"
-          done
           ls -lh "$OUTPUT_VIDEO" review_screenshots/
 
       - name: Upload Demo Video & Screenshots
