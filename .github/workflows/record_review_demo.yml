@@ -84,15 +84,16 @@ jobs:
           RAW_VIDEO="/tmp/raw_demo.mp4"
 
           (
-            while ! xcrun simctl spawn "$UDID" launchctl list 2>/dev/null | grep -q "com.digital.merkato" && ! pgrep -f "Runner.app/Runner" >/dev/null 2>&1; do
+            while ! pgrep -f "Runner.app/Runner" >/dev/null 2>&1; do
               sleep 0.5
             done
+            echo "Runner.app/Runner process detected! Starting screen recording..."
             xcrun simctl io "$UDID" recordVideo --codec=h264 "$RAW_VIDEO"
           ) &
           DAEMON_PID=$!
 
           set +e
-          perl -e 'alarm 180; exec @ARGV' flutter test integration_test/app_review_demo_test.dart -d "$UDID"
+          perl -e 'alarm 480; exec @ARGV' flutter test integration_test/app_review_demo_test.dart -d "$UDID"
           set -e
 
           kill -INT $(pgrep -f "recordVideo") 2>/dev/null || true
