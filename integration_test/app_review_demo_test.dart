@@ -65,9 +65,14 @@ void main() {
         }
       }
 
-      // 3. Home screen browsing, open product, and Add to Cart
-      await pumpFor(tester, const Duration(seconds: 2));
-      final scrollables = find.byType(Scrollable);
+      // 3. Switch to Home tab, browse, open product, and Add to Cart
+      final homeTab = find.text('Home');
+      if (homeTab.evaluate().isNotEmpty) {
+        await tester.tap(homeTab.last, warnIfMissed: false);
+        await pumpFor(tester, const Duration(seconds: 3));
+      }
+
+      final scrollables = find.byType(Scrollable).hitTestable();
       if (scrollables.evaluate().isNotEmpty) {
         await tester.drag(scrollables.first, const Offset(0, -500));
         await pumpFor(tester, const Duration(seconds: 2));
@@ -75,16 +80,16 @@ void main() {
         await pumpFor(tester, const Duration(seconds: 2));
       }
 
-      final itemFinder = find.textContaining('Min order');
-      debugPrint('[DEMO] itemFinder matches: ${itemFinder.evaluate().length}');
+      final itemFinder = find.textContaining('Min order').hitTestable();
+      debugPrint('[DEMO] itemFinder hitTestable matches: ${itemFinder.evaluate().length}');
       if (itemFinder.evaluate().isNotEmpty) {
         await tester.ensureVisible(itemFinder.first);
         await pumpFor(tester, const Duration(seconds: 1));
         await tester.tap(itemFinder.first, warnIfMissed: false);
         await pumpFor(tester, const Duration(seconds: 4));
 
-        final addToCartBtn = find.text('Add to cart');
-        debugPrint('[DEMO] addToCartBtn matches: ${addToCartBtn.evaluate().length}');
+        final addToCartBtn = find.text('Add to cart').hitTestable();
+        debugPrint('[DEMO] addToCartBtn hitTestable matches: ${addToCartBtn.evaluate().length}');
         if (addToCartBtn.evaluate().isNotEmpty) {
           await tester.tap(addToCartBtn.last, warnIfMissed: false);
           await pumpFor(tester, const Duration(seconds: 2));
@@ -104,8 +109,8 @@ void main() {
         await tester.tap(cartTab.last, warnIfMissed: false);
         await pumpFor(tester, const Duration(seconds: 3));
 
-        final checkoutBtn = find.text('Checkout');
-        debugPrint('[DEMO] checkoutBtn matches: ${checkoutBtn.evaluate().length}');
+        final checkoutBtn = find.text('Checkout').hitTestable();
+        debugPrint('[DEMO] checkoutBtn hitTestable matches: ${checkoutBtn.evaluate().length}');
         if (checkoutBtn.evaluate().isNotEmpty) {
           await tester.tap(checkoutBtn.last, warnIfMissed: false);
           await pumpFor(tester, const Duration(seconds: 4));
