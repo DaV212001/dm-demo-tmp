@@ -1,0 +1,133 @@
+name: Record App Store Review Demo (iOS Simulator)
+
+on:
+  workflow_dispatch:
+    inputs:
+      simulator_device:
+        description: 'iOS Simulator Device'
+        required: true
+        default: 'iPhone 16 Pro Max'
+        type: string
+
+jobs:
+  record-demo:
+    name: Record Demo Video & Extract Screenshots
+    runs-on: macos-15
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'zulu'
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.44.4'
+          channel: 'stable'
+          cache: true
+
+      - name: Install FFmpeg
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            brew install ffmpeg || true
+          fi
+
+      - name: Install Dependencies
+        run: |
+          flutter config --no-enable-swift-package-manager
+          flutter pub get
+          cd ios
+          pod install
+          cd ..
+
+      - name: Boot Simulator & Clean Status Bar
+        id: boot-sim
+        run: |
+          DEVICE_NAME="${{ inputs.simulator_device }}"
+          DEVICE_UDID=$(xcrun simctl list devices available | grep -E "$DEVICE_NAME \(" | head -n 1 | awk -F '[()]' '{print $2}')
+          if [ -z "$DEVICE_UDID" ]; then
+            DEVICE_UDID=$(xcrun simctl list devices available | grep -E "iPhone " | tail -n 1 | awk -F '[()]' '{print $2}')
+          fi
+          echo "Selected UDID: $DEVICE_UDID"
+          xcrun simctl boot "$DEVICE_UDID"
+          echo "sim_udid=$DEVICE_UDID" >> "$GITHUB_OUTPUT"
+
+          xcrun simctl status_bar "$DEVICE_UDID" override \
+            --time "9:41" \
+            --dataNetwork "wifi" \
+            --wifiMode "active" \
+            --wifiBars 3 \
+            --cellularMode "active" \
+            --cellularBars 4 \
+            --batteryState "charged" \
+            --batteryLevel 100
+
+      - name: Pre-build & Pre-grant Simulator Permissions
+        run: |
+          UDID="${{ steps.boot-sim.outputs.sim_udid }}"
+          flutter build ios --simulator --no-codesign
+          xcrun simctl install "$UDID" build/ios/iphonesimulator/Runner.app
+          xcrun simctl privacy "$UDID" grant all com.digital.merkato || true
+          xcrun simctl privacy "$UDID" grant location com.digital.merkato || true
+          xcrun simctl privacy "$UDID" grant photos com.digital.merkato || true
+          xcrun simctl privacy "$UDID" grant camera com.digital.merkato || true
+
+      - name: Run Integration Test & Record Screen
+        run: |
+          UDID="${{ steps.boot-sim.outputs.sim_udid }}"
+          RAW_VIDEO="/tmp/raw_demo.mp4"
+
+          (
+            while ! xcrun simctl spawn "$UDID" launchctl list 2>/dev/null | grep -q "com.digital.merkato" && ! pgrep -f "Runner.app/Runner" >/dev/null 2>&1; do
+              sleep 0.5
+            done
+            xcrun simctl io "$UDID" recordVideo --codec=h264 "$RAW_VIDEO"
+          ) &
+          DAEMON_PID=$!
+
+          set +e
+          flutter test integration_test/app_review_demo_test.dart -d "$UDID"
+          set -e
+
+          kill -INT $(pgrep -f "recordVideo") 2>/dev/null || true
+          kill -INT "$DAEMON_PID" 2>/dev/null || true
+          sleep 4
+
+          if [ ! -f "$RAW_VIDEO" ]; then
+            echo "Error: Video recording was not generated!"
+            exit 1
+          fi
+
+      - name: Compress Video & Extract App Store Screenshots
+        run: |
+          RAW_VIDEO="/tmp/raw_demo.mp4"
+          OUTPUT_VIDEO="digital_merkato_review_demo.mp4"
+          mkdir -p review_screenshots
+
+          ffmpeg -y -i "$RAW_VIDEO" \
+            -vf "fps=30,scale=1080:-2:flags=lanczos" \
+            -c:v libx264 -crf 24 -preset medium -profile:v high -pix_fmt yuv420p \
+            -movflags +faststart -an "$OUTPUT_VIDEO"
+
+          DURATION=$(ffprobe -v error -show_entries format=duration -of default=noprint_wrappers=1:nokey=1 "$RAW_VIDEO" | awk '{printf "%.2f", $1}')
+          echo "Video duration: ${DURATION}s"
+
+          for i in 1 2 3 4 5; do
+            TS=$(awk -v d="$DURATION" -v idx="$i" 'BEGIN { printf "%.2f", d * (0.15 + (idx - 1) * 0.18) }')
+            ffmpeg -y -ss "$TS" -i "$RAW_VIDEO" -vframes 1 "review_screenshots/screenshot_${i}.png"
+          done
+          ls -lh "$OUTPUT_VIDEO" review_screenshots/
+
+      - name: Upload Demo Video & Screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: digital-merkato-review-assets
+          path: |
+            digital_merkato_review_demo.mp4
+            review_screenshots/*.png
