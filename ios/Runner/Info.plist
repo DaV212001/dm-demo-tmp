@@ -56,9 +56,11 @@
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
 	<key>NSLocationWhenInUseUsageDescription</key>
-    <string>The app needs location permission</string>
+    <string>Digital Merkato uses your location to select delivery addresses and show nearby delivery options.</string>
     <key>NSLocationAlwaysUsageDescription</key>
-    <string>This app needs access to location when in the background.</string>
+    <string>Digital Merkato uses your location to support delivery address selection and order tracking.</string>
+    <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+    <string>Digital Merkato uses your location to support delivery address selection and order tracking.</string>
     <key>UIBackgroundModes</key>
     <array>
         <string>location</string>
