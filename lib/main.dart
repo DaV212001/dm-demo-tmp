@@ -129,6 +129,7 @@ class _DigitalMerkatoState extends State<DigitalMerkato> {
         return ScreenUtilInit(
           designSize: const Size(412, 883), //Never change this value
           child: MaterialApp(
+              debugShowCheckedModeBanner: false,
               localizationsDelegates: [
                 GlobalMaterialLocalizations.delegate,
                 GlobalCupertinoLocalizations.delegate,
