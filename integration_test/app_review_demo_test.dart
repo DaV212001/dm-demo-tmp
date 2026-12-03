@@ -83,18 +83,20 @@ void main() {
         FocusManager.instance.primaryFocus?.unfocus();
         await pumpFor(tester, const Duration(milliseconds: 500));
 
-        final submitLogin = find.text('Login');
+        final submitLogin = find.widgetWithText(ElevatedButton, 'Login');
+        debugPrint('[DEMO] submitLogin matches: ${submitLogin.evaluate().length}');
         if (submitLogin.evaluate().isNotEmpty) {
-          await tester.tap(submitLogin.last);
-          await pumpFor(tester, const Duration(seconds: 5));
+          await tester.tap(submitLogin.last, warnIfMissed: false);
+          await pumpFor(tester, const Duration(seconds: 8));
         }
       }
 
       // 6. Navigate to Profile tab (now authenticated PostLoginUserScreen)
       final profileAfter = find.text('Profile');
+      debugPrint('[DEMO] profileAfter matches: ${profileAfter.evaluate().length}');
       if (profileAfter.evaluate().isNotEmpty) {
-        await tester.tap(profileAfter.first);
-        await pumpFor(tester, const Duration(seconds: 3));
+        await tester.tap(profileAfter.last, warnIfMissed: false);
+        await pumpFor(tester, const Duration(seconds: 4));
       }
 
       // 7. Scroll down to reveal iOS-gated Delete Account button
@@ -105,14 +107,15 @@ void main() {
       }
 
       final deleteBtn = find.text('Delete Account');
+      debugPrint('[DEMO] deleteBtn matches: ${deleteBtn.evaluate().length}');
       if (deleteBtn.evaluate().isNotEmpty) {
-        await tester.tap(deleteBtn.first);
+        await tester.tap(deleteBtn.first, warnIfMissed: false);
         await pumpFor(tester, const Duration(seconds: 4));
 
         // Dismiss modal so demo account stays active
         final cancelBtn = find.text('Cancel');
         if (cancelBtn.evaluate().isNotEmpty) {
-          await tester.tap(cancelBtn.first);
+          await tester.tap(cancelBtn.first, warnIfMissed: false);
           await pumpFor(tester, const Duration(seconds: 1));
         }
       }
