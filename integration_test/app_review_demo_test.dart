@@ -69,20 +69,26 @@ void main() {
       await pumpFor(tester, const Duration(seconds: 2));
       final scrollables = find.byType(Scrollable);
       if (scrollables.evaluate().isNotEmpty) {
-        await tester.drag(scrollables.first, const Offset(0, -350));
+        await tester.drag(scrollables.first, const Offset(0, -500));
+        await pumpFor(tester, const Duration(seconds: 2));
+        await tester.drag(scrollables.first, const Offset(0, -500));
         await pumpFor(tester, const Duration(seconds: 2));
       }
 
       final itemFinder = find.textContaining('Min order');
       debugPrint('[DEMO] itemFinder matches: ${itemFinder.evaluate().length}');
       if (itemFinder.evaluate().isNotEmpty) {
+        await tester.ensureVisible(itemFinder.first);
+        await pumpFor(tester, const Duration(seconds: 1));
         await tester.tap(itemFinder.first, warnIfMissed: false);
         await pumpFor(tester, const Duration(seconds: 4));
 
         final addToCartBtn = find.text('Add to cart');
         debugPrint('[DEMO] addToCartBtn matches: ${addToCartBtn.evaluate().length}');
         if (addToCartBtn.evaluate().isNotEmpty) {
-          await tester.tap(addToCartBtn.last, warnIfMissed: false);
+          await tester.ensureVisible(addToCartBtn.first);
+          await pumpFor(tester, const Duration(milliseconds: 500));
+          await tester.tap(addToCartBtn.first, warnIfMissed: false);
           await pumpFor(tester, const Duration(seconds: 2));
         }
 
