@@ -89,6 +89,11 @@ jobs:
           xcrun simctl terminate "$UDID" com.digital.merkato 2>/dev/null || true
           xcrun simctl launch "$UDID" com.digital.merkato
           sleep 5
+          echo "=== Checking Runner process & crash logs ==="
+          pgrep -fl Runner || true
+          ls -lt ~/Library/Logs/DiagnosticReports/ | head -n 10 || true
+          cat ~/Library/Logs/DiagnosticReports/Runner*.ips 2>/dev/null | head -n 80 || true
+          xcrun simctl spawn "$UDID" log show --predicate 'process == "Runner"' --last 2m --style compact | tail -n 50 || true
 
           xcrun simctl io "$UDID" recordVideo --codec=h264 "$RAW_VIDEO" &
           REC_PID=$!
