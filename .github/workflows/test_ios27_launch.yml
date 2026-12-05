@@ -61,12 +61,12 @@ jobs:
             -configuration Debug \
             -sdk iphonesimulator \
             -destination "id=$UDID" \
+            -derivedDataPath "$PWD/build/DerivedData" \
             ARCHS=arm64 \
             ONLY_ACTIVE_ARCH=YES \
-            CONFIGURATION_BUILD_DIR="$PWD/build/ios/iphonesimulator" \
             build
 
-          xcrun simctl install "$UDID" build/ios/iphonesimulator/Runner.app
+          xcrun simctl install "$UDID" build/DerivedData/Build/Products/Debug-iphonesimulator/Runner.app
           LAUNCH_OUT=$(xcrun simctl launch "$UDID" com.digital.merkato)
           echo "Launch output: $LAUNCH_OUT"
           PID=$(echo "$LAUNCH_OUT" | awk -F': ' '{print $2}' | tr -d '[:space:]')
