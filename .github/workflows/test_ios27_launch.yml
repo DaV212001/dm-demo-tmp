@@ -1,0 +1,84 @@
+name: Test iOS 27 Launch (UIScene)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test-launch:
+    name: Build & Launch on Xcode 27 Simulator
+    runs-on: xcode-27
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'zulu'
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.44.4'
+          channel: 'stable'
+          cache: true
+
+      - name: Verify Xcode & iOS SDK
+        run: |
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+
+      - name: Install Dependencies
+        run: |
+          flutter config --no-enable-swift-package-manager
+          flutter pub get
+          cd ios
+          pod install
+          cd ..
+
+      - name: Build Simulator App (Xcode 27 SDK)
+        run: |
+          flutter build ios --simulator
+
+      - name: Boot iOS 27 Simulator & Verify Launch
+        run: |
+          UDID=$(xcrun simctl list devices available -j | python3 -c "
+          import json, sys
+          data = json.load(sys.stdin)
+          for runtime, devices in sorted(data['devices'].items(), reverse=True):
+              if 'iOS' in runtime:
+                  for d in devices:
+                      if d['isAvailable'] and 'iPhone' in d['name']:
+                          print(d['udid'])
+                          sys.exit(0)
+          ")
+          echo "Booting simulator UDID: $UDID"
+          xcrun simctl boot "$UDID"
+          xcrun simctl bootstatus "$UDID" -b
+
+          xcrun simctl install "$UDID" build/ios/iphonesimulator/Runner.app
+          LAUNCH_OUT=$(xcrun simctl launch "$UDID" com.digital.merkato)
+          echo "Launch output: $LAUNCH_OUT"
+          PID=$(echo "$LAUNCH_OUT" | awk -F': ' '{print $2}' | tr -d '[:space:]')
+          sleep 8
+
+          if kill -0 "$PID" 2>/dev/null || pgrep -f "Runner.app/Runner" >/dev/null 2>&1; then
+            echo "SUCCESS: App is running after 8 seconds (no launch crash)!"
+          else
+            echo "ERROR: App process $PID exited/crashed within 8 seconds!"
+            xcrun simctl spawn "$UDID" log show --last 2m --predicate 'process == "Runner" OR eventMessage CONTAINS "UIScene"' --style compact | tail -n 50 || true
+            exit 1
+          fi
+
+          xcrun simctl io "$UDID" screenshot launch_verify.png
+
+      - name: Upload Launch Screenshot
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios27-launch-verify
+          path: launch_verify.png
+          if-no-files-found: ignore
